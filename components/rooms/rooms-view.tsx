@@ -23,13 +23,12 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
 import { StatusBadge } from "@/components/dashboard/status-badge"
 import { useRooms } from "@/hooks/useRooms"
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
 import { cn, formatBytes, formatDuration } from "@/lib/utils"
-
-const REGIONS = ["us-east-1", "us-west-2", "eu-west-1", "ap-southeast-1", "me-central-1"]
 
 export function RoomsView() {
   const { t } = useI18n()
@@ -40,6 +39,12 @@ export function RoomsView() {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [roomName, setRoomName] = useState("")
   const [isCreating, setIsCreating] = useState(false)
+
+  const regions = useMemo(() => {
+    const set = new Set<string>()
+    for (const r of rooms) if (r.region) set.add(r.region)
+    return Array.from(set).sort()
+  }, [rooms])
 
   const filtered = useMemo(() => {
     return rooms.filter((r) => {
@@ -102,6 +107,12 @@ export function RoomsView() {
     }
   }
 
+  function formatKbps(kbps: number): string {
+    if (!Number.isFinite(kbps) || kbps <= 0) return "0 kbps"
+    if (kbps >= 1000) return `${(kbps / 1000).toFixed(1)} Mbps`
+    return `${Math.round(kbps)} kbps`
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -156,11 +167,9 @@ export function RoomsView() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All regions</SelectItem>
-            <SelectItem value="us-east-1">us-east-1</SelectItem>
-            <SelectItem value="us-west-2">us-west-2</SelectItem>
-            <SelectItem value="eu-west-1">eu-west-1</SelectItem>
-            <SelectItem value="ap-southeast-1">ap-southeast-1</SelectItem>
-            <SelectItem value="me-central-1">me-central-1</SelectItem>
+            {regions.map((r) => (
+              <SelectItem key={r} value={r}>{r}</SelectItem>
+            ))}
           </SelectContent>
         </Select>
         {selected.size > 0 && (
@@ -195,7 +204,29 @@ export function RoomsView() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.length === 0 ? (
+            {loading ? (
+              Array.from({ length: 6 }).map((_, i) => (
+                <TableRow key={`s-${i}`} className="hover:bg-transparent">
+                  <TableCell><Skeleton className="h-5 w-5 rounded" /></TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="size-8 rounded-lg" />
+                      <div className="min-w-0 flex-1">
+                        <Skeleton className="h-4 w-40" />
+                        <Skeleton className="h-3 w-32 mt-1" />
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell><Skeleton className="h-5 w-16" /></TableCell>
+                  <TableCell className="text-end"><Skeleton className="h-5 w-14 ms-auto" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-14" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-16" /></TableCell>
+                  <TableCell className="text-end"><Skeleton className="h-5 w-16 ms-auto" /></TableCell>
+                  <TableCell className="text-end"><Skeleton className="h-5 w-16 ms-auto" /></TableCell>
+                  <TableCell />
+                </TableRow>
+              ))
+            ) : filtered.length === 0 ? (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={9} className="h-32 text-center text-sm text-muted-foreground">
                   {t("rooms.empty")}
@@ -203,7 +234,7 @@ export function RoomsView() {
               </TableRow>
             ) : (
               filtered.map((r) => (
-                <TableRow key={r.id} className={cn("border-border", selected.has(r.id) && "bg-accent/40")}>
+                <TableRow key={r.id} className={cn("border-border", selected.has(r.id) && "bg-accent/40")}> 
                   <TableCell>
                     <Checkbox checked={selected.has(r.id)} onCheckedChange={() => toggleRow(r.id)} aria-label="Select row" />
                   </TableCell>
@@ -238,7 +269,7 @@ export function RoomsView() {
                       <Video className="size-3" /> {r.codec}
                     </span>
                   </TableCell>
-                  <TableCell className="text-end tabular-nums text-sm">{formatBytes(r.bitrate)}</TableCell>
+                  <TableCell className="text-end tabular-nums text-sm">{formatKbps(r.bitrate)}</TableCell>
                   <TableCell className="text-end tabular-nums text-sm">{formatDuration(r.durationSeconds)}</TableCell>
                   <TableCell>
                     <DropdownMenu>

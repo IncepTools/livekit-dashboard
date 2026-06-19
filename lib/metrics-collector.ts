@@ -18,6 +18,8 @@ const RETENTION_MS = Number(process.env.METRICS_RETENTION_MS) || 24 * 60 * 60 * 
 
 // process_cpu_seconds_total is a counter → CPU% is its rate between scrapes.
 let cpuSample: { seconds: number; atMs: number } | null = null
+let netSample: { rx: number; tx: number; atMs: number } | null = null
+let pktSample: { out: number; drop: number; atMs: number } | null = null
 
 async function collectHost(snapshot: Snapshot): Promise<void> {
   const url = getPrometheusUrl()
@@ -39,10 +41,25 @@ async function collectHost(snapshot: Snapshot): Promise<void> {
   const cpuTotal = sumByName(samples, "process_cpu_seconds_total")
   const goroutines = firstByName(samples, "go_goroutines")
   const nodes = distinctLabelValues(samples, "node_id", "nodeID", "node")
+  const fds = firstByName(samples, "process_open_fds")
+
+  const rxTotal = firstByName(samples, "process_network_receive_bytes_total")
+  const txTotal = firstByName(samples, "process_network_transmit_bytes_total")
+  const pktOut = (() => {
+    const xs = samples.filter((s) => s.name === "livekit_node_packet_total" && s.labels?.type === "out")
+    if (!xs.length) return null
+    return xs.reduce((acc, s) => acc + s.value, 0)
+  })()
+  const pktDrop = (() => {
+    const xs = samples.filter((s) => s.name === "livekit_node_packet_total" && s.labels?.type === "dropped")
+    if (!xs.length) return null
+    return xs.reduce((acc, s) => acc + s.value, 0)
+  })()
 
   if (mem !== null) snapshot["host.mem"] = mem
   if (goroutines !== null) snapshot["host.goroutines"] = goroutines
   if (nodes > 0) snapshot["host.nodes"] = nodes
+  if (fds !== null) snapshot["host.fds"] = fds
   if (start !== null) snapshot["host.uptime"] = Math.max(0, Math.floor(Date.now() / 1000 - start))
 
   if (cpuTotal !== null) {
@@ -52,6 +69,32 @@ async function collectHost(snapshot: Snapshot): Promise<void> {
       if (dt > 0) snapshot["host.cpu"] = Math.max(0, ((cpuTotal - cpuSample.seconds) / dt) * 100)
     }
     cpuSample = { seconds: cpuTotal, atMs: nowMs }
+  }
+
+  // Network throughput (bytes/sec)
+  if (rxTotal !== null || txTotal !== null) {
+    const nowMs = Date.now()
+    if (netSample && (rxTotal !== null || txTotal !== null)) {
+      const dt = (nowMs - netSample.atMs) / 1000
+      if (dt > 0) {
+        if (rxTotal !== null) snapshot["host.net.rx_bps"] = Math.max(0, (rxTotal - netSample.rx) / dt)
+        if (txTotal !== null) snapshot["host.net.tx_bps"] = Math.max(0, (txTotal - netSample.tx) / dt)
+      }
+    }
+    netSample = { rx: rxTotal ?? netSample?.rx ?? 0, tx: txTotal ?? netSample?.tx ?? 0, atMs: nowMs }
+  }
+
+  // Packet rates (packets/sec)
+  if (pktOut !== null || pktDrop !== null) {
+    const nowMs = Date.now()
+    if (pktSample && (pktOut !== null || pktDrop !== null)) {
+      const dt = (nowMs - pktSample.atMs) / 1000
+      if (dt > 0) {
+        if (pktOut !== null) snapshot["host.pkt.out_pps"] = Math.max(0, (pktOut - pktSample.out) / dt)
+        if (pktDrop !== null) snapshot["host.pkt.drop_pps"] = Math.max(0, (pktDrop - pktSample.drop) / dt)
+      }
+    }
+    pktSample = { out: pktOut ?? pktSample?.out ?? 0, drop: pktDrop ?? pktSample?.drop ?? 0, atMs: nowMs }
   }
 }
 

@@ -27,7 +27,12 @@ function getDb(): DatabaseSync {
   const path = dbPath()
   mkdirSync(dirname(path), { recursive: true })
   const instance = new DatabaseSync(path)
+  // WAL + relaxed sync for fast, concurrent reads while the collector writes;
+  // busy_timeout avoids SQLITE_BUSY under overlapping access.
   instance.exec(`
+    PRAGMA journal_mode = WAL;
+    PRAGMA synchronous = NORMAL;
+    PRAGMA busy_timeout = 5000;
     CREATE TABLE IF NOT EXISTS samples (
       ts    INTEGER NOT NULL,
       name  TEXT    NOT NULL,

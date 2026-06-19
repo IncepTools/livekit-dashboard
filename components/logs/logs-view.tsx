@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import type { StoredWebhookEvent } from "@/lib/webhook-store"
+// Kept component-local shape to avoid tight coupling with server module
+type UiEvent = { id: string; event: string; createdAt: number; room?: string; participant?: string; source?: string }
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
@@ -16,6 +17,7 @@ interface Filters {
   rooms: string[]
   participants: string[]
   eventTypes: string[]
+  sources?: string[]
 }
 
 const eventLevel = (event: string): "info" | "warn" | "error" => {
@@ -32,8 +34,8 @@ const levelStyles: Record<string, string> = {
 
 export function LogsView() {
   const { t } = useI18n()
-  const [logs, setLogs] = useState<StoredWebhookEvent[]>([])
-  const [filters, setFilters] = useState<Filters>({ rooms: [], participants: [], eventTypes: [] })
+  const [logs, setLogs] = useState<UiEvent[]>([])
+  const [filters, setFilters] = useState<Filters>({ rooms: [], participants: [], eventTypes: [], sources: [] })
   const [paused, setPaused] = useState(false)
   const [level, setLevel] = useState<string>("all")
   const [query, setQuery] = useState("")
@@ -44,6 +46,7 @@ export function LogsView() {
   const [eventTypeFilter, setEventTypeFilter] = useState("all")
   const containerRef = useRef<HTMLDivElement>(null)
   const lastFetchRef = useRef<number>(0)
+  const [sourceFilter, setSourceFilter] = useState<string>("all")
 
   const fetchLogs = useCallback(async () => {
     try {
@@ -51,12 +54,13 @@ export function LogsView() {
       params.set("limit", "300")
       if (roomFilter !== "all") params.set("room", roomFilter)
       if (eventTypeFilter !== "all") params.set("type", eventTypeFilter)
+      if (sourceFilter !== "all") params.set("source", sourceFilter)
 
       const res = await fetch(`/api/events?${params}`)
       if (res.ok) {
         const data = await res.json()
         setLogs(data.events || [])
-        setFilters(data.filters || { rooms: [], participants: [], eventTypes: [] })
+        setFilters(data.filters || { rooms: [], participants: [], eventTypes: [], sources: [] })
       }
     } catch (err) {
       console.error('Failed to fetch logs:', err)
@@ -81,19 +85,20 @@ export function LogsView() {
         params.set("limit", "300")
         if (roomFilter !== "all") params.set("room", roomFilter)
         if (eventTypeFilter !== "all") params.set("type", eventTypeFilter)
+        if (sourceFilter !== "all") params.set("source", sourceFilter)
 
         const res = await fetch(`/api/events?${params}`)
         if (res.ok) {
           const data = await res.json()
           setLogs(data.events || [])
-          setFilters(data.filters || { rooms: [], participants: [], eventTypes: [] })
+          setFilters(data.filters || { rooms: [], participants: [], eventTypes: [], sources: [] })
         }
       } catch (err) {
         console.error('Failed to fetch logs:', err)
       }
     }, 3000)
     return () => clearInterval(id)
-  }, [paused, roomFilter, eventTypeFilter])
+  }, [paused, roomFilter, eventTypeFilter, sourceFilter])
 
   const filtered = useMemo(() => {
     return logs.filter((l) => {
@@ -182,6 +187,20 @@ export function LogsView() {
           <Search className="size-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
           <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} className="ps-9 font-mono" />
         </div>
+        {/* Source filter (LiveKit vs SIP) when available */}
+        {filters.sources && filters.sources.length > 0 && (
+          <Select value={sourceFilter} onValueChange={setSourceFilter}>
+            <SelectTrigger className="w-36">
+              <SelectValue placeholder="Source" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All sources</SelectItem>
+              {filters.sources.map((s) => (
+                <SelectItem key={s} value={s}>{s}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
         <Select value={level} onValueChange={(v) => setLevel(v as typeof level)}>
           <SelectTrigger className="w-36">
             <SelectValue placeholder={t("logs.level")} />
@@ -280,7 +299,7 @@ export function LogsView() {
             <span className="size-2.5 rounded-full bg-warning/70" />
             <span className="size-2.5 rounded-full bg-success/70" />
           </div>
-          <span className="text-[11px] font-mono text-muted-foreground">livekit-server.log — streaming {paused ? "paused" : "live"}</span>
+          <span className="text-[11px] font-mono text-muted-foreground">events — {sourceFilter === "all" ? "all sources" : sourceFilter} — streaming {paused ? "paused" : "live"}</span>
           <span className="ms-auto text-[11px] font-mono text-muted-foreground">{filtered.length} lines</span>
         </div>
         <div ref={containerRef} className="font-mono text-xs h-[520px] overflow-auto scrollbar-thin p-4 space-y-0.5 bg-background/40">
@@ -298,6 +317,9 @@ export function LogsView() {
                 <div key={l.id} className="flex gap-3 py-0.5 hover:bg-accent/30 px-2 rounded">
                   <span className="text-muted-foreground shrink-0 tabular-nums">{time}</span>
                   <span className={cn("shrink-0 w-14 uppercase font-semibold", levelStyles[lvl])}>{lvl}</span>
+                  {l.source && (
+                    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-accent ring-1 ring-border px-1.5 py-0.5 rounded-md">{l.source}</span>
+                  )}
                   <span className="text-chart-1 shrink-0">[{source}]</span>
                   {view === "raw" ? (
                     <span className="text-foreground truncate">{l.event}{l.room ? ` — ${l.room}` : ""}</span>

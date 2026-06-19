@@ -15,6 +15,8 @@ interface MonitoringData {
   capacity: { max: number; utilization: number }
   recordings: { active: number; egress: Array<{ id: string; roomName: string; status: string; startedAt: string | null }> }
   roomDetails: Array<{ name: string; sid: string; participants: number; publishers: number; maxParticipants: number; recording: boolean; createdAt: string | null; metadata: string }>
+  logs: { info: number; warn: number; error: number }
+  sip: { inbound: number; outbound: number; rules: number }
   system: { cpu: number; ram: number; network: number }
 }
 
@@ -107,14 +109,12 @@ export function MonitoringView() {
           value={`${data.participants.total}`} 
           icon={Users} 
           accent="blue" 
-          trend={data.participants.avgPerRoom}
-          trendLabel={`Avg ${data.participants.avgPerRoom}/room`}
         />
         <StatsCard 
           label="Capacity" 
           value={`${data.capacity.utilization}%`} 
           icon={Activity} 
-          accent={data.capacity.utilization > 80 ? "destructive" : "amber"}
+          accent={data.capacity.utilization > 80 ? "rose" : "amber"}
         />
         <StatsCard 
           label="Recordings" 
@@ -122,6 +122,10 @@ export function MonitoringView() {
           icon={Disc} 
           accent="default" 
         />
+        <StatsCard label="SIP Trunks" value={`${data.sip.inbound}/${data.sip.outbound}`} accent="default" />
+        <StatsCard label="Dispatch Rules" value={`${data.sip.rules}`} accent="default" />
+        <StatsCard label="Errors (1h)" value={`${data.logs.error}`} accent="rose" />
+        <StatsCard label="Warnings (1h)" value={`${data.logs.warn}`} accent="amber" />
       </div>
 
       {/* System Metrics */}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { listWebhookEvents, type StoredWebhookEvent } from "@/lib/webhook-store"
+import { listLogs, distinctFilters, clearLogs as clearDbLogs } from "@/lib/logs-db"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -11,50 +11,29 @@ export async function GET(req: Request) {
   const participant = url.searchParams.get("participant")
   const eventType = url.searchParams.get("type")
   const since = url.searchParams.get("since")
+  const source = url.searchParams.get("source")
 
-  let events = listWebhookEvents(limit)
+  const events = listLogs({
+    limit,
+    room: room || undefined,
+    participant: participant || undefined,
+    eventLike: eventType && eventType !== "all" ? eventType : undefined,
+    source: source || undefined,
+    sinceTs: since ? Number(since) : undefined,
+  }).map((e) => ({
+    id: e.id,
+    event: e.event,
+    createdAt: e.ts,
+    room: e.room ?? undefined,
+    participant: e.participant ?? undefined,
+    source: e.source,
+  }))
 
-  // Filter by room
-  if (room) {
-    events = events.filter((e) => e.room === room)
-  }
-
-  // Filter by participant
-  if (participant) {
-    events = events.filter((e) => e.participant === participant)
-  }
-
-  // Filter by event type
-  if (eventType && eventType !== "all") {
-    events = events.filter((e) => e.event.includes(eventType))
-  }
-
-  // Filter by timestamp
-  if (since) {
-    const sinceTs = Number(since)
-    events = events.filter((e) => e.createdAt >= sinceTs)
-  }
-
-  // Get unique rooms for filtering
-  const allEvents = listWebhookEvents(500)
-  const uniqueRooms = [...new Set(allEvents.map((e) => e.room).filter(Boolean))] as string[]
-  const uniqueParticipants = [...new Set(allEvents.map((e) => e.participant).filter(Boolean))] as string[]
-  const uniqueEventTypes = [...new Set(allEvents.map((e) => e.event))]
-
-  return NextResponse.json({ 
-    events, 
-    filters: {
-      rooms: uniqueRooms,
-      participants: uniqueParticipants,
-      eventTypes: uniqueEventTypes,
-    }
-  })
+  const filters = distinctFilters()
+  return NextResponse.json({ events, filters })
 }
 
 export async function DELETE(req: Request) {
-  const { clearWebhookEvents } = await import("@/lib/webhook-store")
-  if (typeof clearWebhookEvents === "function") {
-    clearWebhookEvents()
-  }
+  clearDbLogs()
   return NextResponse.json({ ok: true })
 }
