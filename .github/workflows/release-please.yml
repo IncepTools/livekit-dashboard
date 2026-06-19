@@ -1,0 +1,29 @@
+name: Release
+
+# Automated, version-aware releases driven by Conventional Commits.
+# On every push to main, release-please maintains a "Release PR" that bumps the
+# version in package.json and updates CHANGELOG.md. Merging that PR creates a
+# GitHub Release and a `vX.Y.Z` tag — which in turn triggers docker-publish.yml.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run release-please
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

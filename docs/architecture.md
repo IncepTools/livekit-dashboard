@@ -275,7 +275,7 @@ export function getRoomService(): RoomServiceClient {
 }
 ```
 
-**Why:** 
+**Why:**
 - SDK clients are expensive to create (establish connections, parse config)
 - Serverless environments may reuse containers across requests
 - Singletons ensure one client per process lifetime

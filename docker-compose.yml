@@ -1,0 +1,22 @@
+# Run the LiveKit Dashboard.
+#
+#   docker compose up -d            # uses the published image from Docker Hub
+#   docker compose up -d --build    # build the image from local source instead
+#
+# Configure credentials in .env.local (see .env.example).
+# To run a local LiveKit server for development, see livekit-server/docker-compose.yaml.
+
+services:
+  dashboard:
+    image: inceptools/livekit-dashboard:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: livekit-dashboard
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+    restart: unless-stopped

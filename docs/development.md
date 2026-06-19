@@ -267,7 +267,7 @@ import { useI18n } from "@/lib/i18n"
 
 function MyComponent() {
   const { t, locale, dir } = useI18n()
-  
+
   return (
     <div dir={dir}>
       <h1>{t("dashboard.title")}</h1>
@@ -323,10 +323,10 @@ const fetchData = useCallback(async () => {
   try {
     // 2. Make fetch with signal
     const res = await fetch('/api/endpoint', { signal })
-    
+
     // 3. Check if aborted before updating state
     if (signal.aborted) return
-    
+
     // 4. Update state
     setData(await res.json())
   } catch (err) {
@@ -542,10 +542,10 @@ import { useState } from "react"
 export function MyComponent({ prop1, prop2 }: MyComponentProps) {
   // 1. Hooks
   const [state, setState] = useState()
-  
+
   // 2. Event handlers
   function handleClick() { }
-  
+
   // 3. Render
   return <div>...</div>
 }
