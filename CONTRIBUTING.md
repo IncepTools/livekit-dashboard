@@ -1,44 +1,49 @@
 # Contributing to LiveKit Dashboard
 
-First off, thank you for considering contributing to the LiveKit Dashboard! It's people like you that make the open-source community such a great place to learn, inspire, and create.
+Thank you for considering a contribution! Bug reports, features, and docs are all welcome. Please be respectful and constructive in all interactions.
 
-By participating in this project, you agree to abide by our Code of Conduct and the terms of our non-commercial license.
+By contributing, you agree to license your work under this project's [CC BY-NC 4.0](LICENSE) license.
 
-## How Can I Contribute?
+## Getting started
 
-### Reporting Bugs
+```sh
+git clone https://github.com/IncepTools/livekit-dashboard.git
+cd livekit-dashboard
+pnpm install
+cp .env.example .env.local      # add your LiveKit credentials
+pnpm dev                        # http://localhost:3000
+```
 
-Before creating bug reports, please check the existing issues as you might find out that you don't need to create one. When you are creating a bug report, please include as many details as possible:
+See [README.md](README.md) for Docker usage and [docs/development.md](docs/development.md) for the module layout, conventions, and how to add features.
 
-*   **Use a clear and descriptive title** for the issue to identify the problem.
-*   **Describe the exact steps which reproduce the problem** in as many details as possible.
-*   **Provide specific examples to demonstrate the steps.** Include links to files or copy/pasteable snippets.
-*   **Describe the behavior you observed after following the steps** and point out what exactly is the problem with that behavior.
-*   **Explain which behavior you expected to see instead and why.**
+## Reporting bugs & requesting features
 
-### Suggesting Enhancements
+Open an issue using the templates (Bug report / Feature request). For bugs, include reproduction steps, expected vs. actual behavior, and your environment (OS, Node/Docker version, LiveKit server version). For security issues, **do not** open a public issue — follow the [Security Policy](SECURITY.md).
 
-Enhancement suggestions are tracked as GitHub issues. When you are creating an enhancement suggestion, please include:
+## Pull requests
 
-*   **Use a clear and descriptive title** for the issue.
-*   **Provide a step-by-step description of the suggested enhancement.**
-*   **Provide specific examples to demonstrate the steps.**
-*   **Describe the current behavior and explain which behavior you expected to see instead.**
-*   **Explain why this enhancement would be useful.**
+1. Fork the repo and create a branch off `main`.
+2. Keep changes focused; match the existing code style and structure.
+3. Update documentation when you change behavior or APIs.
+4. Verify locally before pushing:
+   ```sh
+   pnpm build        # production build must succeed
+   pnpm typecheck    # report-only; avoid introducing new type errors
+   ```
+   CI runs the same build plus a Docker image build on every PR.
+5. Open the PR using the template and link any related issues.
 
-### Pull Requests
+## Commit messages — Conventional Commits
 
-1.  **Fork the repo and create your branch from `main`.**
-2.  If you've added code that should be tested, please add tests.
-3.  If you've changed APIs, update the documentation.
-4.  Ensure the test suite passes.
-5.  Make sure your code lints (`pnpm lint`).
-6.  Issue that pull request!
+This project uses [Conventional Commits](https://www.conventionalcommits.org/) to drive automated releases ([release-please](https://github.com/googleapis/release-please)) and the changelog. Prefix your commits:
 
-## Local Development
+| Prefix | When | Release effect |
+|--------|------|----------------|
+| `feat:` | new functionality | minor bump |
+| `fix:` | bug fix | patch bump |
+| `docs:` / `chore:` / `refactor:` / `test:` / `ci:` | non-shipping changes | no release |
+| `feat!:` or `BREAKING CHANGE:` | breaking change | major bump |
 
-Please refer to the `README.md` for detailed instructions on setting up your local environment, including starting the local LiveKit server via Docker and running the Next.js development server.
+Example: `feat(sip): add outbound call button to trunks page`
 
-## Licensing
-
-By contributing your code, you agree to license your contribution under the terms of the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+Merging conventional commits to `main` opens a release PR; merging that tags a version and publishes a container image to GHCR.
