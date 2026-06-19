@@ -8,6 +8,18 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.0.0](https://github.com/IncepTools/livekit-dashboard/compare/v0.1.0...v1.0.0) (2026-06-19)
+
+
+### Features
+
+* initialize project with Docker infrastructure, CI/CD pipelines, and boilerplate documentation ([4d4dc55](https://github.com/IncepTools/livekit-dashboard/commit/4d4dc556ea67c18e5587ed0c1f95fc58a31e7e46))
+
+
+### Bug Fixes
+
+* **docker:** bump base image to node:22-alpine ([#14](https://github.com/IncepTools/livekit-dashboard/issues/14)) ([0861b7a](https://github.com/IncepTools/livekit-dashboard/commit/0861b7a931e3e2b1830f569f23304a1a316e49dc))
+
 ## 0.1.0
 
 - Initial public release of the LiveKit Dashboard.
