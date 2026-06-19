@@ -26,10 +26,6 @@ export default function RootLayout({
             <Toaster richColors position="top-right" />
           </I18nProvider>
         </ThemeProvider>
-<<<<<<< HEAD
-=======
-        {process.env.NODE_ENV === "production" && <Analytics />}
->>>>>>> 7ff69d0a9c0bde5fa7821cdb1bddc3c251504ee5
       </body>
     </html>
   )
