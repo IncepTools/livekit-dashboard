@@ -47,6 +47,20 @@ export function DashboardView() {
   const nodeLabel = nodes ? `${nodes} node${nodes === 1 ? "" : "s"} • ${region}` : region
   const isLive = Boolean(metrics?.updatedAt && Date.now() - metrics.updatedAt < 60_000)
 
+  // Compute simple trend vs the first point in the visible window
+  function pctTrend(xs?: { t: number; value: number }[] | null): number | undefined {
+    const arr = xs ?? []
+    if (!arr.length) return undefined
+    const first = arr[0]?.value ?? 0
+    const last = arr[arr.length - 1]?.value ?? 0
+    if (first <= 0) return last > 0 ? 100 : 0
+    return ((last - first) / first) * 100
+  }
+
+  const participantsTrend = pctTrend(metrics?.charts.participants)
+  const cpuTrend = promOff ? undefined : pctTrend(metrics?.charts.cpu)
+  const memTrend = promOff ? undefined : pctTrend(metrics?.charts.mem)
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -66,11 +80,11 @@ export function DashboardView() {
           LiveKit Prometheus endpoint is wired via LIVEKIT_PROMETHEUS_URL. */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard label={t("dashboard.activeRooms")} value={live?.activeRooms ?? 0} icon={Radio} accent="primary" />
-        <StatsCard label={t("dashboard.participants")} value={live?.participants ?? 0} icon={Users} accent="blue" />
+        <StatsCard label={t("dashboard.participants")} value={live?.participants ?? 0} trend={participantsTrend} icon={Users} accent="blue" />
         <StatsCard label="Publishers" value={live?.publishers ?? 0} icon={Video} accent="primary" />
         <StatsCard label="Recordings" value={live?.recordings ?? 0} icon={CircleDot} accent="amber" />
-        <StatsCard label={t("dashboard.cpu")} value={hostVal(host?.cpu, (n) => `${n.toFixed(1)}%`)} icon={Cpu} accent="primary" hint={hostHint} />
-        <StatsCard label={t("dashboard.ram")} value={hostVal(host?.memBytes, formatBytes)} icon={MemoryStick} accent="blue" hint={promOff ? hostHint : "resident memory"} />
+        <StatsCard label={t("dashboard.cpu")} value={hostVal(host?.cpu, (n) => `${n.toFixed(1)}%`)} trend={cpuTrend} icon={Cpu} accent="primary" hint={hostHint} />
+        <StatsCard label={t("dashboard.ram")} value={hostVal(host?.memBytes, formatBytes)} trend={memTrend} icon={MemoryStick} accent="blue" hint={promOff ? hostHint : "resident memory"} />
         <StatsCard label={t("dashboard.uptime")} value={hostVal(host?.uptimeSeconds, (n) => formatUptime(n))} icon={Clock4} accent="default" hint={promOff ? hostHint : "since last restart"} />
         <StatsCard label="Goroutines" value={hostVal(host?.goroutines, (n) => String(Math.round(n)))} icon={Activity} accent="amber" hint={hostHint} />
       </div>
