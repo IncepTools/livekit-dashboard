@@ -17,19 +17,31 @@ export async function GET() {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
 
-  ensureCollector()
-
-  const latest = latestAll()
-  // If the store is still empty (just started), do one synchronous scrape so the
-  // first dashboard load isn't blank.
-  if (Object.keys(latest).length === 0) {
-    await scrapeOnce().catch(() => {})
+  // All store access is guarded: if the SQLite path isn't writable (e.g. a
+  // root-owned Docker volume) the dashboard still renders with empty data
+  // rather than failing the request.
+  let l: Record<string, { value: number; ts: number }> = {}
+  try {
+    ensureCollector()
+    l = latestAll()
+    if (Object.keys(l).length === 0) {
+      await scrapeOnce().catch(() => {})
+      l = latestAll()
+    }
+  } catch {
+    l = {}
   }
-  const l = latestAll()
+
   const cfg = getLiveKitConfig()
   const prometheusConfigured = Boolean(getPrometheusUrl())
 
-  const toSeries = (name: string) => series(name, CHART_WINDOW_MS).map((p) => ({ t: p.ts, value: p.value }))
+  const toSeries = (name: string) => {
+    try {
+      return series(name, CHART_WINDOW_MS).map((p) => ({ t: p.ts, value: p.value }))
+    } catch {
+      return []
+    }
+  }
 
   return NextResponse.json({
     region: cfg.region,
