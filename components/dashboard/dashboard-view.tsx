@@ -1,27 +1,65 @@
 "use client"
 
 import Link from "next/link"
-import { Activity, Cpu, MemoryStick, Network, Users, Radio, Clock4, Globe2, Plug } from "lucide-react"
+import { Activity, Cpu, MemoryStick, Clock4, Globe2, Radio, Users, Video, CircleDot } from "lucide-react"
 import { StatsCard } from "@/components/dashboard/stats-card"
-import { MetricChart } from "@/components/dashboard/metric-chart"
+import { SeriesChart } from "@/components/dashboard/series-chart"
 import { StatusBadge } from "@/components/dashboard/status-badge"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
 import { useRooms } from "@/hooks/useRooms"
 import { useConfig } from "@/hooks/useConfig"
+import { useMetrics } from "@/hooks/useMetrics"
 import { formatDuration } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
+
+function formatBytes(bytes: number | null): string {
+  if (bytes === null) return "n/a"
+  if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(1)} GB`
+  return `${Math.round(bytes / 1e6)} MB`
+}
+
+function formatUptime(seconds: number | null): string {
+  if (seconds === null) return "n/a"
+  const d = Math.floor(seconds / 86400)
+  const h = Math.floor((seconds % 86400) / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  if (d > 0) return `${d}d ${h}h`
+  if (h > 0) return `${h}h ${m}m`
+  return `${m}m`
+}
 
 export function DashboardView() {
   const { t } = useI18n()
   const { rooms } = useRooms()
   const { config } = useConfig()
+  const { metrics } = useMetrics()
 
-  // Calculate real stats from rooms
-  const activeRoomsCount = rooms.filter((r) => r.status === "live").length
-  const liveParticipants = rooms.reduce((sum, r) => sum + r.participants, 0)
-  const bandwidth = (rooms.reduce((sum, r) => sum + r.bitrate, 0) / 1000).toFixed(1) // convert kbps to Gbps
-  const cpu = Math.min(100, Math.round((liveParticipants / 500) * 100)) // rough estimate
+  const live = metrics?.live
+  const host = metrics?.host
+  const promOff = host ? !host.prometheusConfigured : false
+  const hostHint = promOff ? "set LIVEKIT_PROMETHEUS_URL" : undefined
+  const hostVal = (v: number | null | undefined, fmt: (n: number) => string) =>
+    promOff || v === null || v === undefined ? "n/a" : fmt(v)
+
+  const region = metrics?.region ?? config?.region ?? "auto"
+  const nodes = host?.nodes ?? null
+  const nodeLabel = nodes ? `${nodes} node${nodes === 1 ? "" : "s"} • ${region}` : region
+  const isLive = Boolean(metrics?.updatedAt && Date.now() - metrics.updatedAt < 60_000)
+
+  // Compute simple trend vs the first point in the visible window
+  function pctTrend(xs?: { t: number; value: number }[] | null): number | undefined {
+    const arr = xs ?? []
+    if (!arr.length) return undefined
+    const first = arr[0]?.value ?? 0
+    const last = arr[arr.length - 1]?.value ?? 0
+    if (first <= 0) return last > 0 ? 100 : 0
+    return ((last - first) / first) * 100
+  }
+
+  const participantsTrend = pctTrend(metrics?.charts.participants)
+  const cpuTrend = promOff ? undefined : pctTrend(metrics?.charts.cpu)
+  const memTrend = promOff ? undefined : pctTrend(metrics?.charts.mem)
 
   return (
     <div className="space-y-8">
@@ -31,33 +69,58 @@ export function DashboardView() {
           <p className="text-sm text-muted-foreground mt-1">{t("dashboard.subtitle")}</p>
         </div>
         <div className="flex items-center gap-2">
-          <StatusBadge variant="live" pulse>
-            {t("common.live")}
+          <StatusBadge variant={isLive ? "live" : "idle"} pulse={isLive}>
+            {isLive ? t("common.live") : t("common.offline")}
           </StatusBadge>
-          <span className="text-xs text-muted-foreground font-mono">3 nodes • us-east-1</span>
+          <span className="text-xs text-muted-foreground font-mono">{nodeLabel}</span>
         </div>
       </div>
 
-      {/* KPI grid */}
+      {/* KPI grid — all values are real; host metrics show n/a until the
+          LiveKit Prometheus endpoint is wired via LIVEKIT_PROMETHEUS_URL. */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard label={t("dashboard.activeRooms")} value={activeRoomsCount} icon={Radio} accent="primary" trend={4.2} />
-        <StatsCard label={t("dashboard.participants")} value={liveParticipants} icon={Users} accent="blue" trend={2.1} />
-        <StatsCard label={t("dashboard.bandwidth")} value={`${bandwidth} Gbps`} icon={Network} accent="amber" trend={-1.4} />
-        <StatsCard label={t("dashboard.cpu")} value={`${cpu}%`} icon={Cpu} accent="primary" trend={0.6} hint="across 3 nodes" />
-        <StatsCard label={t("dashboard.ram")} value="58%" icon={MemoryStick} accent="blue" trend={1.2} hint="9.3 / 16 GB" />
-        <StatsCard label={t("dashboard.streams")} value="142" icon={Activity} accent="primary" trend={8.4} />
-        <StatsCard label={t("dashboard.uptime")} value="12d 4h" icon={Clock4} accent="default" hint="since last restart" />
-        <StatsCard label={t("dashboard.transports")} value="318" icon={Plug} accent="amber" trend={-0.3} />
+        <StatsCard label={t("dashboard.activeRooms")} value={live?.activeRooms ?? 0} icon={Radio} accent="primary" />
+        <StatsCard label={t("dashboard.participants")} value={live?.participants ?? 0} trend={participantsTrend} icon={Users} accent="blue" />
+        <StatsCard label="Publishers" value={live?.publishers ?? 0} icon={Video} accent="primary" />
+        <StatsCard label="Recordings" value={live?.recordings ?? 0} icon={CircleDot} accent="amber" />
+        <StatsCard label={t("dashboard.cpu")} value={hostVal(host?.cpu, (n) => `${n.toFixed(1)}%`)} trend={cpuTrend} icon={Cpu} accent="primary" hint={hostHint} />
+        <StatsCard label={t("dashboard.ram")} value={hostVal(host?.memBytes, formatBytes)} trend={memTrend} icon={MemoryStick} accent="blue" hint={promOff ? hostHint : "resident memory"} />
+        <StatsCard label={t("dashboard.uptime")} value={hostVal(host?.uptimeSeconds, (n) => formatUptime(n))} icon={Clock4} accent="default" hint={promOff ? hostHint : "since last restart"} />
+        <StatsCard label="Goroutines" value={hostVal(host?.goroutines, (n) => String(Math.round(n)))} icon={Activity} accent="amber" hint={hostHint} />
       </div>
 
-      {/* Charts */}
+      {/* Charts — real history from the local metrics store */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <MetricChart title={t("dashboard.participantsChart")} description="Realtime peers across all rooms" series="participants" className="lg:col-span-2" height={260} />
-        <MetricChart title={t("dashboard.cpuRamChart")} description="Cluster average" series="cpuRam" height={260} />
+        <SeriesChart
+          title={t("dashboard.participantsChart")}
+          description="Realtime peers across all rooms"
+          data={metrics?.charts.participants ?? []}
+          label="Participants"
+          className="lg:col-span-2"
+          height={260}
+          emptyHint="Collecting data…"
+        />
+        <SeriesChart
+          title={t("dashboard.cpu")}
+          description="LiveKit process"
+          data={metrics?.charts.cpu ?? []}
+          label="CPU %"
+          unit="%"
+          color="var(--chart-2)"
+          height={260}
+          emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <MetricChart title={t("dashboard.trafficChart")} description="Inbound + outbound" series="traffic" height={220} />
+        <SeriesChart
+          title="Memory"
+          description="LiveKit process RSS"
+          data={(metrics?.charts.mem ?? []).map((p) => ({ t: p.t, value: p.value / 1e6 }))}
+          label="Memory (MB)"
+          height={220}
+          emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
+        />
 
         {/* LiveKit configuration */}
         <div className="rounded-2xl bg-card ring-1 ring-border p-5">
@@ -80,8 +143,8 @@ export function DashboardView() {
               <div className="text-xs">{config?.hasApiKey ? "Configured" : "Missing"}</div>
             </div>
             <div className="rounded-xl bg-accent/40 ring-1 ring-border p-4">
-              <div className="font-semibold">API Secret</div>
-              <div className="text-xs">{config?.hasApiSecret ? "Configured" : "Missing"}</div>
+              <div className="font-semibold">Metrics source</div>
+              <div className="text-xs">{host?.prometheusConfigured ? "LiveKit /metrics" : "Not configured"}</div>
             </div>
           </div>
         </div>
@@ -100,6 +163,9 @@ export function DashboardView() {
             </Button>
           </div>
           <ul className="space-y-1.5">
+            {rooms.length === 0 && (
+              <li className="text-xs text-muted-foreground px-3 py-2">No active rooms</li>
+            )}
             {rooms.map((r) => (
               <li key={r.id} className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-accent/60 transition">
                 <div className="size-7 rounded-lg bg-primary/10 ring-1 ring-primary/20 grid place-items-center">

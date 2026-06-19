@@ -60,6 +60,15 @@ export function isLiveKitConfigured(): boolean {
 }
 
 /**
+ * URL of the LiveKit server's Prometheus /metrics endpoint, if exposed.
+ * Set LIVEKIT_PROMETHEUS_URL (e.g. http://livekit-host:6789/metrics) after
+ * enabling `prometheus_port` in the LiveKit server config.
+ */
+export function getPrometheusUrl(): string | undefined {
+  return process.env.LIVEKIT_PROMETHEUS_URL || undefined
+}
+
+/**
  * Get or create RoomServiceClient singleton
  * Used for: listRooms, deleteRoom, listParticipants, removeParticipant, mutePublishedTrack
  */

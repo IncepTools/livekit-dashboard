@@ -40,6 +40,12 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+# Writable location for the local SQLite metrics store. Owned by the runtime
+# user so a mounted named volume at /data inherits writable permissions.
+RUN mkdir -p /data && chown nextjs:nodejs /data
+ENV METRICS_DB_PATH=/data/metrics.db
+VOLUME ["/data"]
+
 USER nextjs
 
 EXPOSE 3000
