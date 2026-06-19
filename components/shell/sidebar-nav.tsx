@@ -69,7 +69,6 @@ export function SidebarNav({ className }: { className?: string }) {
             </span>
             <span>Cluster healthy</span>
           </div>
-          <div className="mt-2 text-[11px] font-mono text-muted-foreground">v1.7.2 • 3 nodes</div>
         </div>
       </div>
     </aside>

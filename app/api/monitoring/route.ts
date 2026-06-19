@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
-import { isLiveKitConfigured, getRoomService, getEgressClient } from "@/lib/livekit-server"
+import { isLiveKitConfigured, getRoomService, getEgressClient, getSipClient } from "@/lib/livekit-server"
+import { countsSince } from "@/lib/logs-db"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -57,6 +58,22 @@ export async function GET() {
     const avgParticipantsPerRoom = rooms.length > 0 ? totalParticipants / rooms.length : 0
     const capacityUtilization = totalMaxParticipants > 0 ? (totalParticipants / totalMaxParticipants) * 100 : 0
 
+    // Logs last hour
+    let logCounts = { info: 0, warn: 0, error: 0 }
+    try { logCounts = countsSince(3600) } catch {}
+
+    // SIP summary
+    let sip = { inbound: 0, outbound: 0, rules: 0 }
+    try {
+      const sipc = getSipClient()
+      const [inb, outb, rules] = await Promise.all([
+        sipc.listSipInboundTrunk().catch(() => []),
+        sipc.listSipOutboundTrunk().catch(() => []),
+        sipc.listSipDispatchRule().catch(() => []),
+      ])
+      sip = { inbound: inb.length, outbound: outb.length, rules: rules.length }
+    } catch {}
+
     return NextResponse.json({
       rooms: {
         total: rooms.length,
@@ -80,6 +97,8 @@ export async function GET() {
           startedAt: e.startedAt ? new Date(Number(e.startedAt) / 1000000).toISOString() : null,
         })),
       },
+      logs: logCounts,
+      sip,
       roomDetails,
       // Simulated system metrics (in production, these would come from infrastructure monitoring)
       system: {

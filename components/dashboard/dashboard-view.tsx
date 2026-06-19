@@ -87,6 +87,10 @@ export function DashboardView() {
         <StatsCard label={t("dashboard.ram")} value={hostVal(host?.memBytes, formatBytes)} trend={memTrend} icon={MemoryStick} accent="blue" hint={promOff ? hostHint : "resident memory"} />
         <StatsCard label={t("dashboard.uptime")} value={hostVal(host?.uptimeSeconds, (n) => formatUptime(n))} icon={Clock4} accent="default" hint={promOff ? hostHint : "since last restart"} />
         <StatsCard label="Goroutines" value={hostVal(host?.goroutines, (n) => String(Math.round(n)))} icon={Activity} accent="amber" hint={hostHint} />
+        <StatsCard label="SIP Trunks" value={`${metrics?.sip.inbound ?? 0}/${metrics?.sip.outbound ?? 0}`} hint="inbound/outbound" accent="default" />
+        <StatsCard label="Dispatch Rules" value={metrics?.sip.rules ?? 0} accent="default" />
+        <StatsCard label="Errors (1h)" value={metrics?.logs.error1h ?? 0} accent="rose" />
+        <StatsCard label="Warnings (1h)" value={metrics?.logs.warn1h ?? 0} accent="amber" />
       </div>
 
       {/* Charts — real history from the local metrics store */}
@@ -121,7 +125,24 @@ export function DashboardView() {
           height={220}
           emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
         />
-
+        <SeriesChart
+          title="Active Rooms"
+          description="Live calls"
+          data={metrics?.charts.roomsActive ?? []}
+          label="Rooms"
+          height={220}
+          emptyHint="Collecting data…"
+        />
+        <SeriesChart
+          title="Packet Drops"
+          description="Packets/sec"
+          data={metrics?.charts.pktDrop ?? []}
+          label="Drops (pps)"
+          color="var(--chart-3)"
+          height={220}
+          emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
+        />
+      
         {/* LiveKit configuration */}
         <div className="rounded-2xl bg-card ring-1 ring-border p-5">
           <div className="flex items-center justify-between mb-4">
@@ -146,6 +167,12 @@ export function DashboardView() {
               <div className="font-semibold">Metrics source</div>
               <div className="text-xs">{host?.prometheusConfigured ? "LiveKit /metrics" : "Not configured"}</div>
             </div>
+            {host?.fds != null && (
+              <div className="rounded-xl bg-accent/40 ring-1 ring-border p-4">
+                <div className="font-semibold">Open FDs</div>
+                <div className="text-xs">{Math.round(host.fds)}</div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -184,6 +211,27 @@ export function DashboardView() {
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <SeriesChart
+          title="Network In"
+          description="Bytes/sec"
+          data={(metrics?.charts.netRx ?? []).map((p) => ({ t: p.t, value: Math.round(p.value) }))}
+          label="Rx (B/s)"
+          color="var(--chart-4)"
+          height={220}
+          emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
+        />
+        <SeriesChart
+          title="Network Out"
+          description="Bytes/sec"
+          data={(metrics?.charts.netTx ?? []).map((p) => ({ t: p.t, value: Math.round(p.value) }))}
+          label="Tx (B/s)"
+          color="var(--chart-5)"
+          height={220}
+          emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
+        />
       </div>
     </div>
   )

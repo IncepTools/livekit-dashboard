@@ -2,6 +2,8 @@ import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getLiveKitConfig, getPrometheusUrl } from "@/lib/livekit-server"
 import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { latestAll, series } from "@/lib/metrics-db"
+import { countsSince, sessionsSummary, countEventLikeSince } from "@/lib/logs-db"
+import { getSipClient } from "@/lib/livekit-server"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -35,6 +37,25 @@ export async function GET() {
   const cfg = getLiveKitConfig()
   const prometheusConfigured = Boolean(getPrometheusUrl())
 
+  // Logs summary (best-effort; empty when DB not writable yet)
+  let logs = { info1h: 0, warn1h: 0, error1h: 0 }
+  try {
+    const c = countsSince(3600)
+    logs = { info1h: c.info, warn1h: c.warn, error1h: c.error }
+  } catch {}
+
+  // SIP summary (best-effort)
+  let sip = { inbound: 0, outbound: 0, rules: 0 }
+  try {
+    const sipc = getSipClient()
+    const [inb, outb, rules] = await Promise.all([
+      sipc.listSipInboundTrunk().catch(() => []),
+      sipc.listSipOutboundTrunk().catch(() => []),
+      sipc.listSipDispatchRule().catch(() => []),
+    ])
+    sip = { inbound: inb.length, outbound: outb.length, rules: rules.length }
+  } catch {}
+
   const toSeries = (name: string) => {
     try {
       return series(name, CHART_WINDOW_MS).map((p) => ({ t: p.ts, value: p.value }))
@@ -46,6 +67,13 @@ export async function GET() {
   return NextResponse.json({
     region: cfg.region,
     updatedAt: Object.values(l).reduce((max, s) => Math.max(max, s.ts), 0) || null,
+    logs,
+    sip,
+    calls: {
+      ...sessionsSummary(3600),
+      joins1h: countEventLikeSince("participant_joined", 3600),
+      leaves1h: countEventLikeSince("participant_left", 3600),
+    },
     live: {
       rooms: val(l, "live.rooms") ?? 0,
       activeRooms: val(l, "live.activeRooms") ?? 0,
@@ -60,11 +88,16 @@ export async function GET() {
       goroutines: val(l, "host.goroutines"),
       uptimeSeconds: val(l, "host.uptime"),
       nodes: val(l, "host.nodes"),
+      fds: val(l, "host.fds"),
     },
     charts: {
       participants: toSeries("live.participants"),
       cpu: toSeries("host.cpu"),
       mem: toSeries("host.mem"),
+      roomsActive: toSeries("live.activeRooms"),
+      netRx: toSeries("host.net.rx_bps"),
+      netTx: toSeries("host.net.tx_bps"),
+      pktDrop: toSeries("host.pkt.drop_pps"),
     },
   })
 }

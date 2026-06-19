@@ -10,6 +10,9 @@ export interface MetricPoint {
 export interface MetricsData {
   region: string
   updatedAt: number | null
+  logs: { info1h: number; warn1h: number; error1h: number }
+  sip: { inbound: number; outbound: number; rules: number }
+  calls: { active: number; finished: number; avgDurationSec: number; joins1h: number; leaves1h: number }
   live: {
     rooms: number
     activeRooms: number
@@ -24,11 +27,16 @@ export interface MetricsData {
     goroutines: number | null
     uptimeSeconds: number | null
     nodes: number | null
+    fds?: number | null
   }
   charts: {
     participants: MetricPoint[]
     cpu: MetricPoint[]
     mem: MetricPoint[]
+    roomsActive: MetricPoint[]
+    netRx: MetricPoint[]
+    netTx: MetricPoint[]
+    pktDrop: MetricPoint[]
   }
 }
 
