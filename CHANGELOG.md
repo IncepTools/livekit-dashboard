@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.1.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.0.0...v1.1.0) (2026-06-19)
+
+
+### Features
+
+* **dashboard:** real metrics via local SQLite time-series store ([#27](https://github.com/IncepTools/livekit-dashboard/issues/27)) ([8649761](https://github.com/IncepTools/livekit-dashboard/commit/8649761367f03cbf8648138e3a3efa777c7c4b0d))
+
 ## [1.0.0](https://github.com/IncepTools/livekit-dashboard/compare/v0.1.0...v1.0.0) (2026-06-19)
 
 
