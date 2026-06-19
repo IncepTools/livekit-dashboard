@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.2.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.1.0...v1.2.0) (2026-06-19)
+
+
+### Features
+
+* **observability:** production-grade metrics + logs pipeline ([#29](https://github.com/IncepTools/livekit-dashboard/issues/29)) ([61ef2a9](https://github.com/IncepTools/livekit-dashboard/commit/61ef2a9cb0ab9dd1d91016128dc62945848ed7b1))
+
 ## [1.1.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.0.0...v1.1.0) (2026-06-19)
 
 
