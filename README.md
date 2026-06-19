@@ -1,168 +1,242 @@
-# 🎙️ LiveKit Dashboard by IncepTools
-
 <div align="center">
-  <img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js" alt="Next.js" />
-  <img src="https://img.shields.io/badge/TypeScript-5.7-blue?style=for-the-badge&logo=typescript" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/LiveKit-v2-green?style=for-the-badge" alt="LiveKit" />
-  <img src="https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey?style=for-the-badge" alt="License" />
+
+# 🎙️ LiveKit Dashboard
+
+**A production-grade admin & operator console for self-hosted [LiveKit](https://livekit.io/).**
+
+Inspect rooms, manage participants, mint tokens, run SIP telephony, and watch real metrics & logs — all from one fast, self-contained console. No external Prometheus/Grafana stack required.
+
+[![CI](https://github.com/IncepTools/livekit-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/IncepTools/livekit-dashboard/actions/workflows/ci.yml)
+[![Release](https://github.com/IncepTools/livekit-dashboard/actions/workflows/release-please.yml/badge.svg)](https://github.com/IncepTools/livekit-dashboard/actions/workflows/release-please.yml)
+[![Latest release](https://img.shields.io/github/v/release/IncepTools/livekit-dashboard?sort=semver)](https://github.com/IncepTools/livekit-dashboard/releases)
+[![Container](https://img.shields.io/badge/ghcr.io-inceptools%2Flivekit--dashboard-blue?logo=docker)](https://github.com/IncepTools/livekit-dashboard/pkgs/container/livekit-dashboard)
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](LICENSE)
+
+<sub>Next.js 16 · React 19 · TypeScript 5.7 · Tailwind v4 · livekit-server-sdk v2</sub>
+
 </div>
 
-<br />
+---
 
-A production-grade, highly responsive admin and operator dashboard for self-hosted [LiveKit](https://livekit.io/) infrastructure. Built by **[IncepTools](https://github.com/IncepTools/livekit-dashboard)**, this dashboard empowers you to inspect rooms, issue tokens, monitor WebRTC transports, and manage your real-time communication stack from a single, fast operator console.
+## Table of Contents
+
+- [Features](#-features)
+- [Quick Start (Docker)](#-quick-start-docker)
+- [Run from Source](#-run-from-source)
+- [Configuration](#-configuration)
+- [Observability](#-observability-metrics--logs)
+- [SIP Telephony](#-sip-telephony)
+- [Architecture](#-architecture)
+- [API Reference](#-api-reference)
+- [Documentation](#-documentation)
+- [Releases & Versioning](#-releases--versioning)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
-## 🎯 Use Cases
+## ✨ Features
 
-This dashboard is built to cover the comprehensive needs of operators and administrators managing real-time infrastructure. It is designed for scale and deep observability:
+### Operations
+- **Real-time room monitoring** — active sessions, participant counts, codecs, recording state, live history charts.
+- **Participant management** — inspect tracks, mute, or remove participants directly from the UI.
+- **Token generator** — mint signed JWTs with granular grants (publish/subscribe/admin/hidden, **SIP admin/call**), with shareable links & QR.
+- **Egress & recording** — start/stop and track room recordings to your configured cloud storage.
 
-- **Virtual Events & Webinars**: Monitor hundreds of concurrent rooms, identifying broadcast quality issues in real-time before they impact the audience.
-- **EdTech & Remote Learning**: Oversee online classrooms, generate time-limited access tokens for students, and enforce muting or moderation policies across active sessions.
-- **Telehealth & Remote Care**: Securely record sessions for compliance (Egress) and monitor connection stability to ensure critical medical consultations are uninterrupted.
-- **Enterprise Communications**: Manage internal town halls, debug WebRTC transport layers, and view detailed logs to troubleshoot employee connection issues globally.
-- **Customer Support & Social Apps**: Track realtime support sessions or social audio rooms, generate invite tokens dynamically, and store webhook events for robust audit trails.
+### Telephony (SIP)
+- **Trunk management** — create & manage **inbound** and **outbound** SIP trunks.
+- **Dispatch rules** — route inbound calls to rooms (direct or per-caller), with PIN support.
+- **Call analytics** — session lifecycle, join/leave counts, and durations derived from webhook events.
 
-## ✨ Core Features
+### Observability — self-contained, no external stack
+- **Real metrics** — the app scrapes LiveKit's Prometheus `/metrics` endpoint + the server SDK and stores a **local SQLite time-series** (`node:sqlite`, zero native deps). CPU, memory, uptime, goroutines, network throughput, packet rates.
+- **Persistent logs** — signature-verified LiveKit webhooks (+ a flexible SIP endpoint) are stored in SQLite and shown in a filterable Logs view.
+- **Honest data** — every stat is real; host metrics show `n/a` until the Prometheus endpoint is configured (no fake numbers).
 
-- **Real-Time Room Monitoring**: Visualize active sessions, participant counts, codecs, bitrates, and connection quality at a glance.
-- **Granular Participant Management**: Deep-dive into participant states. Mute misbehaving users, remove participants, or inspect individual audio/video tracks directly from the UI.
-- **Dynamic Token Generation**: Instantly mint signed JWTs with granular permissions (publish, subscribe, admin, hidden) for automated workflows or manual overrides.
-- **Egress & Recording Control**: Start, stop, and track room recordings directly to your configured cloud storage (S3, GCP, Azure).
-- **Webhook Inspector**: Receive, parse, and deeply inspect LiveKit webhook events in real-time for robust debugging and auditing.
-- **Infrastructure Health Metrics**: Track CPU, memory, and network I/O of your LiveKit server infrastructure to preempt scaling bottlenecks.
-- **Enterprise-Ready UI**: Native dark mode, built with shadcn/ui. Fully localized (en/hi).
+### Platform
+- **One-command Docker deploy** from the GitHub Container Registry (multi-arch amd64/arm64).
+- **Automated releases** — Conventional Commits → release-please → versioned, SBOM-attested images.
+- **Polished UI** — dark mode, shadcn/ui, fully localized (English / हिन्दी).
 
 ---
 
-## 🚀 Quick Start & Prerequisites
+## 🚀 Quick Start (Docker)
 
-### Requirements
+The fastest way to run the dashboard. Images are published to **GHCR**.
 
-To run the LiveKit Dashboard, you will need:
-- **[Node.js](https://nodejs.org/)** (v18 or higher)
-- **[pnpm](https://pnpm.io/)** package manager
-- **[Docker](https://docker.com/)** (if you intend to run a local LiveKit server for development)
+```yaml
+# docker-compose.yml
+services:
+  livekit-dashboard:
+    image: ghcr.io/inceptools/livekit-dashboard:latest
+    container_name: livekit-dashboard
+    restart: unless-stopped
+    pull_policy: always
+    ports:
+      - "3000:3000"
+    environment:
+      LIVEKIT_URL: "http://your-livekit-host:7880"
+      LIVEKIT_API_KEY: "your-api-key"
+      LIVEKIT_API_SECRET: "your-api-secret"
+      LIVEKIT_REGION: "auto"
+      # Optional — enables real CPU/RAM/uptime/network metrics:
+      LIVEKIT_PROMETHEUS_URL: "http://your-livekit-host:6789/metrics"
+    volumes:
+      - dashboard-data:/data   # persists the SQLite metrics + logs history
 
-### 1. Install Dependencies
+volumes:
+  dashboard-data:
+```
 
-Clone the repository and install the required dependencies:
+```sh
+docker compose up -d
+```
+
+Open **http://localhost:3000**. The image already creates a writable `/data` volume and defaults the SQLite stores into it, so metric/log history survives restarts.
+
+> The GHCR package is private by default. If pulling fails with `unauthorized`, either make the package public, or `docker login ghcr.io` with a token that has `read:packages`.
+
+---
+
+## 🧑‍💻 Run from Source
+
+**Requirements:** Node.js **20+**, [pnpm](https://pnpm.io/), and Docker (only if running a local LiveKit server).
 
 ```sh
 git clone https://github.com/IncepTools/livekit-dashboard.git
 cd livekit-dashboard
 pnpm install
+
+cp .env.example .env.local      # then edit with your LiveKit credentials
+pnpm dev                        # http://localhost:3000
 ```
 
-### 2. Configure Environment Variables
-
-Copy the provided example environment file to set up your credentials. The dashboard communicates securely with your LiveKit server via these keys.
+Need a LiveKit server for local dev? A compose file (with Redis) is included:
 
 ```sh
-cp .env.local.example .env.local
+cd livekit-server && docker compose up -d && cd ..
 ```
 
-Edit `.env.local` to match your LiveKit server details:
-
-```env
-LIVEKIT_URL=http://localhost:7880
-LIVEKIT_API_KEY=devkey
-LIVEKIT_API_SECRET=secret
-LIVEKIT_REGION=auto
-```
-
-### 3. Start a Local LiveKit Server (Optional)
-
-If you do not have a hosted LiveKit server, you can instantly spin up a local development instance (which includes Redis and SIP integration) using Docker:
-
-```sh
-cd livekit-server && docker compose up -d
-cd ..
-```
-
-### 4. Run the Dashboard
-
-Launch the Next.js development server:
-
-```sh
-pnpm dev
-```
-
-Navigate to [http://localhost:3000](http://localhost:3000). The login screen is a demonstration portal (no strict authentication by default). Any credentials will allow you to access the dashboard in dev mode.
+The `/login` route is a demo portal (no strict auth by default) — see [Customization](docs/development.md) to wire real authentication for production.
 
 ---
 
-## 🏗️ Architecture & Data Flow
+## ⚙️ Configuration
 
-The LiveKit Dashboard is a **Frontend-heavy Next.js Application** that securely bridges your browser with the LiveKit Server SDK running securely on the Node.js backend.
+All configuration is via environment variables.
 
-### Technical Stack
+| Variable | Required | Default | Description |
+|----------|:--------:|---------|-------------|
+| `LIVEKIT_URL` | ✅ | — | LiveKit server URL (e.g. `http://host:7880`) |
+| `LIVEKIT_API_KEY` | ✅ | — | LiveKit API key |
+| `LIVEKIT_API_SECRET` | ✅ | — | LiveKit API secret |
+| `LIVEKIT_REGION` | | `auto` | Region label shown in the UI |
+| `LIVEKIT_PROMETHEUS_URL` | | — | LiveKit `/metrics` URL; enables host metrics |
+| `METRICS_DB_PATH` | | `/data/metrics.db` | SQLite metrics store path |
+| `LOGS_DB_PATH` | | `/data/logs.db` | SQLite logs store path |
+| `METRICS_SCRAPE_INTERVAL_MS` | | `15000` | Metrics scrape cadence |
+| `METRICS_RETENTION_MS` | | `86400000` | Metrics retention (24h) |
+| `LOGS_RETENTION_SECONDS` | | `1209600` | Logs retention (14d) |
+| `CRON_SECRET` | | — | Bearer token to authorize `POST /api/cron` |
 
-| Layer | Technology | Description |
-|-------|------------|-------------|
-| **Framework** | Next.js 16 (App Router) | React framework for robust server/client boundaries. |
-| **Language** | TypeScript 5.7 | End-to-end type safety and autocompletion. |
-| **UI & Styling** | React 19 + Tailwind v4 | Ultra-fast styling engine with a modern UI system. |
-| **Components** | shadcn/ui (New York) | Accessible, highly customizable unstyled components. |
-| **Server SDK** | `livekit-server-sdk` v2 | Official server-side SDK for LiveKit management. |
+---
 
-### Data Flow & Polling Strategy
+## 📊 Observability (Metrics & Logs)
 
-To maintain simplicity, reduce persistent connection overhead, and ensure reverse-proxy compatibility, the dashboard utilizes **optimized HTTP polling** rather than WebSockets for state updates:
+The dashboard is its own tiny metrics collector and log store — **no Prometheus server, Grafana, or Loki needed**. A background collector scrapes LiveKit's `/metrics` + SDK on a schedule and writes a local SQLite time-series; webhooks stream events into a second SQLite store.
 
-- **Rooms Overview**: Polled every `4s` via `/api/rooms`
-- **Room Participants**: Polled every `3s` via `/api/rooms/:name`
-- **Egress/Recordings**: Polled every `5s` via `/api/egress`
+To light it up:
+1. Add `prometheus_port: 6789` to your `livekit.yaml`, then set `LIVEKIT_PROMETHEUS_URL`.
+2. Point LiveKit webhooks at `/api/webhooks/livekit` for the Logs view & call analytics.
 
-*Note: Webhook events flow continuously in the opposite direction from the LiveKit Server to the Next.js API route (`/api/webhooks/livekit`), which logs them to an in-memory store for inspection.*
+**→ Full guide: [docs/observability.md](docs/observability.md)** (architecture, the three trigger paths, retention, and LiveKit setup).
+
+---
+
+## ☎️ SIP Telephony
+
+Manage SIP trunks and dispatch rules from the **SIP Trunks** page, backed by the LiveKit `SipClient`:
+
+- Create inbound/outbound trunks (UDP/TCP/TLS, IP or credential auth).
+- Define dispatch rules to route inbound calls into rooms.
+- Inbound SIP callers appear as room participants and flow into metrics/logs automatically.
+
+Routing real calls requires the separate **`livekit-sip`** service running alongside your LiveKit server (shares Redis). See [docs/observability.md](docs/observability.md) and the LiveKit [SIP docs](https://docs.livekit.io/sip/).
+
+---
+
+## 🏗️ Architecture
+
+| Layer | Technology |
+|-------|------------|
+| Framework | Next.js 16 (App Router, standalone output) |
+| Language | TypeScript 5.7 |
+| UI | React 19 + Tailwind v4 + shadcn/ui |
+| Server SDK | `livekit-server-sdk` v2 |
+| Storage | `node:sqlite` (built-in) — metrics + logs time-series |
+
+The dashboard is a Next.js app whose API routes proxy the LiveKit Server SDK (server-side, so secrets never reach the browser). Live state uses optimized HTTP polling; webhooks and the metrics collector flow into SQLite.
+
+**→ Deep dive: [docs/architecture.md](docs/architecture.md)**
 
 ---
 
 ## 📘 API Reference
 
-The dashboard provides secure serverless API routes that act as a proxy to the LiveKit Server SDK. These can be integrated into your external backend systems.
+Serverless routes that proxy the LiveKit SDK and serve the dashboard's data:
 
-### Key Endpoints
+| Method | Route | Purpose |
+|--------|-------|---------|
+| `GET` | `/api/config` | Connection status & config |
+| `GET/POST` | `/api/rooms` | List / create rooms |
+| `GET/DELETE` | `/api/rooms/:name` | Room detail / terminate / kick |
+| `POST` | `/api/tokens` | Mint access tokens |
+| `GET/POST` | `/api/egress` | List / control recordings |
+| `GET/POST/DELETE` | `/api/trunks` | Manage SIP trunks |
+| `GET/POST/DELETE` | `/api/dispatch-rules` | Manage SIP dispatch rules |
+| `GET` | `/api/metrics` | Live + host metrics + chart history |
+| `GET` | `/api/events` | Filterable webhook/log list |
+| `POST` | `/api/webhooks/livekit` | Signature-verified webhook receiver |
+| `POST` | `/api/cron` | Authenticated scrape/prune trigger |
 
-- `GET /api/config` — Returns LiveKit connection status and basic configuration.
-- `GET /api/rooms` — Lists all active rooms and broad metrics.
-- `POST /api/rooms` — Creates a new room with specified timeout configurations.
-- `GET /api/rooms/:name` — Retrieves detailed participant data for a specific room.
-- `DELETE /api/rooms/:name` — Terminates a room (or kick a specific participant using `?identity=`).
-- `POST /api/tokens` — Mints a signed JWT access token based on provided capabilities.
-- `GET /api/egress` — Lists active and completed recording sessions.
-- `POST /api/egress` — Starts or stops a recording session for a specified room.
-- `POST /api/webhooks/livekit` — Endpoint for receiving standard LiveKit webhooks.
-
-*For detailed request/response JSON shapes, refer to the source code within `app/api/`.*
+**→ Full request/response shapes: [docs/api-reference.md](docs/api-reference.md)**
 
 ---
 
-## 🛠️ Customization & Extensibility
+## 📚 Documentation
 
-This repository is designed to be a foundation for your bespoke internal tooling.
+| Doc | Contents |
+|-----|----------|
+| [Architecture](docs/architecture.md) | System design, data flow, module layout |
+| [Development](docs/development.md) | Local setup, conventions, adding features, auth |
+| [API Reference](docs/api-reference.md) | Endpoint request/response details |
+| [Observability](docs/observability.md) | Metrics + logs pipeline, triggering, LiveKit setup |
 
-### Integrating Real Authentication
-By default, the `/login` route uses a timeout simulation. For production deployment, it is **highly recommended** to replace this with Next.js Middleware, OAuth, or Session Management (e.g., NextAuth.js / Auth.js) to restrict access strictly to authorized administrators.
+---
 
-### Persistent Webhook Storage
-The included webhook inspector stores up to 500 events in a volatile in-memory array. In a production environment, modify `lib/webhook-store.ts` to push these events directly to PostgreSQL, MongoDB, or an ElasticSearch cluster for long-term auditing.
+## 🏷️ Releases & Versioning
+
+This project follows [Semantic Versioning](https://semver.org/) and [Conventional Commits](https://www.conventionalcommits.org/). Releases are automated with [release-please](https://github.com/googleapis/release-please): merging conventional commits to `main` opens a release PR; merging that tags a version, publishes a GitHub Release, and pushes a multi-arch image to GHCR. See [CHANGELOG.md](CHANGELOG.md).
+
+Pull a specific version:
+```sh
+docker pull ghcr.io/inceptools/livekit-dashboard:1.2.0   # or :latest
+```
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions to make the LiveKit Dashboard even better! Whether you're fixing bugs, improving documentation, or proposing new features, please review our [Contributing Guidelines](CONTRIBUTING.md) before submitting a Pull Request.
+Contributions are welcome! Please read:
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md) — report vulnerabilities privately
 
-If you encounter any vulnerabilities, please refer to our [Security Policy](SECURITY.md).
+Use Conventional Commit messages (`feat:`, `fix:`, `docs:`, …) so releases and the changelog stay automated.
 
 ---
 
-## 📜 License & Copyright
+## 📜 License
 
-This project is maintained by **IncepTools** and is licensed under the **[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE)**.
+Maintained by **[IncepTools](https://github.com/IncepTools)** under the **[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE)**.
 
-> **Important**: This license grants you the right to copy, distribute, and modify the software for non-commercial purposes. It **cannot be used for commercial purposes** (such as selling access to the dashboard or integrating it into a paid commercial product) without explicit permission.
-
-For detailed terms, see the [LICENSE](LICENSE) file in the repository.
+> You may copy, distribute, and modify the software for **non-commercial** purposes with attribution. Commercial use (e.g. selling access or bundling into a paid product) requires explicit permission from IncepTools.
