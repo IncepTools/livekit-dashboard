@@ -1,6 +1,6 @@
 # Run the LiveKit Dashboard.
 #
-#   docker compose up -d            # uses the published image from Docker Hub
+#   docker compose up -d            # uses the published image from GHCR
 #   docker compose up -d --build    # build the image from local source instead
 #
 # Configure credentials in .env.local (see .env.example).
@@ -8,7 +8,7 @@
 
 services:
   dashboard:
-    image: inceptools/livekit-dashboard:latest
+    image: ghcr.io/inceptools/livekit-dashboard:latest
     build:
       context: .
       dockerfile: Dockerfile
