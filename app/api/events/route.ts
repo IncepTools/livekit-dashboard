@@ -1,39 +1,53 @@
 import { NextResponse } from "next/server"
-import { listLogs, distinctFilters, clearLogs as clearDbLogs } from "@/lib/logs-db"
+import { listEvents, eventFacets, clearEvents } from "@/lib/db/repo"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 export async function GET(req: Request) {
   const url = new URL(req.url)
-  const limit = Number(url.searchParams.get("limit") ?? "100")
-  const room = url.searchParams.get("room")
-  const participant = url.searchParams.get("participant")
-  const eventType = url.searchParams.get("type")
-  const since = url.searchParams.get("since")
-  const source = url.searchParams.get("source")
+  const num = (k: string, d: number) => {
+    const v = Number(url.searchParams.get(k))
+    return Number.isFinite(v) && v > 0 ? v : d
+  }
 
-  const events = listLogs({
-    limit,
-    room: room || undefined,
-    participant: participant || undefined,
-    eventLike: eventType && eventType !== "all" ? eventType : undefined,
-    source: source || undefined,
-    sinceTs: since ? Number(since) : undefined,
-  }).map((e) => ({
-    id: e.id,
-    event: e.event,
-    createdAt: e.ts,
-    room: e.room ?? undefined,
-    participant: e.participant ?? undefined,
-    source: e.source,
-  }))
+  try {
+    const [result, facets] = await Promise.all([
+      listEvents({
+        page: num("page", 1),
+        pageSize: num("pageSize", 50),
+        level: url.searchParams.get("level"),
+        source: url.searchParams.get("source"),
+        room: url.searchParams.get("room"),
+        event: url.searchParams.get("type") || url.searchParams.get("event"),
+        q: url.searchParams.get("q"),
+        sinceTs: url.searchParams.get("since") ? Number(url.searchParams.get("since")) : null,
+      }),
+      eventFacets(),
+    ])
 
-  const filters = distinctFilters()
-  return NextResponse.json({ events, filters })
+    // `events`: rich rows (with raw payload); `filters`: facet lists for the UI.
+    return NextResponse.json({
+      events: result.events,
+      total: result.total,
+      page: result.page,
+      pageSize: result.pageSize,
+      totalPages: result.totalPages,
+      filters: facets,
+    })
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Failed to load events", events: [], total: 0, filters: { rooms: [], eventTypes: [], sources: [], participants: [] } },
+      { status: 500 },
+    )
+  }
 }
 
-export async function DELETE(req: Request) {
-  clearDbLogs()
-  return NextResponse.json({ ok: true })
+export async function DELETE() {
+  try {
+    await clearEvents()
+    return NextResponse.json({ ok: true })
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 500 })
+  }
 }

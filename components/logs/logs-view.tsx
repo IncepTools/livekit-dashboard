@@ -1,210 +1,167 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState, useCallback } from "react"
-import { Pause, Play, Download, Search, ArrowDownToLine, Trash2, Filter, X } from "lucide-react"
+import { Fragment, useEffect, useState, useCallback } from "react"
+import { Download, Search, Trash2, Filter, ChevronLeft, ChevronRight, ChevronDown, RefreshCw, Pause, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-// Kept component-local shape to avoid tight coupling with server module
-type UiEvent = { id: string; event: string; createdAt: number; room?: string; participant?: string; source?: string }
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 
-interface Filters {
-  rooms: string[]
-  participants: string[]
-  eventTypes: string[]
-  sources?: string[]
+interface EventRow {
+  id: string
+  ts: number
+  source: string
+  level: "info" | "warn" | "error"
+  event: string
+  room: string | null
+  participant: string | null
+  callId: string | null
+  sipCallId: string | null
+  message: string | null
+  raw: unknown
 }
 
-const eventLevel = (event: string): "info" | "warn" | "error" => {
-  if (event.includes("finished") || event.includes("left") || event.includes("aborted") || event.includes("deleted")) return "warn"
-  if (event.includes("error") || event.includes("failed") || event.includes("disconnect")) return "error"
-  return "info"
+interface Facets {
+  rooms: string[]
+  eventTypes: string[]
+  sources: string[]
 }
 
 const levelStyles: Record<string, string> = {
-  info: "text-chart-2",
-  warn: "text-warning",
-  error: "text-destructive",
+  info: "text-chart-2 bg-chart-2/10 ring-chart-2/20",
+  warn: "text-warning bg-warning/10 ring-warning/20",
+  error: "text-destructive bg-destructive/10 ring-destructive/20",
 }
 
 export function LogsView() {
   const { t } = useI18n()
-  const [logs, setLogs] = useState<UiEvent[]>([])
-  const [filters, setFilters] = useState<Filters>({ rooms: [], participants: [], eventTypes: [], sources: [] })
-  const [paused, setPaused] = useState(false)
-  const [level, setLevel] = useState<string>("all")
-  const [query, setQuery] = useState("")
-  const [view, setView] = useState<"raw" | "json">("raw")
-  const [autoscroll, setAutoscroll] = useState(true)
+  const [events, setEvents] = useState<EventRow[]>([])
+  const [facets, setFacets] = useState<Facets>({ rooms: [], eventTypes: [], sources: [] })
+  const [total, setTotal] = useState(0)
+  const [totalPages, setTotalPages] = useState(1)
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(50)
   const [loading, setLoading] = useState(true)
-  const [roomFilter, setRoomFilter] = useState("all")
-  const [eventTypeFilter, setEventTypeFilter] = useState("all")
-  const containerRef = useRef<HTMLDivElement>(null)
-  const lastFetchRef = useRef<number>(0)
-  const [sourceFilter, setSourceFilter] = useState<string>("all")
+  const [expanded, setExpanded] = useState<string | null>(null)
 
-  const fetchLogs = useCallback(async () => {
+  const [q, setQ] = useState("")
+  const [debouncedQ, setDebouncedQ] = useState("")
+  const [level, setLevel] = useState("all")
+  const [source, setSource] = useState("all")
+  const [room, setRoom] = useState("all")
+  const [type, setType] = useState("all")
+  const [autoRefresh, setAutoRefresh] = useState(true)
+
+  // Debounce the search box.
+  useEffect(() => {
+    const id = setTimeout(() => setDebouncedQ(q), 350)
+    return () => clearTimeout(id)
+  }, [q])
+
+  // Reset to page 1 whenever a filter changes.
+  useEffect(() => {
+    setPage(1)
+  }, [debouncedQ, level, source, room, type, pageSize])
+
+  const buildParams = useCallback(() => {
+    const p = new URLSearchParams()
+    p.set("page", String(page))
+    p.set("pageSize", String(pageSize))
+    if (level !== "all") p.set("level", level)
+    if (source !== "all") p.set("source", source)
+    if (room !== "all") p.set("room", room)
+    if (type !== "all") p.set("type", type)
+    if (debouncedQ) p.set("q", debouncedQ)
+    return p
+  }, [page, pageSize, level, source, room, type, debouncedQ])
+
+  const fetchEvents = useCallback(async (showSpinner = false) => {
+    if (showSpinner) setLoading(true)
     try {
-      const params = new URLSearchParams()
-      params.set("limit", "300")
-      if (roomFilter !== "all") params.set("room", roomFilter)
-      if (eventTypeFilter !== "all") params.set("type", eventTypeFilter)
-      if (sourceFilter !== "all") params.set("source", sourceFilter)
-
-      const res = await fetch(`/api/events?${params}`)
+      const res = await fetch(`/api/events?${buildParams()}`)
       if (res.ok) {
         const data = await res.json()
-        setLogs(data.events || [])
-        setFilters(data.filters || { rooms: [], participants: [], eventTypes: [], sources: [] })
+        setEvents(data.events || [])
+        setTotal(data.total || 0)
+        setTotalPages(data.totalPages || 1)
+        if (data.filters) setFacets(data.filters)
       }
     } catch (err) {
-      console.error('Failed to fetch logs:', err)
+      console.error("Failed to fetch events:", err)
     } finally {
       setLoading(false)
     }
-  }, [roomFilter, eventTypeFilter])
+  }, [buildParams])
 
   useEffect(() => {
-    fetchLogs()
-    return () => {}
-  }, [fetchLogs])
+    fetchEvents(true)
+  }, [fetchEvents])
 
+  // Auto-refresh only when viewing the newest page (so older pages stay stable).
   useEffect(() => {
-    if (paused) return
-    const id = setInterval(async () => {
-      const now = Date.now()
-      if (now - lastFetchRef.current < 2500) return
-      lastFetchRef.current = now
-      try {
-        const params = new URLSearchParams()
-        params.set("limit", "300")
-        if (roomFilter !== "all") params.set("room", roomFilter)
-        if (eventTypeFilter !== "all") params.set("type", eventTypeFilter)
-        if (sourceFilter !== "all") params.set("source", sourceFilter)
-
-        const res = await fetch(`/api/events?${params}`)
-        if (res.ok) {
-          const data = await res.json()
-          setLogs(data.events || [])
-          setFilters(data.filters || { rooms: [], participants: [], eventTypes: [], sources: [] })
-        }
-      } catch (err) {
-        console.error('Failed to fetch logs:', err)
-      }
-    }, 3000)
+    if (!autoRefresh || page !== 1) return
+    const id = setInterval(() => fetchEvents(false), 4000)
     return () => clearInterval(id)
-  }, [paused, roomFilter, eventTypeFilter, sourceFilter])
+  }, [autoRefresh, page, fetchEvents])
 
-  const filtered = useMemo(() => {
-    return logs.filter((l) => {
-      const lvl = eventLevel(l.event)
-      if (level !== "all" && lvl !== level) return false
-      if (query && !`${l.event} ${l.room || ""} ${l.participant || ""}`.toLowerCase().includes(query.toLowerCase())) return false
-      return true
-    })
-  }, [logs, level, query])
-
-  useEffect(() => {
-    if (autoscroll && containerRef.current) {
-      containerRef.current.scrollTop = containerRef.current.scrollHeight
+  async function clearLogs() {
+    if (!confirm("Delete all stored events? This cannot be undone.")) return
+    try {
+      const res = await fetch("/api/events", { method: "DELETE" })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      toast.success("Events cleared")
+      setExpanded(null)
+      fetchEvents(true)
+    } catch {
+      toast.error("Failed to clear events")
     }
-  }, [filtered, autoscroll])
+  }
 
-  function exportLogs(format: "json" | "csv") {
-    const data = filtered.map((l) => ({
-      timestamp: new Date(l.createdAt * 1000).toISOString(),
-      level: eventLevel(l.event),
-      event: l.event,
-      room: l.room,
-      participant: l.participant,
-    }))
-
-    let content: string
-    let mimeType: string
-    let extension: string
-
-    if (format === "json") {
-      content = JSON.stringify(data, null, 2)
-      mimeType = "application/json"
-      extension = "json"
-    } else {
-      const headers = "timestamp,level,event,room,participant"
-      const rows = data.map((d) => `"${d.timestamp}","${d.level}","${d.event}","${d.room || ""}","${d.participant || ""}"`)
-      content = [headers, ...rows].join("\n")
-      mimeType = "text/csv"
-      extension = "csv"
-    }
-
-    const blob = new Blob([content], { type: mimeType })
+  function exportJson() {
+    const blob = new Blob([JSON.stringify(events, null, 2)], { type: "application/json" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `livekit-logs-${new Date().toISOString().slice(0, 10)}.${extension}`
+    a.download = `livekit-events-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
-    toast.success(`Exported ${filtered.length} logs as ${extension.toUpperCase()}`)
   }
 
-  async function clearLogs() {
-    try {
-      const res = await fetch('/api/events', { method: 'DELETE' })
-      if (res.ok) {
-        setLogs([])
-        toast.success("Logs cleared")
-      }
-    } catch (err) {
-      toast.error("Failed to clear logs")
-    }
-  }
+  const activeFilters = level !== "all" || source !== "all" || room !== "all" || type !== "all" || debouncedQ
+  const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1
+  const rangeEnd = Math.min(total, page * pageSize)
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{t("logs.title")}</h1>
-          <p className="text-sm text-muted-foreground mt-1">{t("logs.subtitle")}</p>
+          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{t("logs.title") || "Webhook Events"}</h1>
+          <p className="text-sm text-muted-foreground mt-1">Persisted LiveKit & SIP webhook events — newest first</p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => exportLogs("json")}>
-            <Download className="size-4" /> JSON
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => exportLogs("csv")}>
-            <Download className="size-4" /> CSV
-          </Button>
-          <Button variant="outline" size="sm" onClick={clearLogs}>
-            <Trash2 className="size-4" /> Clear
-          </Button>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground me-1">
+            <RefreshCw className={cn("size-3.5", autoRefresh && page === 1 && "animate-spin-slow")} />
+            Auto
+            <Switch checked={autoRefresh} onCheckedChange={setAutoRefresh} />
+          </div>
+          <Button variant="outline" size="sm" onClick={() => fetchEvents(true)}><RefreshCw className="size-4" /> Refresh</Button>
+          <Button variant="outline" size="sm" onClick={exportJson}><Download className="size-4" /> JSON</Button>
+          <Button variant="outline" size="sm" onClick={clearLogs}><Trash2 className="size-4" /> Clear</Button>
         </div>
       </div>
 
+      {/* Filter toolbar */}
       <div className="rounded-2xl bg-card ring-1 ring-border p-3 flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="size-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} className="ps-9 font-mono" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search event, room, participant, message..." className="ps-9" />
         </div>
-        {/* Source filter (LiveKit vs SIP) when available */}
-        {filters.sources && filters.sources.length > 0 && (
-          <Select value={sourceFilter} onValueChange={setSourceFilter}>
-            <SelectTrigger className="w-36">
-              <SelectValue placeholder="Source" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All sources</SelectItem>
-              {filters.sources.map((s) => (
-                <SelectItem key={s} value={s}>{s}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        )}
-        <Select value={level} onValueChange={(v) => setLevel(v as typeof level)}>
-          <SelectTrigger className="w-36">
-            <SelectValue placeholder={t("logs.level")} />
-          </SelectTrigger>
+        <Select value={level} onValueChange={setLevel}>
+          <SelectTrigger className="w-32"><SelectValue placeholder="Level" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All levels</SelectItem>
             <SelectItem value="info">info</SelectItem>
@@ -212,128 +169,116 @@ export function LogsView() {
             <SelectItem value="error">error</SelectItem>
           </SelectContent>
         </Select>
-        {filters.rooms.length > 0 && (
-          <Select value={roomFilter} onValueChange={setRoomFilter}>
-            <SelectTrigger className="w-40">
-              <Filter className="size-4 me-1" />
-              <SelectValue placeholder="All rooms" />
-            </SelectTrigger>
+        {facets.sources.length > 0 && (
+          <Select value={source} onValueChange={setSource}>
+            <SelectTrigger className="w-32"><SelectValue placeholder="Source" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All sources</SelectItem>
+              {facets.sources.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        )}
+        {facets.rooms.length > 0 && (
+          <Select value={room} onValueChange={setRoom}>
+            <SelectTrigger className="w-40"><Filter className="size-4 me-1" /><SelectValue placeholder="Room" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All rooms</SelectItem>
-              {filters.rooms.map((room) => (
-                <SelectItem key={room} value={room}>{room}</SelectItem>
-              ))}
+              {facets.rooms.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
             </SelectContent>
           </Select>
         )}
-        {filters.eventTypes.length > 0 && (
-          <Select value={eventTypeFilter} onValueChange={setEventTypeFilter}>
-            <SelectTrigger className="w-44">
-              <SelectValue placeholder="All events" />
-            </SelectTrigger>
+        {facets.eventTypes.length > 0 && (
+          <Select value={type} onValueChange={setType}>
+            <SelectTrigger className="w-44"><SelectValue placeholder="Event" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All events</SelectItem>
-              {filters.eventTypes.slice(0, 20).map((type) => (
-                <SelectItem key={type} value={type}>{type}</SelectItem>
-              ))}
+              {facets.eventTypes.map((e) => <SelectItem key={e} value={e}>{e}</SelectItem>)}
             </SelectContent>
           </Select>
         )}
-        <ToggleGroup type="single" value={view} onValueChange={(v) => v && setView(v as "raw" | "json")} variant="outline" size="sm">
-          <ToggleGroupItem value="raw">{t("logs.raw")}</ToggleGroupItem>
-          <ToggleGroupItem value="json">{t("logs.json")}</ToggleGroupItem>
-        </ToggleGroup>
-        <div className="flex items-center gap-2 ms-auto">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <ArrowDownToLine className="size-3.5" />
-            {t("logs.autoscroll")}
-            <Switch checked={autoscroll} onCheckedChange={setAutoscroll} />
-          </div>
-          <Button size="sm" variant={paused ? "default" : "outline"} onClick={() => setPaused((p) => !p)}>
-            {paused ? <><Play className="size-4" /> {t("logs.resume")}</> : <><Pause className="size-4" /> {t("logs.pause")}</>}
-          </Button>
-        </div>
+        <Select value={String(pageSize)} onValueChange={(v) => setPageSize(Number(v))}>
+          <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            {[25, 50, 100, 200].map((n) => <SelectItem key={n} value={String(n)}>{n} / page</SelectItem>)}
+          </SelectContent>
+        </Select>
       </div>
 
-      {/* Active filters */}
-      {(roomFilter !== "all" || eventTypeFilter !== "all" || level !== "all" || query) && (
-        <div className="flex items-center gap-2 flex-wrap text-xs">
-          <span className="text-muted-foreground">Active filters:</span>
-          {roomFilter !== "all" && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-accent ring-1 ring-border">
-              Room: {roomFilter}
-              <button onClick={() => setRoomFilter("all")} className="hover:text-destructive"><X className="size-3" /></button>
-            </span>
-          )}
-          {eventTypeFilter !== "all" && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-accent ring-1 ring-border">
-              Event: {eventTypeFilter}
-              <button onClick={() => setEventTypeFilter("all")} className="hover:text-destructive"><X className="size-3" /></button>
-            </span>
-          )}
-          {level !== "all" && (
-            <span className={cn("inline-flex items-center gap-1 px-2 py-1 rounded-full ring-1", levelStyles[level] || "text-foreground bg-accent ring-border")}>
-              Level: {level}
-              <button onClick={() => setLevel("all")} className="hover:text-destructive"><X className="size-3" /></button>
-            </span>
-          )}
-          {query && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-accent ring-1 ring-border">
-              Search: "{query}"
-              <button onClick={() => setQuery("")} className="hover:text-destructive"><X className="size-3" /></button>
-            </span>
-          )}
-          <button 
-            onClick={() => { setRoomFilter("all"); setEventTypeFilter("all"); setLevel("all"); setQuery("") }}
-            className="text-muted-foreground hover:text-foreground"
-          >
-            Clear all
-          </button>
-        </div>
-      )}
-
+      {/* Table */}
       <div className="rounded-2xl bg-card ring-1 ring-border overflow-hidden">
-        <div className="flex items-center gap-3 px-4 py-2 border-b border-border bg-background/40">
-          <div className="flex gap-1.5">
-            <span className="size-2.5 rounded-full bg-destructive/70" />
-            <span className="size-2.5 rounded-full bg-warning/70" />
-            <span className="size-2.5 rounded-full bg-success/70" />
-          </div>
-          <span className="text-[11px] font-mono text-muted-foreground">events — {sourceFilter === "all" ? "all sources" : sourceFilter} — streaming {paused ? "paused" : "live"}</span>
-          <span className="ms-auto text-[11px] font-mono text-muted-foreground">{filtered.length} lines</span>
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent border-border">
+                <TableHead className="w-8" />
+                <TableHead className="w-44">Time</TableHead>
+                <TableHead className="w-20">Level</TableHead>
+                <TableHead className="w-20">Source</TableHead>
+                <TableHead>Event</TableHead>
+                <TableHead>Room</TableHead>
+                <TableHead>Participant</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                <TableRow><TableCell colSpan={7} className="h-28 text-center text-sm text-muted-foreground">Loading events…</TableCell></TableRow>
+              ) : events.length === 0 ? (
+                <TableRow><TableCell colSpan={7} className="h-28 text-center text-sm text-muted-foreground">{activeFilters ? "No events match the filters" : "No events yet — point LiveKit webhooks at /api/webhooks/livekit"}</TableCell></TableRow>
+              ) : (
+                events.map((e) => {
+                  const open = expanded === e.id
+                  return (
+                    <Fragment key={e.id}>
+                      <TableRow className="border-border cursor-pointer" onClick={() => setExpanded(open ? null : e.id)}>
+                        <TableCell><ChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} /></TableCell>
+                        <TableCell className="text-xs font-mono text-muted-foreground tabular-nums whitespace-nowrap">{new Date(e.ts * 1000).toLocaleString()}</TableCell>
+                        <TableCell><span className={cn("text-[11px] font-semibold uppercase px-2 py-0.5 rounded-md ring-1", levelStyles[e.level])}>{e.level}</span></TableCell>
+                        <TableCell><span className="text-[11px] text-muted-foreground bg-accent ring-1 ring-border px-1.5 py-0.5 rounded-md">{e.source}</span></TableCell>
+                        <TableCell className="text-sm font-medium">{e.event}</TableCell>
+                        <TableCell className="text-sm font-mono text-primary truncate max-w-[160px]">{e.room || "—"}</TableCell>
+                        <TableCell className="text-sm font-mono text-muted-foreground truncate max-w-[160px]">{e.participant || "—"}</TableCell>
+                      </TableRow>
+                      {open && (
+                        <TableRow key={`${e.id}-raw`} className="border-border bg-background/50 hover:bg-background/50">
+                          <TableCell />
+                          <TableCell colSpan={6} className="py-3">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-xs">
+                              {e.callId && <Meta label="Call ID" value={e.callId} />}
+                              {e.sipCallId && <Meta label="SIP Call ID" value={e.sipCallId} />}
+                              {e.message && <Meta label="Message" value={e.message} />}
+                              <Meta label="Event ID" value={e.id} />
+                            </div>
+                            <pre className="text-[11px] font-mono bg-muted/50 ring-1 ring-border rounded-lg p-3 overflow-x-auto max-h-72">{JSON.stringify(e.raw ?? {}, null, 2)}</pre>
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </Fragment>
+                  )
+                })
+              )}
+            </TableBody>
+          </Table>
         </div>
-        <div ref={containerRef} className="font-mono text-xs h-[520px] overflow-auto scrollbar-thin p-4 space-y-0.5 bg-background/40">
-          {loading ? (
-            <div className="h-full flex items-center justify-center text-muted-foreground">Loading logs...</div>
-          ) : filtered.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-muted-foreground">No logs match current filters</div>
-          ) : (
-            filtered.map((l) => {
-              const lvl = eventLevel(l.event)
-              const ts = l.createdAt * 1000
-              const time = isNaN(ts) ? "--:--:--" : new Date(ts).toISOString().split("T")[1]?.slice(0, 12) ?? "--:--:--"
-              const source = l.room || l.participant || "system"
-              return (
-                <div key={l.id} className="flex gap-3 py-0.5 hover:bg-accent/30 px-2 rounded">
-                  <span className="text-muted-foreground shrink-0 tabular-nums">{time}</span>
-                  <span className={cn("shrink-0 w-14 uppercase font-semibold", levelStyles[lvl])}>{lvl}</span>
-                  {l.source && (
-                    <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-accent ring-1 ring-border px-1.5 py-0.5 rounded-md">{l.source}</span>
-                  )}
-                  <span className="text-chart-1 shrink-0">[{source}]</span>
-                  {view === "raw" ? (
-                    <span className="text-foreground truncate">{l.event}{l.room ? ` — ${l.room}` : ""}</span>
-                  ) : (
-                    <span className="text-muted-foreground truncate">
-                      {JSON.stringify({ event: l.event, room: l.room, participant: l.participant })}
-                    </span>
-                  )}
-                </div>
-              )
-            })
-          )}
+
+        {/* Pagination footer */}
+        <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-border text-xs text-muted-foreground">
+          <span>{total > 0 ? `${rangeStart}–${rangeEnd} of ${total}` : "0 events"}</span>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}><ChevronLeft className="size-4" /> Prev</Button>
+            <span className="tabular-nums">Page {page} / {totalPages}</span>
+            <Button variant="outline" size="sm" disabled={page >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>Next <ChevronRight className="size-4" /></Button>
+          </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+function Meta({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-w-0">
+      <div className="text-muted-foreground">{label}</div>
+      <div className="font-mono truncate">{value}</div>
     </div>
   )
 }
