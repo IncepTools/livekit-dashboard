@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.5.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.4.0...v1.5.0) (2026-06-22)
+
+
+### Features
+
+* implement call termination endpoint, consolidate server logging, and enhance call reconciliation logic ([820b70c](https://github.com/IncepTools/livekit-dashboard/commit/820b70c6cbcdb3cfdd0fe9a9d6eb5248fd8edf20))
+
 ## [1.4.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.3.0...v1.4.0) (2026-06-22)
 
 
