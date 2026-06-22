@@ -20,11 +20,15 @@ export function getSequelize(): Sequelize {
 
   const url = process.env.DATABASE_URL
   if (url && /^postgres(ql)?:\/\//.test(url)) {
+    // SSL on by default for remote hosts (Supabase/managed PG); off for local.
+    const isLocal = /@(localhost|127\.0\.0\.1)/.test(url)
+    const useSsl = process.env.DATABASE_SSL ? process.env.DATABASE_SSL === "true" : !isLocal
     sequelize = new Sequelize(url, {
       dialect: "postgres",
       logging: false,
       pool: { max: 10, min: 0, idle: 10_000 },
       define: { underscored: true },
+      dialectOptions: useSsl ? { ssl: { require: true, rejectUnauthorized: false } } : {},
     })
   } else {
     const storage = sqlitePath()
