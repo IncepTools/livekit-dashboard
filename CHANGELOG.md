@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.3.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.2.0...v1.3.0) (2026-06-22)
+
+
+### Features
+
+* **calls:** Sequelize data layer, paginated logs, outbound calling ([#34](https://github.com/IncepTools/livekit-dashboard/issues/34)) ([fc4d470](https://github.com/IncepTools/livekit-dashboard/commit/fc4d470f63a5506634ee62d3f345927784b2c6ed))
+
 ## [1.2.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.1.0...v1.2.0) (2026-06-19)
 
 
