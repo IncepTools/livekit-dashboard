@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.4.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.3.0...v1.4.0) (2026-06-22)
+
+
+### Features
+
+* implement room join functionality using LiveKit SDK and update project dependencies ([ff87e97](https://github.com/IncepTools/livekit-dashboard/commit/ff87e979159f6f76a20690c037c71a1986d50544))
+
 ## [1.3.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.2.0...v1.3.0) (2026-06-22)
 
 
