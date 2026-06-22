@@ -28,6 +28,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { EmptyState } from "@/components/ui/empty-state"
+import { TableSkeletonRows } from "@/components/ui/table-skeleton"
 import { toast } from "sonner"
 
 interface InboundTrunk {
@@ -260,9 +262,9 @@ export function TrunksView() {
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">Loading...</TableCell></TableRow>
+                  <TableSkeletonRows rows={3} cols={6} />
                 ) : inbound.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">No inbound trunks</TableCell></TableRow>
+                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={PhoneIncoming} title="No inbound trunks" description="Create an inbound trunk to accept calls from your SIP provider into LiveKit rooms." /></TableCell></TableRow>
                 ) : (
                   inbound.map((t) => (
                     <TableRow key={t.id} className="border-border">
@@ -308,9 +310,9 @@ export function TrunksView() {
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">Loading...</TableCell></TableRow>
+                  <TableSkeletonRows rows={3} cols={6} />
                 ) : outbound.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">No outbound trunks</TableCell></TableRow>
+                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={PhoneOutgoing} title="No outbound trunks" description="Add an outbound trunk pointing at your carrier to place calls from the dashboard." /></TableCell></TableRow>
                 ) : (
                   outbound.map((t) => (
                     <TableRow key={t.id} className="border-border">
@@ -356,9 +358,9 @@ export function TrunksView() {
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">Loading...</TableCell></TableRow>
+                  <TableSkeletonRows rows={3} cols={6} />
                 ) : rules.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="h-24 text-center text-sm text-muted-foreground">No dispatch rules</TableCell></TableRow>
+                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={Route} title="No dispatch rules" description="Dispatch rules route inbound SIP calls into LiveKit rooms." /></TableCell></TableRow>
                 ) : (
                   rules.map((r) => (
                     <TableRow key={r.id} className="border-border">

@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Search, MoreHorizontal, Eye, Trash2, Copy, Link2, ScrollText, Plus, Filter, Mic, Video, Disc } from "lucide-react"
+import { Search, MoreHorizontal, Eye, Trash2, Copy, Link2, ScrollText, Plus, Filter, Mic, Video, Disc, Radio } from "lucide-react"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -228,8 +229,8 @@ export function RoomsView() {
               ))
             ) : filtered.length === 0 ? (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={9} className="h-32 text-center text-sm text-muted-foreground">
-                  {t("rooms.empty")}
+                <TableCell colSpan={9} className="p-0">
+                  <EmptyState icon={Radio} title={t("rooms.empty") || "No active rooms"} description="Rooms appear here as soon as participants connect." />
                 </TableCell>
               </TableRow>
             ) : (
