@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
-import { LayoutDashboard, Radio, KeyRound, PhoneCall, Activity, ScrollText, Settings, ServerCog } from "lucide-react"
+import { LayoutDashboard, Radio, KeyRound, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
@@ -43,6 +43,9 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
           </CommandItem>
           <CommandItem onSelect={() => go("/trunks")}>
             <PhoneCall /> {t("nav.trunks")}
+          </CommandItem>
+          <CommandItem onSelect={() => go("/calls")}>
+            <PhoneOutgoing /> {t("nav.calls")}
           </CommandItem>
           <CommandItem onSelect={() => go("/monitoring")}>
             <Activity /> {t("nav.monitoring")}

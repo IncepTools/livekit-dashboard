@@ -1,34 +1,35 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured } from "@/lib/livekit-server"
-import { insertLog, type LogRow } from "@/lib/logs-db"
+import { recordEvent } from "@/lib/db/repo"
+import type { EventLevel } from "@/lib/db/models/webhook-event"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 /**
- * Optional webhook endpoint for LiveKit SIP-related events.
- * Accepts JSON bodies and records them with source = "sip".
- * This is flexible by design since SIP providers vary; send at least { event }
- * and optionally { level, room, participant, ts }.
+ * Flexible webhook endpoint for your SIP provider's own call events
+ * (Twilio/Telnyx/etc. status callbacks). Accepts JSON and stores it as
+ * source = "sip". Send at least { event }, optionally
+ * { level, room, participant, ts, callId }.
  */
 export async function POST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
   try {
-    const body = await req.json().catch(() => ({} as any))
-    const name = String(body.event || "sip.event")
-    const lvl = String(body.level || "").toLowerCase()
-    const level: LogRow["level"] = lvl === "error" ? "error" : lvl === "warn" ? "warn" : "info"
-    const ts = typeof body.ts === "number" ? body.ts : Math.floor(Date.now() / 1000)
-    insertLog({
-      id: body.id || crypto.randomUUID(),
-      ts,
+    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>
+    const lvl = String(body.level ?? "").toLowerCase()
+    const level: EventLevel = lvl === "error" ? "error" : lvl === "warn" ? "warn" : "info"
+    await recordEvent({
+      id: (body.id as string) || crypto.randomUUID(),
+      ts: typeof body.ts === "number" ? (body.ts as number) : Math.floor(Date.now() / 1000),
       source: "sip",
       level,
-      event: name,
-      room: body.room || undefined,
-      participant: body.participant || undefined,
+      event: String(body.event ?? "sip.event"),
+      room: (body.room as string) ?? null,
+      participant: (body.participant as string) ?? null,
+      callId: (body.callId as string) ?? null,
+      sipCallId: (body.sipCallId as string) ?? (body.callId as string) ?? null,
       raw: body,
     })
     return NextResponse.json({ ok: true })
@@ -38,6 +39,5 @@ export async function POST(req: Request) {
 }
 
 export async function GET() {
-  return NextResponse.json({ info: "POST SIP logs here as JSON: {event, level?, room?, participant?, ts?}" })
+  return NextResponse.json({ info: "POST SIP provider events here as JSON: {event, level?, room?, participant?, ts?, callId?}" })
 }
-

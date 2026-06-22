@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getLiveKitConfig, getPrometheusUrl } from "@/lib/livekit-server"
 import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { latestAll, series } from "@/lib/metrics-db"
-import { countsSince, sessionsSummary, countEventLikeSince } from "@/lib/logs-db"
+import { eventCountsSince, callsSummary, listEvents } from "@/lib/db/repo"
 import { getSipClient } from "@/lib/livekit-server"
 
 export const dynamic = "force-dynamic"
@@ -40,7 +40,7 @@ export async function GET() {
   // Logs summary (best-effort; empty when DB not writable yet)
   let logs = { info1h: 0, warn1h: 0, error1h: 0 }
   try {
-    const c = countsSince(3600)
+    const c = await eventCountsSince(3600)
     logs = { info1h: c.info, warn1h: c.warn, error1h: c.error }
   } catch {}
 
@@ -64,16 +64,24 @@ export async function GET() {
     }
   }
 
+  // Call analytics (best-effort)
+  const sinceSec = Math.floor(Date.now() / 1000) - 3600
+  let calls = { active: 0, finished: 0, avgDurationSec: 0, joins1h: 0, leaves1h: 0 }
+  try {
+    const [summary, joins, leaves] = await Promise.all([
+      callsSummary(3600),
+      listEvents({ event: "participant_joined", sinceTs: sinceSec, pageSize: 1 }),
+      listEvents({ event: "participant_left", sinceTs: sinceSec, pageSize: 1 }),
+    ])
+    calls = { ...summary, joins1h: joins.total, leaves1h: leaves.total }
+  } catch {}
+
   return NextResponse.json({
     region: cfg.region,
     updatedAt: Object.values(l).reduce((max, s) => Math.max(max, s.ts), 0) || null,
     logs,
     sip,
-    calls: {
-      ...sessionsSummary(3600),
-      joins1h: countEventLikeSince("participant_joined", 3600),
-      leaves1h: countEventLikeSince("participant_left", 3600),
-    },
+    calls,
     live: {
       rooms: val(l, "live.rooms") ?? 0,
       activeRooms: val(l, "live.activeRooms") ?? 0,

@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useMemo, useCallback } from "react"
 import Link from "next/link"
-import { Search, MoreHorizontal, UserMinus, Mic, MicOff, Video, VideoOff, Monitor, Eye, Copy, Filter } from "lucide-react"
+import { Search, MoreHorizontal, UserMinus, Mic, MicOff, Video, VideoOff, Monitor, Eye, Copy, Filter, Users } from "lucide-react"
+import { EmptyState } from "@/components/ui/empty-state"
+import { TableSkeletonRows } from "@/components/ui/table-skeleton"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -181,15 +183,11 @@ export function UsersView() {
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow>
-                <TableCell colSpan={7} className="h-32 text-center text-sm text-muted-foreground">
-                  Loading participants...
-                </TableCell>
-              </TableRow>
+              <TableSkeletonRows rows={6} cols={7} />
             ) : filtered.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={7} className="h-32 text-center text-sm text-muted-foreground">
-                  No participants found
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={7} className="p-0">
+                  <EmptyState icon={Users} title="No participants" description="Participants appear here while they're connected to a room." />
                 </TableCell>
               </TableRow>
             ) : (

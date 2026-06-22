@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { prune as pruneMetrics } from "@/lib/metrics-db"
-import { pruneLogs } from "@/lib/logs-db"
+import { pruneEvents } from "@/lib/db/repo"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -35,10 +35,10 @@ export async function POST(req: Request) {
     did.push("metrics.scrape")
   }
 
-  // Prune time-series + logs for retention
+  // Prune time-series + event logs for retention
   if (action === "all" || action === "prune" || action === "prune-logs") {
     try { pruneMetrics(METRICS_RETENTION_MS) } catch {}
-    try { pruneLogs(LOGS_RETENTION_SECONDS) } catch {}
+    try { await pruneEvents(LOGS_RETENTION_SECONDS) } catch {}
     did.push("prune")
   }
 

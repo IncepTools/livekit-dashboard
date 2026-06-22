@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService, getEgressClient, getSipClient } from "@/lib/livekit-server"
-import { countsSince } from "@/lib/logs-db"
+import { eventCountsSince } from "@/lib/db/repo"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -60,7 +60,7 @@ export async function GET() {
 
     // Logs last hour
     let logCounts = { info: 0, warn: 0, error: 0 }
-    try { logCounts = countsSince(3600) } catch {}
+    try { logCounts = await eventCountsSince(3600) } catch {}
 
     // SIP summary
     let sip = { inbound: 0, outbound: 0, rules: 0 }

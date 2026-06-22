@@ -7,6 +7,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  serverExternalPackages: ['sequelize', 'sqlite3', 'pg', 'pg-hstore'],
 }
 
 export default nextConfig

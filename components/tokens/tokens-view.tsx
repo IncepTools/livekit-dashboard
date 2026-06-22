@@ -42,7 +42,7 @@ interface AdvancedGrants {
   sipCall: boolean
 }
 
-export function TokensView() {
+export function TokensView({ embedded = false }: { embedded?: boolean } = {}) {
   const { t } = useI18n()
   const [type, setType] = useState<TokenType>("publisher")
   const [room, setRoom] = useState("webinar-product-launch")
@@ -117,10 +117,12 @@ export function TokensView() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{t("tokens.title")}</h1>
-        <p className="text-sm text-muted-foreground mt-1">{t("tokens.subtitle")}</p>
-      </div>
+      {!embedded && (
+        <div>
+          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{t("tokens.title")}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{t("tokens.subtitle")}</p>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         {/* Form */}

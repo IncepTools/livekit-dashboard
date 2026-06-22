@@ -1,17 +1,22 @@
 import { NextResponse } from "next/server"
 import { getWebhookReceiver, isLiveKitConfigured } from "@/lib/livekit-server"
-import { insertLog, type LogRow, noteRoomStarted, noteRoomFinished, noteParticipantJoin, noteParticipantLeave } from "@/lib/logs-db"
+import { recordEvent, upsertCall } from "@/lib/db/repo"
+import type { EventLevel } from "@/lib/db/models/webhook-event"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
+function levelFor(event: string): EventLevel {
+  const e = event.toLowerCase()
+  if (e.includes("error") || e.includes("failed") || e.includes("disconnect")) return "error"
+  if (e.includes("finished") || e.includes("left") || e.includes("aborted") || e.includes("deleted")) return "warn"
+  return "info"
+}
+
 /**
- * LiveKit webhook receiver.
- * Configure your LiveKit project to POST events to this URL with
- * Content-Type: application/webhook+json
- *
- * The body is a signed JWT (Authorization header) plus a JSON payload.
- * We use WebhookReceiver to validate the signature against your API key+secret.
+ * LiveKit webhook receiver. Configure your LiveKit project to POST events here
+ * (Content-Type: application/webhook+json). The JWT in the Authorization header
+ * is validated against your API key/secret.
  */
 export async function POST(req: Request) {
   if (!isLiveKitConfigured()) {
@@ -20,45 +25,61 @@ export async function POST(req: Request) {
   try {
     const auth = req.headers.get("authorization") ?? ""
     const body = await req.text()
-    const receiver = getWebhookReceiver()
-    const ev = await receiver.receive(body, auth)
-    // Derive a coarse level from the event string
-    const name = ev.event ?? "unknown"
-    const lower = String(name).toLowerCase()
-    const level: LogRow["level"] = lower.includes("error") || lower.includes("failed") || lower.includes("disconnect")
-      ? "error"
-      : (lower.includes("finished") || lower.includes("left") || lower.includes("aborted") || lower.includes("deleted"))
-        ? "warn"
-        : "info"
+    const ev = await getWebhookReceiver().receive(body, auth)
 
-    const row = {
+    const event = ev.event ?? "unknown"
+    const room = ev.room?.name ?? null
+    const participant = ev.participant?.identity ?? null
+    const attrs = (ev.participant?.attributes ?? {}) as Record<string, string>
+    const sipCallId = attrs["sip.callID"] || null
+    const trunkId = attrs["sip.trunkID"] || null
+    const phone = attrs["sip.phoneNumber"] || attrs["sip.from"] || null
+    // ParticipantInfo_Kind.SIP === 3
+    const isSip = Boolean(sipCallId) || (ev.participant as { kind?: number } | undefined)?.kind === 3
+    const ts = Number(ev.createdAt ?? Math.floor(Date.now() / 1000))
+
+    await recordEvent({
       id: ev.id ?? crypto.randomUUID(),
-      ts: Number(ev.createdAt ?? Math.floor(Date.now() / 1000)),
-      source: "livekit",
-      level,
-      event: name,
-      room: ev.room?.name,
-      participant: ev.participant?.identity,
+      ts,
+      source: isSip ? "sip" : "livekit",
+      level: levelFor(event),
+      event,
+      room,
+      participant,
+      callId: sipCallId,
+      sipCallId,
       raw: ev,
-    } as const
-    insertLog(row)
+    })
 
-    // Maintain lightweight call/session analytics
-    const room = row.room
-    switch (name) {
-      case "room_started":
-        if (room) noteRoomStarted(room, row.ts)
-        break
-      case "room_finished":
-        if (room) noteRoomFinished(room, row.ts)
-        break
-      case "participant_joined":
-        if (room) noteParticipantJoin(room, row.ts)
-        break
-      case "participant_left":
-        if (room) noteParticipantLeave(room)
-        break
+    // Maintain the calls table for SIP lifecycle events.
+    if (isSip && room) {
+      const match = { sipCallId, room, participantIdentity: participant }
+      if (event === "participant_joined") {
+        await upsertCall(match, {
+          status: "active",
+          answeredAt: new Date(ts * 1000),
+          participantId: ev.participant?.sid ?? null,
+          participantIdentity: participant,
+          sipCallId,
+          trunkId,
+          fromNumber: phone,
+          metadata: attrs,
+        })
+      } else if (event === "participant_left") {
+        const { Call } = await import("@/lib/db")
+        const existing = sipCallId
+          ? await Call.findOne({ where: { sipCallId } })
+          : await Call.findOne({ where: { room, participantIdentity: participant }, order: [["created_at", "DESC"]] })
+        const answered = existing?.get("answeredAt") as Date | null
+        const startMs = answered ? new Date(answered).getTime() : ts * 1000
+        await upsertCall(match, {
+          status: "completed",
+          endedAt: new Date(ts * 1000),
+          durationSec: Math.max(0, Math.round((ts * 1000 - startMs) / 1000)),
+        })
+      }
     }
+
     return NextResponse.json({ ok: true })
   } catch (err) {
     return NextResponse.json(
