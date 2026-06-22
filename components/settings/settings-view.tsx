@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Slider } from "@/components/ui/slider"
 import { StatusBadge } from "@/components/dashboard/status-badge"
+import { TokensView } from "@/components/tokens/tokens-view"
 import { useConfig } from "@/hooks/useConfig"
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
@@ -133,6 +134,7 @@ export function SettingsView() {
           <TabsTrigger value="limits">{t("settings.limits")}</TabsTrigger>
           <TabsTrigger value="recording">{t("settings.recording")}</TabsTrigger>
           <TabsTrigger value="webhooks">{t("settings.webhooks")}</TabsTrigger>
+          <TabsTrigger value="developer">{t("settings.developer")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="general" className="mt-4">
@@ -241,6 +243,15 @@ export function SettingsView() {
               <p>Configure this URL in your LiveKit Cloud dashboard or self-hosted server configuration.</p>
               <p className="mt-1">Webhooks receive events for: room created/deleted, participant joined/left, track published/unpublished, egress started/stopped.</p>
             </div>
+          </SettingsCard>
+        </TabsContent>
+
+        <TabsContent value="developer" className="mt-4">
+          <SettingsCard title="Access token generator">
+            <p className="text-xs text-muted-foreground mb-4">
+              Mint signed LiveKit JWTs for clients, agents, or testing — including SIP admin/call grants.
+            </p>
+            <TokensView embedded />
           </SettingsCard>
         </TabsContent>
       </Tabs>

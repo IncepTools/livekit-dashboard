@@ -126,8 +126,10 @@ async function collectLive(snapshot: Snapshot): Promise<void> {
 
 export async function scrapeOnce(): Promise<void> {
   const snapshot: Snapshot = {}
-  // Collect independently so a host/Prometheus failure doesn't lose live data.
-  await Promise.allSettled([collectHost(snapshot), collectLive(snapshot)])
+  // Collect metrics + reconcile call state (webhook-free) independently so one
+  // failure never blocks the others.
+  const { reconcileCalls } = await import("@/lib/call-sync")
+  await Promise.allSettled([collectHost(snapshot), collectLive(snapshot), reconcileCalls()])
   if (Object.keys(snapshot).length > 0) {
     insertSnapshot(Date.now(), snapshot)
     prune(RETENTION_MS)

@@ -229,6 +229,28 @@ export async function listCalls(opts: { page?: number; pageSize?: number; direct
   }
 }
 
+/** Calls still in progress (created/ringing/active) — used by the poll-based reconciler. */
+export async function findOpenCalls() {
+  const { Call } = await db()
+  const rows = await Call.findAll({
+    where: { status: { [Op.in]: ["created", "ringing", "active"] } },
+    order: [["created_at", "ASC"]],
+  })
+  return rows.map((r) => r.toJSON())
+}
+
+/** Mark a call ended/terminal with a computed duration. */
+export async function markCallEnded(id: number, status: CallStatus, reason?: string) {
+  const { Call } = await db()
+  const row = await Call.findByPk(id)
+  if (!row) return
+  const answered = row.get("answeredAt") as Date | null
+  const startedAt = (row.get("startedAt") as Date | null) || (row.get("createdAt") as Date)
+  const base = answered || startedAt
+  const durationSec = base ? Math.max(0, Math.round((Date.now() - new Date(base).getTime()) / 1000)) : null
+  await row.update({ status, endedAt: new Date(), durationSec, disconnectReason: reason ?? row.get("disconnectReason") } as never)
+}
+
 export async function callsSummary(windowSeconds: number) {
   const { Call } = await db()
   const since = new Date(Date.now() - Math.max(0, windowSeconds) * 1000)

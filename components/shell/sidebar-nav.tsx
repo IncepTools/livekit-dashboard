@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Radio, Users, KeyRound, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog } from "lucide-react"
+import { LayoutDashboard, Radio, Users, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
 
@@ -10,7 +10,6 @@ const items = [
   { href: "/dashboard", icon: LayoutDashboard, key: "nav.dashboard" },
   { href: "/rooms", icon: Radio, key: "nav.rooms" },
   { href: "/users", icon: Users, key: "nav.users" },
-  { href: "/tokens", icon: KeyRound, key: "nav.tokens" },
   { href: "/trunks", icon: PhoneCall, key: "nav.trunks" },
   { href: "/calls", icon: PhoneOutgoing, key: "nav.calls" },
   { href: "/monitoring", icon: Activity, key: "nav.monitoring" },
