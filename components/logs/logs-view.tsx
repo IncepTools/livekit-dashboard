@@ -1,12 +1,16 @@
 "use client"
 
 import { Fragment, useEffect, useState, useCallback } from "react"
-import { Download, Search, Trash2, Filter, ChevronLeft, ChevronRight, ChevronDown, RefreshCw, Pause, Play } from "lucide-react"
+import { Download, Search, Trash2, Filter, ChevronLeft, ChevronRight, ChevronDown, RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { PageHeader } from "@/components/ui/page-header"
+import { EmptyState } from "@/components/ui/empty-state"
+import { TableSkeletonRows } from "@/components/ui/table-skeleton"
+import { ScrollText } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
@@ -137,22 +141,22 @@ export function LogsView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{t("logs.title") || "Webhook Events"}</h1>
-          <p className="text-sm text-muted-foreground mt-1">Persisted LiveKit & SIP webhook events — newest first</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground me-1">
-            <RefreshCw className={cn("size-3.5", autoRefresh && page === 1 && "animate-spin-slow")} />
-            Auto
-            <Switch checked={autoRefresh} onCheckedChange={setAutoRefresh} />
-          </div>
-          <Button variant="outline" size="sm" onClick={() => fetchEvents(true)}><RefreshCw className="size-4" /> Refresh</Button>
-          <Button variant="outline" size="sm" onClick={exportJson}><Download className="size-4" /> JSON</Button>
-          <Button variant="outline" size="sm" onClick={clearLogs}><Trash2 className="size-4" /> Clear</Button>
-        </div>
-      </div>
+      <PageHeader
+        title={t("logs.title") || "Webhook Events"}
+        description="Persisted LiveKit & SIP webhook events — newest first"
+        actions={
+          <>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground me-1">
+              <RefreshCw className={cn("size-3.5", autoRefresh && page === 1 && "animate-spin-slow")} />
+              Auto
+              <Switch checked={autoRefresh} onCheckedChange={setAutoRefresh} />
+            </div>
+            <Button variant="outline" size="sm" onClick={() => fetchEvents(true)}><RefreshCw className="size-4" /> Refresh</Button>
+            <Button variant="outline" size="sm" onClick={exportJson}><Download className="size-4" /> JSON</Button>
+            <Button variant="outline" size="sm" onClick={clearLogs}><Trash2 className="size-4" /> Clear</Button>
+          </>
+        }
+      />
 
       {/* Filter toolbar */}
       <div className="rounded-2xl bg-card ring-1 ring-border p-3 flex flex-wrap items-center gap-2">
@@ -221,9 +225,15 @@ export function LogsView() {
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow><TableCell colSpan={7} className="h-28 text-center text-sm text-muted-foreground">Loading events…</TableCell></TableRow>
+                <TableSkeletonRows rows={8} cols={7} />
               ) : events.length === 0 ? (
-                <TableRow><TableCell colSpan={7} className="h-28 text-center text-sm text-muted-foreground">{activeFilters ? "No events match the filters" : "No events yet — point LiveKit webhooks at /api/webhooks/livekit"}</TableCell></TableRow>
+                <TableRow className="hover:bg-transparent"><TableCell colSpan={7} className="p-0">
+                  <EmptyState
+                    icon={ScrollText}
+                    title={activeFilters ? "No events match the filters" : "No events yet"}
+                    description={activeFilters ? "Try clearing or widening the filters above." : "Point your LiveKit project's webhooks at /api/webhooks/livekit to start streaming events here."}
+                  />
+                </TableCell></TableRow>
               ) : (
                 events.map((e) => {
                   const open = expanded === e.id

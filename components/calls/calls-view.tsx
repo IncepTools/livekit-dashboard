@@ -8,6 +8,9 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { PageHeader } from "@/components/ui/page-header"
+import { EmptyState } from "@/components/ui/empty-state"
+import { TableSkeletonRows } from "@/components/ui/table-skeleton"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 
@@ -101,16 +104,16 @@ export function CallsView() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">Calls</h1>
-          <p className="text-sm text-muted-foreground mt-1">Inbound &amp; outbound SIP call operations</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => fetchCalls(true)}><RefreshCw className="size-4" /> Refresh</Button>
-          <NewOutboundCallDialog onPlaced={() => fetchCalls(true)} />
-        </div>
-      </div>
+      <PageHeader
+        title="Calls"
+        description="Inbound & outbound SIP call operations"
+        actions={
+          <>
+            <Button variant="outline" size="sm" onClick={() => fetchCalls(true)}><RefreshCw className="size-4" /> Refresh</Button>
+            <NewOutboundCallDialog onPlaced={() => fetchCalls(true)} />
+          </>
+        }
+      />
 
       <div className="rounded-2xl bg-card ring-1 ring-border p-3 flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[220px]">
@@ -154,9 +157,11 @@ export function CallsView() {
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow><TableCell colSpan={9} className="h-28 text-center text-sm text-muted-foreground">Loading calls…</TableCell></TableRow>
+                <TableSkeletonRows rows={6} cols={9} />
               ) : calls.length === 0 ? (
-                <TableRow><TableCell colSpan={9} className="h-28 text-center text-sm text-muted-foreground">No calls yet — place an outbound call or receive one via an inbound trunk</TableCell></TableRow>
+                <TableRow className="hover:bg-transparent"><TableCell colSpan={9} className="p-0">
+                  <EmptyState icon={PhoneOutgoing} title="No calls yet" description="Place an outbound call, or receive one through an inbound SIP trunk. Calls appear here in real time." />
+                </TableCell></TableRow>
               ) : (
                 calls.map((c) => (
                   <TableRow key={c.id} className="border-border">
