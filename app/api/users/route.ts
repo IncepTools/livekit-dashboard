@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -92,7 +93,7 @@ export async function GET(req: Request) {
             video: p.tracks?.some((t) => t.type === 1 && !t.muted) ?? false,
             screen: p.tracks?.some((t) => t.source === 3) ?? false,
             joinedAt: new Date(Number(p.joinedAt ?? 0) * 1000).toISOString(),
-            state: p.state ?? "active",
+            state: String(p.state ?? "active"),
           })
         }
       } catch {
@@ -109,7 +110,7 @@ export async function GET(req: Request) {
   }
 }
 
-export async function DELETE(req: Request) {
+async function handleDELETE(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -132,3 +133,6 @@ export async function DELETE(req: Request) {
     )
   }
 }
+
+export const GET = withApiLogging("api.users.list", handleGET)
+export const DELETE = withApiLogging("api.users.delete", handleDELETE)

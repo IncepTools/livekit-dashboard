@@ -4,6 +4,8 @@
  * PostgreSQL instead (e.g. postgres://user:pass@host:5432/db).
  */
 
+import pg from "pg"
+import sqlite3 from "sqlite3"
 import { Sequelize } from "sequelize"
 import { mkdirSync } from "node:fs"
 import { dirname, join } from "node:path"
@@ -25,6 +27,7 @@ export function getSequelize(): Sequelize {
     const useSsl = process.env.DATABASE_SSL ? process.env.DATABASE_SSL === "true" : !isLocal
     sequelize = new Sequelize(url, {
       dialect: "postgres",
+      dialectModule: pg,
       logging: false,
       pool: { max: 10, min: 0, idle: 10_000 },
       define: { underscored: true },
@@ -35,6 +38,7 @@ export function getSequelize(): Sequelize {
     mkdirSync(dirname(storage), { recursive: true })
     sequelize = new Sequelize({
       dialect: "sqlite",
+      dialectModule: sqlite3,
       storage,
       logging: false,
       define: { underscored: true },

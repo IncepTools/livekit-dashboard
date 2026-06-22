@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server"
 import { getLiveKitConfig, isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function GET() {
+async function handleGET(_req: Request) {
   const cfg = getLiveKitConfig()
   const configured = isLiveKitConfigured()
   
@@ -37,3 +38,5 @@ export async function GET() {
     error,
   })
 }
+
+export const GET = withApiLogging("api.config.check", handleGET, { persistGetSuccess: true })

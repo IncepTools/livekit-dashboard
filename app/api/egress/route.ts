@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getEgressClient } from "@/lib/livekit-server"
 import { EncodedFileType, EncodedFileOutput, EncodingOptionsPreset } from "livekit-server-sdk"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function GET() {
+async function handleGET(_req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json(
       { error: "LiveKit is not configured." },
@@ -35,7 +36,7 @@ export async function GET() {
   }
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -75,3 +76,6 @@ export async function POST(req: Request) {
     )
   }
 }
+
+export const GET = withApiLogging("api.egress.list", handleGET)
+export const POST = withApiLogging("api.egress.mutate", handlePOST)

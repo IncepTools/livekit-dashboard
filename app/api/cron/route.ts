@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { prune as pruneMetrics } from "@/lib/metrics-db"
 import { pruneEvents } from "@/lib/db/repo"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -15,7 +16,7 @@ function authOk(req: Request): boolean {
   return Boolean(expected) && key === expected
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!authOk(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
@@ -45,10 +46,12 @@ export async function POST(req: Request) {
   return NextResponse.json({ ok: true, did })
 }
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   if (!authOk(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
   return NextResponse.json({ info: "POST with {action: 'all'|'metrics'|'start'|'prune'|'prune-logs'}" })
 }
 
+export const POST = withApiLogging("api.cron.run", handlePOST)
+export const GET = withApiLogging("api.cron.info", handleGET)

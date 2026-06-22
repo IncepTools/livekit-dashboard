@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 type Ctx = { params: Promise<{ name: string }> }
 
-export async function GET(_req: Request, ctx: Ctx) {
+async function handleGET(_req: Request, ctx: Ctx) {
   const { name } = await ctx.params
   const room = decodeURIComponent(name)
   if (!isLiveKitConfigured()) {
@@ -55,7 +56,7 @@ export async function GET(_req: Request, ctx: Ctx) {
   }
 }
 
-export async function DELETE(req: Request, ctx: Ctx) {
+async function handleDELETE(req: Request, ctx: Ctx) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -78,3 +79,6 @@ export async function DELETE(req: Request, ctx: Ctx) {
     )
   }
 }
+
+export const GET = withApiLogging("api.rooms.participants", handleGET)
+export const DELETE = withApiLogging("api.rooms.delete", handleDELETE)

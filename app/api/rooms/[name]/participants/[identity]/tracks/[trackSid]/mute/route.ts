@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 type Ctx = { params: Promise<{ name: string; identity: string; trackSid: string }> }
 
-export async function POST(req: Request, ctx: Ctx) {
+async function handlePOST(req: Request, ctx: Ctx) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -26,3 +27,5 @@ export async function POST(req: Request, ctx: Ctx) {
     )
   }
 }
+
+export const POST = withApiLogging("api.rooms.tracks.mute", handlePOST)

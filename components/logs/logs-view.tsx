@@ -50,6 +50,7 @@ export function LogsView() {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(50)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [expanded, setExpanded] = useState<string | null>(null)
 
   const [q, setQ] = useState("")
@@ -93,9 +94,18 @@ export function LogsView() {
         setTotal(data.total || 0)
         setTotalPages(data.totalPages || 1)
         if (data.filters) setFacets(data.filters)
+        setError(null)
+      } else {
+        const data = await res.json().catch(() => ({}))
+        const message = data.error || `HTTP ${res.status}`
+        setEvents([])
+        setTotal(0)
+        setTotalPages(1)
+        setError(message)
       }
     } catch (err) {
       console.error("Failed to fetch events:", err)
+      setError(err instanceof Error ? err.message : "Failed to fetch events")
     } finally {
       setLoading(false)
     }
@@ -207,6 +217,12 @@ export function LogsView() {
           </SelectContent>
         </Select>
       </div>
+
+      {error && (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {error}
+        </div>
+      )}
 
       {/* Table */}
       <div className="rounded-2xl bg-card ring-1 ring-border overflow-hidden">

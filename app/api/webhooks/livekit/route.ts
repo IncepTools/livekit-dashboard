@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { getWebhookReceiver, isLiveKitConfigured } from "@/lib/livekit-server"
 import { recordEvent, upsertCall } from "@/lib/db/repo"
 import type { EventLevel } from "@/lib/db/models/webhook-event"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -13,27 +14,44 @@ function levelFor(event: string): EventLevel {
   return "info"
 }
 
+function attr(attrs: Record<string, string>, ...keys: string[]): string | null {
+  for (const k of keys) {
+    const v = attrs[k]
+    if (v) return v
+  }
+  return null
+}
+
 /**
  * LiveKit webhook receiver. Configure your LiveKit project to POST events here
  * (Content-Type: application/webhook+json). The JWT in the Authorization header
  * is validated against your API key/secret.
  */
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
+  let ev: Awaited<ReturnType<ReturnType<typeof getWebhookReceiver>["receive"]>>
   try {
     const auth = req.headers.get("authorization") ?? ""
     const body = await req.text()
-    const ev = await getWebhookReceiver().receive(body, auth)
+    ev = await getWebhookReceiver().receive(body, auth)
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Invalid webhook" },
+      { status: 401 },
+    )
+  }
 
+  try {
     const event = ev.event ?? "unknown"
     const room = ev.room?.name ?? null
     const participant = ev.participant?.identity ?? null
     const attrs = (ev.participant?.attributes ?? {}) as Record<string, string>
-    const sipCallId = attrs["sip.callID"] || null
-    const trunkId = attrs["sip.trunkID"] || null
-    const phone = attrs["sip.phoneNumber"] || attrs["sip.from"] || null
+    const sipCallId = attr(attrs, "sip.callID", "sip.callId", "sip.call_id")
+    const trunkId = attr(attrs, "sip.trunkID", "sip.trunkId", "sip.trunk_id")
+    const fromNumber = attr(attrs, "sip.phoneNumber", "sip.from", "sip.callFrom", "sip.call.from")
+    const toNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.to", "sip.callTo", "sip.call.to")
     // ParticipantInfo_Kind.SIP === 3
     const isSip = Boolean(sipCallId) || (ev.participant as { kind?: number } | undefined)?.kind === 3
     const ts = Number(ev.createdAt ?? Math.floor(Date.now() / 1000))
@@ -62,7 +80,8 @@ export async function POST(req: Request) {
           participantIdentity: participant,
           sipCallId,
           trunkId,
-          fromNumber: phone,
+          fromNumber,
+          toNumber,
           metadata: attrs,
         })
       } else if (event === "participant_left") {
@@ -83,8 +102,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true })
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Invalid webhook" },
-      { status: 401 },
+      { error: err instanceof Error ? err.message : "Failed to store webhook" },
+      { status: 500 },
     )
   }
 }
@@ -94,3 +113,5 @@ export async function GET() {
     info: "POST LiveKit webhook events here. Set Content-Type: application/webhook+json.",
   })
 }
+
+export const POST = withApiLogging("api.webhooks.livekit", handlePOST)

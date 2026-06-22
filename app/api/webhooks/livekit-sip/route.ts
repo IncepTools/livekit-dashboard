@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { isLiveKitConfigured } from "@/lib/livekit-server"
 import { recordEvent } from "@/lib/db/repo"
 import type { EventLevel } from "@/lib/db/models/webhook-event"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -12,12 +13,18 @@ export const runtime = "nodejs"
  * source = "sip". Send at least { event }, optionally
  * { level, room, participant, ts, callId }.
  */
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
+  let body: Record<string, unknown>
   try {
-    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>
+    body = (await req.json()) as Record<string, unknown>
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 })
+  }
+
+  try {
     const lvl = String(body.level ?? "").toLowerCase()
     const level: EventLevel = lvl === "error" ? "error" : lvl === "warn" ? "warn" : "info"
     await recordEvent({
@@ -34,10 +41,12 @@ export async function POST(req: Request) {
     })
     return NextResponse.json({ ok: true })
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Bad request" }, { status: 400 })
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Failed to store SIP webhook" }, { status: 500 })
   }
 }
 
 export async function GET() {
   return NextResponse.json({ info: "POST SIP provider events here as JSON: {event, level?, room?, participant?, ts?, callId?}" })
 }
+
+export const POST = withApiLogging("api.webhooks.sip", handlePOST)

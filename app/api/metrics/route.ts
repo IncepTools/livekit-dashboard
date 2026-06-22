@@ -4,6 +4,7 @@ import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { latestAll, series } from "@/lib/metrics-db"
 import { eventCountsSince, callsSummary, listEvents } from "@/lib/db/repo"
 import { getSipClient } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -14,7 +15,7 @@ function val(latest: Record<string, { value: number; ts: number }>, key: string)
   return latest[key] ? latest[key].value : null
 }
 
-export async function GET() {
+async function handleGET(_req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -109,3 +110,5 @@ export async function GET() {
     },
   })
 }
+
+export const GET = withApiLogging("api.metrics.get", handleGET)

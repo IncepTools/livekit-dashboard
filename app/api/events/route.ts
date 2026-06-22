@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server"
 import { listEvents, eventFacets, clearEvents } from "@/lib/db/repo"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   const url = new URL(req.url)
   const num = (k: string, d: number) => {
     const v = Number(url.searchParams.get(k))
@@ -43,7 +44,7 @@ export async function GET(req: Request) {
   }
 }
 
-export async function DELETE() {
+async function handleDELETE(_req: Request) {
   try {
     await clearEvents()
     return NextResponse.json({ ok: true })
@@ -51,3 +52,6 @@ export async function DELETE() {
     return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 500 })
   }
 }
+
+export const GET = withApiLogging("api.events.list", handleGET)
+export const DELETE = withApiLogging("api.events.clear", handleDELETE)

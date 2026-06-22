@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -9,7 +10,7 @@ function bigintToNumber(v: bigint | number | undefined): number {
   return v ?? 0
 }
 
-export async function GET() {
+async function handleGET(_req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json(
       { error: "LiveKit is not configured." },
@@ -51,7 +52,7 @@ export async function GET() {
   }
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -82,3 +83,6 @@ export async function POST(req: Request) {
     )
   }
 }
+
+export const GET = withApiLogging("api.rooms.list", handleGET)
+export const POST = withApiLogging("api.rooms.create", handlePOST)

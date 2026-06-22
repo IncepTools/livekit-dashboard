@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server"
 import { createAccessToken, isLiveKitConfigured, type TokenGrants } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -27,3 +28,5 @@ export async function POST(req: Request) {
     )
   }
 }
+
+export const POST = withApiLogging("api.tokens.create", handlePOST)

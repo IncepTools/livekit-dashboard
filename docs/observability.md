@@ -12,8 +12,9 @@ external Prometheus/Grafana/Loki stack is required.
  (prometheus_port)       │   + LiveKit Server SDK (rooms/participants)│──▶ metrics.db
                          └──────────────────────────────────────────┘     (time-series)
                                                                                 │
- LiveKit webhooks  ─────▶  /api/webhooks/livekit  (signature-verified) ──▶ logs.db
- SIP events        ─────▶  /api/webhooks/livekit-sip (JSON)            ──▶ (logs + sessions)
+ LiveKit webhooks  ─────▶  /api/webhooks/livekit  (signature-verified) ──▶ app.db / Postgres
+ SIP events        ─────▶  /api/webhooks/livekit-sip (JSON)            ──▶ (events + calls)
+ API/server events ─────▶  route logger + boot hook                     ──▶ (system events)
                                                                                 │
  Dashboard  ◀── /api/metrics (KPIs + chart history) ◀───────────────────────────┘
  Logs view  ◀── /api/events  (filterable log list)
@@ -23,11 +24,12 @@ external Prometheus/Grafana/Loki stack is required.
 | Store | File (env) | Contents |
 |-------|------------|----------|
 | Metrics | `METRICS_DB_PATH` (default `/data/metrics.db`) | `samples(ts, name, value)` time-series |
-| Logs | `LOGS_DB_PATH` (default `/data/logs.db`) | `logs(...)` webhook events + `sessions(...)` call analytics |
+| Logs/calls | `DB_PATH` / `LOGS_DB_PATH` (default `/data/app.db`) or `DATABASE_URL` | `webhook_events(...)` LiveKit/SIP/system/API logs + `calls(...)` SIP call lifecycle |
 
-Both run in **WAL** mode with `busy_timeout` for concurrent read/write while the
-collector is writing. In Docker, both live on the `/data` volume so history
-survives restarts.
+The metrics store uses SQLite WAL mode with `busy_timeout` for concurrent
+read/write while the collector is writing. The logs/calls store uses SQLite by
+default, or PostgreSQL when `DATABASE_URL=postgres://...` is set. In Docker,
+both live on the `/data` named volume so history survives restarts.
 
 ## How collection is triggered
 Three independent paths (any/all can be active):
@@ -47,11 +49,16 @@ Logs retention runs hourly (boot hook) and on demand via `/api/cron`.
 |----------|---------|---------|
 | `LIVEKIT_URL` / `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` | — | LiveKit server + SDK auth (required) |
 | `LIVEKIT_PROMETHEUS_URL` | — | LiveKit `/metrics` URL, e.g. `http://livekit:6789/metrics`. Host metrics show `n/a` until set. |
+| `DATABASE_URL` | — | Optional PostgreSQL URL for logs/calls. Leave empty to use SQLite. |
+| `DATABASE_SSL` | auto | Force Postgres SSL on/off with `true` or `false`. Remote Postgres defaults to SSL; localhost defaults off. |
+| `DB_PATH` | `/data/app.db` | SQLite path for logs/calls; takes precedence over `LOGS_DB_PATH`. |
 | `METRICS_DB_PATH` | `/data/metrics.db` | metrics SQLite path |
-| `LOGS_DB_PATH` | `/data/logs.db` | logs SQLite path |
+| `LOGS_DB_PATH` | `/data/app.db` | legacy SQLite path for logs/calls |
 | `METRICS_SCRAPE_INTERVAL_MS` | `15000` | scrape cadence |
 | `METRICS_RETENTION_MS` | `86400000` (24h) | metrics retention |
 | `LOGS_RETENTION_SECONDS` | `1209600` (14d) | logs retention |
+| `LOG_API_GETS` | `false` | Persist successful GET API requests too. Errors and write actions are always logged. |
+| `LOG_DB_EVENTS` | `true` | Print persisted DB events to the server console. Set `false` only if host logs are too noisy. |
 | `CRON_SECRET` | — | bearer token required to call `/api/cron` |
 
 ## LiveKit server setup

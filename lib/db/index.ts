@@ -4,6 +4,7 @@
  * and the boot instrumentation hook.
  */
 
+import type { Model, ModelStatic } from "sequelize"
 import { getSequelize } from "./sequelize"
 import { initWebhookEvent, WebhookEvent } from "./models/webhook-event"
 import { initCall, Call } from "./models/call"
@@ -15,17 +16,47 @@ export type { CallDirection, CallStatus } from "./models/call"
 
 let ready: Promise<void> | null = null
 
+function tableName(model: ModelStatic<Model>): string {
+  const t = model.getTableName()
+  return typeof t === "string" ? t : t.tableName
+}
+
+async function ensureColumns(model: ModelStatic<Model>): Promise<void> {
+  const sequelize = getSequelize()
+  const qi = sequelize.getQueryInterface()
+  const name = tableName(model)
+  const existing = await qi.describeTable(name)
+  const attrs = model.getAttributes() as Record<string, { field?: string; fieldName?: string }>
+
+  for (const attr of Object.values(attrs)) {
+    const field = attr.field || attr.fieldName
+    if (!field || existing[field]) continue
+    await qi.addColumn(name, field, attr as never)
+  }
+}
+
+async function syncModel(model: ModelStatic<Model>): Promise<void> {
+  try {
+    await model.sync()
+  } catch (err) {
+    await ensureColumns(model)
+    await model.sync()
+  }
+  await ensureColumns(model)
+}
+
 export function initDb(): Promise<void> {
   if (ready) return ready
   ready = (async () => {
     const sequelize = getSequelize()
     initWebhookEvent(sequelize)
     initCall(sequelize)
+    await sequelize.authenticate()
     // Sync each model explicitly (CREATE TABLE IF NOT EXISTS). We avoid both
     // alter:true (unreliable on SQLite) and sequelize.sync() (iterates the
     // model map by name, which production minification mangles).
-    await WebhookEvent.sync()
-    await Call.sync()
+    await syncModel(WebhookEvent)
+    await syncModel(Call)
   })().catch((err) => {
     // Don't cache a rejected init — allow the next request to retry.
     ready = null

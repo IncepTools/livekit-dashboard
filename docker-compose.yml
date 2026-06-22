@@ -19,4 +19,11 @@ services:
       - .env.local
     environment:
       NODE_ENV: production
+      DB_PATH: /data/app.db
+      METRICS_DB_PATH: /data/metrics.db
     restart: unless-stopped
+    volumes:
+      - dashboard-data:/data
+
+volumes:
+  dashboard-data:

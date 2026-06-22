@@ -8,6 +8,17 @@ import { db } from "./index"
 import type { EventLevel, EventSource } from "./models/webhook-event"
 import type { CallDirection, CallStatus } from "./models/call"
 
+function logRecordedEvent(input: RecordEventInput): void {
+  if (process.env.LOG_DB_EVENTS === "false") return
+  const ts = new Date(input.ts * 1000).toISOString()
+  const label = `${input.source}.${input.event}`
+  const message = input.message ? ` - ${input.message}` : ""
+  const line = `[livekit-dashboard] ${ts} ${input.level.toUpperCase()} ${label}${message}`
+  if (input.level === "error") console.error(line)
+  else if (input.level === "warn") console.warn(line)
+  else console.info(line)
+}
+
 // ---------- Webhook events ----------
 
 export interface RecordEventInput {
@@ -39,6 +50,7 @@ export async function recordEvent(input: RecordEventInput): Promise<void> {
     message: input.message ?? null,
     raw: input.raw ?? null,
   })
+  logRecordedEvent(input)
 }
 
 export interface ListEventsOptions {

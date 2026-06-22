@@ -9,8 +9,23 @@ export async function register(): Promise<void> {
   // Ensure the events/calls schema exists before traffic arrives.
   try {
     const { initDb } = await import("@/lib/db")
+    const { dbDialect } = await import("@/lib/db/sequelize")
+    const { logServerEvent } = await import("@/lib/server-logger")
     await initDb()
-  } catch {
+    await logServerEvent({
+      source: "system",
+      level: "info",
+      event: "server.boot",
+      message: `Log database ready (${dbDialect()})`,
+      raw: {
+        dialect: dbDialect(),
+        databaseUrlConfigured: Boolean(process.env.DATABASE_URL),
+        logsDbPath: process.env.DB_PATH || process.env.LOGS_DB_PATH || null,
+      },
+    })
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error(`[livekit-dashboard] failed to initialize log database: ${message}`)
     // store may be unavailable; routes guard their own DB access
   }
 

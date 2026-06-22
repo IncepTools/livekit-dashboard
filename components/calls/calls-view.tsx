@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, useCallback } from "react"
-import { Phone, PhoneIncoming, PhoneOutgoing, RefreshCw, Plus, ChevronLeft, ChevronRight, Search } from "lucide-react"
+import { Phone, PhoneIncoming, PhoneOutgoing, RefreshCw, Plus, ChevronLeft, ChevronRight, Search, PhoneOff, Link2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -63,6 +63,7 @@ export function CallsView() {
   const [q, setQ] = useState("")
   const [debouncedQ, setDebouncedQ] = useState("")
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const id = setTimeout(() => setDebouncedQ(q), 350)
@@ -84,9 +85,18 @@ export function CallsView() {
         setCalls(data.calls || [])
         setTotal(data.total || 0)
         setTotalPages(data.totalPages || 1)
+        setError(null)
+      } else {
+        const data = await res.json().catch(() => ({}))
+        const message = data.error || `HTTP ${res.status}`
+        setCalls([])
+        setTotal(0)
+        setTotalPages(1)
+        setError(message)
       }
     } catch (err) {
       console.error("Failed to fetch calls:", err)
+      setError(err instanceof Error ? err.message : "Failed to fetch calls")
     } finally {
       setLoading(false)
     }
@@ -101,6 +111,25 @@ export function CallsView() {
 
   const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1
   const rangeEnd = Math.min(total, page * pageSize)
+
+  function pickupCall(call: CallRow) {
+    if (!call.room) return
+    const url = `/join?room=${encodeURIComponent(call.room)}&mic=1&video=0`
+    window.open(url, "_blank", "noopener,noreferrer")
+  }
+
+  async function hangupCall(call: CallRow) {
+    if (!confirm("Hang up this call?")) return
+    try {
+      const res = await fetch(`/api/calls/${call.id}/hangup`, { method: "POST" })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
+      toast.success("Call hung up")
+      await fetchCalls(true)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to hang up")
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -139,6 +168,12 @@ export function CallsView() {
         </Select>
       </div>
 
+      {error && (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {error}
+        </div>
+      )}
+
       <div className="rounded-2xl bg-card ring-1 ring-border overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
@@ -153,13 +188,14 @@ export function CallsView() {
                 <TableHead>Duration</TableHead>
                 <TableHead>SIP Call ID</TableHead>
                 <TableHead>Trunk</TableHead>
+                <TableHead className="w-[160px] text-end">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableSkeletonRows rows={6} cols={9} />
+                <TableSkeletonRows rows={6} cols={10} />
               ) : calls.length === 0 ? (
-                <TableRow className="hover:bg-transparent"><TableCell colSpan={9} className="p-0">
+                <TableRow className="hover:bg-transparent"><TableCell colSpan={10} className="p-0">
                   <EmptyState icon={PhoneOutgoing} title="No calls yet" description="Place an outbound call, or receive one through an inbound SIP trunk. Calls appear here in real time." />
                 </TableCell></TableRow>
               ) : (
@@ -183,6 +219,29 @@ export function CallsView() {
                     <TableCell className="text-sm tabular-nums">{fmtDuration(c.durationSec)}</TableCell>
                     <TableCell className="text-[11px] font-mono text-muted-foreground truncate max-w-[140px]">{c.sipCallId || "—"}</TableCell>
                     <TableCell className="text-[11px] font-mono text-muted-foreground truncate max-w-[120px]">{c.trunkId || "—"}</TableCell>
+                    <TableCell className="text-end">
+                      <div className="inline-flex items-center gap-1.5">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={!c.room}
+                          onClick={() => pickupCall(c)}
+                          title={c.room ? "Join call" : "Room unknown"}
+                        >
+                          <Link2 className="size-4" /> Pick up
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive"
+                          disabled={!c.room || !c.participantIdentity || !["ringing", "active"].includes(c.status)}
+                          onClick={() => hangupCall(c)}
+                          title={!c.room || !c.participantIdentity ? "Not hangup-ready yet" : "Hang up"}
+                        >
+                          <PhoneOff className="size-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}

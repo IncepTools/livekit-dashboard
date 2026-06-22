@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getSipClient } from "@/lib/livekit-server"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -40,7 +41,7 @@ function mapRule(r: any) {
   }
 }
 
-export async function GET() {
+async function handleGET(_req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -57,7 +58,7 @@ export async function GET() {
   }
 }
 
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -109,7 +110,7 @@ export async function POST(req: Request) {
   }
 }
 
-export async function DELETE(req: Request) {
+async function handleDELETE(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -131,3 +132,7 @@ export async function DELETE(req: Request) {
     )
   }
 }
+
+export const GET = withApiLogging("api.dispatch-rules.list", handleGET)
+export const POST = withApiLogging("api.dispatch-rules.create", handlePOST)
+export const DELETE = withApiLogging("api.dispatch-rules.delete", handleDELETE)

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getSipClient } from "@/lib/livekit-server"
 import { listCalls, createCall, upsertCall } from "@/lib/db/repo"
+import { logServerEvent, withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   const url = new URL(req.url)
   const num = (k: string, d: number) => {
     const v = Number(url.searchParams.get(k))
@@ -32,7 +33,7 @@ export async function GET(req: Request) {
  * Place an outbound call: dials `toNumber` through `trunkId` into `roomName`
  * using LiveKit's CreateSIPParticipant, and records it in the calls table.
  */
-export async function POST(req: Request) {
+async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -65,6 +66,16 @@ export async function POST(req: Request) {
     fromNumber: fromNumber ?? null,
     region: process.env.LIVEKIT_REGION ?? null,
   })
+  await logServerEvent({
+    source: "system",
+    level: "info",
+    event: "call.outbound.created",
+    room: roomName,
+    participant: participantIdentity,
+    callId: String(call.id),
+    message: `Outbound call requested to ${toNumber}`,
+    raw: { callId: call.id, roomName, participantIdentity, trunkId, toNumber, fromNumber: fromNumber ?? null },
+  })
 
   try {
     const sip = getSipClient()
@@ -83,6 +94,17 @@ export async function POST(req: Request) {
         participantIdentity: info.participantIdentity || participantIdentity,
       },
     )
+    await logServerEvent({
+      source: "system",
+      level: "info",
+      event: "call.outbound.ringing",
+      room: roomName,
+      participant: info.participantIdentity || participantIdentity,
+      callId: String(call.id),
+      sipCallId: info.sipCallId || null,
+      message: `Outbound call ringing: ${toNumber}`,
+      raw: { callId: call.id, participantId: info.participantId, sipCallId: info.sipCallId, roomName },
+    })
     return NextResponse.json({
       ok: true,
       call: { ...call, sipCallId: info.sipCallId, participantId: info.participantId, status: "ringing" },
@@ -94,6 +116,19 @@ export async function POST(req: Request) {
       { room: roomName, participantIdentity },
       { status: "failed", error: message, endedAt: new Date() },
     )
+    await logServerEvent({
+      source: "system",
+      level: "error",
+      event: "call.outbound.failed",
+      room: roomName,
+      participant: participantIdentity,
+      callId: String(call.id),
+      message,
+      raw: { callId: call.id, roomName, participantIdentity, trunkId, toNumber, error: message },
+    })
     return NextResponse.json({ error: message }, { status: 502 })
   }
 }
+
+export const GET = withApiLogging("api.calls.list", handleGET)
+export const POST = withApiLogging("api.calls.create", handlePOST)

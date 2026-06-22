@@ -15,11 +15,19 @@ const RING_TIMEOUT_MS = 90_000
 
 // ParticipantInfo_Kind.SIP === 3
 function isSipParticipant(p: { kind?: number; attributes?: Record<string, string> }): boolean {
-  return p.kind === 3 || Boolean(p.attributes?.["sip.callID"])
+  return p.kind === 3 || Boolean(attr(p.attributes ?? {}, "sip.callID", "sip.callId", "sip.call_id"))
 }
 
 function key(sipCallId: string | null, room: string | null, identity: string | null): string {
   return sipCallId ? `c:${sipCallId}` : `r:${room}|${identity}`
+}
+
+function attr(attrs: Record<string, string>, ...keys: string[]): string | null {
+  for (const k of keys) {
+    const v = attrs[k]
+    if (v) return v
+  }
+  return null
 }
 
 export async function reconcileCalls(): Promise<void> {
@@ -40,9 +48,10 @@ export async function reconcileCalls(): Promise<void> {
       const attrs = (p.attributes ?? {}) as Record<string, string>
       if (!isSipParticipant({ kind: (p as { kind?: number }).kind, attributes: attrs })) continue
 
-      const sipCallId = attrs["sip.callID"] || null
-      const trunkId = attrs["sip.trunkID"] || null
-      const phone = attrs["sip.phoneNumber"] || attrs["sip.from"] || null
+      const sipCallId = attr(attrs, "sip.callID", "sip.callId", "sip.call_id")
+      const trunkId = attr(attrs, "sip.trunkID", "sip.trunkId", "sip.trunk_id")
+      const fromNumber = attr(attrs, "sip.phoneNumber", "sip.from", "sip.callFrom", "sip.call.from")
+      const toNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.to", "sip.callTo", "sip.call.to")
       const identity = p.identity || null
       liveKeys.add(key(sipCallId, room.name, identity))
 
@@ -64,7 +73,8 @@ export async function reconcileCalls(): Promise<void> {
           participantIdentity: identity,
           sipCallId,
           trunkId,
-          fromNumber: phone,
+          fromNumber,
+          toNumber,
           metadata: {
             state: p.state,
             kind: (p as { kind?: number }).kind,
@@ -86,7 +96,8 @@ export async function reconcileCalls(): Promise<void> {
       await markCallEnded(c.id, "completed", "participant_gone")
     } else {
       // created/ringing and never seen live — only expire after the ring timeout.
-      const age = Date.now() - new Date(c.startedAt || c.createdAt).getTime()
+      const createdAt = (c as typeof c & { createdAt?: Date | string }).createdAt
+      const age = Date.now() - new Date(c.startedAt || createdAt || Date.now()).getTime()
       if (age > RING_TIMEOUT_MS) await markCallEnded(c.id, "no_answer", "ring_timeout")
     }
   }

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService, getEgressClient, getSipClient } from "@/lib/livekit-server"
 import { eventCountsSince } from "@/lib/db/repo"
+import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-export async function GET() {
+async function handleGET(_req: Request) {
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -114,3 +115,5 @@ export async function GET() {
     )
   }
 }
+
+export const GET = withApiLogging("api.monitoring.get", handleGET)
