@@ -17,7 +17,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
-import { useI18n } from "@/lib/i18n"
+import { localeOptions, useI18n } from "@/lib/i18n"
 import { LayoutDashboard, Radio, KeyRound, Activity, ScrollText, Settings, PhoneOutgoing, Headset, Contact, PhoneCall, Users } from "lucide-react"
 
 const items = [
@@ -45,13 +45,13 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
         {/* Mobile menu */}
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+            <Button variant="ghost" size="icon" className="lg:hidden" aria-label={t("shell.openMenu")}>
               <Menu className="size-5" />
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="p-0 w-72">
-            <SheetTitle className="sr-only">Navigation</SheetTitle>
-            <SheetDescription className="sr-only">Primary navigation menu</SheetDescription>
+            <SheetTitle className="sr-only">{t("shell.navigation")}</SheetTitle>
+            <SheetDescription className="sr-only">{t("shell.primaryNavigation")}</SheetDescription>
             <div className="flex items-center gap-2 px-5 h-16 border-b border-border">
               <div className="size-8 rounded-xl bg-primary/15 grid place-items-center ring-1 ring-primary/30">
                 <ServerCog className="size-4 text-primary" />
@@ -109,28 +109,37 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
           {/* Language switcher */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Change language">
+              <Button variant="ghost" size="icon" aria-label={t("shell.changeLanguage")}>
                 <Languages className="size-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-40">
-              <DropdownMenuLabel>Language</DropdownMenuLabel>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>{t("common.language")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setLocale("en")} className={cn(locale === "en" && "bg-accent")}>
-                <span className="me-2">🇬🇧</span> English
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLocale("hi")} className={cn(locale === "hi" && "bg-accent")}>
-                <span className="me-2">🇮🇳</span> हिन्दी
-              </DropdownMenuItem>
+              {localeOptions.map((option) => (
+                <DropdownMenuItem
+                  key={option.code}
+                  onClick={() => setLocale(option.code)}
+                  className={cn(locale === option.code && "bg-accent")}
+                >
+                  <span className="me-2 w-7 shrink-0 text-xs font-semibold text-muted-foreground">
+                    {option.shortLabel}
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate">{option.nativeName}</span>
+                    <span className="truncate text-[11px] text-muted-foreground">{option.label}</span>
+                  </span>
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
+          <Button variant="ghost" size="icon" aria-label={t("shell.notifications")} className="relative">
             <Bell className="size-4" />
             <span className="absolute top-1.5 end-1.5 size-1.5 rounded-full bg-destructive" />
           </Button>
 
-          <Button variant="ghost" size="icon" onClick={onCommandPalette} aria-label="Command palette">
+          <Button variant="ghost" size="icon" onClick={onCommandPalette} aria-label={t("shell.commandPalette")}>
             <Command className="size-4" />
           </Button>
 
@@ -141,7 +150,7 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
                   <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">OP</AvatarFallback>
                 </Avatar>
                 <div className="hidden md:flex flex-col items-start leading-tight">
-                  <span className="text-xs font-medium">Operator</span>
+                  <span className="text-xs font-medium">{t("account.operator")}</span>
                   <span className="text-[10px] text-muted-foreground">admin@livekit.local</span>
                 </div>
               </Button>
@@ -150,7 +159,7 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
               <DropdownMenuLabel>{t("nav.account")}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
-                <User2 className="size-4 me-2" /> Profile
+                <User2 className="size-4 me-2" /> {t("account.profile")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <Settings className="size-4 me-2" /> {t("nav.settings")}

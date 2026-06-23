@@ -21,7 +21,7 @@ export default function LoginPage() {
     setLoading(true)
     setTimeout(() => {
       setLoading(false)
-      toast.success("Welcome back, Operator")
+      toast.success(t("auth.toast.welcome"))
       router.push("/dashboard")
     }, 800)
   }
@@ -46,20 +46,20 @@ export default function LoginPage() {
           <div className="space-y-4 max-w-md">
             <div className="inline-flex items-center gap-1.5 text-[10px] font-medium text-success bg-success/10 ring-1 ring-success/20 px-2 py-0.5 rounded-full">
               <span className="size-1.5 rounded-full bg-success animate-pulse-dot" />
-              ALL SYSTEMS OPERATIONAL
+              {t("auth.hero.status")}
             </div>
             <h2 className="text-3xl font-semibold tracking-tight text-balance">
-              The control plane for your <span className="text-primary">realtime</span> infrastructure.
+              {t("auth.hero.titleBefore")} <span className="text-primary">{t("auth.hero.titleAccent")}</span> {t("auth.hero.titleAfter")}
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Inspect rooms, mint signed JWTs, stream logs, and watch every WebRTC transport across your fleet — from a single, fast operator console.
+              {t("auth.hero.description")}
             </p>
 
             <div className="grid grid-cols-3 gap-3 pt-4">
               {[
-                { v: "12d 4h", l: "Uptime" },
-                { v: "487", l: "Live peers" },
-                { v: "3", l: "Nodes" },
+                { v: "12d 4h", l: t("auth.hero.metric.uptime") },
+                { v: "487", l: t("auth.hero.metric.livePeers") },
+                { v: "3", l: t("auth.hero.metric.nodes") },
               ].map((s) => (
                 <div key={s.l} className="rounded-xl bg-card/60 ring-1 ring-border p-3">
                   <div className="text-lg font-semibold tabular-nums">{s.v}</div>

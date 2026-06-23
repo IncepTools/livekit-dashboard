@@ -28,10 +28,10 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Type a command or search..." />
+      <CommandInput placeholder={t("command.searchPlaceholder")} />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Navigate">
+        <CommandEmpty>{t("command.empty")}</CommandEmpty>
+        <CommandGroup heading={t("command.group.navigate")}>
           <CommandItem onSelect={() => go("/dashboard")}>
             <LayoutDashboard /> {t("nav.dashboard")}
           </CommandItem>
@@ -57,12 +57,12 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             <Settings /> {t("nav.settings")}
           </CommandItem>
         </CommandGroup>
-        <CommandGroup heading="Actions">
+        <CommandGroup heading={t("command.group.actions")}>
           <CommandItem onSelect={() => go("/tokens")}>
-            <KeyRound /> Generate new token
+            <KeyRound /> {t("command.action.generateToken")}
           </CommandItem>
           <CommandItem onSelect={() => go("/settings")}>
-            <ServerCog /> Restart LiveKit server
+            <ServerCog /> {t("command.action.restartServer")}
           </CommandItem>
         </CommandGroup>
       </CommandList>

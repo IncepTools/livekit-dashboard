@@ -94,7 +94,7 @@ export function SidebarNav({ className }: { className?: string }) {
               <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping" />
               <span className="relative inline-flex size-2 rounded-full bg-success" />
             </span>
-            <span>Cluster healthy</span>
+            <span>{t("shell.clusterHealthy")}</span>
           </div>
         </div>
       </div>

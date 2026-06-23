@@ -1,4 +1,4 @@
-import { DialerView } from "@/components/dialer/dialer-view"
+import { DialerView } from "./partials/dialer-view"
 
 export const dynamic = "force-dynamic"
 

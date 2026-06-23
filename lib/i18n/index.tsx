@@ -2,13 +2,11 @@
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react"
 
-import { en, hi } from "./messages"
+import { dictionaries, type MessageTree } from "./messages"
+import { isLocale, localeOptions, type Locale } from "./locales"
 
-export type Locale = "en" | "hi"
-
-type Dict = Record<string, string>
-
-const dictionaries: Record<Locale, Dict> = { en, hi }
+export { localeOptions }
+export type { Locale } from "./locales"
 
 type I18nContextValue = {
   locale: Locale
@@ -19,12 +17,28 @@ type I18nContextValue = {
 
 const I18nContext = createContext<I18nContextValue | null>(null)
 
+function getMessage(dictionary: MessageTree, key: string): string | undefined {
+  let current: string | MessageTree = dictionary
+
+  for (const part of key.split(".")) {
+    if (typeof current === "string") return undefined
+
+    const next: string | MessageTree | undefined = current[part]
+    if (next === undefined) return undefined
+    current = next
+  }
+
+  if (typeof current === "string") return current
+
+  return typeof current._ === "string" ? current._ : undefined
+}
+
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en")
 
   useEffect(() => {
-    const saved = (typeof window !== "undefined" && localStorage.getItem("locale")) as Locale | null
-    if (saved && (saved === "en" || saved === "hi")) {
+    const saved = typeof window !== "undefined" ? localStorage.getItem("locale") : null
+    if (isLocale(saved)) {
       setLocaleState(saved)
     }
   }, [])
@@ -40,7 +54,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const t = useCallback(
-    (key: string) => dictionaries[locale][key] ?? dictionaries.en[key] ?? key,
+    (key: string) => getMessage(dictionaries[locale], key) ?? getMessage(dictionaries.en, key) ?? key,
     [locale],
   )
 
