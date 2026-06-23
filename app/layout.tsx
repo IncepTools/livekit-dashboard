@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { ThemeProvider } from "next-themes"
+import Script from "next/script"
+import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { I18nProvider } from "@/lib/i18n"
 import "./globals.css"
@@ -14,12 +15,27 @@ export const metadata: Metadata = {
     "Production-grade admin and operator dashboard for self-hosted LiveKit. Inspect rooms, issue tokens, and monitor your fleet in realtime.",
 }
 
+const themeInitScript = `
+  (function () {
+    try {
+      var theme = localStorage.getItem("theme") || "dark";
+      if (theme === "system") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(theme);
+      document.documentElement.style.colorScheme = theme;
+    } catch (_) {}
+  })();
+`
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} bg-background dark`}>
       <body className="font-sans antialiased min-h-screen">
+        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <I18nProvider>
             {children}

@@ -5,6 +5,8 @@ import { useEffect, useState, useCallback } from 'react'
 export interface LiveKitConfigStatus {
   configured: boolean
   url: string | null
+  clientUrl: string | null
+  clientSignalPath: "auto" | "v0" | "v1"
   hasApiKey: boolean
   hasApiSecret: boolean
   region: string

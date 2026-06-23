@@ -6,6 +6,7 @@
 import { Op } from "sequelize"
 import { db } from "./index"
 import { summarizeCallCost, currencyOf } from "@/lib/call-crm"
+import { normalizeDialNumber } from "@/lib/phone-number"
 import type { EventLevel, EventSource } from "./models/webhook-event"
 import type { CallDirection, CallStatus } from "./models/call"
 
@@ -273,6 +274,37 @@ function rec(value: unknown): JsonRecord {
   return isRecord(value) ? value : {}
 }
 
+const customerProfileFields = ["customerId", "customerName", "customerPhone", "customerEmail", "customerCompany"] as const
+
+function normalizeCustomerPhone(value: unknown): string | null {
+  const phone = str(value)
+  if (!phone) return null
+  const normalized = normalizeDialNumber(phone)
+  return normalized.ok ? normalized.value : phone
+}
+
+function stripCustomerProfileFields<T extends Partial<UpsertCallInput>>(patch: T): T {
+  const out = { ...patch }
+  for (const field of customerProfileFields) delete out[field]
+  return out
+}
+
+function callWithJoinedCustomer(row: Record<string, unknown>): Record<string, unknown> {
+  const customer = rec(row.customer)
+  if (!Object.keys(customer).length) return row
+
+  return {
+    ...row,
+    customerRefId: num(customer.id) ?? row.customerRefId ?? null,
+    customerId: str(customer.externalId),
+    customerName: str(customer.name),
+    customerPhone: str(customer.phone),
+    customerEmail: str(customer.email),
+    customerCompany: str(customer.company),
+    customer,
+  }
+}
+
 /** Merge only the call-level JSON aggregates + array tags/flags onto the row. */
 function mergeCallPatch(rowJson: JsonRecord | null, patch: Partial<UpsertCallInput>): Partial<UpsertCallInput> {
   const next = stripUndefined(patch as Record<string, unknown>) as Partial<UpsertCallInput>
@@ -460,10 +492,12 @@ async function findCallRow(match: { sipCallId?: string | null; room?: string | n
 /** Resolve (and denormalize) the customer for a call from phone + direction. */
 async function resolveCustomer(patch: Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }, rowJson: JsonRecord | null): Promise<void> {
   const direction = patch.direction ?? (rowJson?.direction as CallDirection) ?? "inbound"
-  const phone = patch.customerPhone
+  const phone = normalizeCustomerPhone(
+    patch.customerPhone
     ?? (rowJson?.customerPhone as string | null)
     ?? (direction === "inbound" ? (patch.fromNumber ?? (rowJson?.fromNumber as string | null)) : (patch.toNumber ?? (rowJson?.toNumber as string | null)))
-    ?? null
+    ?? null,
+  )
   if (!phone) return
   const customer = await upsertCustomer({
     phone,
@@ -474,7 +508,6 @@ async function resolveCustomer(patch: Partial<UpsertCallInput> & { direction?: C
   })
   if (customer) {
     patch.customerRefId = customer.get("id") as number
-    if (!patch.customerPhone) patch.customerPhone = phone
   }
 }
 
@@ -482,8 +515,9 @@ export async function createCall(input: UpsertCallInput) {
   const { Call } = await db()
   const patch = { ...input } as Partial<UpsertCallInput> & { direction: CallDirection; customerRefId?: number }
   await resolveCustomer(patch, null)
+  const callFields = stripCustomerProfileFields(patch)
   const row = await Call.create({
-    ...patch,
+    ...callFields,
     direction: input.direction,
     status: input.status ?? "created",
     startedAt: input.startedAt ?? new Date(),
@@ -491,27 +525,37 @@ export async function createCall(input: UpsertCallInput) {
     currency: input.costs ? currencyOf(input.costs) : null,
   } as never)
   if (patch.customerRefId) await recomputeCustomerStats(patch.customerRefId)
-  return row.toJSON()
+  return (await getCallById(row.get("id") as number)) ?? row.toJSON()
 }
 
 /** Match an existing call by SIP id or room+identity, else create it (lifecycle updates). */
 export async function upsertCall(match: { sipCallId?: string | null; room?: string | null; participantIdentity?: string | null }, patch: Partial<UpsertCallInput> & { direction?: CallDirection }) {
   const { Call } = await db()
   const row = await findCallRow(match)
+  const rowJson = row ? (row.toJSON() as unknown as JsonRecord) : null
+  const next = { ...patch } as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }
+  await resolveCustomer(next, rowJson)
+  const callFields = stripCustomerProfileFields(stripUndefined(next as Record<string, unknown>) as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number })
+
   if (!row) {
     const created = await Call.create({
-      direction: patch.direction ?? "inbound",
-      status: patch.status ?? "active",
-      startedAt: patch.startedAt ?? new Date(),
+      direction: next.direction ?? "inbound",
+      status: next.status ?? "active",
+      startedAt: next.startedAt ?? new Date(),
       sipCallId: match.sipCallId ?? null,
       room: match.room ?? null,
       participantIdentity: match.participantIdentity ?? null,
-      ...stripUndefined(patch as Record<string, unknown>),
+      ...callFields,
     } as never)
-    return created.toJSON()
+    if (next.customerRefId) await recomputeCustomerStats(next.customerRefId)
+    return (await getCallById(created.get("id") as number)) ?? created.toJSON()
   }
-  await row.update(stripUndefined(patch as Record<string, unknown>) as never)
-  return row.toJSON()
+  const previousRefId = (row.get("customerRefId") as number | null) ?? null
+  await row.update(callFields as never)
+  const nextRefId = (row.get("customerRefId") as number | null) ?? null
+  if (previousRefId && previousRefId !== nextRefId) await recomputeCustomerStats(previousRefId)
+  if (nextRefId) await recomputeCustomerStats(nextRefId)
+  return (await getCallById(row.get("id") as number)) ?? row.toJSON()
 }
 
 /**
@@ -531,7 +575,7 @@ export async function mergeCallData(
   let row = await findCallRow(match)
   const rowJson = row ? (row.toJSON() as unknown as JsonRecord) : null
   await resolveCustomer(next, rowJson)
-  const merged = mergeCallPatch(rowJson, next)
+  const merged = stripCustomerProfileFields(mergeCallPatch(rowJson, next))
 
   if (!row) {
     row = await Call.create({
@@ -558,7 +602,7 @@ export async function mergeCallData(
   const customerRefId = (row.get("customerRefId") as number | null) ?? next.customerRefId ?? null
   if (customerRefId) await recomputeCustomerStats(customerRefId)
 
-  return row.toJSON()
+  return (await getCallById(callId)) ?? row.toJSON()
 }
 
 /** Rebuild the per-message transcript objects (the shape the UI expects) from rows. */
@@ -600,15 +644,15 @@ function assembleTranscript(rows: Array<Record<string, unknown>>): unknown[] {
 
 /** Load a call and reassemble its transcript + recordings from the child tables. */
 export async function getCallById(id: number): Promise<Record<string, unknown> | null> {
-  const { Call, CallMessage, CallRecording } = await db()
-  const row = await Call.findByPk(id)
+  const { Call, Customer, CallMessage, CallRecording } = await db()
+  const row = await Call.findByPk(id, { include: [{ model: Customer, as: "customer", required: false }] })
   if (!row) return null
   const [messages, recordings] = await Promise.all([
     CallMessage.findAll({ where: { callId: id }, order: [["idx", "ASC"], ["id", "ASC"]], raw: true }) as unknown as Promise<Array<Record<string, unknown>>>,
     CallRecording.findAll({ where: { callId: id }, order: [["id", "ASC"]], raw: true }) as unknown as Promise<Array<Record<string, unknown>>>,
   ])
   return {
-    ...(row.toJSON() as unknown as Record<string, unknown>),
+    ...callWithJoinedCustomer(row.toJSON() as unknown as Record<string, unknown>),
     transcript: assembleTranscript(messages),
     recordings: recordings.map((r) => ({
       url: r.url, kind: r.kind, mimeType: r.mimeType, durationSec: r.durationSec, sizeBytes: r.sizeBytes, egressId: r.egressId, startedAt: r.startedAt,
@@ -624,9 +668,11 @@ export async function updateCallById(id: number, patch: Partial<UpsertCallInput>
   const { transcript: _t, recordings: _r, ...fields } = patch
   const rowJson = row.toJSON() as unknown as JsonRecord
   const next = stripUndefined(fields as Record<string, unknown>) as Partial<UpsertCallInput> & { customerRefId?: number }
+  const previousRefId = (row.get("customerRefId") as number | null) ?? null
   await resolveCustomer(next, rowJson)
-  await row.update(next as never)
+  await row.update(stripCustomerProfileFields(next) as never)
   const refId = (row.get("customerRefId") as number | null) ?? null
+  if (previousRefId && previousRefId !== refId) await recomputeCustomerStats(previousRefId)
   if (refId) await recomputeCustomerStats(refId)
   return getCallById(id)
 }
@@ -673,6 +719,10 @@ function buildCallWhere(opts: CallFilters): Record<string, unknown> {
       { customerPhone: { [Op.like]: like } },
       { customerEmail: { [Op.like]: like } },
       { customerCompany: { [Op.like]: like } },
+      { "$customer.name$": { [Op.like]: like } },
+      { "$customer.phone$": { [Op.like]: like } },
+      { "$customer.email$": { [Op.like]: like } },
+      { "$customer.company$": { [Op.like]: like } },
       { agentName: { [Op.like]: like } },
       { queueName: { [Op.like]: like } },
       { campaignName: { [Op.like]: like } },
@@ -691,20 +741,23 @@ export async function listCalls(opts: CallFilters & {
   sort?: string | null
   order?: string | null
 } = {}) {
-  const { Call } = await db()
+  const { Call, Customer } = await db()
   const page = Math.max(1, opts.page ?? 1)
   const pageSize = Math.min(200, Math.max(1, opts.pageSize ?? 50))
   const where = buildCallWhere(opts)
   const sortCol = SORTABLE[opts.sort ?? ""] ?? "created_at"
   const sortDir = (opts.order ?? "DESC").toUpperCase() === "ASC" ? "ASC" : "DESC"
+  const sequelize = Call.sequelize!
   const { rows, count } = await Call.findAndCountAll({
     where,
-    order: [[sortCol, sortDir]],
+    include: [{ model: Customer, as: "customer", required: false }],
+    distinct: true,
+    order: [[sequelize.literal(`"Call"."${sortCol}"`), sortDir]],
     limit: pageSize,
     offset: (page - 1) * pageSize,
   })
   return {
-    calls: rows.map((r) => r.toJSON()),
+    calls: rows.map((r) => callWithJoinedCustomer(r.toJSON() as unknown as Record<string, unknown>)),
     total: count,
     page,
     pageSize,
@@ -714,33 +767,39 @@ export async function listCalls(opts: CallFilters & {
 
 /** SQL-side aggregates over the current filter set — scales to 100k+ without loading rows. */
 export async function callStats(opts: CallFilters = {}) {
-  const { Call } = await db()
+  const { Call, Customer } = await db()
   const sequelize = Call.sequelize!
   const where = buildCallWhere(opts)
   const fn = sequelize.fn.bind(sequelize)
-  const col = sequelize.col.bind(sequelize)
+  const lit = sequelize.literal.bind(sequelize)
+  const include = [{ model: Customer, as: "customer", required: false, attributes: [] }]
+  const callStatus = lit('"Call"."status"') as unknown as string
+  const callDirection = lit('"Call"."direction"') as unknown as string
 
   const [totals, byStatus, byDirection] = await Promise.all([
     Call.findOne({
       where,
+      include,
       attributes: [
-        [fn("COUNT", col("id")), "total"],
-        [fn("SUM", col("cost_total")), "costSum"],
-        [fn("AVG", col("duration_sec")), "avgDuration"],
-        [fn("SUM", col("duration_sec")), "durationSum"],
+        [fn("COUNT", lit('"Call"."id"')), "total"],
+        [fn("SUM", lit('"Call"."cost_total"')), "costSum"],
+        [fn("AVG", lit('"Call"."duration_sec"')), "avgDuration"],
+        [fn("SUM", lit('"Call"."duration_sec"')), "durationSum"],
       ],
       raw: true,
     }) as unknown as Promise<{ total: number; costSum: number | null; avgDuration: number | null; durationSum: number | null }>,
     Call.findAll({
       where,
-      attributes: ["status", [fn("COUNT", col("id")), "c"]],
-      group: ["status"],
+      include,
+      attributes: [[lit('"Call"."status"'), "status"], [fn("COUNT", lit('"Call"."id"')), "c"]],
+      group: [callStatus],
       raw: true,
     }) as unknown as Promise<Array<{ status: string; c: number }>>,
     Call.findAll({
       where,
-      attributes: ["direction", [fn("COUNT", col("id")), "c"]],
-      group: ["direction"],
+      include,
+      attributes: [[lit('"Call"."direction"'), "direction"], [fn("COUNT", lit('"Call"."id"')), "c"]],
+      group: [callDirection],
       raw: true,
     }) as unknown as Promise<Array<{ direction: string; c: number }>>,
   ])

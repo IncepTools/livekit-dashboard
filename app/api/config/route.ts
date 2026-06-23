@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { getLiveKitConfig, isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { getLiveKitClientSignalPath, getLiveKitConfig, isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -8,6 +8,7 @@ export const runtime = "nodejs"
 async function handleGET(_req: Request) {
   const cfg = getLiveKitConfig()
   const configured = isLiveKitConfigured()
+  const signalPath = configured ? await getLiveKitClientSignalPath() : cfg.clientSignalPath
 
   let connectionStatus = "unknown"
   let roomCount = 0
@@ -30,6 +31,8 @@ async function handleGET(_req: Request) {
   return NextResponse.json({
     configured,
     url: cfg.url,
+    clientUrl: cfg.clientUrl,
+    clientSignalPath: signalPath,
     hasApiKey: Boolean(cfg.apiKey),
     hasApiSecret: Boolean(cfg.apiSecret),
     region: cfg.region,

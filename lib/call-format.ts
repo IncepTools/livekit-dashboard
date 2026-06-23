@@ -217,7 +217,7 @@ export function currencyFor(value: unknown): string {
 export function fmtMoney(amount: number | null, currency = "USD"): string {
   if (amount === null || !Number.isFinite(amount)) return "-"
   try {
-    return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 4 }).format(amount)
+    return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 4 }).format(amount)
   } catch {
     return `${amount.toFixed(4)} ${currency}`
   }

@@ -19,10 +19,13 @@ import {
   SipClient,
   type VideoGrant,
 } from 'livekit-server-sdk'
+import { toHttpLiveKitUrl, toWebsocketLiveKitUrl } from '@/lib/livekit-url'
 
 // Configuration interface
 export interface LiveKitConfig {
   url: string | undefined
+  clientUrl: string | undefined
+  clientSignalPath: "auto" | "v0" | "v1"
   apiKey: string | undefined
   apiSecret: string | undefined
   region: string
@@ -54,11 +57,69 @@ export interface TokenGrants {
  * Get LiveKit configuration from environment variables
  */
 export function getLiveKitConfig(): LiveKitConfig {
+  const url = toHttpLiveKitUrl(process.env.LIVEKIT_URL)
+  const clientUrl =
+    toWebsocketLiveKitUrl(process.env.LIVEKIT_CLIENT_URL) ??
+    toWebsocketLiveKitUrl(process.env.NEXT_PUBLIC_LIVEKIT_URL) ??
+    toWebsocketLiveKitUrl(process.env.LIVEKIT_WS_URL) ??
+    toWebsocketLiveKitUrl(url)
+  const signalPath = normalizeClientSignalPath(process.env.LIVEKIT_CLIENT_SIGNAL_PATH)
+
   return {
-    url: process.env.LIVEKIT_URL,
+    url,
+    clientUrl,
+    clientSignalPath: signalPath,
     apiKey: process.env.LIVEKIT_API_KEY,
     apiSecret: process.env.LIVEKIT_API_SECRET,
     region: process.env.LIVEKIT_REGION ?? 'auto',
+  }
+}
+
+function normalizeClientSignalPath(value?: string): "auto" | "v0" | "v1" {
+  switch (value?.trim().toLowerCase()) {
+    case "v0":
+    case "legacy":
+    case "rtc":
+      return "v0"
+    case "v1":
+    case "rtc/v1":
+      return "v1"
+    default:
+      return "auto"
+  }
+}
+
+function liveKitPath(url: string, path: string): string {
+  const parsed = new URL(url)
+  parsed.pathname = `${parsed.pathname.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`
+  parsed.search = ""
+  return parsed.toString()
+}
+
+let signalPathCache: { url: string; path: Promise<"v0" | "v1"> } | null = null
+
+export async function getLiveKitClientSignalPath(): Promise<"v0" | "v1"> {
+  const cfg = getLiveKitConfig()
+  if (cfg.clientSignalPath !== "auto") return cfg.clientSignalPath
+  if (!cfg.url) return "v1"
+
+  if (signalPathCache?.url === cfg.url) return signalPathCache.path
+
+  signalPathCache = {
+    url: cfg.url,
+    path: detectLiveKitClientSignalPath(cfg.url),
+  }
+  return signalPathCache.path
+}
+
+async function detectLiveKitClientSignalPath(url: string): Promise<"v0" | "v1"> {
+  try {
+    const res = await fetch(liveKitPath(url, "/rtc/v1/validate"), {
+      signal: AbortSignal.timeout(2000),
+    })
+    return res.status === 404 ? "v0" : "v1"
+  } catch {
+    return "v1"
   }
 }
 

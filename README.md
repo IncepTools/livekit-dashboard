@@ -76,6 +76,10 @@ services:
       - "3000:3000"
     environment:
       LIVEKIT_URL: "http://your-livekit-host:7880"
+      # Optional when browsers need a different public WebSocket endpoint:
+      # LIVEKIT_CLIENT_URL: "wss://livekit.example.com"
+      # Optional; auto-detects old LiveKit servers that only support /rtc:
+      # LIVEKIT_CLIENT_SIGNAL_PATH: "auto"
       LIVEKIT_API_KEY: "your-api-key"
       LIVEKIT_API_SECRET: "your-api-secret"
       LIVEKIT_REGION: "auto"
@@ -127,7 +131,9 @@ All configuration is via environment variables.
 
 | Variable | Required | Default | Description |
 |----------|:--------:|---------|-------------|
-| `LIVEKIT_URL` | ✅ | — | LiveKit server URL (e.g. `http://host:7880`) |
+| `LIVEKIT_URL` | ✅ | — | LiveKit server URL for server-side SDK/API calls (e.g. `http://host:7880`) |
+| `LIVEKIT_CLIENT_URL` | | `LIVEKIT_URL` converted to `ws`/`wss` | Browser-facing LiveKit signaling URL. Set this when `LIVEKIT_URL` is private/internal or LiveKit is behind a public reverse proxy. |
+| `LIVEKIT_CLIENT_SIGNAL_PATH` | | `auto` | Browser signaling compatibility mode. `auto` probes `/rtc/v1/validate` and falls back to legacy `/rtc` when the server returns 404; set `v0` or `v1` to force. |
 | `LIVEKIT_API_KEY` | ✅ | — | LiveKit API key |
 | `LIVEKIT_API_SECRET` | ✅ | — | LiveKit API secret |
 | `LIVEKIT_REGION` | | `auto` | Region label shown in the UI |

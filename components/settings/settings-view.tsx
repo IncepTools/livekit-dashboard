@@ -127,6 +127,8 @@ export function SettingsView() {
             </div>
             <div className="rounded-xl bg-background ring-1 ring-border p-4 font-mono text-[11px] space-y-1.5">
               <EnvLine name="LIVEKIT_URL" value={config?.url || "not set"} />
+              <EnvLine name="LIVEKIT_CLIENT_URL" value={config?.clientUrl || "derived from LIVEKIT_URL"} />
+              <EnvLine name="LIVEKIT_CLIENT_SIGNAL_PATH" value={config?.clientSignalPath || "auto"} />
               <EnvLine name="LIVEKIT_API_KEY" value={config?.hasApiKey ? "•••• set" : "not set"} />
               <EnvLine name="LIVEKIT_API_SECRET" value={config?.hasApiSecret ? "•••• set" : "not set"} />
               <EnvLine name="LIVEKIT_REGION" value={config?.region || "auto"} />

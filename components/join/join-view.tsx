@@ -1,420 +1,160 @@
-"use client";
+"use client"
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Room,
-  RoomEvent,
-  RemoteTrack,
-  RemoteParticipant,
-  RemoteTrackPublication,
-  createLocalVideoTrack,
-  setLogLevel,
-} from "livekit-client";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { toast } from "sonner";
+import { useEffect, useState } from "react"
+import { Headphones, LogIn, RotateCcw } from "lucide-react"
+import { toast } from "sonner"
 
-function wsUrlFromHttp(url?: string | null) {
-  if (!url) return "";
-  return url.replace(/^http/i, "ws");
-}
+import { LiveKitCallSession } from "@/components/calls/livekit-call-session"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { PageHeader } from "@/components/ui/page-header"
+import { Switch } from "@/components/ui/switch"
 
-function fmtDuration(total: number) {
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  return h > 0
-    ? `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`
-    : `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+interface ActiveJoinSession {
+  roomName: string
+  identity: string
+  mic: boolean
+  camera: boolean
+  key: number
 }
 
 export function JoinView() {
-  // Reduce SDK noise in dev; keep console cleaner
-  try {
-    setLogLevel("error");
-  } catch {}
-  const [roomName, setRoomName] = useState("");
-  const [identity, setIdentity] = useState("");
-  const [connecting, setConnecting] = useState(false);
-  const [connected, setConnected] = useState(false);
-  const [enableMic, setEnableMic] = useState(true);
-  const [enableCam, setEnableCam] = useState(false);
-  const [duration, setDuration] = useState(0);
-  const [speakers, setSpeakers] = useState<string[]>([]);
-  const [participants, setParticipants] = useState<
-    Array<{
-      sid: string;
-      identity: string;
-      name?: string;
-      audio: boolean;
-      video: boolean;
-    }>
-  >([]);
-  const [lkRoom, setLkRoom] = useState<Room | null>(null);
+  const [roomName, setRoomName] = useState("")
+  const [identity, setIdentity] = useState("")
+  const [enableMic, setEnableMic] = useState(true)
+  const [enableCam, setEnableCam] = useState(false)
+  const [activeSession, setActiveSession] = useState<ActiveJoinSession | null>(null)
 
-  const localVideoRef = useRef<HTMLVideoElement | null>(null);
-  const remoteContainerRef = useRef<HTMLDivElement | null>(null);
-  const timerRef = useRef<number | null>(null);
-
-  // Prefill from URL
   useEffect(() => {
-    const u = new URL(window.location.href);
-    const r = u.searchParams.get("room");
-    const id = u.searchParams.get("identity");
-    if (r) setRoomName(r);
-    if (id) setIdentity(id);
-    if (!id) setIdentity(`user_${Math.random().toString(36).slice(2, 8)}`);
-    const mic = u.searchParams.get("mic");
-    const vid = u.searchParams.get("video");
-    if (mic === "0") setEnableMic(false);
-    if (mic === "1") setEnableMic(true);
-    if (vid === "0") setEnableCam(false);
-    if (vid === "1") setEnableCam(true);
-  }, []);
+    const url = new URL(window.location.href)
+    const room = url.searchParams.get("room")
+    const id = url.searchParams.get("identity")
+    const mic = url.searchParams.get("mic")
+    const video = url.searchParams.get("video")
 
-  // Cleanup media on unmount
-  const cleanupMedia = useCallback(() => {
-    if (localVideoRef.current) localVideoRef.current.srcObject = null;
-    const cont = remoteContainerRef.current;
-    if (cont) {
-      cont.querySelectorAll("video, audio").forEach((n) => {
-        const el = n as HTMLMediaElement;
-        el.srcObject = null;
-        n.remove();
-      });
-    }
-  }, []);
-  useEffect(() => () => cleanupMedia(), [cleanupMedia]);
+    if (room) setRoomName(room)
+    if (id) setIdentity(id)
+    else setIdentity(`agent_${Math.random().toString(36).slice(2, 8)}`)
+    if (mic === "0") setEnableMic(false)
+    if (mic === "1") setEnableMic(true)
+    if (video === "0") setEnableCam(false)
+    if (video === "1") setEnableCam(true)
+  }, [])
 
-  // Call duration timer
-  useEffect(() => {
-    if (connected) {
-      timerRef.current = window.setInterval(
-        () => setDuration((d) => d + 1),
-        1000,
-      );
-      return () => {
-        if (timerRef.current) window.clearInterval(timerRef.current);
-        timerRef.current = null;
-      };
-    } else {
-      if (timerRef.current) window.clearInterval(timerRef.current);
-      timerRef.current = null;
-      setDuration(0);
-    }
-  }, [connected]);
+  function joinRoom() {
+    const room = roomName.trim()
+    const id = identity.trim()
+    if (!room) return toast.error("Room is required")
+    if (!id) return toast.error("Identity is required")
 
-  async function getToken(grants: Record<string, unknown>) {
-    const res = await fetch("/api/tokens", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(grants),
-    });
-    if (!res.ok) {
-      const d = await res.json().catch(() => ({}));
-      throw new Error((d as any).error || "Failed to fetch token");
-    }
-    return (await res.json()) as { token: string; url: string };
+    setActiveSession((current) => ({
+      roomName: room,
+      identity: id,
+      mic: enableMic,
+      camera: enableCam,
+      key: (current?.key || 0) + 1,
+    }))
   }
 
-  const refreshRoster = useCallback((r: Room) => {
-    const list = Array.from(r.participants.values()).map((p) => ({
-      sid: p.sid,
-      identity: p.identity,
-      name: p.name || undefined,
-      audio: p.isMicrophoneEnabled,
-      video: p.isCameraEnabled,
-    }));
-    setParticipants([
-      {
-        sid: r.localParticipant.sid,
-        identity: r.localParticipant.identity,
-        name: r.localParticipant.name || undefined,
-        audio: r.localParticipant.isMicrophoneEnabled,
-        video: r.localParticipant.isCameraEnabled,
-      },
-      ...list,
-    ]);
-  }, []);
-
-  const attachRemote = useCallback(
-    (_p: RemoteParticipant, pub: RemoteTrackPublication) => {
-      if (!pub.track || !remoteContainerRef.current) return;
-      const tag = pub.kind === "video" ? "video" : "audio";
-      const el = document.createElement(tag) as HTMLMediaElement;
-      el.autoplay = true;
-      el.playsInline = true;
-      el.muted = false;
-      if (tag === "video") (el as HTMLVideoElement).controls = false;
-      pub.track.attach(el);
-      remoteContainerRef.current.appendChild(el);
-    },
-    [],
-  );
-
-  const detachRemote = useCallback(
-    (_p: RemoteParticipant, _pub: RemoteTrackPublication | RemoteTrack) => {
-      // Best-effort cleanup — remove all and let subsequent subscribe events rebuild
-      if (!remoteContainerRef.current) return;
-      remoteContainerRef.current
-        .querySelectorAll("video, audio")
-        .forEach((n) => {
-          const el = n as HTMLMediaElement;
-          el.srcObject = null;
-          n.remove();
-        });
-    },
-    [],
-  );
-
-  const join = useCallback(async () => {
-    const rn = roomName.trim();
-    const id = identity.trim();
-    if (!rn) return toast.error("Room is required");
-    if (!id) return toast.error("Identity is required");
-    setConnecting(true);
-    try {
-      const { token, url } = await getToken({
-        identity: id,
-        room: rn,
-        canPublish: enableMic || enableCam,
-        canSubscribe: true,
-        canPublishData: true,
-        ttlSeconds: 3600,
-        name: id,
-      });
-      if (!token || !url) {
-        throw new Error("Missing token or server URL from /api/tokens");
-      }
-      const ws = wsUrlFromHttp(url);
-      if (!ws) throw new Error("LIVEKIT_URL is not set on the server");
-
-      const r = new Room({ adaptiveStream: true, dynacast: true });
-      r.on(RoomEvent.TrackSubscribed, attachRemote)
-        .on(RoomEvent.TrackUnsubscribed, detachRemote)
-        .on(RoomEvent.ParticipantConnected, () => refreshRoster(r))
-        .on(RoomEvent.ParticipantDisconnected, () => refreshRoster(r))
-        .on(RoomEvent.ActiveSpeakersChanged, (ps) =>
-          setSpeakers(ps.map((p) => p.sid)),
-        );
-
-      if (
-        typeof navigator !== "undefined" &&
-        navigator &&
-        (navigator as any).onLine === false
-      ) {
-        throw new Error(
-          "You appear to be offline. Check your network and try again.",
-        );
-      }
-      await r.connect(ws, token, { maxRetries: 3 });
-
-      if (enableMic) {
-        try {
-          await r.localParticipant.setMicrophoneEnabled(true);
-        } catch {}
-      }
-      if (enableCam) {
-        try {
-          const cam = await createLocalVideoTrack();
-          await r.localParticipant.publishTrack(cam);
-          if (localVideoRef.current) {
-            cam.attach(localVideoRef.current);
-            localVideoRef.current.muted = true;
-            localVideoRef.current.autoplay = true;
-            localVideoRef.current.playsInline = true;
-          }
-        } catch {}
-      }
-
-      setLkRoom(r);
-      setConnected(true);
-      refreshRoster(r);
-      toast.success("Joined room");
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to join";
-      toast.error(msg);
-    } finally {
-      setConnecting(false);
-    }
-  }, [
-    roomName,
-    identity,
-    enableMic,
-    enableCam,
-    attachRemote,
-    detachRemote,
-    refreshRoster,
-  ]);
-
-  const leave = useCallback(async () => {
-    try {
-      await lkRoom?.disconnect();
-    } catch {}
-    cleanupMedia();
-    setLkRoom(null);
-    setConnected(false);
-    setParticipants([]);
-    setSpeakers([]);
-  }, [lkRoom, cleanupMedia]);
+  function clearSession() {
+    setActiveSession(null)
+  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">
-            Join Room
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Join via web like a professional meeting client.
-          </p>
-        </div>
-        {connected && (
-          <div className="rounded-xl bg-accent/40 ring-1 ring-border px-3 py-1.5 text-sm tabular-nums">
-            In call · {roomName} · {fmtDuration(duration)} ·{" "}
-            {participants.length} users
-          </div>
-        )}
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title="Join Room"
+        description="Connect an agent to a LiveKit call room with the same call controls used by the dialer."
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="rounded-2xl bg-card ring-1 ring-border p-6 space-y-4">
-          <div className="space-y-2">
-            <Label>Room</Label>
-            <Input
-              value={roomName}
-              onChange={(e) => setRoomName(e.target.value)}
-              placeholder="support-line"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label>Identity</Label>
-            <Input
-              value={identity}
-              onChange={(e) => setIdentity(e.target.value)}
-              placeholder="user_1234"
-            />
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <Switch
-                checked={enableMic}
-                onCheckedChange={setEnableMic}
-                id="mic"
-              />
-              <Label htmlFor="mic">Microphone</Label>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="rounded-xl bg-card p-5 ring-1 ring-border">
+          <div className="mb-4 flex items-center gap-2">
+            <div className="grid size-9 place-items-center rounded-lg bg-primary/10 ring-1 ring-primary/20">
+              <Headphones className="size-4 text-primary" />
             </div>
-            <div className="flex items-center gap-2">
-              <Switch
-                checked={enableCam}
-                onCheckedChange={setEnableCam}
-                id="cam"
-              />
-              <Label htmlFor="cam">Camera</Label>
+            <div>
+              <div className="text-sm font-semibold">Agent setup</div>
+              <div className="text-xs text-muted-foreground">Room, identity, media</div>
             </div>
           </div>
-          {!connected ? (
-            <Button onClick={join} disabled={connecting}>
-              {connecting ? "Joining…" : "Join"}
-            </Button>
-          ) : (
-            <div className="flex items-center gap-2">
-              <Button variant="destructive" onClick={leave}>
-                Leave
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() =>
-                  lkRoom?.localParticipant.setMicrophoneEnabled((v) => !v)
-                }
-              >
-                Toggle Mic
-              </Button>
-              <Button
-                variant="outline"
-                onClick={async () => {
-                  const enabled = lkRoom?.localParticipant.isCameraEnabled;
-                  if (enabled) {
-                    await lkRoom?.localParticipant.setCameraEnabled(false);
-                    if (localVideoRef.current)
-                      localVideoRef.current.srcObject = null;
-                  } else {
-                    try {
-                      const cam = await createLocalVideoTrack();
-                      await lkRoom?.localParticipant.publishTrack(cam);
-                      if (localVideoRef.current)
-                        cam.attach(localVideoRef.current);
-                    } catch {}
-                  }
+
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="join-room">Room</Label>
+              <Input
+                id="join-room"
+                value={roomName}
+                onChange={(event) => setRoomName(event.target.value)}
+                placeholder="support-line"
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") joinRoom()
                 }}
-              >
-                Toggle Cam
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="join-identity">Identity</Label>
+              <Input
+                id="join-identity"
+                value={identity}
+                onChange={(event) => setIdentity(event.target.value)}
+                placeholder="agent_1234"
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") joinRoom()
+                }}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <label htmlFor="join-mic" className="flex items-center justify-between rounded-lg bg-accent/35 px-3 py-2 ring-1 ring-border">
+                <span className="text-sm font-medium">Mic</span>
+                <Switch id="join-mic" checked={enableMic} onCheckedChange={setEnableMic} />
+              </label>
+              <label htmlFor="join-camera" className="flex items-center justify-between rounded-lg bg-accent/35 px-3 py-2 ring-1 ring-border">
+                <span className="text-sm font-medium">Camera</span>
+                <Switch id="join-camera" checked={enableCam} onCheckedChange={setEnableCam} />
+              </label>
+            </div>
+            <div className="flex gap-2">
+              <Button onClick={joinRoom} className="flex-1">
+                <LogIn className="size-4" />
+                {activeSession ? "Reconnect" : "Join"}
               </Button>
-            </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-2 space-y-4">
-          <div className="rounded-2xl bg-card ring-1 ring-border p-3">
-            <div className="text-xs text-muted-foreground">
-              Local preview {enableCam ? "" : "(camera off)"}
-            </div>
-            <div className="mt-2 aspect-video rounded-xl overflow-hidden bg-black grid place-items-center">
-              {enableCam ? (
-                <video
-                  ref={localVideoRef}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="text-xs text-muted-foreground">
-                  Camera is off — audio-only
-                </div>
+              {activeSession && (
+                <Button type="button" variant="outline" size="icon" onClick={clearSession} title="Reset" aria-label="Reset">
+                  <RotateCcw className="size-4" />
+                </Button>
               )}
             </div>
           </div>
-          <div className="rounded-2xl bg-card ring-1 ring-border p-3">
-            <div className="text-xs text-muted-foreground">Remote media</div>
-            <div
-              ref={remoteContainerRef}
-              className="mt-2 grid grid-cols-2 md:grid-cols-3 gap-2"
-            >
-              {/* Remote media elements appended here */}
-            </div>
-          </div>
-
-          <div className="rounded-2xl bg-card ring-1 ring-border p-3">
-            <div className="text-xs text-muted-foreground mb-2">
-              Participants
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {participants.map((p) => (
-                <div
-                  key={p.sid}
-                  className={`flex items-center gap-2 rounded-lg px-2 py-1.5 ring-1 ${speakers.includes(p.sid) ? "ring-primary bg-primary/10" : "ring-border bg-accent/40"}`}
-                >
-                  <span
-                    className="inline-flex size-2 rounded-full"
-                    style={{
-                      backgroundColor: speakers.includes(p.sid)
-                        ? "var(--primary)"
-                        : "var(--muted-foreground)",
-                    }}
-                  />
-                  <span className="text-sm font-medium truncate">
-                    {p.name || p.identity}
-                  </span>
-                  <span className="ms-auto text-xs text-muted-foreground">
-                    {p.audio ? "mic on" : "mic off"} ·{" "}
-                    {p.video ? "cam on" : "cam off"}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
+
+        {activeSession ? (
+          <LiveKitCallSession
+            roomName={activeSession.roomName}
+            identity={activeSession.identity}
+            displayName={activeSession.identity}
+            connectKey={activeSession.key}
+            initialMicEnabled={activeSession.mic}
+            initialCameraEnabled={activeSession.camera}
+            allowCamera
+            showVideo
+            title={activeSession.roomName}
+            subtitle={activeSession.identity}
+            statusLabel="joined"
+          />
+        ) : (
+          <div className="grid min-h-[420px] place-items-center rounded-xl border border-dashed border-border bg-card/60 p-8 text-center">
+            <div>
+              <div className="mx-auto grid size-12 place-items-center rounded-xl bg-accent ring-1 ring-border">
+                <Headphones className="size-5 text-muted-foreground" />
+              </div>
+              <h2 className="mt-3 text-base font-semibold">No active room</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Enter a room and join when ready.</p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
-  );
+  )
 }

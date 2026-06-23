@@ -59,6 +59,7 @@ const SORT_OPTIONS: Array<{ value: string; label: string }> = [
   { value: "startedAt:DESC", label: "Recently started" },
 ]
 
+const COUNT_FORMATTER = new Intl.NumberFormat("en-US")
 const EMPTY_STATS: CallStats = { total: 0, costSum: 0, avgDurationSec: 0, durationSumSec: 0, live: 0, statusCounts: {}, directionCounts: {} }
 
 export function CallsView() {
@@ -182,9 +183,9 @@ export function CallsView() {
       />
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-        <MiniMetric icon={Phone} label="Total calls" value={stats.total.toLocaleString()} detail={`${stats.directionCounts.inbound ?? 0} in · ${stats.directionCounts.outbound ?? 0} out`} />
+        <MiniMetric icon={Phone} label="Total calls" value={COUNT_FORMATTER.format(stats.total)} detail={`${stats.directionCounts.inbound ?? 0} in · ${stats.directionCounts.outbound ?? 0} out`} />
         <MiniMetric icon={Activity} label="Live now" value={String(stats.live)} detail="ringing or active" tone={stats.live > 0 ? "live" : "default"} />
-        <MiniMetric icon={CheckCircle2} label="Completed" value={completed.toLocaleString()} detail={`avg ${fmtDuration(stats.avgDurationSec)}`} />
+        <MiniMetric icon={CheckCircle2} label="Completed" value={COUNT_FORMATTER.format(completed)} detail={`avg ${fmtDuration(stats.avgDurationSec)}`} />
         <MiniMetric icon={WalletCards} label="Total spend" value={fmtMoney(stats.costSum, "USD")} detail="STT + LLM + TTS, filtered" />
       </div>
 
@@ -298,7 +299,7 @@ export function CallsView() {
           </Table>
         </div>
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-border text-xs text-muted-foreground">
-          <span>{total > 0 ? `${rangeStart}-${rangeEnd} of ${total.toLocaleString()}` : "0 calls"}</span>
+          <span>{total > 0 ? `${rangeStart}-${rangeEnd} of ${COUNT_FORMATTER.format(total)}` : "0 calls"}</span>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}><ChevronLeft className="size-4" /> Prev</Button>
             <span className="tabular-nums">Page {page} / {totalPages}</span>
