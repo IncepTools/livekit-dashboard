@@ -219,7 +219,7 @@ async function handlePOST(req: Request) {
         sipCallId,
         trunkId,
         attributes: attrs,
-      }, { room, participantIdentity: participant, participantId: ev.participant?.sid ?? null, sipCallId, trunkId })
+      }, { room, participantIdentity: participant, participantId: ev.participant?.sid ?? null, sipCallId, trunkId }, { inferStatusFromEvent: false })
 
       const direction = directionOf(existing, provisional.patch.direction ?? "inbound")
       // Outbound: we dial the remote party, so to = remote, from = our trunk.
@@ -249,7 +249,7 @@ async function handlePOST(req: Request) {
         trunkId,
         fromNumber,
         toNumber,
-      })
+      }, { inferStatusFromEvent: false })
       const match = matchForCall(existing, normalized.match)
       const happenedAt = new Date(ts * 1000)
       const currentStatus = str(existing?.status)
@@ -354,8 +354,13 @@ async function handlePOST(req: Request) {
             currentStatus,
             answeredAt: existingAnsweredAt,
             normalizedStatus: normalized.patch.status as CallStatus | null,
+            participantKind: isSip ? "sip" : "agent",
           })
-          const reason = `${isSip ? "sip" : "agent"}_participant_left`
+          const reason = terminalStatus === "dropped"
+            ? "agent_left_before_answer"
+            : terminalStatus === "no_answer"
+              ? "no_answer"
+              : `${isSip ? "sip" : "agent"}_participant_left`
           const durationSec = existingAnsweredAt ? secondsBetween(existingAnsweredAt, happenedAt) ?? 0 : 0
           const patch = isSip ? normalized.patch : agentPatch(normalized.patch, participant, participantSid, participantName)
           const updated = (await mergeCallData(match, {
@@ -401,8 +406,9 @@ async function handlePOST(req: Request) {
           currentStatus,
           answeredAt: null,
           normalizedStatus: normalized.patch.status as CallStatus | null,
+          participantKind: "sip",
         })
-        const reason = "sip_participant_left"
+        const reason = terminalStatus === "no_answer" ? "no_answer" : "sip_participant_left"
         const updated = (await mergeCallData(match, {
           ...normalized.patch,
           direction,

@@ -33,6 +33,7 @@ async function handleGET(req: Request) {
     from: epoch("from"),
     to: epoch("to"),
     q: sp.get("q"),
+    live: sp.get("live") === "1" || sp.get("live") === "true",
   }
   try {
     const [result, stats, facets] = await Promise.all([

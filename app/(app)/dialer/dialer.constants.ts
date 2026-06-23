@@ -1,4 +1,4 @@
-export const TERMINAL = ["completed", "failed", "no_answer", "busy", "canceled"]
+export const TERMINAL = ["completed", "failed", "no_answer", "busy", "canceled", "dropped"]
 
 export const DISPOSITIONS = ["", "resolved", "follow_up", "callback", "no_answer", "not_interested", "sale", "voicemail"]
 

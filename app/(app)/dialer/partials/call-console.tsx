@@ -30,11 +30,11 @@ import { CallStat } from "./call-stat"
 
 export function CallConsole({
   call, status, ended, roomSessionOpen,
-  onHangup, agentIdentity, sessionSnapshot, onSessionChange, disposition, setDisposition, priority, setPriority,
+  onHangup, onRemoved, agentIdentity, sessionSnapshot, onSessionChange, disposition, setDisposition, priority, setPriority,
   notes, setNotes, onSave, onReset, saving, customerName, setCustomerName,
 }: {
   call: ActiveCall; status: string; ended: boolean; roomSessionOpen: boolean
-  onHangup: () => void; agentIdentity: string; sessionSnapshot: CallSessionSnapshot | null
+  onHangup: () => void; onRemoved?: () => void; agentIdentity: string; sessionSnapshot: CallSessionSnapshot | null
   onSessionChange: (snapshot: CallSessionSnapshot) => void
   disposition: string; setDisposition: (v: string) => void; priority: string; setPriority: (v: string) => void
   notes: string; setNotes: (v: string) => void; onSave: () => void; onReset: () => void; saving: boolean
@@ -112,6 +112,7 @@ export function CallConsole({
               subtitle={call.room}
               statusLabel={status}
               onSessionChange={onSessionChange}
+              onRemoved={onRemoved}
               onHangup={ended ? undefined : onHangup}
             />
           ) : ended ? (

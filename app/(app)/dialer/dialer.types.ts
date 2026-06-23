@@ -27,6 +27,19 @@ export interface RecentCall {
   createdAt: string
 }
 
+export interface LiveCall {
+  id: number
+  direction: "inbound" | "outbound"
+  status: string
+  room: string | null
+  participantIdentity: string | null
+  sipCallId: string | null
+  toNumber: string | null
+  fromNumber: string | null
+  customerName: string | null
+  customerPhone: string | null
+}
+
 export interface CallPollRow {
   status?: string
   room?: string | null

@@ -21,11 +21,12 @@ import { statusStyles } from "@/lib/call-format"
 import { type CallSessionSnapshot } from "@/components/shared/livekit-call-session"
 import { normalizeDialNumber } from "@/lib/phone-number"
 import { useI18n } from "@/lib/i18n"
-import type { Trunk, ActiveCall, RecentCall, CallPollRow } from "../dialer.types"
+import type { Trunk, ActiveCall, RecentCall, CallPollRow, LiveCall } from "../dialer.types"
 import { TERMINAL } from "../dialer.constants"
 import { AgentStrip } from "./agent-strip"
 import { Dialpad } from "./dialpad"
 import { CallConsole } from "./call-console"
+import { LiveCalls } from "./live-calls"
 
 export function DialerView() {
   const { t } = useI18n()
@@ -46,8 +47,11 @@ export function DialerView() {
   const [notes, setNotes] = useState("")
   const [savingWrap, setSavingWrap] = useState(false)
   const [recent, setRecent] = useState<RecentCall[]>([])
+  const [live, setLive] = useState<LiveCall[]>([])
+  const [joiningId, setJoiningId] = useState<number | null>(null)
 
   const pollRef = useRef<number | null>(null)
+  const livePollRef = useRef<number | null>(null)
 
   const selectedTrunk = trunks.find((tr) => tr.id === trunkId)
   const ended = TERMINAL.includes(status)
@@ -71,7 +75,22 @@ export function DialerView() {
     } catch { /* ignore */ }
   }, [])
 
+  const loadLive = useCallback(async () => {
+    try {
+      const d = await fetch("/api/calls?live=1&pageSize=20").then((r) => r.json())
+      setLive((d.calls || []) as LiveCall[])
+    } catch { /* ignore */ }
+  }, [])
+
   useEffect(() => { loadTrunks(); loadRecent() }, [loadTrunks, loadRecent])
+
+  // Keep the live/incoming list fresh so an agent can pick up calls placed
+  // elsewhere (inbound or another agent's outbound) without a manual refresh.
+  useEffect(() => {
+    loadLive()
+    livePollRef.current = window.setInterval(loadLive, 4000)
+    return () => { if (livePollRef.current) window.clearInterval(livePollRef.current) }
+  }, [loadLive])
 
   // Default caller ID to the first number on the chosen trunk.
   useEffect(() => {
@@ -158,6 +177,47 @@ export function DialerView() {
       toast.error(err instanceof Error ? err.message : t("dialer.toast.placeFailed"))
     } finally {
       setPlacing(false)
+    }
+  }
+
+  function joinCall(c: LiveCall) {
+    if (!c.room) return
+    setJoiningId(c.id)
+    setSessionSnapshot(null)
+    setDisposition(""); setPriority("normal"); setNotes("")
+    const joined: ActiveCall = {
+      id: c.id,
+      room: c.room,
+      participantIdentity: c.participantIdentity,
+      sipCallId: c.sipCallId,
+      toNumber: c.direction === "inbound" ? c.fromNumber : c.toNumber,
+      customerName: c.customerName,
+      error: null,
+      disconnectReason: null,
+    }
+    setCall(joined)
+    setCustomerName(c.customerName || "")
+    setAgentIdentity(`agent-${c.id}-${Date.now()}`)
+    setStatus(c.status)
+    setRoomSessionOpen(true)
+    toast.success(t("dialer.toast.joining"))
+    pollStatus(c.id)
+    setJoiningId(null)
+  }
+
+  // Server removed the agent from the room (or the room was deleted) — reflect
+  // the cut immediately rather than waiting for the next status poll.
+  function handleRemoved() {
+    stopPolling()
+    setRoomSessionOpen(false)
+    setStatus((s) => (TERMINAL.includes(s) ? s : "dropped"))
+    toast.warning(t("dialer.toast.callCut"))
+    loadRecent(); loadLive()
+    if (call) {
+      fetch(`/api/calls/${call.id}`)
+        .then((r) => r.json())
+        .then((d) => { if (d.call?.status) setStatus(d.call.status) })
+        .catch(() => { /* ignore */ })
     }
   }
 
@@ -262,6 +322,7 @@ export function DialerView() {
               setNotes={setNotes}
               onSave={saveAndClose}
               onReset={resetDialer}
+              onRemoved={handleRemoved}
               saving={savingWrap}
               customerName={customerName}
               setCustomerName={setCustomerName}
@@ -317,6 +378,8 @@ export function DialerView() {
             )}
             </div>
           </section>
+
+          {!call && <LiveCalls calls={live} joiningId={joiningId} onJoin={joinCall} />}
 
           <section className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">

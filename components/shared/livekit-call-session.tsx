@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
+  DisconnectReason,
   Room,
   RoomEvent,
   Track,
@@ -80,6 +81,9 @@ interface LiveKitCallSessionProps {
   onSessionChange?: (snapshot: CallSessionSnapshot) => void
   onConnected?: () => void
   onDisconnected?: () => void
+  // Fired when the server removed this participant or deleted the room — i.e.
+  // the call was cut from the outside rather than left voluntarily.
+  onRemoved?: () => void
   onHangup?: () => void
 }
 
@@ -147,6 +151,7 @@ export function LiveKitCallSession({
   onSessionChange,
   onConnected,
   onDisconnected,
+  onRemoved,
   onHangup,
 }: LiveKitCallSessionProps) {
   const { t } = useI18n()
@@ -163,6 +168,7 @@ export function LiveKitCallSession({
   const speakersRef = useRef<string[]>([])
   const onConnectedRef = useRef(onConnected)
   const onDisconnectedRef = useRef(onDisconnected)
+  const onRemovedRef = useRef(onRemoved)
   const remoteAudioRef = useRef<HTMLDivElement | null>(null)
   const remoteVideoRef = useRef<HTMLDivElement | null>(null)
   const localVideoRef = useRef<HTMLVideoElement | null>(null)
@@ -178,6 +184,10 @@ export function LiveKitCallSession({
   useEffect(() => {
     onDisconnectedRef.current = onDisconnected
   }, [onDisconnected])
+
+  useEffect(() => {
+    onRemovedRef.current = onRemoved
+  }, [onRemoved])
 
   const cleanupRemoteMedia = useCallback(() => {
     remoteElementsRef.current.forEach((elements) => {
@@ -392,7 +402,8 @@ export function LiveKitCallSession({
           speakersRef.current = activeSids
           setParticipants(rosterFromRoom(room, activeSids))
         })
-        .on(RoomEvent.Disconnected, () => {
+        .on(RoomEvent.Disconnected, (reason?: DisconnectReason) => {
+          const removed = reason === DisconnectReason.PARTICIPANT_REMOVED || reason === DisconnectReason.ROOM_DELETED
           cleanupRemoteMedia()
           cleanupLocalVideo()
           setParticipants([])
@@ -402,6 +413,7 @@ export function LiveKitCallSession({
           setStatus(manualDisconnectRef.current ? "idle" : "failed")
           setError(manualDisconnectRef.current ? null : "Disconnected from LiveKit room")
           onDisconnectedRef.current?.()
+          if (removed && !manualDisconnectRef.current) onRemovedRef.current?.()
         })
 
       roomRef.current = room

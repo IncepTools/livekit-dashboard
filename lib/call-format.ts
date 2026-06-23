@@ -91,7 +91,7 @@ export interface CallLifecycleEvent {
 
 export type Channel = "stt" | "llm" | "tts"
 
-export const STATUS_OPTIONS = ["created", "ringing", "active", "completed", "failed", "no_answer", "busy", "canceled"] as const
+export const STATUS_OPTIONS = ["created", "ringing", "active", "completed", "failed", "no_answer", "busy", "canceled", "dropped"] as const
 export const PRIORITY_OPTIONS = ["low", "normal", "medium", "high", "urgent"] as const
 export const SENTIMENT_OPTIONS = ["positive", "neutral", "negative", "mixed"] as const
 
@@ -104,6 +104,7 @@ export const statusStyles: Record<string, string> = {
   no_answer: "text-destructive bg-destructive/10 ring-destructive/20",
   busy: "text-destructive bg-destructive/10 ring-destructive/20",
   canceled: "text-muted-foreground bg-muted ring-border",
+  dropped: "text-warning bg-warning/10 ring-warning/20",
 }
 
 export const priorityStyles: Record<string, string> = {
@@ -280,7 +281,7 @@ export function callLifecycleMetrics(call: CallRow, now = Date.now(), events: Ca
     : (rowAnsweredMs ?? sipJoinedMs ?? agentJoinedMs)
   const endedMs = dateMs(call.endedAt) ?? sipLeftMs ?? agentLeftMs ?? roomFinishedMs
   const isOpen = STATUS_OPTIONS.includes(call.status as (typeof STATUS_OPTIONS)[number])
-    && !["completed", "failed", "no_answer", "busy", "canceled"].includes(call.status)
+    && !["completed", "failed", "no_answer", "busy", "canceled", "dropped"].includes(call.status)
   const endOrNow = endedMs ?? (isOpen ? now : null)
 
   const pickupDelaySec = call.waitDurationSec ?? durationBetween(startedMs, answeredMs)

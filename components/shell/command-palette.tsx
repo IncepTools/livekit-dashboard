@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
-import { LayoutDashboard, Radio, KeyRound, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog } from "lucide-react"
+import { LayoutDashboard, Radio, KeyRound, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog, Headset, Contact, Users } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
@@ -31,21 +31,32 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
       <CommandInput placeholder={t("command.searchPlaceholder")} />
       <CommandList>
         <CommandEmpty>{t("command.empty")}</CommandEmpty>
-        <CommandGroup heading={t("command.group.navigate")}>
+        <CommandGroup heading={t("nav.group.business")}>
           <CommandItem onSelect={() => go("/dashboard")}>
             <LayoutDashboard /> {t("nav.dashboard")}
+          </CommandItem>
+          <CommandItem onSelect={() => go("/dialer")}>
+            <PhoneOutgoing /> {t("nav.dialer")}
+          </CommandItem>
+          <CommandItem onSelect={() => go("/calls")}>
+            <Headset /> {t("nav.calls")}
+          </CommandItem>
+          <CommandItem onSelect={() => go("/customers")}>
+            <Contact /> {t("nav.customers")}
+          </CommandItem>
+        </CommandGroup>
+        <CommandGroup heading={t("nav.group.system")}>
+          <CommandItem onSelect={() => go("/trunks")}>
+            <PhoneCall /> {t("nav.trunks")}
           </CommandItem>
           <CommandItem onSelect={() => go("/rooms")}>
             <Radio /> {t("nav.rooms")}
           </CommandItem>
+          <CommandItem onSelect={() => go("/users")}>
+            <Users /> {t("nav.users")}
+          </CommandItem>
           <CommandItem onSelect={() => go("/tokens")}>
             <KeyRound /> {t("nav.tokens")}
-          </CommandItem>
-          <CommandItem onSelect={() => go("/trunks")}>
-            <PhoneCall /> {t("nav.trunks")}
-          </CommandItem>
-          <CommandItem onSelect={() => go("/calls")}>
-            <PhoneOutgoing /> {t("nav.calls")}
           </CommandItem>
           <CommandItem onSelect={() => go("/monitoring")}>
             <Activity /> {t("nav.monitoring")}
