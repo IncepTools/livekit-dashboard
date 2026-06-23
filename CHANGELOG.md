@@ -8,6 +8,14 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.8.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.7.0...v1.8.0) (2026-06-23)
+
+
+### Features
+
+* internationalize LiveKit call session component and add missing translation keys ([a428d8d](https://github.com/IncepTools/livekit-dashboard/commit/a428d8d7c1bd489a9fa712fcb34d9801155d1f73))
+* update translation files for multiple regional languages ([487e852](https://github.com/IncepTools/livekit-dashboard/commit/487e8522381a461d437cca5af9e1a1bfb02e4b54))
+
 ## [1.7.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.6.0...v1.7.0) (2026-06-23)
 
 
