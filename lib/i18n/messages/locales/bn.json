@@ -15,214 +15,214 @@
     "subtitle": "আপনার LiveKit ক্লাস্টার পরিচালনা করতে সাইন ইন করুন",
     "welcome": "আবার স্বাগতম",
     "toast": {
-      "welcome": "Welcome back, Operator"
+      "welcome": "আবার স্বাগতম, অপারেটর"
     },
     "hero": {
-      "status": "ALL SYSTEMS OPERATIONAL",
-      "titleBefore": "The control plane for your",
-      "titleAccent": "realtime",
+      "status": "সমস্ত সিস্টেম অপারেশনাল",
+      "titleBefore": "আপনার জন্য নিয়ন্ত্রণ সমতল",
+      "titleAccent": "বাস্তব সময়",
       "titleAfter": "infrastructure.",
-      "description": "Inspect rooms, mint signed JWTs, stream logs, and watch every WebRTC transport across your fleet — from a single, fast operator console.",
+      "description": "কক্ষগুলি পরিদর্শন করুন, পুদিনা স্বাক্ষরিত JWTs, স্ট্রীম লগ, এবং আপনার ফ্লিট জুড়ে প্রতিটি WebRTC পরিবহন দেখুন — একটি একক, দ্রুত অপারেটর কনসোল থেকে৷",
       "metric": {
-        "uptime": "Uptime",
-        "livePeers": "Live peers",
-        "nodes": "Nodes"
+        "uptime": "আপটাইম",
+        "livePeers": "লাইভ সহকর্মীরা",
+        "nodes": "নোড"
       }
     }
   },
   "calls": {
     "action": {
-      "clear": "Clear",
-      "hangup": "Hang up",
-      "joinCall": "Join call",
-      "newCall": "New call",
-      "notLive": "Call is not live"
+      "clear": "পরিষ্কার",
+      "hangup": "হ্যাং আপ",
+      "joinCall": "কলে যোগ দিন",
+      "newCall": "নতুন কল",
+      "notLive": "কল লাইভ নয়"
     },
     "column": {
-      "agentQueue": "Agent / Queue",
-      "campaign": "Campaign",
-      "cost": "Cost",
-      "customer": "Customer",
-      "priority": "Priority",
-      "sentiment": "Sentiment",
-      "time": "Time"
+      "agentQueue": "এজেন্ট / সারি",
+      "campaign": "প্রচারণা",
+      "cost": "খরচ",
+      "customer": "গ্রাহক",
+      "priority": "অগ্রাধিকার",
+      "sentiment": "সেন্টিমেন্ট",
+      "time": "সময়"
     },
     "confirm": {
-      "hangup": "Hang up this call?"
+      "hangup": "এই কল বন্ধ?"
     },
     "conversation": {
-      "emptyDescription": "Transcript messages sent by webhook appear here, each with its own STT / LLM / TTS cost.",
-      "emptyTitle": "No conversation yet",
-      "messageRole": "message",
-      "tokensSuffix": "tok"
+      "emptyDescription": "ওয়েবহুক দ্বারা প্রেরিত ট্রান্সক্রিপ্ট বার্তাগুলি এখানে প্রদর্শিত হয়, প্রতিটির নিজস্ব STT / LLM / TTS খরচ রয়েছে৷",
+      "emptyTitle": "এখনো কোনো কথোপকথন নেই",
+      "messageRole": "বার্তা",
+      "tokensSuffix": "টোক"
     },
     "costs": {
-      "layer": "Layer",
-      "payloadTitle": "Cost & latency payload",
-      "time": "Time",
-      "tokens": "Tokens",
-      "total": "Total cost",
-      "vendorModel": "Vendor / Model"
+      "layer": "স্তর",
+      "payloadTitle": "খরচ এবং লেটেন্সি পেলোড",
+      "time": "সময়",
+      "tokens": "টোকেন",
+      "total": "মোট খরচ",
+      "vendorModel": "বিক্রেতা / মডেল"
     },
     "crm": {
-      "classification": "Classification",
-      "customerName": "Customer name",
-      "customerRouting": "Customer & routing",
-      "flagsLabel": "Flags (comma-separated)",
-      "saveChanges": "Save changes",
+      "classification": "শ্রেণীবিভাগ",
+      "customerName": "গ্রাহকের নাম",
+      "customerRouting": "গ্রাহক এবং রাউটিং",
+      "flagsLabel": "পতাকা (কমা দিয়ে আলাদা করা)",
+      "saveChanges": "পরিবর্তনগুলি সংরক্ষণ করুন",
       "saving": "Saving...",
-      "tagsLabel": "Tags (comma-separated)"
+      "tagsLabel": "ট্যাগ (কমা দিয়ে আলাদা করা)"
     },
     "description": "প্রতি ইনবাউন্ড ও আউটবাউন্ড কলের কথোপকথন, AI খরচ, QA এবং ফলো-আপ ওয়ার্কফ্লো",
     "detail": {
-      "back": "Back to calls",
-      "callPrefix": "Call #",
-      "joinLive": "Join the live room",
-      "joinRoom": "Join room",
-      "messages": "Messages",
-      "notLive": "Call is not live — nothing to join",
-      "unavailableDescription": "This call could not be found.",
-      "unavailableTitle": "Call unavailable"
+      "back": "কলে ফিরে যান",
+      "callPrefix": "# কল করুন",
+      "joinLive": "লাইভ রুমে যোগ দিন",
+      "joinRoom": "রুমে যোগ দিন",
+      "messages": "বার্তা",
+      "notLive": "কল লাইভ নয় - যোগ দেওয়ার কিছু নেই",
+      "unavailableDescription": "এই কল খুঁজে পাওয়া যায়নি.",
+      "unavailableTitle": "কল অনুপলব্ধ"
     },
     "direction": {
-      "inbound": "Inbound",
-      "outbound": "Outbound"
+      "inbound": "অন্তর্মুখী",
+      "outbound": "আউটবাউন্ড"
     },
     "empty": {
-      "description": "Outbound attempts, inbound SIP calls, and webhook-created conversations appear here.",
-      "title": "No calls match"
+      "description": "আউটবাউন্ড প্রয়াস, ইনবাউন্ড SIP কল, এবং ওয়েবহুক-তৈরি কথোপকথন এখানে উপস্থিত হয়।",
+      "title": "কোনো কল মেলে না"
     },
     "error": {
-      "fetch": "Failed to fetch calls",
-      "hangup": "Failed to hang up",
-      "load": "Failed to load call",
-      "save": "Failed to save call"
+      "fetch": "কল আনতে ব্যর্থ হয়েছে",
+      "hangup": "হ্যাং আপ করতে ব্যর্থ",
+      "load": "কল লোড করতে ব্যর্থ হয়েছে৷",
+      "save": "কল সংরক্ষণ করতে ব্যর্থ হয়েছে"
     },
     "event": {
-      "outboundCreated": "Outbound call created",
-      "outboundFailed": "Outbound call failed",
-      "outboundRinging": "Outbound call ringing",
-      "participantJoined": "Participant joined",
-      "participantLeft": "Participant left",
-      "roomFinished": "Room finished",
-      "roomStarted": "Room started",
-      "trackPublished": "Track published",
-      "trackUnpublished": "Track unpublished"
+      "outboundCreated": "আউটবাউন্ড কল তৈরি হয়েছে৷",
+      "outboundFailed": "আউটবাউন্ড কল ব্যর্থ হয়েছে৷",
+      "outboundRinging": "আউটবাউন্ড কল রিং হচ্ছে",
+      "participantJoined": "অংশগ্রহণকারী যোগদান",
+      "participantLeft": "অংশগ্রহণকারী চলে গেছে",
+      "roomFinished": "রুম শেষ",
+      "roomStarted": "রুম শুরু",
+      "trackPublished": "ট্র্যাক প্রকাশিত হয়েছে",
+      "trackUnpublished": "ট্র্যাক অপ্রকাশিত"
     },
     "filter": {
-      "agent": "Agent",
-      "allAgents": "All agents",
-      "allCampaigns": "All campaigns",
-      "allDirections": "All directions",
-      "allPriorities": "All priorities",
-      "allQueues": "All queues",
-      "allSentiment": "All sentiment",
-      "allStatuses": "All statuses",
-      "campaign": "Campaign",
-      "direction": "Direction",
-      "from": "From",
-      "priority": "Priority",
-      "queue": "Queue",
-      "sentiment": "Sentiment",
-      "to": "To"
+      "agent": "এজেন্ট",
+      "allAgents": "সব এজেন্ট",
+      "allCampaigns": "সমস্ত প্রচারণা",
+      "allDirections": "সমস্ত দিকনির্দেশ",
+      "allPriorities": "সমস্ত অগ্রাধিকার",
+      "allQueues": "সব সারি",
+      "allSentiment": "সমস্ত অনুভূতি",
+      "allStatuses": "সব স্ট্যাটাস",
+      "campaign": "প্রচারণা",
+      "direction": "দিকনির্দেশনা",
+      "from": "থেকে",
+      "priority": "অগ্রাধিকার",
+      "queue": "সারি",
+      "sentiment": "সেন্টিমেন্ট",
+      "to": "প্রতি"
     },
     "info": {
-      "agent": "Agent",
-      "campaign": "Campaign",
-      "company": "Company",
-      "customer": "Customer",
-      "customerId": "Customer ID",
-      "email": "Email",
-      "intent": "Intent",
-      "language": "Language",
-      "name": "Name",
-      "phone": "Phone",
-      "queue": "Queue",
-      "room": "Room",
-      "routing": "Routing",
-      "sipCallId": "SIP call id",
-      "telephony": "Telephony",
-      "telephonyVendor": "Telephony vendor",
-      "trunk": "Trunk"
+      "agent": "এজেন্ট",
+      "campaign": "প্রচারণা",
+      "company": "কোম্পানি",
+      "customer": "গ্রাহক",
+      "customerId": "গ্রাহক ID",
+      "email": "ইমেইল",
+      "intent": "অভিপ্রায়",
+      "language": "ভাষা",
+      "name": "নাম",
+      "phone": "ফোন",
+      "queue": "সারি",
+      "room": "রুম",
+      "routing": "রাউটিং",
+      "sipCallId": "SIP কল আইডি",
+      "telephony": "টেলিফোনি",
+      "telephonyVendor": "টেলিফোনি বিক্রেতা",
+      "trunk": "কাণ্ড"
     },
     "layer": {
-      "telephony": "Telephony"
+      "telephony": "টেলিফোনি"
     },
     "lifecycle": {
-      "answered": "Answered",
-      "ended": "Ended",
-      "started": "Started"
+      "answered": "উত্তর দিয়েছেন",
+      "ended": "শেষ হয়েছে",
+      "started": "শুরু হয়েছে"
     },
     "metric": {
-      "avg": "avg",
-      "completed": "Completed",
-      "in": "in",
-      "liveDetail": "ringing or active",
-      "liveNow": "Live now",
-      "out": "out",
-      "spendDetail": "STT + LLM + TTS, filtered",
-      "totalCalls": "Total calls",
-      "totalSpend": "Total spend"
+      "avg": "গড়",
+      "completed": "সম্পন্ন",
+      "in": "মধ্যে",
+      "liveDetail": "বাজছে বা সক্রিয়",
+      "liveNow": "এখন লাইভ",
+      "out": "আউট",
+      "spendDetail": "STT + LLM + TTS, ফিল্টার করা হয়েছে",
+      "totalCalls": "মোট কল",
+      "totalSpend": "মোট খরচ"
     },
     "overview": {
-      "noSummary": "No summary captured."
+      "noSummary": "কোন সারসংক্ষেপ ক্যাপচার করা."
     },
     "pagination": {
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev",
-      "zero": "0 calls"
+      "next": "পরবর্তী",
+      "of": "এর",
+      "page": "পাতা",
+      "prev": "পূর্ববর্তী",
+      "zero": "0 কল"
     },
     "raw": {
       "crm": "CRM",
-      "customFields": "Custom fields",
-      "metadata": "Metadata",
-      "transcript": "Transcript"
+      "customFields": "কাস্টম ক্ষেত্র",
+      "metadata": "মেটাডেটা",
+      "transcript": "প্রতিলিপি"
     },
     "recordings": {
-      "emptyDescription": "Recording URLs delivered by webhook (recordings / egress) appear here with a player.",
-      "emptyTitle": "No recordings",
-      "label": "Recording"
+      "emptyDescription": "ওয়েবহুক (রেকর্ডিং/এগ্রেস) দ্বারা বিতরণ করা রেকর্ডিং ইউআরএল এখানে একজন প্লেয়ারের সাথে প্রদর্শিত হয়।",
+      "emptyTitle": "কোনো রেকর্ডিং নেই",
+      "label": "রেকর্ডিং"
     },
     "search": {
-      "placeholder": "Search customer, number, agent, queue, campaign, room, SIP id..."
+      "placeholder": "গ্রাহক, নম্বর, এজেন্ট, সারি, প্রচার, রুম, SIP আইডি অনুসন্ধান করুন..."
     },
     "section": {
-      "lifecycle": "Lifecycle",
-      "notes": "Notes",
-      "summary": "Summary"
+      "lifecycle": "জীবনচক্র",
+      "notes": "নোট",
+      "summary": "সারাংশ"
     },
     "signal": {
-      "disposition": "Disposition",
-      "intent": "Intent",
-      "quality": "Quality",
-      "sentiment": "Sentiment"
+      "disposition": "স্বভাব",
+      "intent": "অভিপ্রায়",
+      "quality": "গুণমান",
+      "sentiment": "সেন্টিমেন্ট"
     },
     "sort": {
-      "highestCost": "Highest cost",
-      "longest": "Longest duration",
-      "newest": "Newest first",
-      "oldest": "Oldest first",
-      "recentlyStarted": "Recently started"
+      "highestCost": "সর্বোচ্চ খরচ",
+      "longest": "দীর্ঘতম সময়কাল",
+      "newest": "নতুন প্রথম",
+      "oldest": "প্রাচীনতম প্রথম",
+      "recentlyStarted": "সম্প্রতি শুরু হয়েছে"
     },
     "tab": {
-      "conversation": "Conversation",
-      "costs": "Costs & Vendors",
+      "conversation": "কথোপকথন",
+      "costs": "খরচ এবং বিক্রেতা",
       "crm": "CRM",
-      "overview": "Overview",
-      "raw": "Raw",
-      "recordings": "Recordings",
-      "timeline": "Timeline"
+      "overview": "ওভারভিউ",
+      "raw": "কাঁচা",
+      "recordings": "রেকর্ডিং",
+      "timeline": "টাইমলাইন"
     },
     "timeline": {
-      "emptyDescription": "LiveKit and SIP webhook events for this call appear here in order.",
-      "emptyTitle": "No events yet"
+      "emptyDescription": "এই কলের জন্য LiveKit এবং SIP ওয়েবহুক ইভেন্টগুলি এখানে ক্রমানুসারে প্রদর্শিত হবে৷",
+      "emptyTitle": "এখনো কোনো ঘটনা নেই"
     },
     "title": "কল CRM",
     "toast": {
-      "hungUp": "Call hung up",
-      "updated": "Call updated"
+      "hungUp": "কল কেটে গেল",
+      "updated": "কল আপডেট করা হয়েছে"
     }
   },
   "common": {
@@ -254,191 +254,191 @@
   },
   "customers": {
     "empty": {
-      "description": "Customers appear here once calls have a phone number attached.",
-      "title": "No customers yet"
+      "description": "কলে একটি ফোন নম্বর সংযুক্ত থাকলে গ্রাহকরা এখানে উপস্থিত হন।",
+      "title": "এখনও কোন গ্রাহক নেই"
     },
     "error": {
-      "fetch": "Failed to fetch customers"
+      "fetch": "গ্রাহকদের আনতে ব্যর্থ হয়েছে"
     },
     "metric": {
-      "acrossShown": "across shown customers",
-      "calls": "Calls (page)",
-      "customers": "Customers",
-      "spend": "Spend (page)",
-      "uniqueNumbers": "unique numbers"
+      "acrossShown": "প্রদর্শিত গ্রাহকদের জুড়ে",
+      "calls": "কল (পৃষ্ঠা)",
+      "customers": "গ্রাহকদের",
+      "spend": "খরচ (পৃষ্ঠা)",
+      "uniqueNumbers": "অনন্য সংখ্যা"
     },
     "pagination": {
-      "customers": "customers",
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev"
+      "customers": "গ্রাহকদের",
+      "next": "পরবর্তী",
+      "of": "এর",
+      "page": "পাতা",
+      "prev": "পূর্ববর্তী"
     },
     "row": {
-      "unknown": "Unknown"
+      "unknown": "অজানা"
     },
     "search": {
-      "placeholder": "Search name, phone, company, email..."
+      "placeholder": "নাম, ফোন, কোম্পানি, ইমেল অনুসন্ধান করুন..."
     },
     "sort": {
-      "calls": "Most calls",
-      "cost": "Highest spend",
-      "recent": "Most recent"
+      "calls": "বেশিরভাগ কল",
+      "cost": "সর্বোচ্চ ব্যয়",
+      "recent": "অতি সাম্প্রতিক"
     },
     "subtitle": "প্রতি কলারের কল ভলিউম, খরচ, অনুভূতি এবং শেষ যোগাযোগ এক নজরে",
     "table": {
-      "calls": "Calls",
-      "company": "Company",
-      "customer": "Customer",
-      "direction": "Direction",
-      "lastContact": "Last contact",
+      "calls": "কল",
+      "company": "কোম্পানি",
+      "customer": "গ্রাহক",
+      "direction": "দিকনির্দেশনা",
+      "lastContact": "শেষ যোগাযোগ",
       "negSuffix": "neg",
-      "talkTime": "Talk time",
-      "totalSpend": "Total spend"
+      "talkTime": "কথা বলার সময়",
+      "totalSpend": "মোট খরচ"
     },
     "title": "গ্রাহক"
   },
   "dashboard": {
-    "activeRooms": "Active rooms",
+    "activeRooms": "সক্রিয় কক্ষ",
     "activity": {
-      "_": "Room activity",
-      "empty": "No active rooms",
-      "peers": "peers",
-      "subtitle": "Recent room events"
+      "_": "রুম কার্যকলাপ",
+      "empty": "কোনো সক্রিয় রুম নেই",
+      "peers": "সমবয়সীদের",
+      "subtitle": "সাম্প্রতিক রুম ইভেন্ট"
     },
-    "bandwidth": "Bandwidth",
+    "bandwidth": "ব্যান্ডউইথ",
     "chart": {
-      "collecting": "Collecting data…",
-      "cpuDesc": "LiveKit process",
+      "collecting": "ডেটা সংগ্রহ করা হচ্ছে...",
+      "cpuDesc": "LiveKit প্রক্রিয়া",
       "cpuLabel": "CPU %",
-      "memoryDesc": "LiveKit process RSS",
-      "memoryLabel": "Memory (MB)",
-      "memoryTitle": "Memory",
-      "netDesc": "Bytes/sec",
+      "memoryDesc": "LiveKit প্রক্রিয়া RSS",
+      "memoryLabel": "মেমরি (MB)",
+      "memoryTitle": "স্মৃতি",
+      "netDesc": "বাইট/সেকেন্ড",
       "netInLabel": "Rx (B/s)",
-      "netInTitle": "Network In",
+      "netInTitle": "নেটওয়ার্ক ইন",
       "netOutLabel": "Tx (B/s)",
-      "netOutTitle": "Network Out",
-      "noData": "No data yet",
-      "participantsDesc": "Realtime peers across all rooms",
-      "participantsLabel": "Participants",
-      "pktDropDesc": "Packets/sec",
-      "pktDropLabel": "Drops (pps)",
-      "pktDropTitle": "Packet Drops",
-      "roomsDesc": "Live calls",
-      "roomsLabel": "Rooms",
-      "roomsTitle": "Active Rooms",
-      "setPrometheus": "Set LIVEKIT_PROMETHEUS_URL"
+      "netOutTitle": "নেটওয়ার্ক আউট",
+      "noData": "এখনো কোনো তথ্য নেই",
+      "participantsDesc": "সমস্ত রুম জুড়ে রিয়েলটাইম সহকর্মী",
+      "participantsLabel": "অংশগ্রহণকারীরা",
+      "pktDropDesc": "প্যাকেট/সেকেন্ড",
+      "pktDropLabel": "ড্রপ (pps)",
+      "pktDropTitle": "প্যাকেট ড্রপ",
+      "roomsDesc": "লাইভ কল",
+      "roomsLabel": "রুম",
+      "roomsTitle": "সক্রিয় রুম",
+      "setPrometheus": "LIVEKIT_PROMETHEUS_URL সেট করুন"
     },
-    "clients": "Connected clients",
+    "clients": "সংযুক্ত ক্লায়েন্ট",
     "config": {
-      "apiKey": "API Key",
-      "browserSignalingUrl": "Browser signaling URL",
-      "configured": "Configured",
-      "metricsSource": "Metrics source",
+      "apiKey": "API কী",
+      "browserSignalingUrl": "ব্রাউজার সংকেত URL",
+      "configured": "কনফিগার করা হয়েছে",
+      "metricsSource": "মেট্রিক্স উৎস",
       "metricsSourceValue": "LiveKit /metrics",
-      "missing": "Missing",
-      "notConfigured": "Not configured",
-      "openFds": "Open FDs",
-      "serverUrl": "Server URL",
-      "title": "LiveKit configuration"
+      "missing": "অনুপস্থিত",
+      "notConfigured": "কনফিগার করা হয়নি",
+      "openFds": "FDs খুলুন",
+      "serverUrl": "সার্ভার URL",
+      "title": "LiveKit কনফিগারেশন"
     },
-    "cpu": "CPU usage",
-    "cpuRamChart": "CPU & Memory",
+    "cpu": "CPU ব্যবহার",
+    "cpuRamChart": "CPU এবং মেমরি",
     "kpi": {
-      "dispatchRules": "Dispatch Rules",
-      "errors1h": "Errors (1h)",
-      "goroutines": "Goroutines",
-      "publishers": "Publishers",
-      "recordings": "Recordings",
-      "residentMemory": "resident memory",
-      "sinceRestart": "since last restart",
-      "sipTrunks": "SIP Trunks",
-      "sipTrunksHint": "inbound/outbound",
-      "warnings1h": "Warnings (1h)"
+      "dispatchRules": "প্রেরণের নিয়ম",
+      "errors1h": "ত্রুটি (1h)",
+      "goroutines": "গোরুটিন",
+      "publishers": "প্রকাশকরা",
+      "recordings": "রেকর্ডিং",
+      "residentMemory": "বাসিন্দা স্মৃতি",
+      "sinceRestart": "শেষ রিস্টার্টের পর থেকে",
+      "sipTrunks": "SIP ট্রাঙ্কস",
+      "sipTrunksHint": "অন্তর্মুখী/আউটবাউন্ড",
+      "warnings1h": "সতর্কতা (1h)"
     },
     "nav": {
-      "callCrm": "Call CRM",
-      "customers": "Customers",
-      "dialer": "Dialer",
-      "monitoring": "Monitoring"
+      "callCrm": "CRM কল করুন",
+      "customers": "গ্রাহকদের",
+      "dialer": "ডায়ালার",
+      "monitoring": "মনিটরিং"
     },
-    "nodeHealth": "Node health",
+    "nodeHealth": "নোড স্বাস্থ্য",
     "ops": {
-      "avgHandleTime": "Avg handle time",
-      "avgHandleTimeHint": "completed calls",
-      "customerLoad": "Customer load",
-      "customerLoadDetail": "people connected now",
-      "customerLoadValue": "active rooms",
-      "finished": "Finished (1h)",
-      "finishedHint": "join to leave flow",
+      "avgHandleTime": "গড় হ্যান্ডেল সময়",
+      "avgHandleTimeHint": "সম্পূর্ণ কল",
+      "customerLoad": "গ্রাহক লোড",
+      "customerLoadDetail": "মানুষ এখন সংযুক্ত",
+      "customerLoadValue": "সক্রিয় কক্ষ",
+      "finished": "সমাপ্ত (1h)",
+      "finishedHint": "প্রবাহ ছেড়ে যোগদান",
       "health": {
-        "needsAttention": "Needs attention",
-        "operational": "Operational",
-        "waiting": "Waiting for data"
+        "needsAttention": "মনোযোগ প্রয়োজন",
+        "operational": "কর্মক্ষম",
+        "waiting": "ডেটার জন্য অপেক্ষা করছি"
       },
-      "issuePressure": "Issue pressure",
-      "issuePressureDetail": "warnings in the last hour",
-      "issuePressureValue": "errors",
-      "liveCalls": "Live calls",
-      "liveCallsHint": "connected participants",
-      "recordings": "Recordings",
-      "recordingsHint": "active egress sessions",
-      "sipReadiness": "SIP readiness",
-      "sipReadinessDetail": "dispatch rules",
-      "sipReadinessIn": "in",
-      "sipReadinessOut": "out",
-      "subtitle": "Business view for call-center owners and floor managers",
-      "title": "Operations Summary"
+      "issuePressure": "ইস্যু চাপ",
+      "issuePressureDetail": "শেষ ঘন্টায় সতর্কতা",
+      "issuePressureValue": "ত্রুটি",
+      "liveCalls": "লাইভ কল",
+      "liveCallsHint": "সংযুক্ত অংশগ্রহণকারীদের",
+      "recordings": "রেকর্ডিং",
+      "recordingsHint": "সক্রিয় প্রস্থান সেশন",
+      "sipReadiness": "SIP প্রস্তুতি",
+      "sipReadinessDetail": "প্রেরণের নিয়ম",
+      "sipReadinessIn": "মধ্যে",
+      "sipReadinessOut": "আউট",
+      "subtitle": "কল-সেন্টার মালিক এবং ফ্লোর ম্যানেজারদের জন্য ব্যবসার দৃশ্য",
+      "title": "অপারেশন সারাংশ"
     },
-    "participants": "Participants",
-    "participantsChart": "Participants (last 60m)",
-    "ram": "Memory",
-    "streams": "Active streams",
+    "participants": "অংশগ্রহণকারীরা",
+    "participantsChart": "অংশগ্রহণকারীরা (শেষ 60m)",
+    "ram": "স্মৃতি",
+    "streams": "সক্রিয় স্ট্রীম",
     "subtitle": "আপনার LiveKit ক্লাস্টারের রিয়েলটাইম দৃশ্য",
     "tech": {
-      "apiCredentials": "API credentials",
-      "browserSignaling": "Browser signaling",
+      "apiCredentials": "API শংসাপত্র",
+      "browserSignaling": "ব্রাউজার সিগন্যালিং",
       "cpu": "CPU",
-      "cpuDetail": "process metric",
-      "dispatchRules": "Dispatch rules",
-      "legacy": "Legacy",
-      "livekitServer": "LiveKit server",
-      "memory": "Memory",
-      "memoryDetail": "resident memory",
-      "missing": "Missing",
-      "optional": "Optional",
+      "cpuDetail": "প্রক্রিয়া মেট্রিক",
+      "dispatchRules": "প্রেরণের নিয়ম",
+      "legacy": "উত্তরাধিকার",
+      "livekitServer": "LiveKit সার্ভার",
+      "memory": "স্মৃতি",
+      "memoryDetail": "বাসিন্দা স্মৃতি",
+      "missing": "অনুপস্থিত",
+      "optional": "ঐচ্ছিক",
       "prometheus": "Prometheus",
-      "prometheusHint": "set LIVEKIT_PROMETHEUS_URL",
-      "ready": "Ready",
-      "sipTrunks": "SIP trunks",
-      "subtitle": "Setup and infrastructure checks for operators",
-      "title": "Technical Readiness"
+      "prometheusHint": "LIVEKIT_PROMETHEUS_URL সেট করুন",
+      "ready": "প্রস্তুত",
+      "sipTrunks": "SIP কাণ্ড",
+      "subtitle": "অপারেটরদের জন্য সেটআপ এবং অবকাঠামো পরীক্ষা",
+      "title": "প্রযুক্তিগত প্রস্তুতি"
     },
     "title": "ড্যাশবোর্ড",
-    "trafficChart": "Network traffic",
-    "transports": "Transports",
-    "uptime": "Uptime",
+    "trafficChart": "নেটওয়ার্ক ট্রাফিক",
+    "transports": "পরিবহন",
+    "uptime": "আপটাইম",
     "trend": {
-      "vsLastHour": "vs last hour"
+      "vsLastHour": "বনাম শেষ ঘন্টা"
     }
   },
   "join": {
     "action": {
-      "join": "Join",
-      "reconnect": "Reconnect",
-      "reset": "Reset"
+      "join": "যোগদান করুন",
+      "reconnect": "পুনরায় সংযোগ করুন",
+      "reset": "রিসেট করুন"
     },
     "empty": {
-      "description": "Enter a room and join when ready.",
-      "title": "No active room"
+      "description": "একটি রুমে প্রবেশ করুন এবং প্রস্তুত হলে যোগদান করুন।",
+      "title": "সক্রিয় রুম নেই"
     },
     "field": {
-      "camera": "Camera",
-      "identity": "Identity",
+      "camera": "ক্যামেরা",
+      "identity": "পরিচয়",
       "identityPlaceholder": "agent_1234",
-      "mic": "Mic",
-      "room": "Room",
+      "mic": "মাইক",
+      "room": "রুম",
       "roomPlaceholder": "support-line"
     },
     "header": {
@@ -446,267 +446,267 @@
       "title": "রুমে যোগ দিন"
     },
     "session": {
-      "statusLabel": "joined"
+      "statusLabel": "যোগদান করেছে"
     },
     "setup": {
-      "subtitle": "Room, identity, media",
-      "title": "Agent setup"
+      "subtitle": "রুম, পরিচয়, মিডিয়া",
+      "title": "এজেন্ট সেটআপ"
     },
     "toast": {
-      "identityRequired": "Identity is required",
-      "roomRequired": "Room is required"
+      "identityRequired": "পরিচয় আবশ্যক",
+      "roomRequired": "রুম প্রয়োজন"
     }
   },
   "logs": {
     "autoscroll": "Auto-scroll",
     "clear": {
-      "confirm": "Delete all stored events? This cannot be undone.",
-      "failed": "Failed to clear events",
-      "success": "Events cleared"
+      "confirm": "সব সঞ্চিত ইভেন্ট মুছে ফেলবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।",
+      "failed": "ইভেন্টগুলি পরিষ্কার করতে ব্যর্থ হয়েছে৷",
+      "success": "ইভেন্ট সাফ করা হয়েছে"
     },
     "column": {
-      "event": "Event",
-      "level": "Level",
-      "participant": "Participant",
-      "room": "Room",
-      "source": "Source",
-      "time": "Time"
+      "event": "ঘটনা",
+      "level": "স্তর",
+      "participant": "অংশগ্রহণকারী",
+      "room": "রুম",
+      "source": "উৎস",
+      "time": "সময়"
     },
-    "download": "Download",
+    "download": "ডাউনলোড করুন",
     "empty": {
-      "description": "Point your LiveKit project's webhooks at /api/webhooks/livekit to start streaming events here.",
-      "filteredDescription": "Try clearing or widening the filters above.",
-      "filteredTitle": "No events match the filters",
-      "title": "No events yet"
+      "description": "এখানে ইভেন্ট স্ট্রিমিং শুরু করতে আপনার LiveKit প্রকল্পের ওয়েবহুকগুলিকে /api/webhooks/livekit-এ নির্দেশ করুন৷",
+      "filteredDescription": "উপরের ফিল্টারগুলি পরিষ্কার বা প্রশস্ত করার চেষ্টা করুন।",
+      "filteredTitle": "কোনো ইভেন্ট ফিল্টার মেলে না",
+      "title": "এখনো কোনো ঘটনা নেই"
     },
     "error": {
-      "fetchFailed": "Failed to fetch events"
+      "fetchFailed": "ইভেন্টগুলি আনতে ব্যর্থ হয়েছে৷"
     },
     "filter": {
-      "allEvents": "All events",
-      "allLevels": "All levels",
-      "allRooms": "All rooms",
-      "allSources": "All sources",
-      "event": "Event",
-      "perPage": "/ page",
-      "room": "Room",
-      "source": "Source"
+      "allEvents": "সমস্ত ঘটনা",
+      "allLevels": "সব স্তর",
+      "allRooms": "সব কক্ষ",
+      "allSources": "সমস্ত সূত্র",
+      "event": "ঘটনা",
+      "perPage": "/ পৃষ্ঠা",
+      "room": "রুম",
+      "source": "উৎস"
     },
     "json": "JSON",
-    "level": "Level",
+    "level": "স্তর",
     "meta": {
-      "callId": "Call ID",
-      "eventId": "Event ID",
-      "message": "Message",
-      "sipCallId": "SIP Call ID"
+      "callId": "ID কল করুন",
+      "eventId": "ইভেন্ট ID",
+      "message": "বার্তা",
+      "sipCallId": "SIP কল ID"
     },
     "page": {
-      "description": "Persisted LiveKit & SIP webhook events — newest first",
-      "title": "Webhook Events"
+      "description": "স্থায়ী LiveKit এবং SIP ওয়েবহুক ইভেন্ট — নতুন প্রথম",
+      "title": "ওয়েবহুক ইভেন্ট"
     },
     "pagination": {
-      "events": "events",
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev"
+      "events": "ঘটনা",
+      "next": "পরবর্তী",
+      "of": "এর",
+      "page": "পাতা",
+      "prev": "পূর্ববর্তী"
     },
-    "pause": "Pause",
-    "raw": "Raw",
-    "resume": "Resume",
+    "pause": "বিরতি",
+    "raw": "কাঁচা",
+    "resume": "পুনরায় শুরু করুন",
     "subtitle": "সার্ভার লগ স্ট্রিম ও অনুসন্ধান করুন",
     "title": "লগ",
     "toolbar": {
-      "auto": "Auto",
-      "clear": "Clear",
-      "searchPlaceholder": "Search event, room, participant, message..."
+      "auto": "অটো",
+      "clear": "পরিষ্কার",
+      "searchPlaceholder": "অনুসন্ধান ইভেন্ট, রুম, অংশগ্রহণকারী, বার্তা..."
     }
   },
   "monitoring": {
     "agents": {
-      "answer": "Answer",
-      "avgTime": "Avg time",
-      "calls": "Calls",
-      "campaigns": "Campaigns",
-      "cost": "Cost",
-      "known": "Known agents",
-      "live": "Live agents",
-      "liveLast": "live - last",
-      "negative": "Negative",
-      "noActivityDetail": "Agent names appear after calls include agent metadata.",
-      "noActivityTitle": "No agent activity yet",
-      "performanceDescription": "Recent activity, answer rate, duration, sentiment, and spend",
-      "performanceTitle": "Agent performance",
-      "queues": "Queues"
+      "answer": "উত্তর",
+      "avgTime": "গড় সময়",
+      "calls": "কল",
+      "campaigns": "প্রচারণা",
+      "cost": "খরচ",
+      "known": "পরিচিত এজেন্ট",
+      "live": "লাইভ এজেন্ট",
+      "liveLast": "জীবিত - শেষ",
+      "negative": "নেতিবাচক",
+      "noActivityDetail": "এজেন্ট মেটাডেটা অন্তর্ভুক্ত কলের পরে এজেন্ট নাম প্রদর্শিত হয়.",
+      "noActivityTitle": "এখনও কোনো এজেন্ট কার্যকলাপ",
+      "performanceDescription": "সাম্প্রতিক কার্যকলাপ, উত্তরের হার, সময়কাল, অনুভূতি, এবং ব্যয়",
+      "performanceTitle": "এজেন্ট কর্মক্ষমতা",
+      "queues": "সারি"
     },
     "calls": {
-      "agent": "Agent",
-      "avgDuration": "Avg duration",
-      "calls24h": "Calls (24h)",
-      "cost": "Cost",
-      "cost24h": "Cost (24h)",
-      "direction": "Direction",
-      "duration": "Duration",
-      "liveNow": "Live now",
-      "mixDescription": "Status and direction distribution",
-      "mixTitle": "Call mix",
-      "noData": "No data",
-      "noRecentDetail": "Calls appear after SIP webhooks or dialer activity.",
-      "noRecentTitle": "No recent calls",
-      "recentDescription": "Latest conversations received by webhook or dialer",
-      "recentTitle": "Recent calls",
-      "status": "Status",
-      "unknownCaller": "Unknown caller"
+      "agent": "এজেন্ট",
+      "avgDuration": "গড় সময়কাল",
+      "calls24h": "কল (24h)",
+      "cost": "খরচ",
+      "cost24h": "খরচ (24h)",
+      "direction": "দিকনির্দেশনা",
+      "duration": "সময়কাল",
+      "liveNow": "এখন লাইভ",
+      "mixDescription": "স্থিতি এবং দিক বন্টন",
+      "mixTitle": "কল মিশ্রণ",
+      "noData": "কোন তথ্য নেই",
+      "noRecentDetail": "SIP ওয়েবহুক বা ডায়ালার কার্যকলাপের পরে কলগুলি উপস্থিত হয়৷",
+      "noRecentTitle": "কোনো সাম্প্রতিক কল নেই",
+      "recentDescription": "ওয়েবহুক বা ডায়লার দ্বারা প্রাপ্ত সর্বশেষ কথোপকথন",
+      "recentTitle": "সাম্প্রতিক কল",
+      "status": "স্ট্যাটাস",
+      "unknownCaller": "অজানা কলার"
     },
     "cpu": "CPU",
-    "disk": "Disk",
+    "disk": "ডিস্ক",
     "header": {
-      "description": "Business, call-center, SIP, agent, and technical dashboards in one place",
-      "title": "Monitoring Center"
+      "description": "ব্যবসা, কল-সেন্টার, SIP, এজেন্ট এবং প্রযুক্তিগত ড্যাশবোর্ড এক জায়গায়",
+      "title": "মনিটরিং সেন্টার"
     },
     "health": {
-      "needsAttention": "Needs attention",
-      "operational": "Operational",
-      "ready": "Ready"
+      "needsAttention": "মনোযোগ প্রয়োজন",
+      "operational": "কর্মক্ষম",
+      "ready": "প্রস্তুত"
     },
-    "jitter": "Jitter",
-    "network": "Network",
+    "jitter": "জিটার",
+    "network": "নেটওয়ার্ক",
     "other": {
-      "activeRoomRecordings": "active room recordings",
-      "capacity": "Capacity",
-      "error": "Error",
-      "errorRate": "Error rate",
-      "errorsEvents": "errors /",
-      "eventFlowDescription": "Webhook and system event volume",
-      "eventFlowTitle": "Event flow",
-      "eventsSuffix": "events",
-      "info": "Info",
-      "noEgressTitle": "No active egress",
+      "activeRoomRecordings": "সক্রিয় রুম রেকর্ডিং",
+      "capacity": "ক্ষমতা",
+      "error": "ত্রুটি",
+      "errorRate": "ত্রুটি হার",
+      "errorsEvents": "ত্রুটি/",
+      "eventFlowDescription": "ওয়েবহুক এবং সিস্টেম ইভেন্ট ভলিউম",
+      "eventFlowTitle": "ঘটনা প্রবাহ",
+      "eventsSuffix": "ঘটনা",
+      "info": "তথ্য",
+      "noEgressTitle": "কোন সক্রিয় প্রস্থান",
       "oneHour": "1h",
-      "participantsSuffix": "participants",
-      "recordingsDescription": "Active egress and room recordings",
-      "recordingsTitle": "Recordings",
-      "reliabilityDescription": "Events, capacity, and recording signals",
-      "reliabilityTitle": "Reliability",
-      "viewLogs": "View logs",
-      "warn": "Warn",
-      "warningRate": "Warning rate",
-      "warningsSuffix": "warnings"
+      "participantsSuffix": "অংশগ্রহণকারীদের",
+      "recordingsDescription": "সক্রিয় প্রস্থান এবং রুম রেকর্ডিং",
+      "recordingsTitle": "রেকর্ডিং",
+      "reliabilityDescription": "ঘটনা, ক্ষমতা, এবং রেকর্ডিং সংকেত",
+      "reliabilityTitle": "নির্ভরযোগ্যতা",
+      "viewLogs": "লগ দেখুন",
+      "warn": "সতর্ক করুন",
+      "warningRate": "সতর্কতা হার",
+      "warningsSuffix": "সতর্কতা"
     },
     "overview": {
-      "activeRoomsDetail": "active rooms",
-      "activeSuffix": "active",
-      "aggregateTraffic": "aggregate traffic pressure",
-      "basicMode": "Basic mode",
-      "callFlow": "Call flow",
-      "connectedParticipants": "connected participants",
-      "customersWaiting": "Customers waiting",
-      "dispatchRulesSuffix": "dispatch rules",
-      "estimated": "estimated",
-      "inboundSuffix": "inbound",
-      "lastHourDetail": "in the last hour",
-      "liveSuffix": "live",
-      "memory": "Memory",
-      "network": "Network",
-      "outboundSuffix": "outbound",
-      "participantsSuffix": "participants",
+      "activeRoomsDetail": "সক্রিয় কক্ষ",
+      "activeSuffix": "সক্রিয়",
+      "aggregateTraffic": "মোট ট্র্যাফিক চাপ",
+      "basicMode": "মৌলিক মোড",
+      "callFlow": "কল প্রবাহ",
+      "connectedParticipants": "সংযুক্ত অংশগ্রহণকারীদের",
+      "customersWaiting": "গ্রাহকরা অপেক্ষা করছেন",
+      "dispatchRulesSuffix": "প্রেরণের নিয়ম",
+      "estimated": "আনুমানিক",
+      "inboundSuffix": "অন্তর্মুখী",
+      "lastHourDetail": "শেষ ঘন্টায়",
+      "liveSuffix": "বাস",
+      "memory": "স্মৃতি",
+      "network": "নেটওয়ার্ক",
+      "outboundSuffix": "বহির্গামী",
+      "participantsSuffix": "অংশগ্রহণকারীদের",
       "prometheus": "Prometheus",
-      "prometheusConnected": "Prometheus connected",
-      "recording": "Recording",
-      "roomCapacity": "Room capacity",
-      "routingSetup": "Routing setup",
-      "service": "Service",
-      "snapshotDescription": "Current pressure on staff, rooms, and infrastructure",
-      "snapshotTitle": "Operator snapshot",
-      "statusDescription": "Useful for non-technical owners and shift leads",
-      "statusTitle": "Plain-language status",
-      "technicalMetrics": "Technical metrics",
-      "todaySuffix": "today",
-      "unlimited": "unlimited",
-      "voiceSetup": "Voice setup"
+      "prometheusConnected": "Prometheus সংযুক্ত",
+      "recording": "রেকর্ডিং",
+      "roomCapacity": "রুম ক্ষমতা",
+      "routingSetup": "রাউটিং সেটআপ",
+      "service": "সেবা",
+      "snapshotDescription": "কর্মীদের উপর বর্তমান চাপ, কক্ষ, এবং অবকাঠামো",
+      "snapshotTitle": "অপারেটর স্ন্যাপশট",
+      "statusDescription": "নন-টেকনিক্যাল মালিক এবং শিফট লিডের জন্য দরকারী",
+      "statusTitle": "সরল ভাষার অবস্থা",
+      "technicalMetrics": "প্রযুক্তিগত মেট্রিক্স",
+      "todaySuffix": "আজ",
+      "unlimited": "সীমাহীন",
+      "voiceSetup": "ভয়েস সেটআপ"
     },
-    "packetLoss": "Packet loss",
-    "ram": "Memory",
+    "packetLoss": "প্যাকেটের ক্ষতি",
+    "ram": "স্মৃতি",
     "rooms": {
-      "idle": "Idle",
-      "live": "Live",
-      "noActiveDetail": "Rooms appear when sessions are live.",
-      "noActiveTitle": "No active rooms",
-      "participants": "participants",
-      "publishers": "publishers",
+      "idle": "নিষ্ক্রিয়",
+      "live": "লাইভ",
+      "noActiveDetail": "সেশনগুলি লাইভ হলে রুমগুলি উপস্থিত হয়৷",
+      "noActiveTitle": "কোনো সক্রিয় রুম নেই",
+      "participants": "অংশগ্রহণকারীদের",
+      "publishers": "প্রকাশক",
       "rec": "REC"
     },
     "rtt": "RTT",
     "sip": {
-      "address": "Address",
-      "dispatchRules": "Dispatch rules",
-      "inbound": "inbound",
-      "inboundTrunks": "Inbound trunks",
-      "inventoryDescription": "Provider trunks available to inbound and outbound call flows",
-      "inventoryTitle": "SIP trunk inventory",
-      "missing": "Missing",
-      "noTrunksDetail": "Create trunks before production dialing.",
-      "noTrunksTitle": "No SIP trunks configured",
-      "numbers": "Numbers",
-      "outbound": "outbound",
-      "outboundTrunks": "Outbound trunks",
-      "readiness": "SIP readiness",
-      "ready": "Ready"
+      "address": "ঠিকানা",
+      "dispatchRules": "প্রেরণের নিয়ম",
+      "inbound": "অন্তর্মুখী",
+      "inboundTrunks": "অন্তর্মুখী trunks",
+      "inventoryDescription": "ইনবাউন্ড এবং আউটবাউন্ড কল প্রবাহের জন্য উপলব্ধ প্রদানকারী ট্রাঙ্ক",
+      "inventoryTitle": "SIP ট্রাঙ্ক ইনভেন্টরি",
+      "missing": "অনুপস্থিত",
+      "noTrunksDetail": "উত্পাদন ডায়াল করার আগে ট্রাঙ্ক তৈরি করুন।",
+      "noTrunksTitle": "কোন SIP ট্রাঙ্ক কনফিগার করা নেই",
+      "numbers": "সংখ্যা",
+      "outbound": "বহির্গামী",
+      "outboundTrunks": "আউটবাউন্ড trunks",
+      "readiness": "SIP প্রস্তুতি",
+      "ready": "প্রস্তুত"
     },
     "state": {
-      "errorDefault": "Failed to fetch monitoring data",
-      "errorTitle": "Error loading monitoring data",
-      "loading": "Loading monitoring data..."
+      "errorDefault": "মনিটরিং ডেটা আনতে ব্যর্থ হয়েছে৷",
+      "errorTitle": "পর্যবেক্ষণ ডেটা লোড করার সময় ত্রুটি৷",
+      "loading": "পর্যবেক্ষণ ডেটা লোড হচ্ছে..."
     },
     "stats": {
-      "activeAgents": "Active agents",
-      "activeAgentsHint": "live / known",
-      "activeRooms": "Active rooms",
-      "activeRoomsHint": "live / total",
-      "answerRate": "Answer rate",
-      "callsLiveHint": "live",
-      "callsToday": "Calls today",
-      "errors1h": "Errors (1h)",
-      "failedHint": "failed",
-      "rulesHint": "rules",
-      "sipTrunks": "SIP trunks",
-      "warningsHint": "warnings"
+      "activeAgents": "সক্রিয় এজেন্ট",
+      "activeAgentsHint": "লাইভ / পরিচিত",
+      "activeRooms": "সক্রিয় কক্ষ",
+      "activeRoomsHint": "লাইভ / মোট",
+      "answerRate": "উত্তরের হার",
+      "callsLiveHint": "বাস",
+      "callsToday": "আজই ফোন করে",
+      "errors1h": "ত্রুটি (1h)",
+      "failedHint": "ব্যর্থ",
+      "rulesHint": "নিয়ম",
+      "sipTrunks": "SIP কাণ্ড",
+      "warningsHint": "সতর্কতা"
     },
     "subtitle": "আপনার সার্ভারগুলির রিয়েলটাইম মেট্রিক্স",
     "tab": {
-      "agents": "Agents",
-      "calls": "Calls",
-      "other": "Other",
-      "overview": "Overview",
+      "agents": "এজেন্ট",
+      "calls": "কল",
+      "other": "অন্যান্য",
+      "overview": "ওভারভিউ",
       "sip": "SIP",
-      "technical": "Technical"
+      "technical": "প্রযুক্তিগত"
     },
     "technical": {
-      "activeRoomsDescription": "Realtime rooms and recordings",
-      "activeRoomsTitle": "Active rooms",
-      "avgPerRoomSuffix": "avg/room",
-      "cpuRamDescription": "Infrastructure pressure",
-      "cpuRamTitle": "CPU and RAM",
-      "elevated": "elevated",
-      "excellent": "excellent",
-      "fair": "fair",
-      "good": "good",
-      "healthy": "healthy",
-      "jitter": "Jitter",
-      "network": "Network",
-      "networkDescription": "Traffic pressure",
-      "networkTitle": "Network",
-      "packetLoss": "Packet loss",
-      "publishers": "Publishers",
+      "activeRoomsDescription": "রিয়েলটাইম রুম এবং রেকর্ডিং",
+      "activeRoomsTitle": "সক্রিয় কক্ষ",
+      "avgPerRoomSuffix": "গড়/রুম",
+      "cpuRamDescription": "অবকাঠামো চাপ",
+      "cpuRamTitle": "CPU এবং RAM",
+      "elevated": "উন্নত",
+      "excellent": "চমৎকার",
+      "fair": "ন্যায্য",
+      "good": "ভাল",
+      "healthy": "সুস্থ",
+      "jitter": "জিটার",
+      "network": "নেটওয়ার্ক",
+      "networkDescription": "ট্রাফিক চাপ",
+      "networkTitle": "নেটওয়ার্ক",
+      "packetLoss": "প্যাকেটের ক্ষতি",
+      "publishers": "প্রকাশকরা",
       "rtt": "RTT",
-      "trafficPressure": "traffic pressure",
-      "watch": "watch",
-      "webrtcDescription": "Transport quality indicators",
-      "webrtcTitle": "WebRTC health"
+      "trafficPressure": "ট্রাফিক চাপ",
+      "watch": "ঘড়ি",
+      "webrtcDescription": "পরিবহন মানের সূচক",
+      "webrtcTitle": "WebRTC স্বাস্থ্য"
     },
     "title": "মনিটরিং",
-    "transports": "Transports",
-    "webrtc": "WebRTC stats"
+    "transports": "পরিবহন",
+    "webrtc": "WebRTC পরিসংখ্যান"
   },
   "nav": {
     "account": "অ্যাকাউন্ট",
@@ -731,88 +731,88 @@
   },
   "room": {
     "badge": {
-      "audio": "audio",
-      "screen": "screen",
-      "video": "video"
+      "audio": "অডিও",
+      "screen": "পর্দা",
+      "video": "ভিডিও"
     },
-    "disableCam": "Disable camera",
-    "durationUnknown": "Unknown",
-    "idle": "Idle",
-    "join": "Join room",
-    "message": "Send message",
-    "mute": "Mute",
-    "remove": "Remove",
+    "disableCam": "ক্যামেরা নিষ্ক্রিয় করুন",
+    "durationUnknown": "অজানা",
+    "idle": "নিষ্ক্রিয়",
+    "join": "রুমে যোগ দিন",
+    "message": "বার্তা পাঠান",
+    "mute": "নিঃশব্দ",
+    "remove": "সরান",
     "stats": {
-      "bitrate": "Bitrate (kbps)",
+      "bitrate": "বিটরেট (kbps)",
       "cpuRam": "CPU / RAM",
-      "packetLoss": "Packet loss",
-      "participants": "Participants"
+      "packetLoss": "প্যাকেটের ক্ষতি",
+      "participants": "অংশগ্রহণকারীরা"
     },
     "tabs": {
-      "events": "Events",
-      "logs": "Logs",
-      "participants": "Participants",
-      "stats": "Statistics",
-      "tracks": "Tracks"
+      "events": "ঘটনা",
+      "logs": "লগ",
+      "participants": "অংশগ্রহণকারীরা",
+      "stats": "পরিসংখ্যান",
+      "tracks": "ট্র্যাক"
     },
     "tracks": {
-      "inspectorPrefix": "Track inspector —",
-      "inspectorSuffix": "active media tracks across this room."
+      "inspectorPrefix": "ট্র্যাক ইন্সপেক্টর -",
+      "inspectorSuffix": "এই রুম জুড়ে সক্রিয় মিডিয়া ট্র্যাক।"
     }
   },
   "rooms": {
-    "answerAudio": "Answer (audio)",
-    "bitrate": "Bitrate",
+    "answerAudio": "উত্তর (অডিও)",
+    "bitrate": "বিটরেট",
     "bulk": {
-      "deleted": "Deleted",
-      "disconnectedPrefix": "Disconnected",
-      "disconnectedSuffix": "rooms",
-      "selectedSuffix": "selected"
+      "deleted": "মুছে ফেলা হয়েছে",
+      "disconnectedPrefix": "সংযোগ বিচ্ছিন্ন",
+      "disconnectedSuffix": "কক্ষ",
+      "selectedSuffix": "নির্বাচিত"
     },
-    "codec": "Codec",
-    "copyFailed": "Failed to copy",
-    "copyId": "Copy room ID",
+    "codec": "কোডেক",
+    "copyFailed": "অনুলিপি করতে ব্যর্থ হয়েছে",
+    "copyId": "কপি রুম ID",
     "create": {
-      "description": "Enter a unique room name to create a new LiveKit room.",
-      "error": "Failed to create room",
-      "nameLabel": "Room name",
-      "namePlaceholder": "e.g. marketing-demo",
-      "nameRequired": "Room name is required.",
-      "submit": "Create room",
+      "description": "একটি নতুন LiveKit রুম তৈরি করতে একটি অনন্য রুমের নাম লিখুন৷",
+      "error": "রুম তৈরি করতে ব্যর্থ হয়েছে৷",
+      "nameLabel": "রুমের নাম",
+      "namePlaceholder": "যেমন মার্কেটিং-ডেমো",
+      "nameRequired": "রুমের নাম প্রয়োজন।",
+      "submit": "রুম তৈরি করুন",
       "submitting": "Creating...",
-      "successPrefix": "Room",
+      "successPrefix": "রুম",
       "successSuffix": "created.",
-      "title": "Create room"
+      "title": "রুম তৈরি করুন"
     },
-    "deleteRoom": "Delete room",
-    "disconnect": "Disconnect all",
-    "empty": "No rooms are live right now",
-    "emptyDescription": "Rooms appear here as soon as participants connect.",
+    "deleteRoom": "রুম মুছুন",
+    "disconnect": "সব সংযোগ বিচ্ছিন্ন করুন",
+    "empty": "কোন রুম এই মুহূর্তে লাইভ",
+    "emptyDescription": "অংশগ্রহণকারীরা সংযুক্ত হওয়ার সাথে সাথেই এখানে রুম প্রদর্শিত হবে।",
     "filter": {
-      "allRegions": "All regions"
+      "allRegions": "সমস্ত অঞ্চল"
     },
-    "inspect": "Inspect",
-    "invite": "Generate invite",
-    "name": "Room",
+    "inspect": "পরিদর্শন করুন",
+    "invite": "আমন্ত্রণ জেনারেট করুন",
+    "name": "রুম",
     "new": "নতুন রুম",
     "pagination": {
-      "next": "Next",
-      "previous": "Previous",
-      "showingMiddle": "of",
-      "showingPrefix": "Showing",
-      "showingSuffix": "rooms"
+      "next": "পরবর্তী",
+      "previous": "আগের",
+      "showingMiddle": "এর",
+      "showingPrefix": "দেখাচ্ছে",
+      "showingSuffix": "কক্ষ"
     },
-    "participants": "Participants",
-    "selectAll": "Select all",
-    "selectRow": "Select row",
+    "participants": "অংশগ্রহণকারীরা",
+    "selectAll": "সব নির্বাচন করুন",
+    "selectRow": "সারি নির্বাচন করুন",
     "subtitle": "সক্রিয় সেশন দেখুন ও পরিচালনা করুন",
     "title": "লাইভ রুম",
-    "viewLogs": "View logs",
+    "viewLogs": "লগ দেখুন",
     "participant": {
-      "bitrate": "bitrate",
-      "ping": "ping",
-      "loss": "loss",
-      "device": "device"
+      "bitrate": "বিটরেট",
+      "ping": "পিং",
+      "loss": "ক্ষতি",
+      "device": "ডিভাইস"
     }
   },
   "server": {
@@ -829,256 +829,256 @@
   "settings": {
     "api": "API",
     "connection": {
-      "activeRooms": "Active rooms",
-      "apiKey": "API key",
-      "apiSecret": "API secret",
-      "loading": "Loading configuration…",
-      "missing": "✗ Missing",
-      "noUrl": "No URL configured",
-      "rechecked": "Connection re-checked",
-      "set": "✓ Set",
-      "subtitle": "Live status of your LiveKit cluster",
-      "test": "Test connection",
-      "testFailed": "Failed to test connection",
+      "activeRooms": "সক্রিয় কক্ষ",
+      "apiKey": "API কী",
+      "apiSecret": "API গোপন",
+      "loading": "কনফিগারেশন লোড হচ্ছে...",
+      "missing": "✗ অনুপস্থিত",
+      "noUrl": "কোনো URL কনফিগার করা নেই৷",
+      "rechecked": "সংযোগ পুনরায় পরীক্ষা করা হয়েছে",
+      "set": "✓ সেট",
+      "subtitle": "আপনার LiveKit ক্লাস্টারের লাইভ স্থিতি",
+      "test": "পরীক্ষা সংযোগ",
+      "testFailed": "সংযোগ পরীক্ষা করতে ব্যর্থ হয়েছে",
       "testing": "Testing...",
-      "title": "Server connection",
-      "unhealthy": "Unhealthy"
+      "title": "সার্ভার সংযোগ",
+      "unhealthy": "অস্বাস্থ্যকর"
     },
-    "developer": "Developer",
-    "egress": "Egress",
+    "developer": "বিকাশকারী",
+    "egress": "প্রস্থান",
     "environment": {
-      "auto": "auto",
-      "changeNotePrefix": "To change these, update your",
-      "changeNoteSuffix": "/ deployment secrets and restart the service.",
-      "derivedUrl": "derived from LIVEKIT_URL",
-      "notSet": "not set",
-      "secretSet": "•••• set",
-      "subtitle": "Read-only — set via environment variables and loaded at boot. Secrets are never exposed here.",
-      "title": "Environment configuration"
+      "auto": "স্বয়ংক্রিয়",
+      "changeNotePrefix": "এই পরিবর্তন করতে, আপনার আপডেট",
+      "changeNoteSuffix": "/ স্থাপনার গোপনীয়তা এবং পরিষেবাটি পুনরায় চালু করুন।",
+      "derivedUrl": "LIVEKIT_URL থেকে প্রাপ্ত",
+      "notSet": "সেট না",
+      "secretSet": "•••• সেট",
+      "subtitle": "শুধুমাত্র পঠনযোগ্য — পরিবেশ ভেরিয়েবলের মাধ্যমে সেট করা হয় এবং বুটে লোড করা হয়। এখানে কখনোই গোপনীয়তা প্রকাশ করা হয় না।",
+      "title": "পরিবেশ কনফিগারেশন"
     },
-    "general": "General",
-    "limits": "Limits",
-    "recording": "Recording",
-    "security": "Security",
+    "general": "সাধারণ",
+    "limits": "সীমা",
+    "recording": "রেকর্ডিং",
+    "security": "নিরাপত্তা",
     "status": {
-      "connected": "Connected",
-      "error": "Connection error",
-      "notConfigured": "Not configured",
-      "unknown": "Unknown"
+      "connected": "সংযুক্ত",
+      "error": "সংযোগ ত্রুটি",
+      "notConfigured": "কনফিগার করা হয়নি",
+      "unknown": "অজানা"
     },
     "subtitle": "আপনার LiveKit ডিপ্লয়মেন্ট কনফিগার করুন",
     "tabs": {
-      "environment": "Environment",
-      "tokens": "Access tokens",
-      "webhooks": "Webhooks"
+      "environment": "পরিবেশ",
+      "tokens": "টোকেন অ্যাক্সেস করুন",
+      "webhooks": "ওয়েবহুক"
     },
     "title": "সেটিংস",
     "tokens": {
-      "subtitle": "Mint signed LiveKit JWTs for clients, agents, or SIP dialers — including SIP admin/call grants.",
-      "title": "Access token generator"
+      "subtitle": "মিন্ট ক্লায়েন্ট, এজেন্ট বা SIP ডায়লারের জন্য LiveKit JWTs স্বাক্ষর করেছে — SIP অ্যাডমিন/কল অনুদান সহ।",
+      "title": "টোকেন জেনারেটর অ্যাক্সেস করুন"
     },
     "turn": "TURN / STUN",
     "webhooks": {
-      "_": "Webhooks",
-      "copyFailed": "Copy failed",
-      "livekitDesc": "room & participant lifecycle, SIP attributes",
-      "livekitTitle": "LiveKit events",
-      "noteEvents": "LiveKit events drive the live calls table (status, numbers, duration).",
-      "notePayloadPrefix": "Send a",
-      "notePayloadSuffix": "to the SIP endpoint to see the full documented payload contract (customer, agent, transcript with per-message STT/LLM/TTS cost, recordings, custom fields).",
-      "sipDesc": "provider callbacks, transcript, costs, recordings",
-      "sipTitle": "SIP / call CRM",
-      "subtitle": "Point your LiveKit project and SIP provider at these URLs. The SIP endpoint accepts the full call/CRM payload.",
-      "title": "Webhook endpoints",
-      "urlCopied": "Webhook URL copied"
+      "_": "ওয়েবহুক",
+      "copyFailed": "অনুলিপি ব্যর্থ হয়েছে",
+      "livekitDesc": "রুম এবং অংশগ্রহণকারী জীবনচক্র, SIP বৈশিষ্ট্য",
+      "livekitTitle": "LiveKit ইভেন্ট",
+      "noteEvents": "LiveKit ইভেন্টগুলি লাইভ কল টেবিল (স্থিতি, সংখ্যা, সময়কাল) চালায়।",
+      "notePayloadPrefix": "পাঠান a",
+      "notePayloadSuffix": "সম্পূর্ণ নথিভুক্ত পেলোড চুক্তি দেখতে SIP এন্ডপয়েন্টে (গ্রাহক, এজেন্ট, প্রতি-বার্তা STT/LLM/TTS খরচ সহ প্রতিলিপি, রেকর্ডিং, কাস্টম ক্ষেত্র)।",
+      "sipDesc": "প্রদানকারীর কলব্যাক, প্রতিলিপি, খরচ, রেকর্ডিং",
+      "sipTitle": "SIP / CRM কল করুন",
+      "subtitle": "এই URLগুলিতে আপনার LiveKit প্রকল্প এবং SIP প্রদানকারীকে নির্দেশ করুন। SIP এন্ডপয়েন্ট সম্পূর্ণ কল/CRM পেলোড গ্রহণ করে।",
+      "title": "ওয়েবহুক এন্ডপয়েন্ট",
+      "urlCopied": "ওয়েবহুক ইউআরএল কপি করা হয়েছে"
     }
   },
   "tokens": {
-    "admin": "Admin",
-    "advancedPermissions": "Advanced permissions",
-    "canPublish": "Can publish",
-    "canPublishData": "Can publish data",
-    "canSubscribe": "Can subscribe",
-    "expires": "Expires in",
+    "admin": "অ্যাডমিন",
+    "advancedPermissions": "উন্নত অনুমতি",
+    "canPublish": "প্রকাশ করতে পারে",
+    "canPublishData": "তথ্য প্রকাশ করতে পারে",
+    "canSubscribe": "সাবস্ক্রাইব করতে পারেন",
+    "expires": "মেয়াদ শেষ হয়",
     "generate": "টোকেন তৈরি করুন",
-    "hidden": "Hidden participant",
-    "identity": "Identity",
-    "metadata": "Metadata",
-    "permissions": "Permissions",
-    "publishSources": "Publish sources",
-    "publisher": "Publisher",
-    "qr": "QR code",
-    "recorder": "Recorder",
-    "room": "Room",
-    "roomAdmin": "Room admin",
-    "roomCreate": "Create rooms",
-    "roomList": "List rooms",
-    "roomPermissions": "Room permissions",
-    "share": "Share link",
-    "sipAdmin": "SIP admin",
-    "sipCall": "SIP call",
-    "sipPermissions": "SIP permissions",
+    "hidden": "লুকানো অংশগ্রহণকারী",
+    "identity": "পরিচয়",
+    "metadata": "মেটাডেটা",
+    "permissions": "অনুমতি",
+    "publishSources": "সূত্র প্রকাশ করুন",
+    "publisher": "প্রকাশক",
+    "qr": "QR কোড",
+    "recorder": "রেকর্ডার",
+    "room": "রুম",
+    "roomAdmin": "রুম এডমিন",
+    "roomCreate": "রুম তৈরি করুন",
+    "roomList": "রুম তালিকা",
+    "roomPermissions": "রুম অনুমতি",
+    "share": "লিঙ্ক শেয়ার করুন",
+    "sipAdmin": "SIP অ্যাডমিন",
+    "sipCall": "SIP কল",
+    "sipPermissions": "SIP অনুমতি",
     "subtitle": "রুম ও ক্লায়েন্টের জন্য সাইন করা JWT তৈরি করুন",
     "title": "টোকেন জেনারেটর",
-    "type": "Token type",
-    "viewer": "Viewer",
-    "displayName": "Display name",
-    "optional": "optional",
+    "type": "টোকেন প্রকার",
+    "viewer": "দর্শক",
+    "displayName": "প্রদর্শনের নাম",
+    "optional": "ঐচ্ছিক",
     "roomPlaceholder": "support-room",
-    "invalidJson": "Metadata must be valid JSON",
-    "updateOwnMetadata": "Update own metadata",
-    "ingressAdmin": "Ingress admin",
+    "invalidJson": "মেটাডেটা অবশ্যই বৈধ JSON হতে হবে",
+    "updateOwnMetadata": "নিজস্ব মেটাডেটা আপডেট করুন",
+    "ingressAdmin": "প্রবেশ অ্যাডমিন",
     "sip": "SIP",
-    "custom": "Custom",
+    "custom": "কাস্টম",
     "hint": {
-      "viewer": "Subscribe-only room access",
-      "publisher": "Publish and subscribe media",
-      "admin": "Full room and SIP administration",
-      "sip": "SIP calling permissions",
-      "custom": "Build a custom grants payload"
+      "viewer": "সাবস্ক্রাইব-শুধু রুম অ্যাক্সেস",
+      "publisher": "মিডিয়া প্রকাশ এবং সদস্যতা",
+      "admin": "সম্পূর্ণ রুম এবং SIP প্রশাসন",
+      "sip": "SIP কল করার অনুমতি",
+      "custom": "একটি কাস্টম অনুদান পেলোড তৈরি করুন"
     },
     "expiry": {
-      "10m": "10 minutes",
-      "1h": "1 hour",
-      "6h": "6 hours",
-      "1d": "1 day",
-      "7d": "7 days"
+      "10m": "10 মিনিট",
+      "1h": "1 ঘন্টা",
+      "6h": "6 ঘন্টা",
+      "1d": "1 দিন",
+      "7d": "7 দিন"
     },
     "error": {
-      "identityRequired": "Identity is required",
-      "metadataInvalid": "Metadata JSON is invalid",
-      "generateFailed": "Failed to generate token"
+      "identityRequired": "পরিচয় আবশ্যক",
+      "metadataInvalid": "মেটাডেটা JSON অবৈধ৷",
+      "generateFailed": "টোকেন তৈরি করতে ব্যর্থ হয়েছে৷"
     },
     "toast": {
-      "generated": "Token generated",
-      "copyFailed": "Failed to copy"
+      "generated": "টোকেন তৈরি হয়েছে",
+      "copyFailed": "অনুলিপি করতে ব্যর্থ হয়েছে"
     },
     "output": {
-      "jwtTitle": "Signed JWT",
-      "expiry": "expiry",
-      "toggleReveal": "Show or hide token",
-      "placeholder": "Generate a token to preview it here.",
-      "regenerate": "Regenerate",
-      "grantPreview": "Grant preview",
-      "signedNote": "Signed with your LiveKit API secret on the server.",
-      "tokenLabel": "Token",
-      "payloadLabel": "Payload"
+      "jwtTitle": "স্বাক্ষরিত JWT",
+      "expiry": "মেয়াদ",
+      "toggleReveal": "টোকেন দেখান বা লুকান",
+      "placeholder": "এখানে এটির পূর্বরূপ দেখতে একটি টোকেন তৈরি করুন।",
+      "regenerate": "পুনর্জন্ম",
+      "grantPreview": "অনুদান পূর্বরূপ",
+      "signedNote": "সার্ভারে আপনার LiveKit API গোপনীয়তার সাথে স্বাক্ষরিত।",
+      "tokenLabel": "টোকেন",
+      "payloadLabel": "পেলোড"
     }
   },
   "trunks": {
     "chips": {
-      "clickToCopy": "click to copy"
+      "clickToCopy": "কপি করতে ক্লিক করুন"
     },
     "confirm": {
-      "deleteRulePrefix": "Delete dispatch rule \"",
+      "deleteRulePrefix": "প্রেরণের নিয়ম মুছুন \"",
       "deleteRuleSuffix": "\"?",
-      "deleteTrunkPrefix": "Delete trunk \"",
+      "deleteTrunkPrefix": "ট্রাঙ্ক মুছুন \"",
       "deleteTrunkSuffix": "\"?"
     },
     "copy": {
-      "failed": "Failed to copy",
-      "idCopied": "ID copied",
-      "numberCopied": "Number copied"
+      "failed": "অনুলিপি করতে ব্যর্থ হয়েছে",
+      "idCopied": "ID কপি করা হয়েছে",
+      "numberCopied": "নম্বর কপি করা হয়েছে"
     },
     "dispatch": {
-      "allTrunks": "All trunks",
-      "created": "Dispatch rule created",
+      "allTrunks": "সব কাণ্ড",
+      "created": "প্রেরণের নিয়ম তৈরি করা হয়েছে",
       "dialog": {
-        "description": "Route inbound SIP calls to LiveKit rooms."
+        "description": "রুট ইনবাউন্ড SIP কল LiveKit রুমে।"
       },
       "empty": {
-        "description": "Dispatch rules route inbound SIP calls into LiveKit rooms.",
-        "title": "No dispatch rules"
+        "description": "ইনবাউন্ড SIP কলগুলিকে LiveKit রুমে পাঠানোর নিয়ম।",
+        "title": "প্রেরনের নিয়ম নেই"
       },
-      "hidePhone": "Hide caller phone number",
-      "namePlaceholder": "Optional",
-      "new": "New dispatch rule",
-      "pin": "PIN (optional)",
+      "hidePhone": "কলার ফোন নম্বর লুকান",
+      "namePlaceholder": "ঐচ্ছিক",
+      "new": "নতুন প্রেরণ নিয়ম",
+      "pin": "PIN (ঐচ্ছিক)",
       "pinPlaceholder": "1234",
-      "roomName": "Room name",
+      "roomName": "রুমের নাম",
       "roomNamePlaceholder": "support-line",
-      "roomNameRequired": "Room name is required",
-      "roomPrefix": "Room prefix",
+      "roomNameRequired": "রুমের নাম প্রয়োজন",
+      "roomPrefix": "রুম উপসর্গ",
       "roomPrefixPlaceholder": "call-",
-      "roomPrefixRequired": "Room prefix is required",
+      "roomPrefixRequired": "রুম উপসর্গ প্রয়োজন",
       "targetPin": "PIN",
-      "trunk": "Trunk",
-      "trunkAll": "all",
-      "trunkCountSuffix": " trunk(s)",
-      "typeDirect": "Direct — all callers into one room",
-      "typeIndividual": "Individual — a new room per caller"
+      "trunk": "কাণ্ড",
+      "trunkAll": "সব",
+      "trunkCountSuffix": " ট্রাঙ্ক(গুলি)",
+      "typeDirect": "ডাইরেক্ট — সমস্ত কলার এক ঘরে",
+      "typeIndividual": "ব্যক্তি - প্রতি কলার একটি নতুন রুম"
     },
     "field": {
-      "address": "Address",
-      "authPassword": "Auth password",
-      "authUser": "Auth user",
-      "authUsername": "Auth username",
-      "metadata": "Metadata",
-      "name": "Name",
-      "numbers": "Numbers",
-      "target": "Target",
-      "transport": "Transport",
-      "trunks": "Trunks",
-      "type": "Type"
+      "address": "ঠিকানা",
+      "authPassword": "প্রমাণীকরণ পাসওয়ার্ড",
+      "authUser": "প্রমাণীকরণ ব্যবহারকারী",
+      "authUsername": "প্রমাণীকরণ ব্যবহারকারীর নাম",
+      "metadata": "মেটাডেটা",
+      "name": "নাম",
+      "numbers": "সংখ্যা",
+      "target": "টার্গেট",
+      "transport": "পরিবহন",
+      "trunks": "কাণ্ড",
+      "type": "টাইপ"
     },
     "form": {
-      "addressRequired": "Address is required",
-      "create": "Create",
-      "createRuleFailed": "Failed to create rule",
-      "createTrunkFailed": "Failed to create trunk",
+      "addressRequired": "ঠিকানা প্রয়োজন",
+      "create": "তৈরি করুন",
+      "createRuleFailed": "নিয়ম তৈরি করতে ব্যর্থ হয়েছে৷",
+      "createTrunkFailed": "ট্রাঙ্ক তৈরি করতে ব্যর্থ হয়েছে",
       "creating": "Creating...",
-      "nameRequired": "Name is required"
+      "nameRequired": "নাম আবশ্যক"
     },
     "inbound": {
-      "created": "Inbound trunk created",
+      "created": "অন্তর্মুখী ট্রাঙ্ক তৈরি",
       "dialog": {
-        "description": "Accept calls from your SIP provider into LiveKit rooms."
+        "description": "আপনার SIP প্রদানকারী থেকে LiveKit রুমে কল গ্রহণ করুন।"
       },
       "empty": {
-        "description": "Create an inbound trunk to accept calls from your SIP provider into LiveKit rooms.",
-        "title": "No inbound trunks"
+        "description": "আপনার SIP প্রদানকারী থেকে LiveKit রুমে কল গ্রহণ করার জন্য একটি অন্তর্মুখী ট্রাঙ্ক তৈরি করুন।",
+        "title": "কোন অন্তর্মুখী trunks"
       },
       "krisp": "Krisp",
-      "krispLabel": "Enable Krisp noise cancellation",
-      "krispOff": "off",
-      "krispOn": "on",
-      "namePlaceholder": "My provider trunk",
-      "new": "New inbound trunk",
-      "numbersLabel": "Phone numbers (comma separated)"
+      "krispLabel": "Krisp নয়েজ বাতিলকরণ সক্ষম করুন৷",
+      "krispOff": "বন্ধ",
+      "krispOn": "অন",
+      "namePlaceholder": "আমার প্রদানকারী ট্রাঙ্ক",
+      "new": "নতুন অন্তর্মুখী ট্রাঙ্ক",
+      "numbersLabel": "ফোন নম্বর (কমা আলাদা)"
     },
     "outbound": {
-      "address": "Address",
-      "addressLabel": "SIP address (host:port)",
+      "address": "ঠিকানা",
+      "addressLabel": "SIP ঠিকানা (host:port)",
       "addressPlaceholder": "sip.provider.com",
       "countryPlaceholder": "US",
-      "created": "Outbound trunk created",
-      "destinationCountry": "Destination country",
+      "created": "আউটবাউন্ড ট্রাঙ্ক তৈরি",
+      "destinationCountry": "গন্তব্য দেশ",
       "dialog": {
-        "description": "Place outbound calls through your SIP provider."
+        "description": "আপনার SIP প্রদানকারীর মাধ্যমে আউটবাউন্ড কল করুন।"
       },
       "empty": {
-        "description": "Add an outbound trunk pointing at your carrier to place calls from the dashboard.",
-        "title": "No outbound trunks"
+        "description": "ড্যাশবোর্ড থেকে কল করার জন্য আপনার ক্যারিয়ারের দিকে নির্দেশ করে একটি আউটবাউন্ড ট্রাঙ্ক যোগ করুন।",
+        "title": "কোন আউটবাউন্ড trunks"
       },
-      "namePlaceholder": "My provider trunk",
-      "new": "New outbound trunk",
-      "numbersLabel": "Phone numbers (comma separated)"
+      "namePlaceholder": "আমার প্রদানকারী ট্রাঙ্ক",
+      "new": "নতুন আউটবাউন্ড ট্রাঙ্ক",
+      "numbersLabel": "ফোন নম্বর (কমা আলাদা)"
     },
     "subtitle": "ইনবাউন্ড ও আউটবাউন্ড SIP ট্রাঙ্ক এবং ডিসপ্যাচ নিয়ম পরিচালনা করুন",
     "tab": {
-      "inbound": "Inbound",
-      "outbound": "Outbound",
-      "rules": "Dispatch rules"
+      "inbound": "অন্তর্মুখী",
+      "outbound": "আউটবাউন্ড",
+      "rules": "প্রেরণের নিয়ম"
     },
     "title": "SIP ট্রাঙ্ক",
     "toast": {
-      "deleteRule": "Deleted dispatch rule",
-      "deleteRuleFailed": "Failed to delete rule",
-      "deleteTrunkFailed": "Failed to delete trunk",
-      "deleteTrunkPrefix": "Deleted trunk "
+      "deleteRule": "পাঠানোর নিয়ম মুছে ফেলা হয়েছে",
+      "deleteRuleFailed": "নিয়ম মুছে ফেলতে ব্যর্থ হয়েছে৷",
+      "deleteTrunkFailed": "ট্রাঙ্ক মুছে ফেলতে ব্যর্থ হয়েছে",
+      "deleteTrunkPrefix": "মুছে ফেলা ট্রাঙ্ক "
     },
     "transport": {
-      "auto": "Auto",
+      "auto": "অটো",
       "tcp": "TCP",
       "tls": "TLS",
       "udp": "UDP"
@@ -1086,204 +1086,204 @@
   },
   "users": {
     "count": {
-      "of": "of",
-      "participants": "participants"
+      "of": "এর",
+      "participants": "অংশগ্রহণকারীদের"
     },
     "empty": {
-      "description": "Participants appear here while they're connected to a room.",
-      "title": "No participants"
+      "description": "অংশগ্রহণকারীরা যখন একটি রুমের সাথে সংযুক্ত থাকে তখন তারা এখানে উপস্থিত হয়৷",
+      "title": "কোনো অংশগ্রহণকারী নেই"
     },
     "filters": {
-      "allRoles": "All roles",
-      "allRooms": "All rooms",
-      "publishers": "Publishers",
-      "viewers": "Viewers"
+      "allRoles": "সব ভূমিকা",
+      "allRooms": "সব কক্ষ",
+      "publishers": "প্রকাশকরা",
+      "viewers": "দর্শক"
     },
     "row": {
-      "copyIdentity": "Copy identity",
-      "removeFromRoom": "Remove from room",
-      "viewRoom": "View room"
+      "copyIdentity": "কপি পরিচয়",
+      "removeFromRoom": "রুম থেকে সরান",
+      "viewRoom": "রুম দেখুন"
     },
     "search": {
-      "placeholder": "Search participants..."
+      "placeholder": "অংশগ্রহণকারীদের অনুসন্ধান করুন..."
     },
     "subtitle": "সব রুমের অংশগ্রহণকারীদের পরিচালনা করুন",
     "table": {
-      "joined": "Joined",
-      "media": "Media",
-      "participant": "Participant",
-      "role": "Role",
-      "room": "Room"
+      "joined": "যোগদান করেছেন",
+      "media": "মিডিয়া",
+      "participant": "অংশগ্রহণকারী",
+      "role": "ভূমিকা",
+      "room": "রুম"
     },
     "time": {
-      "hoursAgo": "h ago",
-      "justNow": "Just now",
-      "minutesAgo": "m ago"
+      "hoursAgo": "ঘন্টা আগে",
+      "justNow": "এইমাত্র",
+      "minutesAgo": "মি আগে"
     },
     "title": "অংশগ্রহণকারী",
     "toast": {
-      "copyFailed": "Failed to copy",
-      "identityCopied": "Identity copied",
-      "removeFailed": "Failed to remove participant",
-      "removedMiddle": " — room ",
-      "removedPrefix": "Removed: "
+      "copyFailed": "অনুলিপি করতে ব্যর্থ হয়েছে",
+      "identityCopied": "পরিচয় কপি করা হয়েছে",
+      "removeFailed": "অংশগ্রহণকারীকে সরাতে ব্যর্থ হয়েছে৷",
+      "removedMiddle": " — রুম ",
+      "removedPrefix": "সরানো হয়েছে: "
     }
   },
   "dialer": {
-    "title": "Dialer",
-    "subtitle": "Place outbound SIP calls and manage the agent audio room",
+    "title": "ডায়ালার",
+    "subtitle": "আউটবাউন্ড SIP কল করুন এবং এজেন্ট অডিও রুম পরিচালনা করুন",
     "agent": {
-      "ready": "Ready",
-      "onCall": "On call"
+      "ready": "প্রস্তুত",
+      "onCall": "কলে"
     },
     "audio": {
-      "live": "Live",
-      "joining": "Joining",
-      "reconnecting": "Reconnecting",
-      "failed": "Failed",
-      "idle": "Idle"
+      "live": "লাইভ",
+      "joining": "যোগদান করছেন",
+      "reconnecting": "পুনরায় সংযোগ করা হচ্ছে",
+      "failed": "ব্যর্থ হয়েছে",
+      "idle": "নিষ্ক্রিয়"
     },
     "metric": {
-      "agent": "Agent",
-      "line": "Line",
-      "callState": "Call state",
-      "room": "Room",
-      "participants": "participants"
+      "agent": "এজেন্ট",
+      "line": "লাইন",
+      "callState": "কল রাজ্য",
+      "room": "রুম",
+      "participants": "অংশগ্রহণকারীদের"
     },
     "line": {
-      "noTrunk": "No trunk",
-      "trunkDefault": "Trunk default",
-      "selectTrunk": "Select trunk",
-      "routing": "Line routing",
-      "routingHint": "Choose the outbound SIP trunk and caller ID",
-      "outboundTrunk": "Outbound trunk",
-      "noTrunks": "No outbound trunks yet.",
-      "createOne": "Create one",
-      "callerId": "Caller ID",
-      "trunkDefaultPlaceholder": "Use trunk default",
-      "selectedTrunk": "Selected trunk"
+      "noTrunk": "ট্রাঙ্ক নেই",
+      "trunkDefault": "ট্রাঙ্ক ডিফল্ট",
+      "selectTrunk": "ট্রাঙ্ক নির্বাচন করুন",
+      "routing": "লাইন রাউটিং",
+      "routingHint": "আউটবাউন্ড SIP ট্রাঙ্ক এবং কলার ID বেছে নিন",
+      "outboundTrunk": "আউটবাউন্ড ট্রাঙ্ক",
+      "noTrunks": "এখনও কোন বহির্গামী trunks.",
+      "createOne": "একটি তৈরি করুন",
+      "callerId": "কলার ID",
+      "trunkDefaultPlaceholder": "ট্রাঙ্ক ডিফল্ট ব্যবহার করুন",
+      "selectedTrunk": "নির্বাচিত ট্রাঙ্ক"
     },
     "recent": {
-      "title": "Recent calls",
-      "empty": "No recent calls",
-      "emptyHint": "Placed calls appear here after dialer activity.",
-      "unknown": "Unknown caller"
+      "title": "সাম্প্রতিক কল",
+      "empty": "কোনো সাম্প্রতিক কল নেই",
+      "emptyHint": "স্থাপিত কলগুলি ডায়লার কার্যকলাপের পরে এখানে উপস্থিত হয়৷",
+      "unknown": "অজানা কলার"
     },
     "toast": {
-      "selectTrunk": "Select an outbound trunk first",
-      "dialing": "Dialing",
-      "placeFailed": "Failed to place call",
-      "callEnded": "Call ended",
-      "callSaved": "Call saved",
-      "saveFailed": "Failed to save call"
+      "selectTrunk": "প্রথমে একটি বহির্গামী ট্রাঙ্ক নির্বাচন করুন",
+      "dialing": "ডায়াল করছে",
+      "placeFailed": "কল করতে ব্যর্থ হয়েছে",
+      "callEnded": "কল শেষ",
+      "callSaved": "কল সংরক্ষিত",
+      "saveFailed": "কল সংরক্ষণ করতে ব্যর্থ হয়েছে"
     },
     "console": {
-      "outboundCall": "Outbound call",
-      "unknownNumber": "Unknown number",
-      "audio": "Audio",
-      "people": "People",
-      "voiceChannel": "Voice channel",
-      "liveRoom": "Live room",
-      "newCall": "New call",
-      "agent": "Agent",
-      "agentAudio": "Agent audio",
-      "callEnded": "Call ended",
-      "wrapUpHint": "Add wrap-up notes before closing.",
-      "noRoomYet": "Waiting for the LiveKit room to become available."
+      "outboundCall": "আউটবাউন্ড কল",
+      "unknownNumber": "অপরিচিত নম্বর",
+      "audio": "অডিও",
+      "people": "মানুষ",
+      "voiceChannel": "ভয়েস চ্যানেল",
+      "liveRoom": "লাইভ রুম",
+      "newCall": "নতুন কল",
+      "agent": "এজেন্ট",
+      "agentAudio": "এজেন্ট অডিও",
+      "callEnded": "কল শেষ",
+      "wrapUpHint": "বন্ধ করার আগে মোড়ানো নোট যোগ করুন।",
+      "noRoomYet": "LiveKit রুম উপলব্ধ হওয়ার জন্য অপেক্ষা করা হচ্ছে৷"
     },
     "dialpad": {
-      "console": "Dial console",
-      "readyToDial": "Ready to dial",
-      "ready": "Ready",
-      "waiting": "Waiting",
-      "numberToDial": "Number to dial",
-      "backspace": "Backspace",
-      "dialingAs": "Dialing as",
-      "usingLine": "Using line",
+      "console": "কনসোল ডায়াল করুন",
+      "readyToDial": "ডায়াল করতে প্রস্তুত",
+      "ready": "প্রস্তুত",
+      "waiting": "অপেক্ষা করছে",
+      "numberToDial": "ডায়াল করার জন্য নম্বর",
+      "backspace": "ব্যাকস্পেস",
+      "dialingAs": "হিসাবে ডায়াল করা হচ্ছে",
+      "usingLine": "লাইন ব্যবহার করে",
       "dialing": "Dialing...",
-      "startCall": "Start call",
-      "keypad": "Keypad"
+      "startCall": "কল শুরু করুন",
+      "keypad": "কীপ্যাড"
     },
     "field": {
-      "customer": "Customer",
-      "customerName": "Customer name"
+      "customer": "গ্রাহক",
+      "customerName": "গ্রাহকের নাম"
     },
     "wrap": {
-      "liveNotes": "Live notes",
+      "liveNotes": "লাইভ নোট",
       "wrapUp": "Wrap-up",
       "crm": "CRM",
-      "disposition": "Disposition",
-      "select": "Select",
-      "priority": "Priority",
-      "notesPlaceholder": "Capture outcomes, next steps, and context for the CRM...",
-      "discard": "Discard",
-      "saveClose": "Save and close",
-      "saveNotes": "Save notes",
+      "disposition": "স্বভাব",
+      "select": "নির্বাচন করুন",
+      "priority": "অগ্রাধিকার",
+      "notesPlaceholder": "CRM-এর ফলাফল, পরবর্তী পদক্ষেপ এবং প্রসঙ্গ ক্যাপচার করুন...",
+      "discard": "বাতিল করুন",
+      "saveClose": "সংরক্ষণ করুন এবং বন্ধ করুন",
+      "saveNotes": "নোট সংরক্ষণ করুন",
       "saving": "Saving...",
-      "roomOpenHint": "The agent audio room is still open while notes are saved."
+      "roomOpenHint": "নোট সেভ করার সময়ও এজেন্ট অডিও রুম খোলা থাকে।"
     },
     "disposition": {
-      "resolved": "Resolved",
-      "follow_up": "Follow up",
-      "callback": "Callback",
-      "no_answer": "No answer",
-      "not_interested": "Not interested",
-      "sale": "Sale",
-      "voicemail": "Voicemail"
+      "resolved": "সমাধান করা হয়েছে",
+      "follow_up": "অনুসরণ করুন",
+      "callback": "কলব্যাক",
+      "no_answer": "কোন উত্তর নেই",
+      "not_interested": "আগ্রহী নয়",
+      "sale": "বিক্রয়",
+      "voicemail": "ভয়েসমেইল"
     }
   },
   "command": {
-    "searchPlaceholder": "Type a command or search...",
-    "empty": "No results found.",
+    "searchPlaceholder": "একটি কমান্ড টাইপ করুন বা অনুসন্ধান করুন...",
+    "empty": "কোন ফলাফল পাওয়া যায়নি.",
     "group": {
-      "navigate": "Navigate",
-      "actions": "Actions"
+      "navigate": "নেভিগেট করুন",
+      "actions": "কর্ম"
     },
     "action": {
-      "generateToken": "Generate new token",
-      "restartServer": "Restart LiveKit server"
+      "generateToken": "নতুন টোকেন তৈরি করুন",
+      "restartServer": "LiveKit সার্ভার পুনরায় চালু করুন"
     }
   },
   "shell": {
-    "openMenu": "Open menu",
-    "navigation": "Navigation",
-    "primaryNavigation": "Primary navigation menu",
-    "changeLanguage": "Change language",
-    "notifications": "Notifications",
-    "commandPalette": "Command palette",
-    "clusterHealthy": "Cluster healthy"
+    "openMenu": "মেনু খুলুন",
+    "navigation": "নেভিগেশন",
+    "primaryNavigation": "প্রাথমিক নেভিগেশন মেনু",
+    "changeLanguage": "ভাষা পরিবর্তন করুন",
+    "notifications": "বিজ্ঞপ্তি",
+    "commandPalette": "কমান্ড প্যালেট",
+    "clusterHealthy": "ক্লাস্টার স্বাস্থ্যকর"
   },
   "account": {
-    "operator": "Operator",
-    "profile": "Profile"
+    "operator": "অপারেটর",
+    "profile": "প্রোফাইল"
   },
   "errorBoundary": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. Try refreshing the page.",
-    "reload": "Reload page"
+    "title": "কিছু ভুল হয়েছে",
+    "description": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে৷ পৃষ্ঠাটি রিফ্রেশ করার চেষ্টা করুন।",
+    "reload": "পৃষ্ঠা পুনরায় লোড করুন"
   },
   "livekitSession": {
-    "callRoom": "Call room",
-    "agentPreview": "Agent preview",
-    "cameraOff": "Camera off",
-    "remoteVideo": "Remote video",
-    "mute": "Mute",
-    "unmute": "Unmute",
-    "turnCameraOff": "Turn camera off",
-    "turnCameraOn": "Turn camera on",
-    "hangUp": "Hang up",
-    "leave": "Leave",
-    "retry": "Retry",
-    "waitingParticipants": "Waiting for room participants",
-    "participants": "Participants",
-    "you": "You",
-    "unknownParticipant": "Unknown",
+    "callRoom": "রুম কল",
+    "agentPreview": "এজেন্ট প্রিভিউ",
+    "cameraOff": "ক্যামেরা বন্ধ",
+    "remoteVideo": "দূরবর্তী ভিডিও",
+    "mute": "নিঃশব্দ",
+    "unmute": "আনমিউট করুন",
+    "turnCameraOff": "ক্যামেরা বন্ধ করুন",
+    "turnCameraOn": "ক্যামেরা চালু করুন",
+    "hangUp": "হ্যাং আপ",
+    "leave": "ছেড়ে দিন",
+    "retry": "আবার চেষ্টা করুন",
+    "waitingParticipants": "রুম অংশগ্রহণকারীদের জন্য অপেক্ষা করছে",
+    "participants": "অংশগ্রহণকারীরা",
+    "you": "আপনি",
+    "unknownParticipant": "অজানা",
     "status": {
-      "audioLive": "Audio live",
-      "joining": "Joining",
-      "reconnecting": "Reconnecting",
-      "connectionFailed": "Connection failed",
-      "audioIdle": "Audio idle"
+      "audioLive": "অডিও লাইভ",
+      "joining": "যোগদান করছেন",
+      "reconnecting": "পুনরায় সংযোগ করা হচ্ছে",
+      "connectionFailed": "সংযোগ ব্যর্থ হয়েছে৷",
+      "audioIdle": "অডিও নিষ্ক্রিয়"
     }
   }
 }

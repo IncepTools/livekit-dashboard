@@ -15,214 +15,214 @@
     "subtitle": "உங்கள் LiveKit கிளஸ்டரை நிர்வகிக்க உள்நுழையுங்கள்",
     "welcome": "மீண்டும் வரவேற்கிறோம்",
     "toast": {
-      "welcome": "Welcome back, Operator"
+      "welcome": "மீண்டும் வரவேற்கிறோம், ஆபரேட்டர்"
     },
     "hero": {
-      "status": "ALL SYSTEMS OPERATIONAL",
-      "titleBefore": "The control plane for your",
-      "titleAccent": "realtime",
+      "status": "அனைத்து அமைப்புகளும் செயல்படும்",
+      "titleBefore": "உங்களுக்கான கட்டுப்பாட்டு விமானம்",
+      "titleAccent": "நிகழ்நேரம்",
       "titleAfter": "infrastructure.",
-      "description": "Inspect rooms, mint signed JWTs, stream logs, and watch every WebRTC transport across your fleet — from a single, fast operator console.",
+      "description": "அறைகள், புதினா கையொப்பமிடப்பட்ட JWTs, ஸ்ட்ரீம் பதிவுகள் மற்றும் உங்கள் கடற்படை முழுவதும் ஒவ்வொரு WebRTC போக்குவரத்தையும் பார்க்கவும் - ஒற்றை, வேகமான ஆபரேட்டர் கன்சோலில் இருந்து.",
       "metric": {
-        "uptime": "Uptime",
-        "livePeers": "Live peers",
-        "nodes": "Nodes"
+        "uptime": "இயக்க நேரம்",
+        "livePeers": "நேரடி சகாக்கள்",
+        "nodes": "முனைகள்"
       }
     }
   },
   "calls": {
     "action": {
-      "clear": "Clear",
-      "hangup": "Hang up",
-      "joinCall": "Join call",
-      "newCall": "New call",
-      "notLive": "Call is not live"
+      "clear": "தெளிவு",
+      "hangup": "நிறுத்து",
+      "joinCall": "அழைப்பில் சேரவும்",
+      "newCall": "புதிய அழைப்பு",
+      "notLive": "அழைப்பு நேரலையில் இல்லை"
     },
     "column": {
-      "agentQueue": "Agent / Queue",
-      "campaign": "Campaign",
-      "cost": "Cost",
-      "customer": "Customer",
-      "priority": "Priority",
-      "sentiment": "Sentiment",
-      "time": "Time"
+      "agentQueue": "முகவர் / வரிசை",
+      "campaign": "பிரச்சாரம்",
+      "cost": "செலவு",
+      "customer": "வாடிக்கையாளர்",
+      "priority": "முன்னுரிமை",
+      "sentiment": "உணர்வு",
+      "time": "நேரம்"
     },
     "confirm": {
-      "hangup": "Hang up this call?"
+      "hangup": "இந்த அழைப்பை நிறுத்தவா?"
     },
     "conversation": {
-      "emptyDescription": "Transcript messages sent by webhook appear here, each with its own STT / LLM / TTS cost.",
-      "emptyTitle": "No conversation yet",
-      "messageRole": "message",
+      "emptyDescription": "வெப்ஹூக் அனுப்பிய டிரான்ஸ்கிரிப்ட் செய்திகள் இங்கே தோன்றும், ஒவ்வொன்றும் அதன் சொந்த STT / LLM / TTS விலையுடன்.",
+      "emptyTitle": "இன்னும் உரையாடல் இல்லை",
+      "messageRole": "செய்தி",
       "tokensSuffix": "tok"
     },
     "costs": {
-      "layer": "Layer",
-      "payloadTitle": "Cost & latency payload",
-      "time": "Time",
-      "tokens": "Tokens",
-      "total": "Total cost",
-      "vendorModel": "Vendor / Model"
+      "layer": "அடுக்கு",
+      "payloadTitle": "செலவு மற்றும் தாமதம் பேலோட்",
+      "time": "நேரம்",
+      "tokens": "டோக்கன்கள்",
+      "total": "மொத்த செலவு",
+      "vendorModel": "விற்பனையாளர் / மாதிரி"
     },
     "crm": {
-      "classification": "Classification",
-      "customerName": "Customer name",
-      "customerRouting": "Customer & routing",
-      "flagsLabel": "Flags (comma-separated)",
-      "saveChanges": "Save changes",
+      "classification": "வகைப்பாடு",
+      "customerName": "வாடிக்கையாளர் பெயர்",
+      "customerRouting": "வாடிக்கையாளர் & ரூட்டிங்",
+      "flagsLabel": "கொடிகள் (கமாவால் பிரிக்கப்பட்டவை)",
+      "saveChanges": "மாற்றங்களைச் சேமிக்கவும்",
       "saving": "Saving...",
-      "tagsLabel": "Tags (comma-separated)"
+      "tagsLabel": "குறிச்சொற்கள் (காற்புள்ளியால் பிரிக்கப்பட்டவை)"
     },
     "description": "ஒவ்வொரு இன்பவுண்ட் மற்றும் அவுட்பவுண்ட் கால், உரையாடல் நுண்ணறிவு, AI செலவு, QA மற்றும் தொடர்ச்சி பணிப்பாய்வு",
     "detail": {
-      "back": "Back to calls",
-      "callPrefix": "Call #",
-      "joinLive": "Join the live room",
-      "joinRoom": "Join room",
-      "messages": "Messages",
-      "notLive": "Call is not live — nothing to join",
-      "unavailableDescription": "This call could not be found.",
-      "unavailableTitle": "Call unavailable"
+      "back": "அழைப்புகளுக்குத் திரும்பு",
+      "callPrefix": "அழைப்பு #",
+      "joinLive": "நேரலையில் சேரவும்",
+      "joinRoom": "அறையில் சேரவும்",
+      "messages": "செய்திகள்",
+      "notLive": "அழைப்பு நேரலையில் இல்லை - சேர எதுவும் இல்லை",
+      "unavailableDescription": "இந்த அழைப்பைக் கண்டறிய முடியவில்லை.",
+      "unavailableTitle": "அழைப்பு கிடைக்கவில்லை"
     },
     "direction": {
-      "inbound": "Inbound",
-      "outbound": "Outbound"
+      "inbound": "உள்வரும்",
+      "outbound": "வெளியே செல்லும்"
     },
     "empty": {
-      "description": "Outbound attempts, inbound SIP calls, and webhook-created conversations appear here.",
-      "title": "No calls match"
+      "description": "வெளிச்செல்லும் முயற்சிகள், உள்வரும் SIP அழைப்புகள் மற்றும் webhook-உருவாக்கிய உரையாடல்கள் இங்கே தோன்றும்.",
+      "title": "எந்த அழைப்புகளும் பொருந்தவில்லை"
     },
     "error": {
-      "fetch": "Failed to fetch calls",
-      "hangup": "Failed to hang up",
-      "load": "Failed to load call",
-      "save": "Failed to save call"
+      "fetch": "அழைப்புகளைப் பெற முடியவில்லை",
+      "hangup": "ஹேங் அப் செய்ய முடியவில்லை",
+      "load": "அழைப்பை ஏற்ற முடியவில்லை",
+      "save": "அழைப்பைச் சேமிக்க முடியவில்லை"
     },
     "event": {
-      "outboundCreated": "Outbound call created",
-      "outboundFailed": "Outbound call failed",
-      "outboundRinging": "Outbound call ringing",
-      "participantJoined": "Participant joined",
-      "participantLeft": "Participant left",
-      "roomFinished": "Room finished",
-      "roomStarted": "Room started",
-      "trackPublished": "Track published",
-      "trackUnpublished": "Track unpublished"
+      "outboundCreated": "வெளிச்செல்லும் அழைப்பு உருவாக்கப்பட்டது",
+      "outboundFailed": "வெளிச்செல்லும் அழைப்பு தோல்வியடைந்தது",
+      "outboundRinging": "வெளிச்செல்லும் அழைப்பு ஒலிக்கிறது",
+      "participantJoined": "பங்கேற்பாளர் சேர்ந்தார்",
+      "participantLeft": "பங்கேற்பாளர் வெளியேறினார்",
+      "roomFinished": "அறை முடிந்தது",
+      "roomStarted": "அறை தொடங்கியது",
+      "trackPublished": "ட்ராக் வெளியிடப்பட்டது",
+      "trackUnpublished": "ட்ராக் வெளியிடப்படவில்லை"
     },
     "filter": {
-      "agent": "Agent",
-      "allAgents": "All agents",
-      "allCampaigns": "All campaigns",
-      "allDirections": "All directions",
-      "allPriorities": "All priorities",
-      "allQueues": "All queues",
-      "allSentiment": "All sentiment",
-      "allStatuses": "All statuses",
-      "campaign": "Campaign",
-      "direction": "Direction",
-      "from": "From",
-      "priority": "Priority",
-      "queue": "Queue",
-      "sentiment": "Sentiment",
-      "to": "To"
+      "agent": "முகவர்",
+      "allAgents": "அனைத்து முகவர்கள்",
+      "allCampaigns": "அனைத்து பிரச்சாரங்களும்",
+      "allDirections": "அனைத்து திசைகளும்",
+      "allPriorities": "அனைத்து முன்னுரிமைகள்",
+      "allQueues": "அனைத்து வரிசைகளும்",
+      "allSentiment": "அனைத்து உணர்வு",
+      "allStatuses": "அனைத்து நிலைகளும்",
+      "campaign": "பிரச்சாரம்",
+      "direction": "திசை",
+      "from": "இருந்து",
+      "priority": "முன்னுரிமை",
+      "queue": "வரிசை",
+      "sentiment": "உணர்வு",
+      "to": "செய்ய"
     },
     "info": {
-      "agent": "Agent",
-      "campaign": "Campaign",
-      "company": "Company",
-      "customer": "Customer",
-      "customerId": "Customer ID",
-      "email": "Email",
-      "intent": "Intent",
-      "language": "Language",
-      "name": "Name",
-      "phone": "Phone",
-      "queue": "Queue",
-      "room": "Room",
-      "routing": "Routing",
-      "sipCallId": "SIP call id",
-      "telephony": "Telephony",
-      "telephonyVendor": "Telephony vendor",
-      "trunk": "Trunk"
+      "agent": "முகவர்",
+      "campaign": "பிரச்சாரம்",
+      "company": "நிறுவனம்",
+      "customer": "வாடிக்கையாளர்",
+      "customerId": "வாடிக்கையாளர் ID",
+      "email": "மின்னஞ்சல்",
+      "intent": "உள்நோக்கம்",
+      "language": "மொழி",
+      "name": "பெயர்",
+      "phone": "தொலைபேசி",
+      "queue": "வரிசை",
+      "room": "அறை",
+      "routing": "ரூட்டிங்",
+      "sipCallId": "SIP அழைப்பு ஐடி",
+      "telephony": "டெலிபோனி",
+      "telephonyVendor": "தொலைபேசி விற்பனையாளர்",
+      "trunk": "தண்டு"
     },
     "layer": {
-      "telephony": "Telephony"
+      "telephony": "டெலிபோனி"
     },
     "lifecycle": {
-      "answered": "Answered",
-      "ended": "Ended",
-      "started": "Started"
+      "answered": "பதிலளித்தார்",
+      "ended": "முடிந்தது",
+      "started": "தொடங்கப்பட்டது"
     },
     "metric": {
-      "avg": "avg",
-      "completed": "Completed",
-      "in": "in",
-      "liveDetail": "ringing or active",
-      "liveNow": "Live now",
-      "out": "out",
-      "spendDetail": "STT + LLM + TTS, filtered",
-      "totalCalls": "Total calls",
-      "totalSpend": "Total spend"
+      "avg": "சராசரி",
+      "completed": "முடிக்கப்பட்டது",
+      "in": "உள்ளே",
+      "liveDetail": "ஒலிக்கும் அல்லது செயலில்",
+      "liveNow": "இப்போது வாழுங்கள்",
+      "out": "வெளியே",
+      "spendDetail": "STT + LLM + TTS, வடிகட்டப்பட்டது",
+      "totalCalls": "மொத்த அழைப்புகள்",
+      "totalSpend": "மொத்த செலவு"
     },
     "overview": {
-      "noSummary": "No summary captured."
+      "noSummary": "சுருக்கம் எதுவும் எடுக்கப்படவில்லை."
     },
     "pagination": {
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev",
-      "zero": "0 calls"
+      "next": "அடுத்து",
+      "of": "இன்",
+      "page": "பக்கம்",
+      "prev": "முந்தைய",
+      "zero": "0 அழைப்புகள்"
     },
     "raw": {
       "crm": "CRM",
-      "customFields": "Custom fields",
-      "metadata": "Metadata",
-      "transcript": "Transcript"
+      "customFields": "தனிப்பயன் புலங்கள்",
+      "metadata": "மெட்டாடேட்டா",
+      "transcript": "டிரான்ஸ்கிரிப்ட்"
     },
     "recordings": {
-      "emptyDescription": "Recording URLs delivered by webhook (recordings / egress) appear here with a player.",
-      "emptyTitle": "No recordings",
-      "label": "Recording"
+      "emptyDescription": "webhook வழங்கும் ரெக்கார்டிங் URLகள் (பதிவுகள் / வெளியேறுதல்) பிளேயருடன் இங்கே தோன்றும்.",
+      "emptyTitle": "பதிவுகள் இல்லை",
+      "label": "பதிவு செய்தல்"
     },
     "search": {
-      "placeholder": "Search customer, number, agent, queue, campaign, room, SIP id..."
+      "placeholder": "வாடிக்கையாளர், எண், முகவர், வரிசை, பிரச்சாரம், அறை, SIP ஐடி..."
     },
     "section": {
-      "lifecycle": "Lifecycle",
-      "notes": "Notes",
-      "summary": "Summary"
+      "lifecycle": "வாழ்க்கைச் சுழற்சி",
+      "notes": "குறிப்புகள்",
+      "summary": "சுருக்கம்"
     },
     "signal": {
-      "disposition": "Disposition",
-      "intent": "Intent",
-      "quality": "Quality",
-      "sentiment": "Sentiment"
+      "disposition": "இயல்புநிலை",
+      "intent": "உள்நோக்கம்",
+      "quality": "தரம்",
+      "sentiment": "உணர்வு"
     },
     "sort": {
-      "highestCost": "Highest cost",
-      "longest": "Longest duration",
-      "newest": "Newest first",
-      "oldest": "Oldest first",
-      "recentlyStarted": "Recently started"
+      "highestCost": "அதிக செலவு",
+      "longest": "மிக நீண்ட காலம்",
+      "newest": "முதலில் புதியது",
+      "oldest": "முதலில் பழமையானது",
+      "recentlyStarted": "சமீபத்தில் தொடங்கியது"
     },
     "tab": {
-      "conversation": "Conversation",
-      "costs": "Costs & Vendors",
+      "conversation": "உரையாடல்",
+      "costs": "செலவுகள் & விற்பனையாளர்கள்",
       "crm": "CRM",
-      "overview": "Overview",
-      "raw": "Raw",
-      "recordings": "Recordings",
-      "timeline": "Timeline"
+      "overview": "கண்ணோட்டம்",
+      "raw": "மூல",
+      "recordings": "பதிவுகள்",
+      "timeline": "காலவரிசை"
     },
     "timeline": {
-      "emptyDescription": "LiveKit and SIP webhook events for this call appear here in order.",
-      "emptyTitle": "No events yet"
+      "emptyDescription": "இந்த அழைப்பிற்கான LiveKit மற்றும் SIP வெப்ஹூக் நிகழ்வுகள் வரிசையாக இங்கே தோன்றும்.",
+      "emptyTitle": "இதுவரை எந்த நிகழ்வுகளும் இல்லை"
     },
     "title": "கால் CRM",
     "toast": {
-      "hungUp": "Call hung up",
-      "updated": "Call updated"
+      "hungUp": "அழைப்பு துண்டிக்கப்பட்டது",
+      "updated": "அழைப்பு புதுப்பிக்கப்பட்டது"
     }
   },
   "common": {
@@ -254,191 +254,191 @@
   },
   "customers": {
     "empty": {
-      "description": "Customers appear here once calls have a phone number attached.",
-      "title": "No customers yet"
+      "description": "அழைப்புகளுக்கு தொலைபேசி எண் இணைக்கப்பட்டவுடன் வாடிக்கையாளர்கள் இங்கு தோன்றுவார்கள்.",
+      "title": "இன்னும் வாடிக்கையாளர்கள் இல்லை"
     },
     "error": {
-      "fetch": "Failed to fetch customers"
+      "fetch": "வாடிக்கையாளர்களைப் பெற முடியவில்லை"
     },
     "metric": {
-      "acrossShown": "across shown customers",
-      "calls": "Calls (page)",
-      "customers": "Customers",
-      "spend": "Spend (page)",
-      "uniqueNumbers": "unique numbers"
+      "acrossShown": "காட்டப்படும் வாடிக்கையாளர்கள் முழுவதும்",
+      "calls": "அழைப்புகள் (பக்கம்)",
+      "customers": "வாடிக்கையாளர்கள்",
+      "spend": "செலவு (பக்கம்)",
+      "uniqueNumbers": "தனிப்பட்ட எண்கள்"
     },
     "pagination": {
-      "customers": "customers",
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev"
+      "customers": "வாடிக்கையாளர்கள்",
+      "next": "அடுத்து",
+      "of": "இன்",
+      "page": "பக்கம்",
+      "prev": "முந்தைய"
     },
     "row": {
-      "unknown": "Unknown"
+      "unknown": "தெரியவில்லை"
     },
     "search": {
-      "placeholder": "Search name, phone, company, email..."
+      "placeholder": "தேடல் பெயர், தொலைபேசி, நிறுவனம், மின்னஞ்சல்..."
     },
     "sort": {
-      "calls": "Most calls",
-      "cost": "Highest spend",
-      "recent": "Most recent"
+      "calls": "பெரும்பாலான அழைப்புகள்",
+      "cost": "அதிக செலவு",
+      "recent": "மிக சமீபத்தியது"
     },
     "subtitle": "ஒவ்வொரு அழைப்பாளரின் கால் அளவு, செலவு, உணர்வு மற்றும் கடைசி தொடர்பு ஒரே பார்வையில்",
     "table": {
-      "calls": "Calls",
-      "company": "Company",
-      "customer": "Customer",
-      "direction": "Direction",
-      "lastContact": "Last contact",
+      "calls": "அழைப்புகள்",
+      "company": "நிறுவனம்",
+      "customer": "வாடிக்கையாளர்",
+      "direction": "திசை",
+      "lastContact": "கடைசி தொடர்பு",
       "negSuffix": "neg",
-      "talkTime": "Talk time",
-      "totalSpend": "Total spend"
+      "talkTime": "பேச்சு நேரம்",
+      "totalSpend": "மொத்த செலவு"
     },
     "title": "வாடிக்கையாளர்கள்"
   },
   "dashboard": {
-    "activeRooms": "Active rooms",
+    "activeRooms": "செயலில் உள்ள அறைகள்",
     "activity": {
-      "_": "Room activity",
-      "empty": "No active rooms",
-      "peers": "peers",
-      "subtitle": "Recent room events"
+      "_": "அறை செயல்பாடு",
+      "empty": "செயலில் அறைகள் இல்லை",
+      "peers": "சகாக்கள்",
+      "subtitle": "சமீபத்திய அறை நிகழ்வுகள்"
     },
-    "bandwidth": "Bandwidth",
+    "bandwidth": "அலைவரிசை",
     "chart": {
-      "collecting": "Collecting data…",
-      "cpuDesc": "LiveKit process",
+      "collecting": "தரவு சேகரிக்கிறது…",
+      "cpuDesc": "LiveKit செயல்முறை",
       "cpuLabel": "CPU %",
-      "memoryDesc": "LiveKit process RSS",
-      "memoryLabel": "Memory (MB)",
-      "memoryTitle": "Memory",
-      "netDesc": "Bytes/sec",
+      "memoryDesc": "LiveKit செயல்முறை RSS",
+      "memoryLabel": "நினைவகம் (MB)",
+      "memoryTitle": "நினைவகம்",
+      "netDesc": "பைட்டுகள்/வினாடி",
       "netInLabel": "Rx (B/s)",
-      "netInTitle": "Network In",
+      "netInTitle": "நெட்வொர்க் இன்",
       "netOutLabel": "Tx (B/s)",
-      "netOutTitle": "Network Out",
-      "noData": "No data yet",
-      "participantsDesc": "Realtime peers across all rooms",
-      "participantsLabel": "Participants",
-      "pktDropDesc": "Packets/sec",
-      "pktDropLabel": "Drops (pps)",
-      "pktDropTitle": "Packet Drops",
-      "roomsDesc": "Live calls",
-      "roomsLabel": "Rooms",
-      "roomsTitle": "Active Rooms",
-      "setPrometheus": "Set LIVEKIT_PROMETHEUS_URL"
+      "netOutTitle": "நெட்வொர்க் அவுட்",
+      "noData": "இன்னும் தரவு இல்லை",
+      "participantsDesc": "எல்லா அறைகளிலும் நிகழ்நேர பியர்ஸ்",
+      "participantsLabel": "பங்கேற்பாளர்கள்",
+      "pktDropDesc": "பாக்கெட்டுகள்/வினாடி",
+      "pktDropLabel": "சொட்டுகள் (pps)",
+      "pktDropTitle": "பாக்கெட் சொட்டுகள்",
+      "roomsDesc": "நேரடி அழைப்புகள்",
+      "roomsLabel": "அறைகள்",
+      "roomsTitle": "செயலில் உள்ள அறைகள்",
+      "setPrometheus": "LIVEKIT_PROMETHEUS_URL ஐ அமைக்கவும்"
     },
-    "clients": "Connected clients",
+    "clients": "இணைக்கப்பட்ட வாடிக்கையாளர்கள்",
     "config": {
-      "apiKey": "API Key",
-      "browserSignalingUrl": "Browser signaling URL",
-      "configured": "Configured",
-      "metricsSource": "Metrics source",
+      "apiKey": "API விசை",
+      "browserSignalingUrl": "உலாவி சமிக்ஞை URL",
+      "configured": "கட்டமைக்கப்பட்டது",
+      "metricsSource": "அளவீடுகளின் ஆதாரம்",
       "metricsSourceValue": "LiveKit /metrics",
-      "missing": "Missing",
-      "notConfigured": "Not configured",
-      "openFds": "Open FDs",
-      "serverUrl": "Server URL",
-      "title": "LiveKit configuration"
+      "missing": "காணவில்லை",
+      "notConfigured": "கட்டமைக்கப்படவில்லை",
+      "openFds": "FDsஐத் திறக்கவும்",
+      "serverUrl": "சேவையக URL",
+      "title": "LiveKit உள்ளமைவு"
     },
-    "cpu": "CPU usage",
-    "cpuRamChart": "CPU & Memory",
+    "cpu": "CPU பயன்பாடு",
+    "cpuRamChart": "CPU & நினைவகம்",
     "kpi": {
-      "dispatchRules": "Dispatch Rules",
-      "errors1h": "Errors (1h)",
+      "dispatchRules": "அனுப்புதல் விதிகள்",
+      "errors1h": "பிழைகள் (1h)",
       "goroutines": "Goroutines",
-      "publishers": "Publishers",
-      "recordings": "Recordings",
-      "residentMemory": "resident memory",
-      "sinceRestart": "since last restart",
-      "sipTrunks": "SIP Trunks",
-      "sipTrunksHint": "inbound/outbound",
-      "warnings1h": "Warnings (1h)"
+      "publishers": "பதிப்பாளர்கள்",
+      "recordings": "பதிவுகள்",
+      "residentMemory": "குடியுரிமை நினைவகம்",
+      "sinceRestart": "கடைசி மறுதொடக்கம் முதல்",
+      "sipTrunks": "SIP டிரங்குகள்",
+      "sipTrunksHint": "உள்வரும்/வெளியே செல்லும்",
+      "warnings1h": "எச்சரிக்கைகள் (1h)"
     },
     "nav": {
-      "callCrm": "Call CRM",
-      "customers": "Customers",
-      "dialer": "Dialer",
-      "monitoring": "Monitoring"
+      "callCrm": "CRM ஐ அழைக்கவும்",
+      "customers": "வாடிக்கையாளர்கள்",
+      "dialer": "டயலர்",
+      "monitoring": "கண்காணிப்பு"
     },
-    "nodeHealth": "Node health",
+    "nodeHealth": "கணு ஆரோக்கியம்",
     "ops": {
-      "avgHandleTime": "Avg handle time",
-      "avgHandleTimeHint": "completed calls",
-      "customerLoad": "Customer load",
-      "customerLoadDetail": "people connected now",
-      "customerLoadValue": "active rooms",
-      "finished": "Finished (1h)",
-      "finishedHint": "join to leave flow",
+      "avgHandleTime": "சராசரி கைப்பிடி நேரம்",
+      "avgHandleTimeHint": "முடிக்கப்பட்ட அழைப்புகள்",
+      "customerLoad": "வாடிக்கையாளர் சுமை",
+      "customerLoadDetail": "மக்கள் இப்போது இணைக்கப்பட்டுள்ளனர்",
+      "customerLoadValue": "செயலில் அறைகள்",
+      "finished": "முடிந்தது (1h)",
+      "finishedHint": "ஓட்டத்தை விட்டு சேர",
       "health": {
-        "needsAttention": "Needs attention",
-        "operational": "Operational",
-        "waiting": "Waiting for data"
+        "needsAttention": "கவனம் தேவை",
+        "operational": "செயல்பாட்டு",
+        "waiting": "தரவுக்காக காத்திருக்கிறது"
       },
-      "issuePressure": "Issue pressure",
-      "issuePressureDetail": "warnings in the last hour",
-      "issuePressureValue": "errors",
-      "liveCalls": "Live calls",
-      "liveCallsHint": "connected participants",
-      "recordings": "Recordings",
-      "recordingsHint": "active egress sessions",
-      "sipReadiness": "SIP readiness",
-      "sipReadinessDetail": "dispatch rules",
-      "sipReadinessIn": "in",
-      "sipReadinessOut": "out",
-      "subtitle": "Business view for call-center owners and floor managers",
-      "title": "Operations Summary"
+      "issuePressure": "அழுத்தம் கொடுக்கவும்",
+      "issuePressureDetail": "கடைசி மணி நேரத்தில் எச்சரிக்கைகள்",
+      "issuePressureValue": "பிழைகள்",
+      "liveCalls": "நேரடி அழைப்புகள்",
+      "liveCallsHint": "இணைக்கப்பட்ட பங்கேற்பாளர்கள்",
+      "recordings": "பதிவுகள்",
+      "recordingsHint": "செயலில் வெளியேறும் அமர்வுகள்",
+      "sipReadiness": "SIP தயார்நிலை",
+      "sipReadinessDetail": "அனுப்புதல் விதிகள்",
+      "sipReadinessIn": "உள்ளே",
+      "sipReadinessOut": "வெளியே",
+      "subtitle": "கால் சென்டர் உரிமையாளர்கள் மற்றும் தரை மேலாளர்களுக்கான வணிகக் காட்சி",
+      "title": "செயல்பாடுகளின் சுருக்கம்"
     },
-    "participants": "Participants",
-    "participantsChart": "Participants (last 60m)",
-    "ram": "Memory",
-    "streams": "Active streams",
+    "participants": "பங்கேற்பாளர்கள்",
+    "participantsChart": "பங்கேற்பாளர்கள் (கடந்த 60m)",
+    "ram": "நினைவகம்",
+    "streams": "செயலில் உள்ள ஸ்ட்ரீம்கள்",
     "subtitle": "உங்கள் LiveKit கிளஸ்டரின் நேரடி பார்வை",
     "tech": {
-      "apiCredentials": "API credentials",
-      "browserSignaling": "Browser signaling",
+      "apiCredentials": "API சான்றுகள்",
+      "browserSignaling": "உலாவி சமிக்ஞை",
       "cpu": "CPU",
-      "cpuDetail": "process metric",
-      "dispatchRules": "Dispatch rules",
-      "legacy": "Legacy",
-      "livekitServer": "LiveKit server",
-      "memory": "Memory",
-      "memoryDetail": "resident memory",
-      "missing": "Missing",
-      "optional": "Optional",
+      "cpuDetail": "செயல்முறை அளவீடு",
+      "dispatchRules": "அனுப்புதல் விதிகள்",
+      "legacy": "மரபு",
+      "livekitServer": "LiveKit சேவையகம்",
+      "memory": "நினைவகம்",
+      "memoryDetail": "குடியுரிமை நினைவகம்",
+      "missing": "காணவில்லை",
+      "optional": "விருப்பமானது",
       "prometheus": "Prometheus",
-      "prometheusHint": "set LIVEKIT_PROMETHEUS_URL",
-      "ready": "Ready",
-      "sipTrunks": "SIP trunks",
-      "subtitle": "Setup and infrastructure checks for operators",
-      "title": "Technical Readiness"
+      "prometheusHint": "LIVEKIT_PROMETHEUS_URL அமைக்கவும்",
+      "ready": "தயார்",
+      "sipTrunks": "SIP டிரங்குகள்",
+      "subtitle": "ஆபரேட்டர்களுக்கான அமைவு மற்றும் உள்கட்டமைப்பு சோதனைகள்",
+      "title": "தொழில்நுட்ப தயார்நிலை"
     },
     "title": "டாஷ்போர்டு",
-    "trafficChart": "Network traffic",
-    "transports": "Transports",
-    "uptime": "Uptime",
+    "trafficChart": "நெட்வொர்க் போக்குவரத்து",
+    "transports": "போக்குவரத்து",
+    "uptime": "இயக்க நேரம்",
     "trend": {
-      "vsLastHour": "vs last hour"
+      "vsLastHour": "vs கடைசி மணிநேரம்"
     }
   },
   "join": {
     "action": {
-      "join": "Join",
-      "reconnect": "Reconnect",
-      "reset": "Reset"
+      "join": "சேருங்கள்",
+      "reconnect": "மீண்டும் இணைக்கவும்",
+      "reset": "மீட்டமை"
     },
     "empty": {
-      "description": "Enter a room and join when ready.",
-      "title": "No active room"
+      "description": "ஒரு அறைக்குள் நுழைந்து, தயாரானதும் சேரவும்.",
+      "title": "செயலில் அறை இல்லை"
     },
     "field": {
-      "camera": "Camera",
-      "identity": "Identity",
+      "camera": "கேமரா",
+      "identity": "அடையாளம்",
       "identityPlaceholder": "agent_1234",
-      "mic": "Mic",
-      "room": "Room",
+      "mic": "மைக்",
+      "room": "அறை",
       "roomPlaceholder": "support-line"
     },
     "header": {
@@ -446,267 +446,267 @@
       "title": "அறையில் சேரவும்"
     },
     "session": {
-      "statusLabel": "joined"
+      "statusLabel": "சேர்ந்தார்"
     },
     "setup": {
-      "subtitle": "Room, identity, media",
-      "title": "Agent setup"
+      "subtitle": "அறை, அடையாளம், ஊடகம்",
+      "title": "முகவர் அமைப்பு"
     },
     "toast": {
-      "identityRequired": "Identity is required",
-      "roomRequired": "Room is required"
+      "identityRequired": "அடையாளம் தேவை",
+      "roomRequired": "அறை தேவை"
     }
   },
   "logs": {
     "autoscroll": "Auto-scroll",
     "clear": {
-      "confirm": "Delete all stored events? This cannot be undone.",
-      "failed": "Failed to clear events",
-      "success": "Events cleared"
+      "confirm": "சேமிக்கப்பட்ட அனைத்து நிகழ்வுகளையும் நீக்கவா? இதை செயல்தவிர்க்க முடியாது.",
+      "failed": "நிகழ்வுகளை அழிக்க முடியவில்லை",
+      "success": "நிகழ்வுகள் அழிக்கப்பட்டன"
     },
     "column": {
-      "event": "Event",
-      "level": "Level",
-      "participant": "Participant",
-      "room": "Room",
-      "source": "Source",
-      "time": "Time"
+      "event": "நிகழ்வு",
+      "level": "நிலை",
+      "participant": "பங்கேற்பாளர்",
+      "room": "அறை",
+      "source": "ஆதாரம்",
+      "time": "நேரம்"
     },
-    "download": "Download",
+    "download": "பதிவிறக்கவும்",
     "empty": {
-      "description": "Point your LiveKit project's webhooks at /api/webhooks/livekit to start streaming events here.",
-      "filteredDescription": "Try clearing or widening the filters above.",
-      "filteredTitle": "No events match the filters",
-      "title": "No events yet"
+      "description": "இங்கே ஸ்ட்ரீமிங் நிகழ்வுகளைத் தொடங்க, உங்கள் LiveKit திட்டத்தின் வெப்ஹூக்குகளை /api/webhooks/livekit இல் சுட்டிக்காட்டவும்.",
+      "filteredDescription": "மேலே உள்ள வடிப்பான்களை அழிக்க அல்லது விரிவுபடுத்த முயற்சிக்கவும்.",
+      "filteredTitle": "வடிப்பான்களுடன் எந்த நிகழ்வுகளும் பொருந்தவில்லை",
+      "title": "இதுவரை எந்த நிகழ்வுகளும் இல்லை"
     },
     "error": {
-      "fetchFailed": "Failed to fetch events"
+      "fetchFailed": "நிகழ்வுகளைப் பெற முடியவில்லை"
     },
     "filter": {
-      "allEvents": "All events",
-      "allLevels": "All levels",
-      "allRooms": "All rooms",
-      "allSources": "All sources",
-      "event": "Event",
-      "perPage": "/ page",
-      "room": "Room",
-      "source": "Source"
+      "allEvents": "அனைத்து நிகழ்வுகளும்",
+      "allLevels": "அனைத்து நிலைகள்",
+      "allRooms": "அனைத்து அறைகள்",
+      "allSources": "அனைத்து ஆதாரங்களும்",
+      "event": "நிகழ்வு",
+      "perPage": "/ பக்கம்",
+      "room": "அறை",
+      "source": "ஆதாரம்"
     },
     "json": "JSON",
-    "level": "Level",
+    "level": "நிலை",
     "meta": {
-      "callId": "Call ID",
-      "eventId": "Event ID",
-      "message": "Message",
-      "sipCallId": "SIP Call ID"
+      "callId": "ID ஐ அழைக்கவும்",
+      "eventId": "நிகழ்வு ID",
+      "message": "செய்தி",
+      "sipCallId": "SIP ஐ18NPH1 ஐ அழைக்கவும்"
     },
     "page": {
-      "description": "Persisted LiveKit & SIP webhook events — newest first",
-      "title": "Webhook Events"
+      "description": "தொடர்ந்து LiveKit & SIP வெப்ஹூக் நிகழ்வுகள் — புதியது முதலில்",
+      "title": "Webhook நிகழ்வுகள்"
     },
     "pagination": {
-      "events": "events",
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev"
+      "events": "நிகழ்வுகள்",
+      "next": "அடுத்து",
+      "of": "இன்",
+      "page": "பக்கம்",
+      "prev": "முந்தைய"
     },
-    "pause": "Pause",
-    "raw": "Raw",
-    "resume": "Resume",
+    "pause": "இடைநிறுத்தம்",
+    "raw": "மூல",
+    "resume": "ரெஸ்யூம்",
     "subtitle": "சர்வர் பதிவுகளை ஸ்ட்ரீம் செய்து தேடுங்கள்",
     "title": "பதிவுகள்",
     "toolbar": {
-      "auto": "Auto",
-      "clear": "Clear",
-      "searchPlaceholder": "Search event, room, participant, message..."
+      "auto": "ஆட்டோ",
+      "clear": "தெளிவு",
+      "searchPlaceholder": "நிகழ்வு, அறை, பங்கேற்பாளர், செய்தியைத் தேடுங்கள்..."
     }
   },
   "monitoring": {
     "agents": {
-      "answer": "Answer",
-      "avgTime": "Avg time",
-      "calls": "Calls",
-      "campaigns": "Campaigns",
-      "cost": "Cost",
-      "known": "Known agents",
-      "live": "Live agents",
-      "liveLast": "live - last",
-      "negative": "Negative",
-      "noActivityDetail": "Agent names appear after calls include agent metadata.",
-      "noActivityTitle": "No agent activity yet",
-      "performanceDescription": "Recent activity, answer rate, duration, sentiment, and spend",
-      "performanceTitle": "Agent performance",
-      "queues": "Queues"
+      "answer": "பதில்",
+      "avgTime": "சராசரி நேரம்",
+      "calls": "அழைப்புகள்",
+      "campaigns": "பிரச்சாரங்கள்",
+      "cost": "செலவு",
+      "known": "அறியப்பட்ட முகவர்கள்",
+      "live": "நேரடி முகவர்கள்",
+      "liveLast": "வாழ்க - கடைசி",
+      "negative": "எதிர்மறை",
+      "noActivityDetail": "ஏஜெண்ட் மெட்டாடேட்டாவை உள்ளடக்கிய அழைப்புகளுக்குப் பிறகு முகவர் பெயர்கள் தோன்றும்.",
+      "noActivityTitle": "இதுவரை முகவர் செயல்பாடு இல்லை",
+      "performanceDescription": "சமீபத்திய செயல்பாடு, பதில் விகிதம், காலம், உணர்வு மற்றும் செலவு",
+      "performanceTitle": "முகவர் செயல்திறன்",
+      "queues": "வரிசைகள்"
     },
     "calls": {
-      "agent": "Agent",
-      "avgDuration": "Avg duration",
-      "calls24h": "Calls (24h)",
-      "cost": "Cost",
-      "cost24h": "Cost (24h)",
-      "direction": "Direction",
-      "duration": "Duration",
-      "liveNow": "Live now",
-      "mixDescription": "Status and direction distribution",
-      "mixTitle": "Call mix",
-      "noData": "No data",
-      "noRecentDetail": "Calls appear after SIP webhooks or dialer activity.",
-      "noRecentTitle": "No recent calls",
-      "recentDescription": "Latest conversations received by webhook or dialer",
-      "recentTitle": "Recent calls",
-      "status": "Status",
-      "unknownCaller": "Unknown caller"
+      "agent": "முகவர்",
+      "avgDuration": "சராசரி கால அளவு",
+      "calls24h": "அழைப்புகள் (24h)",
+      "cost": "செலவு",
+      "cost24h": "விலை (24h)",
+      "direction": "திசை",
+      "duration": "கால அளவு",
+      "liveNow": "இப்போது வாழுங்கள்",
+      "mixDescription": "நிலை மற்றும் திசை விநியோகம்",
+      "mixTitle": "அழைப்பு கலவை",
+      "noData": "தரவு இல்லை",
+      "noRecentDetail": "SIP வெப்ஹூக்குகள் அல்லது டயலர் செயல்பாட்டிற்குப் பிறகு அழைப்புகள் தோன்றும்.",
+      "noRecentTitle": "சமீபத்திய அழைப்புகள் இல்லை",
+      "recentDescription": "webhook அல்லது டயலர் மூலம் சமீபத்திய உரையாடல்கள் பெறப்பட்டன",
+      "recentTitle": "சமீபத்திய அழைப்புகள்",
+      "status": "நிலை",
+      "unknownCaller": "அறியப்படாத அழைப்பாளர்"
     },
     "cpu": "CPU",
-    "disk": "Disk",
+    "disk": "வட்டு",
     "header": {
-      "description": "Business, call-center, SIP, agent, and technical dashboards in one place",
-      "title": "Monitoring Center"
+      "description": "வணிகம், அழைப்பு மையம், SIP, முகவர் மற்றும் தொழில்நுட்ப டாஷ்போர்டுகள் ஒரே இடத்தில்",
+      "title": "கண்காணிப்பு மையம்"
     },
     "health": {
-      "needsAttention": "Needs attention",
-      "operational": "Operational",
-      "ready": "Ready"
+      "needsAttention": "கவனம் தேவை",
+      "operational": "செயல்பாட்டு",
+      "ready": "தயார்"
     },
-    "jitter": "Jitter",
-    "network": "Network",
+    "jitter": "நடுக்கம்",
+    "network": "நெட்வொர்க்",
     "other": {
-      "activeRoomRecordings": "active room recordings",
-      "capacity": "Capacity",
-      "error": "Error",
-      "errorRate": "Error rate",
-      "errorsEvents": "errors /",
-      "eventFlowDescription": "Webhook and system event volume",
-      "eventFlowTitle": "Event flow",
-      "eventsSuffix": "events",
-      "info": "Info",
-      "noEgressTitle": "No active egress",
+      "activeRoomRecordings": "செயலில் உள்ள அறை பதிவுகள்",
+      "capacity": "திறன்",
+      "error": "பிழை",
+      "errorRate": "பிழை விகிதம்",
+      "errorsEvents": "பிழைகள் /",
+      "eventFlowDescription": "Webhook மற்றும் கணினி நிகழ்வு தொகுதி",
+      "eventFlowTitle": "நிகழ்வு ஓட்டம்",
+      "eventsSuffix": "நிகழ்வுகள்",
+      "info": "தகவல்",
+      "noEgressTitle": "செயலில் வெளியேற்றம் இல்லை",
       "oneHour": "1h",
-      "participantsSuffix": "participants",
-      "recordingsDescription": "Active egress and room recordings",
-      "recordingsTitle": "Recordings",
-      "reliabilityDescription": "Events, capacity, and recording signals",
-      "reliabilityTitle": "Reliability",
-      "viewLogs": "View logs",
-      "warn": "Warn",
-      "warningRate": "Warning rate",
-      "warningsSuffix": "warnings"
+      "participantsSuffix": "பங்கேற்பாளர்கள்",
+      "recordingsDescription": "செயலில் வெளியேற்றம் மற்றும் அறை பதிவுகள்",
+      "recordingsTitle": "பதிவுகள்",
+      "reliabilityDescription": "நிகழ்வுகள், திறன் மற்றும் பதிவு சமிக்ஞைகள்",
+      "reliabilityTitle": "நம்பகத்தன்மை",
+      "viewLogs": "பதிவுகளைப் பார்க்கவும்",
+      "warn": "எச்சரிக்கவும்",
+      "warningRate": "எச்சரிக்கை விகிதம்",
+      "warningsSuffix": "எச்சரிக்கைகள்"
     },
     "overview": {
-      "activeRoomsDetail": "active rooms",
-      "activeSuffix": "active",
-      "aggregateTraffic": "aggregate traffic pressure",
-      "basicMode": "Basic mode",
-      "callFlow": "Call flow",
-      "connectedParticipants": "connected participants",
-      "customersWaiting": "Customers waiting",
-      "dispatchRulesSuffix": "dispatch rules",
-      "estimated": "estimated",
-      "inboundSuffix": "inbound",
-      "lastHourDetail": "in the last hour",
-      "liveSuffix": "live",
-      "memory": "Memory",
-      "network": "Network",
-      "outboundSuffix": "outbound",
-      "participantsSuffix": "participants",
+      "activeRoomsDetail": "செயலில் அறைகள்",
+      "activeSuffix": "செயலில்",
+      "aggregateTraffic": "மொத்த போக்குவரத்து அழுத்தம்",
+      "basicMode": "அடிப்படை முறை",
+      "callFlow": "அழைப்பு ஓட்டம்",
+      "connectedParticipants": "இணைக்கப்பட்ட பங்கேற்பாளர்கள்",
+      "customersWaiting": "வாடிக்கையாளர்கள் காத்திருக்கிறார்கள்",
+      "dispatchRulesSuffix": "அனுப்புதல் விதிகள்",
+      "estimated": "மதிப்பிடப்பட்டது",
+      "inboundSuffix": "உள்வரும்",
+      "lastHourDetail": "கடைசி மணி நேரத்தில்",
+      "liveSuffix": "வாழ்க",
+      "memory": "நினைவகம்",
+      "network": "நெட்வொர்க்",
+      "outboundSuffix": "வெளிச்செல்லும்",
+      "participantsSuffix": "பங்கேற்பாளர்கள்",
       "prometheus": "Prometheus",
-      "prometheusConnected": "Prometheus connected",
-      "recording": "Recording",
-      "roomCapacity": "Room capacity",
-      "routingSetup": "Routing setup",
-      "service": "Service",
-      "snapshotDescription": "Current pressure on staff, rooms, and infrastructure",
-      "snapshotTitle": "Operator snapshot",
-      "statusDescription": "Useful for non-technical owners and shift leads",
-      "statusTitle": "Plain-language status",
-      "technicalMetrics": "Technical metrics",
-      "todaySuffix": "today",
-      "unlimited": "unlimited",
-      "voiceSetup": "Voice setup"
+      "prometheusConnected": "Prometheus இணைக்கப்பட்டுள்ளது",
+      "recording": "பதிவு செய்தல்",
+      "roomCapacity": "அறை திறன்",
+      "routingSetup": "ரூட்டிங் அமைப்பு",
+      "service": "சேவை",
+      "snapshotDescription": "ஊழியர்கள், அறைகள் மற்றும் உள்கட்டமைப்பு ஆகியவற்றில் தற்போதைய அழுத்தம்",
+      "snapshotTitle": "ஆபரேட்டர் ஸ்னாப்ஷாட்",
+      "statusDescription": "தொழில்நுட்பம் அல்லாத உரிமையாளர்கள் மற்றும் ஷிப்ட் லீட்களுக்கு பயனுள்ளதாக இருக்கும்",
+      "statusTitle": "எளிய மொழி நிலை",
+      "technicalMetrics": "தொழில்நுட்ப அளவீடுகள்",
+      "todaySuffix": "இன்று",
+      "unlimited": "வரம்பற்ற",
+      "voiceSetup": "குரல் அமைப்பு"
     },
-    "packetLoss": "Packet loss",
-    "ram": "Memory",
+    "packetLoss": "பாக்கெட் இழப்பு",
+    "ram": "நினைவகம்",
     "rooms": {
-      "idle": "Idle",
-      "live": "Live",
-      "noActiveDetail": "Rooms appear when sessions are live.",
-      "noActiveTitle": "No active rooms",
-      "participants": "participants",
-      "publishers": "publishers",
+      "idle": "சும்மா",
+      "live": "வாழ்க",
+      "noActiveDetail": "அமர்வுகள் நேரலையில் இருக்கும்போது அறைகள் தோன்றும்.",
+      "noActiveTitle": "செயலில் அறைகள் இல்லை",
+      "participants": "பங்கேற்பாளர்கள்",
+      "publishers": "வெளியீட்டாளர்கள்",
       "rec": "REC"
     },
     "rtt": "RTT",
     "sip": {
-      "address": "Address",
-      "dispatchRules": "Dispatch rules",
-      "inbound": "inbound",
-      "inboundTrunks": "Inbound trunks",
-      "inventoryDescription": "Provider trunks available to inbound and outbound call flows",
-      "inventoryTitle": "SIP trunk inventory",
-      "missing": "Missing",
-      "noTrunksDetail": "Create trunks before production dialing.",
-      "noTrunksTitle": "No SIP trunks configured",
-      "numbers": "Numbers",
-      "outbound": "outbound",
-      "outboundTrunks": "Outbound trunks",
-      "readiness": "SIP readiness",
-      "ready": "Ready"
+      "address": "முகவரி",
+      "dispatchRules": "அனுப்புதல் விதிகள்",
+      "inbound": "உள்வரும்",
+      "inboundTrunks": "உள்வரும் டிரங்குகள்",
+      "inventoryDescription": "உள்வரும் மற்றும் வெளிச்செல்லும் அழைப்பு ஓட்டங்களுக்கு வழங்குநர் டிரங்குகள் கிடைக்கின்றன",
+      "inventoryTitle": "SIP டிரங்க் சரக்கு",
+      "missing": "காணவில்லை",
+      "noTrunksDetail": "உற்பத்தி டயல் செய்வதற்கு முன் டிரங்குகளை உருவாக்கவும்.",
+      "noTrunksTitle": "SIP டிரங்குகள் கட்டமைக்கப்படவில்லை",
+      "numbers": "எண்கள்",
+      "outbound": "வெளிச்செல்லும்",
+      "outboundTrunks": "வெளிச்செல்லும் டிரங்குகள்",
+      "readiness": "SIP தயார்நிலை",
+      "ready": "தயார்"
     },
     "state": {
-      "errorDefault": "Failed to fetch monitoring data",
-      "errorTitle": "Error loading monitoring data",
-      "loading": "Loading monitoring data..."
+      "errorDefault": "கண்காணிப்புத் தரவைப் பெறுவதில் தோல்வி",
+      "errorTitle": "கண்காணிப்புத் தரவை ஏற்றுவதில் பிழை",
+      "loading": "கண்காணிப்புத் தரவை ஏற்றுகிறது..."
     },
     "stats": {
-      "activeAgents": "Active agents",
-      "activeAgentsHint": "live / known",
-      "activeRooms": "Active rooms",
-      "activeRoomsHint": "live / total",
-      "answerRate": "Answer rate",
-      "callsLiveHint": "live",
-      "callsToday": "Calls today",
-      "errors1h": "Errors (1h)",
-      "failedHint": "failed",
-      "rulesHint": "rules",
-      "sipTrunks": "SIP trunks",
-      "warningsHint": "warnings"
+      "activeAgents": "செயலில் உள்ள முகவர்கள்",
+      "activeAgentsHint": "வாழ / அறியப்பட்ட",
+      "activeRooms": "செயலில் உள்ள அறைகள்",
+      "activeRoomsHint": "நேரடி / மொத்த",
+      "answerRate": "பதில் விகிதம்",
+      "callsLiveHint": "வாழ்க",
+      "callsToday": "இன்று அழைப்பு",
+      "errors1h": "பிழைகள் (1h)",
+      "failedHint": "தோல்வியடைந்தது",
+      "rulesHint": "விதிகள்",
+      "sipTrunks": "SIP டிரங்குகள்",
+      "warningsHint": "எச்சரிக்கைகள்"
     },
     "subtitle": "உங்கள் சேவையகங்களின் நேரடி அளவீடுகள்",
     "tab": {
-      "agents": "Agents",
-      "calls": "Calls",
-      "other": "Other",
-      "overview": "Overview",
+      "agents": "முகவர்கள்",
+      "calls": "அழைப்புகள்",
+      "other": "மற்றவை",
+      "overview": "கண்ணோட்டம்",
       "sip": "SIP",
-      "technical": "Technical"
+      "technical": "தொழில்நுட்பம்"
     },
     "technical": {
-      "activeRoomsDescription": "Realtime rooms and recordings",
-      "activeRoomsTitle": "Active rooms",
-      "avgPerRoomSuffix": "avg/room",
-      "cpuRamDescription": "Infrastructure pressure",
-      "cpuRamTitle": "CPU and RAM",
-      "elevated": "elevated",
-      "excellent": "excellent",
-      "fair": "fair",
-      "good": "good",
-      "healthy": "healthy",
-      "jitter": "Jitter",
-      "network": "Network",
-      "networkDescription": "Traffic pressure",
-      "networkTitle": "Network",
-      "packetLoss": "Packet loss",
-      "publishers": "Publishers",
+      "activeRoomsDescription": "நிகழ்நேர அறைகள் மற்றும் பதிவுகள்",
+      "activeRoomsTitle": "செயலில் உள்ள அறைகள்",
+      "avgPerRoomSuffix": "சராசரி/அறை",
+      "cpuRamDescription": "உள்கட்டமைப்பு அழுத்தம்",
+      "cpuRamTitle": "CPU மற்றும் RAM",
+      "elevated": "உயர்த்தப்பட்டது",
+      "excellent": "சிறந்த",
+      "fair": "நியாயமான",
+      "good": "நல்லது",
+      "healthy": "ஆரோக்கியமான",
+      "jitter": "நடுக்கம்",
+      "network": "நெட்வொர்க்",
+      "networkDescription": "போக்குவரத்து அழுத்தம்",
+      "networkTitle": "நெட்வொர்க்",
+      "packetLoss": "பாக்கெட் இழப்பு",
+      "publishers": "பதிப்பாளர்கள்",
       "rtt": "RTT",
-      "trafficPressure": "traffic pressure",
-      "watch": "watch",
-      "webrtcDescription": "Transport quality indicators",
-      "webrtcTitle": "WebRTC health"
+      "trafficPressure": "போக்குவரத்து அழுத்தம்",
+      "watch": "பார்க்க",
+      "webrtcDescription": "போக்குவரத்து தர குறிகாட்டிகள்",
+      "webrtcTitle": "WebRTC ஆரோக்கியம்"
     },
     "title": "கண்காணிப்பு",
-    "transports": "Transports",
-    "webrtc": "WebRTC stats"
+    "transports": "போக்குவரத்து",
+    "webrtc": "WebRTC புள்ளிவிவரங்கள்"
   },
   "nav": {
     "account": "கணக்கு",
@@ -731,88 +731,88 @@
   },
   "room": {
     "badge": {
-      "audio": "audio",
-      "screen": "screen",
-      "video": "video"
+      "audio": "ஆடியோ",
+      "screen": "திரை",
+      "video": "வீடியோ"
     },
-    "disableCam": "Disable camera",
-    "durationUnknown": "Unknown",
-    "idle": "Idle",
-    "join": "Join room",
-    "message": "Send message",
-    "mute": "Mute",
-    "remove": "Remove",
+    "disableCam": "கேமராவை முடக்கு",
+    "durationUnknown": "தெரியவில்லை",
+    "idle": "சும்மா",
+    "join": "அறையில் சேரவும்",
+    "message": "செய்தி அனுப்பு",
+    "mute": "முடக்கு",
+    "remove": "அகற்று",
     "stats": {
-      "bitrate": "Bitrate (kbps)",
+      "bitrate": "பிட்ரேட் (kbps)",
       "cpuRam": "CPU / RAM",
-      "packetLoss": "Packet loss",
-      "participants": "Participants"
+      "packetLoss": "பாக்கெட் இழப்பு",
+      "participants": "பங்கேற்பாளர்கள்"
     },
     "tabs": {
-      "events": "Events",
-      "logs": "Logs",
-      "participants": "Participants",
-      "stats": "Statistics",
-      "tracks": "Tracks"
+      "events": "நிகழ்வுகள்",
+      "logs": "பதிவுகள்",
+      "participants": "பங்கேற்பாளர்கள்",
+      "stats": "புள்ளிவிவரங்கள்",
+      "tracks": "தடங்கள்"
     },
     "tracks": {
-      "inspectorPrefix": "Track inspector —",
-      "inspectorSuffix": "active media tracks across this room."
+      "inspectorPrefix": "தட ஆய்வாளர் -",
+      "inspectorSuffix": "இந்த அறை முழுவதும் செயலில் உள்ள மீடியா டிராக்குகள்."
     }
   },
   "rooms": {
-    "answerAudio": "Answer (audio)",
-    "bitrate": "Bitrate",
+    "answerAudio": "பதில் (ஆடியோ)",
+    "bitrate": "பிட்ரேட்",
     "bulk": {
-      "deleted": "Deleted",
-      "disconnectedPrefix": "Disconnected",
-      "disconnectedSuffix": "rooms",
-      "selectedSuffix": "selected"
+      "deleted": "நீக்கப்பட்டது",
+      "disconnectedPrefix": "துண்டிக்கப்பட்டது",
+      "disconnectedSuffix": "அறைகள்",
+      "selectedSuffix": "தேர்ந்தெடுக்கப்பட்டது"
     },
-    "codec": "Codec",
-    "copyFailed": "Failed to copy",
-    "copyId": "Copy room ID",
+    "codec": "கோடெக்",
+    "copyFailed": "நகலெடுக்க முடியவில்லை",
+    "copyId": "நகல் அறை ID",
     "create": {
-      "description": "Enter a unique room name to create a new LiveKit room.",
-      "error": "Failed to create room",
-      "nameLabel": "Room name",
-      "namePlaceholder": "e.g. marketing-demo",
-      "nameRequired": "Room name is required.",
-      "submit": "Create room",
+      "description": "புதிய LiveKit அறையை உருவாக்க தனித்துவமான அறையின் பெயரை உள்ளிடவும்.",
+      "error": "அறையை உருவாக்க முடியவில்லை",
+      "nameLabel": "அறையின் பெயர்",
+      "namePlaceholder": "எ.கா. சந்தைப்படுத்தல்-டெமோ",
+      "nameRequired": "அறையின் பெயர் தேவை.",
+      "submit": "அறையை உருவாக்கவும்",
       "submitting": "Creating...",
-      "successPrefix": "Room",
+      "successPrefix": "அறை",
       "successSuffix": "created.",
-      "title": "Create room"
+      "title": "அறையை உருவாக்கவும்"
     },
-    "deleteRoom": "Delete room",
-    "disconnect": "Disconnect all",
-    "empty": "No rooms are live right now",
-    "emptyDescription": "Rooms appear here as soon as participants connect.",
+    "deleteRoom": "அறையை நீக்கு",
+    "disconnect": "அனைத்தையும் துண்டிக்கவும்",
+    "empty": "தற்போது எந்த அறைகளும் நேரலையில் இல்லை",
+    "emptyDescription": "பங்கேற்பாளர்கள் இணைந்தவுடன் அறைகள் இங்கு தோன்றும்.",
     "filter": {
-      "allRegions": "All regions"
+      "allRegions": "அனைத்து பிராந்தியங்களும்"
     },
-    "inspect": "Inspect",
-    "invite": "Generate invite",
-    "name": "Room",
+    "inspect": "ஆய்வு செய்",
+    "invite": "அழைப்பை உருவாக்கவும்",
+    "name": "அறை",
     "new": "புதிய அறை",
     "pagination": {
-      "next": "Next",
-      "previous": "Previous",
-      "showingMiddle": "of",
-      "showingPrefix": "Showing",
-      "showingSuffix": "rooms"
+      "next": "அடுத்து",
+      "previous": "முந்தைய",
+      "showingMiddle": "இன்",
+      "showingPrefix": "காட்டும்",
+      "showingSuffix": "அறைகள்"
     },
-    "participants": "Participants",
-    "selectAll": "Select all",
-    "selectRow": "Select row",
+    "participants": "பங்கேற்பாளர்கள்",
+    "selectAll": "அனைத்தையும் தேர்ந்தெடுக்கவும்",
+    "selectRow": "வரிசையைத் தேர்ந்தெடுக்கவும்",
     "subtitle": "செயலில் உள்ள அமர்வுகளை ஆய்வு செய்து நிர்வகிக்கவும்",
     "title": "லைவ் அறைகள்",
-    "viewLogs": "View logs",
+    "viewLogs": "பதிவுகளைப் பார்க்கவும்",
     "participant": {
-      "bitrate": "bitrate",
-      "ping": "ping",
-      "loss": "loss",
-      "device": "device"
+      "bitrate": "பிட்ரேட்",
+      "ping": "பிங்",
+      "loss": "இழப்பு",
+      "device": "சாதனம்"
     }
   },
   "server": {
@@ -829,256 +829,256 @@
   "settings": {
     "api": "API",
     "connection": {
-      "activeRooms": "Active rooms",
-      "apiKey": "API key",
-      "apiSecret": "API secret",
-      "loading": "Loading configuration…",
-      "missing": "✗ Missing",
-      "noUrl": "No URL configured",
-      "rechecked": "Connection re-checked",
-      "set": "✓ Set",
-      "subtitle": "Live status of your LiveKit cluster",
-      "test": "Test connection",
-      "testFailed": "Failed to test connection",
+      "activeRooms": "செயலில் உள்ள அறைகள்",
+      "apiKey": "API விசை",
+      "apiSecret": "API ரகசியம்",
+      "loading": "உள்ளமைவை ஏற்றுகிறது…",
+      "missing": "┇ காணவில்லை",
+      "noUrl": "URL எதுவும் கட்டமைக்கப்படவில்லை",
+      "rechecked": "இணைப்பு மீண்டும் சரிபார்க்கப்பட்டது",
+      "set": "✓ அமை",
+      "subtitle": "உங்கள் LiveKit கிளஸ்டரின் நேரடி நிலை",
+      "test": "சோதனை இணைப்பு",
+      "testFailed": "இணைப்பைச் சோதிக்க முடியவில்லை",
       "testing": "Testing...",
-      "title": "Server connection",
-      "unhealthy": "Unhealthy"
+      "title": "சேவையக இணைப்பு",
+      "unhealthy": "ஆரோக்கியமற்றது"
     },
-    "developer": "Developer",
-    "egress": "Egress",
+    "developer": "டெவலப்பர்",
+    "egress": "வெளியேறுதல்",
     "environment": {
-      "auto": "auto",
-      "changeNotePrefix": "To change these, update your",
-      "changeNoteSuffix": "/ deployment secrets and restart the service.",
-      "derivedUrl": "derived from LIVEKIT_URL",
-      "notSet": "not set",
-      "secretSet": "•••• set",
-      "subtitle": "Read-only — set via environment variables and loaded at boot. Secrets are never exposed here.",
-      "title": "Environment configuration"
+      "auto": "ஆட்டோ",
+      "changeNotePrefix": "இவற்றை மாற்ற, புதுப்பிக்கவும்",
+      "changeNoteSuffix": "/ வரிசைப்படுத்தல் ரகசியங்கள் மற்றும் சேவையை மீண்டும் தொடங்கவும்.",
+      "derivedUrl": "LIVEKIT_URL இலிருந்து பெறப்பட்டது",
+      "notSet": "அமைக்கப்படவில்லை",
+      "secretSet": "•••• அமைக்கப்பட்டது",
+      "subtitle": "படிக்க மட்டும் — சூழல் மாறிகள் மூலம் அமைக்கப்பட்டு துவக்கத்தில் ஏற்றப்படும். இங்கு இரகசியங்கள் ஒருபோதும் வெளிப்படுவதில்லை.",
+      "title": "சுற்றுச்சூழல் அமைப்பு"
     },
-    "general": "General",
-    "limits": "Limits",
-    "recording": "Recording",
-    "security": "Security",
+    "general": "பொது",
+    "limits": "வரம்புகள்",
+    "recording": "பதிவு செய்தல்",
+    "security": "பாதுகாப்பு",
     "status": {
-      "connected": "Connected",
-      "error": "Connection error",
-      "notConfigured": "Not configured",
-      "unknown": "Unknown"
+      "connected": "இணைக்கப்பட்டது",
+      "error": "இணைப்பு பிழை",
+      "notConfigured": "கட்டமைக்கப்படவில்லை",
+      "unknown": "தெரியவில்லை"
     },
     "subtitle": "உங்கள் LiveKit டிப்ளாய்மெண்டை அமைக்கவும்",
     "tabs": {
-      "environment": "Environment",
-      "tokens": "Access tokens",
-      "webhooks": "Webhooks"
+      "environment": "சுற்றுச்சூழல்",
+      "tokens": "அணுகல் டோக்கன்கள்",
+      "webhooks": "வெப்ஹூக்ஸ்"
     },
     "title": "அமைப்புகள்",
     "tokens": {
-      "subtitle": "Mint signed LiveKit JWTs for clients, agents, or SIP dialers — including SIP admin/call grants.",
-      "title": "Access token generator"
+      "subtitle": "வாடிக்கையாளர்கள், முகவர்கள் அல்லது SIP டயலர்களுக்காக மின்ட் LiveKit JWTs கையொப்பமிட்டது — SIP நிர்வாகம்/அழைப்பு மானியங்கள் உட்பட.",
+      "title": "டோக்கன் ஜெனரேட்டரை அணுகவும்"
     },
     "turn": "TURN / STUN",
     "webhooks": {
-      "_": "Webhooks",
-      "copyFailed": "Copy failed",
-      "livekitDesc": "room & participant lifecycle, SIP attributes",
-      "livekitTitle": "LiveKit events",
-      "noteEvents": "LiveKit events drive the live calls table (status, numbers, duration).",
-      "notePayloadPrefix": "Send a",
-      "notePayloadSuffix": "to the SIP endpoint to see the full documented payload contract (customer, agent, transcript with per-message STT/LLM/TTS cost, recordings, custom fields).",
-      "sipDesc": "provider callbacks, transcript, costs, recordings",
-      "sipTitle": "SIP / call CRM",
-      "subtitle": "Point your LiveKit project and SIP provider at these URLs. The SIP endpoint accepts the full call/CRM payload.",
-      "title": "Webhook endpoints",
-      "urlCopied": "Webhook URL copied"
+      "_": "வெப்ஹூக்ஸ்",
+      "copyFailed": "நகலெடுக்க முடியவில்லை",
+      "livekitDesc": "அறை & பங்கேற்பாளர் வாழ்க்கைச் சுழற்சி, SIP பண்புக்கூறுகள்",
+      "livekitTitle": "LiveKit நிகழ்வுகள்",
+      "noteEvents": "LiveKit நிகழ்வுகள் நேரடி அழைப்பு அட்டவணையை இயக்குகின்றன (நிலை, எண்கள், கால அளவு).",
+      "notePayloadPrefix": "ஒரு அனுப்பு",
+      "notePayloadSuffix": "முழு ஆவணப்படுத்தப்பட்ட பேலோட் ஒப்பந்தத்தைப் பார்க்க SIP இறுதிப் புள்ளியில் (வாடிக்கையாளர், முகவர், ஒவ்வொரு செய்திக்கும் STT/LLM/TTS செலவு, பதிவுகள், தனிப்பயன் புலங்கள் கொண்ட டிரான்ஸ்கிரிப்ட்).",
+      "sipDesc": "வழங்குநரின் அழைப்புகள், டிரான்ஸ்கிரிப்ட், செலவுகள், பதிவுகள்",
+      "sipTitle": "SIP / அழைப்பு CRM",
+      "subtitle": "இந்த URLகளில் உங்கள் LiveKit திட்டம் மற்றும் SIP வழங்குநரைக் குறிப்பிடவும். SIP இறுதிப்புள்ளி முழு அழைப்பு/CRM பேலோடை ஏற்றுக்கொள்கிறது.",
+      "title": "Webhook இறுதிப்புள்ளிகள்",
+      "urlCopied": "Webhook URL நகலெடுக்கப்பட்டது"
     }
   },
   "tokens": {
-    "admin": "Admin",
-    "advancedPermissions": "Advanced permissions",
-    "canPublish": "Can publish",
-    "canPublishData": "Can publish data",
-    "canSubscribe": "Can subscribe",
-    "expires": "Expires in",
+    "admin": "நிர்வாகி",
+    "advancedPermissions": "மேம்பட்ட அனுமதிகள்",
+    "canPublish": "வெளியிட முடியும்",
+    "canPublishData": "தரவுகளை வெளியிட முடியும்",
+    "canSubscribe": "குழுசேர முடியும்",
+    "expires": "இல் காலாவதியாகிறது",
     "generate": "டோக்கன் உருவாக்கு",
-    "hidden": "Hidden participant",
-    "identity": "Identity",
-    "metadata": "Metadata",
-    "permissions": "Permissions",
-    "publishSources": "Publish sources",
-    "publisher": "Publisher",
-    "qr": "QR code",
-    "recorder": "Recorder",
-    "room": "Room",
-    "roomAdmin": "Room admin",
-    "roomCreate": "Create rooms",
-    "roomList": "List rooms",
-    "roomPermissions": "Room permissions",
-    "share": "Share link",
-    "sipAdmin": "SIP admin",
-    "sipCall": "SIP call",
-    "sipPermissions": "SIP permissions",
+    "hidden": "மறைக்கப்பட்ட பங்கேற்பாளர்",
+    "identity": "அடையாளம்",
+    "metadata": "மெட்டாடேட்டா",
+    "permissions": "அனுமதிகள்",
+    "publishSources": "ஆதாரங்களை வெளியிடவும்",
+    "publisher": "பதிப்பாளர்",
+    "qr": "QR குறியீடு",
+    "recorder": "ரெக்கார்டர்",
+    "room": "அறை",
+    "roomAdmin": "அறை நிர்வாகி",
+    "roomCreate": "அறைகளை உருவாக்குங்கள்",
+    "roomList": "பட்டியல் அறைகள்",
+    "roomPermissions": "அறை அனுமதிகள்",
+    "share": "இணைப்பைப் பகிரவும்",
+    "sipAdmin": "SIP நிர்வாகி",
+    "sipCall": "SIP அழைப்பு",
+    "sipPermissions": "SIP அனுமதிகள்",
     "subtitle": "அறைகள் மற்றும் கிளையன்ட்களுக்கு கையொப்பமிட்ட JWTகளை வழங்கவும்",
     "title": "டோக்கன் ஜெனரேட்டர்",
-    "type": "Token type",
-    "viewer": "Viewer",
-    "displayName": "Display name",
-    "optional": "optional",
+    "type": "டோக்கன் வகை",
+    "viewer": "பார்வையாளர்",
+    "displayName": "காட்சி பெயர்",
+    "optional": "விருப்பமானது",
     "roomPlaceholder": "support-room",
-    "invalidJson": "Metadata must be valid JSON",
-    "updateOwnMetadata": "Update own metadata",
-    "ingressAdmin": "Ingress admin",
+    "invalidJson": "மெட்டாடேட்டா செல்லுபடியாகும் JSON ஆக இருக்க வேண்டும்",
+    "updateOwnMetadata": "சொந்த மெட்டாடேட்டாவைப் புதுப்பிக்கவும்",
+    "ingressAdmin": "நுழைவு நிர்வாகி",
     "sip": "SIP",
-    "custom": "Custom",
+    "custom": "தனிப்பயன்",
     "hint": {
-      "viewer": "Subscribe-only room access",
-      "publisher": "Publish and subscribe media",
-      "admin": "Full room and SIP administration",
-      "sip": "SIP calling permissions",
-      "custom": "Build a custom grants payload"
+      "viewer": "குழுசேர்-மட்டும் அறை அணுகல்",
+      "publisher": "மீடியாவை வெளியிடவும் மற்றும் குழுசேரவும்",
+      "admin": "முழு அறை மற்றும் SIP நிர்வாகம்",
+      "sip": "SIP அழைப்பு அனுமதிகள்",
+      "custom": "தனிப்பயன் மானியங்கள் பேலோடை உருவாக்கவும்"
     },
     "expiry": {
-      "10m": "10 minutes",
-      "1h": "1 hour",
-      "6h": "6 hours",
-      "1d": "1 day",
-      "7d": "7 days"
+      "10m": "10 நிமிடங்கள்",
+      "1h": "1 மணிநேரம்",
+      "6h": "6 மணி நேரம்",
+      "1d": "1 நாள்",
+      "7d": "7 நாட்கள்"
     },
     "error": {
-      "identityRequired": "Identity is required",
-      "metadataInvalid": "Metadata JSON is invalid",
-      "generateFailed": "Failed to generate token"
+      "identityRequired": "அடையாளம் தேவை",
+      "metadataInvalid": "மெட்டாடேட்டா JSON தவறானது",
+      "generateFailed": "டோக்கனை உருவாக்க முடியவில்லை"
     },
     "toast": {
-      "generated": "Token generated",
-      "copyFailed": "Failed to copy"
+      "generated": "டோக்கன் உருவாக்கப்பட்டது",
+      "copyFailed": "நகலெடுக்க முடியவில்லை"
     },
     "output": {
-      "jwtTitle": "Signed JWT",
-      "expiry": "expiry",
-      "toggleReveal": "Show or hide token",
-      "placeholder": "Generate a token to preview it here.",
-      "regenerate": "Regenerate",
-      "grantPreview": "Grant preview",
-      "signedNote": "Signed with your LiveKit API secret on the server.",
-      "tokenLabel": "Token",
-      "payloadLabel": "Payload"
+      "jwtTitle": "JWT கையொப்பமிடப்பட்டது",
+      "expiry": "காலாவதியாகும்",
+      "toggleReveal": "டோக்கனைக் காட்டு அல்லது மறை",
+      "placeholder": "அதை இங்கே முன்னோட்டமிட ஒரு டோக்கனை உருவாக்கவும்.",
+      "regenerate": "மீண்டும் உருவாக்கு",
+      "grantPreview": "முன்னோட்டத்தை வழங்கவும்",
+      "signedNote": "சேவையகத்தில் உங்கள் LiveKit API ரகசியத்துடன் கையொப்பமிடப்பட்டுள்ளது.",
+      "tokenLabel": "டோக்கன்",
+      "payloadLabel": "பேலோடு"
     }
   },
   "trunks": {
     "chips": {
-      "clickToCopy": "click to copy"
+      "clickToCopy": "நகலெடுக்க கிளிக் செய்யவும்"
     },
     "confirm": {
-      "deleteRulePrefix": "Delete dispatch rule \"",
+      "deleteRulePrefix": "அனுப்புதல் விதியை நீக்கு\"",
       "deleteRuleSuffix": "\"?",
-      "deleteTrunkPrefix": "Delete trunk \"",
+      "deleteTrunkPrefix": "உடற்பகுதியை நீக்கு\"",
       "deleteTrunkSuffix": "\"?"
     },
     "copy": {
-      "failed": "Failed to copy",
-      "idCopied": "ID copied",
-      "numberCopied": "Number copied"
+      "failed": "நகலெடுக்க முடியவில்லை",
+      "idCopied": "ID நகலெடுக்கப்பட்டது",
+      "numberCopied": "எண் நகலெடுக்கப்பட்டது"
     },
     "dispatch": {
-      "allTrunks": "All trunks",
-      "created": "Dispatch rule created",
+      "allTrunks": "அனைத்து டிரங்குகள்",
+      "created": "அனுப்புதல் விதி உருவாக்கப்பட்டது",
       "dialog": {
-        "description": "Route inbound SIP calls to LiveKit rooms."
+        "description": "LiveKit அறைகளுக்கு உள்வரும் SIP அழைப்புகள்."
       },
       "empty": {
-        "description": "Dispatch rules route inbound SIP calls into LiveKit rooms.",
-        "title": "No dispatch rules"
+        "description": "LiveKit அறைகளுக்குள் SIP அழைப்புகளை அனுப்பும் விதிகள்.",
+        "title": "அனுப்புதல் விதிகள் இல்லை"
       },
-      "hidePhone": "Hide caller phone number",
-      "namePlaceholder": "Optional",
-      "new": "New dispatch rule",
-      "pin": "PIN (optional)",
+      "hidePhone": "அழைப்பாளர் தொலைபேசி எண்ணை மறை",
+      "namePlaceholder": "விருப்பமானது",
+      "new": "புதிய அனுப்புதல் விதி",
+      "pin": "PIN (விரும்பினால்)",
       "pinPlaceholder": "1234",
-      "roomName": "Room name",
+      "roomName": "அறையின் பெயர்",
       "roomNamePlaceholder": "support-line",
-      "roomNameRequired": "Room name is required",
-      "roomPrefix": "Room prefix",
+      "roomNameRequired": "அறையின் பெயர் தேவை",
+      "roomPrefix": "அறை முன்னொட்டு",
       "roomPrefixPlaceholder": "call-",
-      "roomPrefixRequired": "Room prefix is required",
+      "roomPrefixRequired": "அறை முன்னொட்டு தேவை",
       "targetPin": "PIN",
-      "trunk": "Trunk",
-      "trunkAll": "all",
-      "trunkCountSuffix": " trunk(s)",
-      "typeDirect": "Direct — all callers into one room",
-      "typeIndividual": "Individual — a new room per caller"
+      "trunk": "தண்டு",
+      "trunkAll": "அனைத்து",
+      "trunkCountSuffix": " தண்டு(கள்)",
+      "typeDirect": "நேரடி - அனைத்து அழைப்பாளர்களும் ஒரே அறைக்குள்",
+      "typeIndividual": "தனிநபர் - ஒரு அழைப்பாளருக்கு ஒரு புதிய அறை"
     },
     "field": {
-      "address": "Address",
-      "authPassword": "Auth password",
-      "authUser": "Auth user",
-      "authUsername": "Auth username",
-      "metadata": "Metadata",
-      "name": "Name",
-      "numbers": "Numbers",
-      "target": "Target",
-      "transport": "Transport",
-      "trunks": "Trunks",
-      "type": "Type"
+      "address": "முகவரி",
+      "authPassword": "அங்கீகார கடவுச்சொல்",
+      "authUser": "அங்கீகார பயனர்",
+      "authUsername": "அங்கீகார பயனர்பெயர்",
+      "metadata": "மெட்டாடேட்டா",
+      "name": "பெயர்",
+      "numbers": "எண்கள்",
+      "target": "இலக்கு",
+      "transport": "போக்குவரத்து",
+      "trunks": "டிரங்குகள்",
+      "type": "வகை"
     },
     "form": {
-      "addressRequired": "Address is required",
-      "create": "Create",
-      "createRuleFailed": "Failed to create rule",
-      "createTrunkFailed": "Failed to create trunk",
+      "addressRequired": "முகவரி தேவை",
+      "create": "உருவாக்கு",
+      "createRuleFailed": "விதியை உருவாக்க முடியவில்லை",
+      "createTrunkFailed": "உடற்பகுதியை உருவாக்க முடியவில்லை",
       "creating": "Creating...",
-      "nameRequired": "Name is required"
+      "nameRequired": "பெயர் தேவை"
     },
     "inbound": {
-      "created": "Inbound trunk created",
+      "created": "உள்வரும் தண்டு உருவாக்கப்பட்டது",
       "dialog": {
-        "description": "Accept calls from your SIP provider into LiveKit rooms."
+        "description": "LiveKit அறைகளுக்கு உங்கள் SIP வழங்குநரிடமிருந்து அழைப்புகளை ஏற்கவும்."
       },
       "empty": {
-        "description": "Create an inbound trunk to accept calls from your SIP provider into LiveKit rooms.",
-        "title": "No inbound trunks"
+        "description": "LiveKit அறைகளுக்கு உங்கள் SIP வழங்குநரிடமிருந்து அழைப்புகளை ஏற்க உள்வரும் டிரங்கை உருவாக்கவும்.",
+        "title": "உள்வரும் டிரங்குகள் இல்லை"
       },
       "krisp": "Krisp",
-      "krispLabel": "Enable Krisp noise cancellation",
-      "krispOff": "off",
-      "krispOn": "on",
-      "namePlaceholder": "My provider trunk",
-      "new": "New inbound trunk",
-      "numbersLabel": "Phone numbers (comma separated)"
+      "krispLabel": "Krisp இரைச்சல் ரத்துசெய்தலை இயக்கவும்",
+      "krispOff": "ஆஃப்",
+      "krispOn": "அன்று",
+      "namePlaceholder": "எனது வழங்குநர் டிரங்க்",
+      "new": "புதிய உள்வரும் தண்டு",
+      "numbersLabel": "தொலைபேசி எண்கள் (கமாவால் பிரிக்கப்பட்டது)"
     },
     "outbound": {
-      "address": "Address",
-      "addressLabel": "SIP address (host:port)",
+      "address": "முகவரி",
+      "addressLabel": "SIP முகவரி (host:port)",
       "addressPlaceholder": "sip.provider.com",
       "countryPlaceholder": "US",
-      "created": "Outbound trunk created",
-      "destinationCountry": "Destination country",
+      "created": "வெளிச்செல்லும் தண்டு உருவாக்கப்பட்டது",
+      "destinationCountry": "இலக்கு நாடு",
       "dialog": {
-        "description": "Place outbound calls through your SIP provider."
+        "description": "உங்கள் SIP வழங்குநர் மூலம் வெளிச்செல்லும் அழைப்புகளைச் செய்யுங்கள்."
       },
       "empty": {
-        "description": "Add an outbound trunk pointing at your carrier to place calls from the dashboard.",
-        "title": "No outbound trunks"
+        "description": "டாஷ்போர்டிலிருந்து அழைப்புகளைச் செய்ய, உங்கள் கேரியரைச் சுட்டிக்காட்டும் வெளிச்செல்லும் டிரங்கைச் சேர்க்கவும்.",
+        "title": "வெளிச்செல்லும் டிரங்குகள் இல்லை"
       },
-      "namePlaceholder": "My provider trunk",
-      "new": "New outbound trunk",
-      "numbersLabel": "Phone numbers (comma separated)"
+      "namePlaceholder": "எனது வழங்குநர் டிரங்க்",
+      "new": "புதிய வெளிச்செல்லும் தண்டு",
+      "numbersLabel": "தொலைபேசி எண்கள் (கமாவால் பிரிக்கப்பட்டது)"
     },
     "subtitle": "இன்பவுண்ட் மற்றும் அவுட்பவுண்ட் SIP டிரங்க்கள், டிஸ்பாட்ச் விதிகளை நிர்வகிக்கவும்",
     "tab": {
-      "inbound": "Inbound",
-      "outbound": "Outbound",
-      "rules": "Dispatch rules"
+      "inbound": "உள்வரும்",
+      "outbound": "வெளியே செல்லும்",
+      "rules": "அனுப்புதல் விதிகள்"
     },
     "title": "SIP டிரங்க்கள்",
     "toast": {
-      "deleteRule": "Deleted dispatch rule",
-      "deleteRuleFailed": "Failed to delete rule",
-      "deleteTrunkFailed": "Failed to delete trunk",
-      "deleteTrunkPrefix": "Deleted trunk "
+      "deleteRule": "அனுப்புதல் விதி நீக்கப்பட்டது",
+      "deleteRuleFailed": "விதியை நீக்க முடியவில்லை",
+      "deleteTrunkFailed": "டிரங்கை நீக்க முடியவில்லை",
+      "deleteTrunkPrefix": "நீக்கப்பட்ட தண்டு "
     },
     "transport": {
-      "auto": "Auto",
+      "auto": "ஆட்டோ",
       "tcp": "TCP",
       "tls": "TLS",
       "udp": "UDP"
@@ -1086,204 +1086,204 @@
   },
   "users": {
     "count": {
-      "of": "of",
-      "participants": "participants"
+      "of": "இன்",
+      "participants": "பங்கேற்பாளர்கள்"
     },
     "empty": {
-      "description": "Participants appear here while they're connected to a room.",
-      "title": "No participants"
+      "description": "பங்கேற்பாளர்கள் அறையுடன் இணைக்கப்பட்டிருக்கும் போது அவர்கள் இங்கு தோன்றுவார்கள்.",
+      "title": "பங்கேற்பாளர்கள் இல்லை"
     },
     "filters": {
-      "allRoles": "All roles",
-      "allRooms": "All rooms",
-      "publishers": "Publishers",
-      "viewers": "Viewers"
+      "allRoles": "அனைத்து பாத்திரங்களும்",
+      "allRooms": "அனைத்து அறைகள்",
+      "publishers": "பதிப்பாளர்கள்",
+      "viewers": "பார்வையாளர்கள்"
     },
     "row": {
-      "copyIdentity": "Copy identity",
-      "removeFromRoom": "Remove from room",
-      "viewRoom": "View room"
+      "copyIdentity": "அடையாளத்தை நகலெடுக்கவும்",
+      "removeFromRoom": "அறையிலிருந்து அகற்று",
+      "viewRoom": "பார்வை அறை"
     },
     "search": {
-      "placeholder": "Search participants..."
+      "placeholder": "பங்கேற்பாளர்களைத் தேடு..."
     },
     "subtitle": "அனைத்து அறைகளிலும் பங்கேற்பாளர்களை நிர்வகிக்கவும்",
     "table": {
-      "joined": "Joined",
-      "media": "Media",
-      "participant": "Participant",
-      "role": "Role",
-      "room": "Room"
+      "joined": "சேர்ந்தார்",
+      "media": "ஊடகம்",
+      "participant": "பங்கேற்பாளர்",
+      "role": "பங்கு",
+      "room": "அறை"
     },
     "time": {
-      "hoursAgo": "h ago",
-      "justNow": "Just now",
-      "minutesAgo": "m ago"
+      "hoursAgo": "ம முன்பு",
+      "justNow": "இப்போதுதான்",
+      "minutesAgo": "மீ முன்பு"
     },
     "title": "பங்கேற்பாளர்கள்",
     "toast": {
-      "copyFailed": "Failed to copy",
-      "identityCopied": "Identity copied",
-      "removeFailed": "Failed to remove participant",
-      "removedMiddle": " — room ",
-      "removedPrefix": "Removed: "
+      "copyFailed": "நகலெடுக்க முடியவில்லை",
+      "identityCopied": "அடையாளம் நகலெடுக்கப்பட்டது",
+      "removeFailed": "பங்கேற்பாளரை அகற்ற முடியவில்லை",
+      "removedMiddle": " - அறை ",
+      "removedPrefix": "அகற்றப்பட்டது: "
     }
   },
   "dialer": {
-    "title": "Dialer",
-    "subtitle": "Place outbound SIP calls and manage the agent audio room",
+    "title": "டயலர்",
+    "subtitle": "வெளிச்செல்லும் SIP அழைப்புகளைச் செய்து, ஏஜென்ட் ஆடியோ அறையை நிர்வகிக்கவும்",
     "agent": {
-      "ready": "Ready",
-      "onCall": "On call"
+      "ready": "தயார்",
+      "onCall": "அழைப்பில்"
     },
     "audio": {
-      "live": "Live",
-      "joining": "Joining",
-      "reconnecting": "Reconnecting",
-      "failed": "Failed",
-      "idle": "Idle"
+      "live": "வாழ்க",
+      "joining": "இணைகிறது",
+      "reconnecting": "மீண்டும் இணைக்கிறது",
+      "failed": "தோல்வியடைந்தது",
+      "idle": "சும்மா"
     },
     "metric": {
-      "agent": "Agent",
-      "line": "Line",
-      "callState": "Call state",
-      "room": "Room",
-      "participants": "participants"
+      "agent": "முகவர்",
+      "line": "வரி",
+      "callState": "மாநிலத்தை அழைக்கவும்",
+      "room": "அறை",
+      "participants": "பங்கேற்பாளர்கள்"
     },
     "line": {
-      "noTrunk": "No trunk",
-      "trunkDefault": "Trunk default",
-      "selectTrunk": "Select trunk",
-      "routing": "Line routing",
-      "routingHint": "Choose the outbound SIP trunk and caller ID",
-      "outboundTrunk": "Outbound trunk",
-      "noTrunks": "No outbound trunks yet.",
-      "createOne": "Create one",
-      "callerId": "Caller ID",
-      "trunkDefaultPlaceholder": "Use trunk default",
-      "selectedTrunk": "Selected trunk"
+      "noTrunk": "தண்டு இல்லை",
+      "trunkDefault": "ட்ரங்க் இயல்புநிலை",
+      "selectTrunk": "உடற்பகுதியைத் தேர்ந்தெடுக்கவும்",
+      "routing": "லைன் ரூட்டிங்",
+      "routingHint": "வெளிச்செல்லும் SIP ட்ரங்க் மற்றும் அழைப்பாளர் ID ஐத் தேர்வு செய்யவும்",
+      "outboundTrunk": "வெளிச்செல்லும் தண்டு",
+      "noTrunks": "இன்னும் வெளிச்செல்லும் டிரங்குகள் இல்லை.",
+      "createOne": "ஒன்றை உருவாக்கவும்",
+      "callerId": "அழைப்பாளர் ID",
+      "trunkDefaultPlaceholder": "ட்ரங்க் இயல்புநிலையைப் பயன்படுத்தவும்",
+      "selectedTrunk": "தேர்ந்தெடுக்கப்பட்ட தண்டு"
     },
     "recent": {
-      "title": "Recent calls",
-      "empty": "No recent calls",
-      "emptyHint": "Placed calls appear here after dialer activity.",
-      "unknown": "Unknown caller"
+      "title": "சமீபத்திய அழைப்புகள்",
+      "empty": "சமீபத்திய அழைப்புகள் இல்லை",
+      "emptyHint": "டயலர் செயல்பாட்டிற்குப் பிறகு செய்யப்பட்ட அழைப்புகள் இங்கே தோன்றும்.",
+      "unknown": "அறியப்படாத அழைப்பாளர்"
     },
     "toast": {
-      "selectTrunk": "Select an outbound trunk first",
-      "dialing": "Dialing",
-      "placeFailed": "Failed to place call",
-      "callEnded": "Call ended",
-      "callSaved": "Call saved",
-      "saveFailed": "Failed to save call"
+      "selectTrunk": "முதலில் வெளிச்செல்லும் உடற்பகுதியைத் தேர்ந்தெடுக்கவும்",
+      "dialing": "டயலிங்",
+      "placeFailed": "அழைப்பைச் செய்ய முடியவில்லை",
+      "callEnded": "அழைப்பு முடிந்தது",
+      "callSaved": "அழைப்பு சேமிக்கப்பட்டது",
+      "saveFailed": "அழைப்பைச் சேமிக்க முடியவில்லை"
     },
     "console": {
-      "outboundCall": "Outbound call",
-      "unknownNumber": "Unknown number",
-      "audio": "Audio",
-      "people": "People",
-      "voiceChannel": "Voice channel",
-      "liveRoom": "Live room",
-      "newCall": "New call",
-      "agent": "Agent",
-      "agentAudio": "Agent audio",
-      "callEnded": "Call ended",
-      "wrapUpHint": "Add wrap-up notes before closing.",
-      "noRoomYet": "Waiting for the LiveKit room to become available."
+      "outboundCall": "வெளிச்செல்லும் அழைப்பு",
+      "unknownNumber": "தெரியாத எண்",
+      "audio": "ஆடியோ",
+      "people": "மக்கள்",
+      "voiceChannel": "குரல் சேனல்",
+      "liveRoom": "வாழ்க்கை அறை",
+      "newCall": "புதிய அழைப்பு",
+      "agent": "முகவர்",
+      "agentAudio": "ஏஜென்ட் ஆடியோ",
+      "callEnded": "அழைப்பு முடிந்தது",
+      "wrapUpHint": "மூடுவதற்கு முன் மடக்கு குறிப்புகளைச் சேர்க்கவும்.",
+      "noRoomYet": "LiveKit அறை கிடைக்கும் வரை காத்திருக்கிறது."
     },
     "dialpad": {
-      "console": "Dial console",
-      "readyToDial": "Ready to dial",
-      "ready": "Ready",
-      "waiting": "Waiting",
-      "numberToDial": "Number to dial",
-      "backspace": "Backspace",
-      "dialingAs": "Dialing as",
-      "usingLine": "Using line",
+      "console": "டயல் கன்சோல்",
+      "readyToDial": "டயல் செய்ய தயார்",
+      "ready": "தயார்",
+      "waiting": "காத்திருக்கிறது",
+      "numberToDial": "டயல் செய்ய வேண்டிய எண்",
+      "backspace": "பேக்ஸ்பேஸ்",
+      "dialingAs": "என டயல் செய்கிறது",
+      "usingLine": "வரியைப் பயன்படுத்துதல்",
       "dialing": "Dialing...",
-      "startCall": "Start call",
-      "keypad": "Keypad"
+      "startCall": "அழைப்பைத் தொடங்கவும்",
+      "keypad": "விசைப்பலகை"
     },
     "field": {
-      "customer": "Customer",
-      "customerName": "Customer name"
+      "customer": "வாடிக்கையாளர்",
+      "customerName": "வாடிக்கையாளர் பெயர்"
     },
     "wrap": {
-      "liveNotes": "Live notes",
+      "liveNotes": "நேரடி குறிப்புகள்",
       "wrapUp": "Wrap-up",
       "crm": "CRM",
-      "disposition": "Disposition",
-      "select": "Select",
-      "priority": "Priority",
-      "notesPlaceholder": "Capture outcomes, next steps, and context for the CRM...",
-      "discard": "Discard",
-      "saveClose": "Save and close",
-      "saveNotes": "Save notes",
+      "disposition": "இயல்புநிலை",
+      "select": "தேர்ந்தெடு",
+      "priority": "முன்னுரிமை",
+      "notesPlaceholder": "CRMக்கான விளைவுகள், அடுத்த படிகள் மற்றும் சூழலைப் பிடிக்கவும்...",
+      "discard": "நிராகரிக்கவும்",
+      "saveClose": "சேமித்து மூடவும்",
+      "saveNotes": "குறிப்புகளைச் சேமிக்கவும்",
       "saving": "Saving...",
-      "roomOpenHint": "The agent audio room is still open while notes are saved."
+      "roomOpenHint": "குறிப்புகள் சேமிக்கப்படும் போது ஏஜென்ட் ஆடியோ அறை திறந்தே இருக்கும்."
     },
     "disposition": {
-      "resolved": "Resolved",
-      "follow_up": "Follow up",
-      "callback": "Callback",
-      "no_answer": "No answer",
-      "not_interested": "Not interested",
-      "sale": "Sale",
-      "voicemail": "Voicemail"
+      "resolved": "தீர்க்கப்பட்டது",
+      "follow_up": "பின்தொடரவும்",
+      "callback": "திரும்ப அழைக்கவும்",
+      "no_answer": "பதில் இல்லை",
+      "not_interested": "ஆர்வம் இல்லை",
+      "sale": "விற்பனை",
+      "voicemail": "குரல் அஞ்சல்"
     }
   },
   "command": {
-    "searchPlaceholder": "Type a command or search...",
-    "empty": "No results found.",
+    "searchPlaceholder": "கட்டளையைத் தட்டச்சு செய்யவும் அல்லது தேடவும்...",
+    "empty": "முடிவுகள் எதுவும் கிடைக்கவில்லை.",
     "group": {
-      "navigate": "Navigate",
-      "actions": "Actions"
+      "navigate": "வழிசெலுத்து",
+      "actions": "செயல்கள்"
     },
     "action": {
-      "generateToken": "Generate new token",
-      "restartServer": "Restart LiveKit server"
+      "generateToken": "புதிய டோக்கனை உருவாக்கவும்",
+      "restartServer": "LiveKit சேவையகத்தை மறுதொடக்கம் செய்யவும்"
     }
   },
   "shell": {
-    "openMenu": "Open menu",
-    "navigation": "Navigation",
-    "primaryNavigation": "Primary navigation menu",
-    "changeLanguage": "Change language",
-    "notifications": "Notifications",
-    "commandPalette": "Command palette",
-    "clusterHealthy": "Cluster healthy"
+    "openMenu": "மெனுவைத் திற",
+    "navigation": "வழிசெலுத்தல்",
+    "primaryNavigation": "முதன்மை வழிசெலுத்தல் மெனு",
+    "changeLanguage": "மொழியை மாற்றவும்",
+    "notifications": "அறிவிப்புகள்",
+    "commandPalette": "கட்டளை தட்டு",
+    "clusterHealthy": "கிளஸ்டர் ஆரோக்கியமானது"
   },
   "account": {
-    "operator": "Operator",
-    "profile": "Profile"
+    "operator": "ஆபரேட்டர்",
+    "profile": "சுயவிவரம்"
   },
   "errorBoundary": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. Try refreshing the page.",
-    "reload": "Reload page"
+    "title": "ஏதோ தவறாகிவிட்டது",
+    "description": "எதிர்பாராத பிழை ஏற்பட்டது. பக்கத்தைப் புதுப்பிக்க முயற்சிக்கவும்.",
+    "reload": "பக்கத்தை மீண்டும் ஏற்றவும்"
   },
   "livekitSession": {
-    "callRoom": "Call room",
-    "agentPreview": "Agent preview",
-    "cameraOff": "Camera off",
-    "remoteVideo": "Remote video",
-    "mute": "Mute",
-    "unmute": "Unmute",
-    "turnCameraOff": "Turn camera off",
-    "turnCameraOn": "Turn camera on",
-    "hangUp": "Hang up",
-    "leave": "Leave",
-    "retry": "Retry",
-    "waitingParticipants": "Waiting for room participants",
-    "participants": "Participants",
-    "you": "You",
-    "unknownParticipant": "Unknown",
+    "callRoom": "அழைப்பு அறை",
+    "agentPreview": "முகவர் முன்னோட்டம்",
+    "cameraOff": "கேமரா ஆஃப்",
+    "remoteVideo": "தொலை வீடியோ",
+    "mute": "முடக்கு",
+    "unmute": "ஒலியடக்கவும்",
+    "turnCameraOff": "கேமராவை அணைக்கவும்",
+    "turnCameraOn": "கேமராவை இயக்கவும்",
+    "hangUp": "நிறுத்து",
+    "leave": "கிளம்பு",
+    "retry": "மீண்டும் முயற்சிக்கவும்",
+    "waitingParticipants": "அறையில் பங்கேற்பாளர்களுக்காக காத்திருக்கிறது",
+    "participants": "பங்கேற்பாளர்கள்",
+    "you": "நீங்கள்",
+    "unknownParticipant": "தெரியவில்லை",
     "status": {
-      "audioLive": "Audio live",
-      "joining": "Joining",
-      "reconnecting": "Reconnecting",
-      "connectionFailed": "Connection failed",
-      "audioIdle": "Audio idle"
+      "audioLive": "ஆடியோ நேரலை",
+      "joining": "இணைகிறது",
+      "reconnecting": "மீண்டும் இணைக்கிறது",
+      "connectionFailed": "இணைப்பு தோல்வியடைந்தது",
+      "audioIdle": "ஆடியோ செயலற்றது"
     }
   }
 }

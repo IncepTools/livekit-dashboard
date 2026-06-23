@@ -15,214 +15,214 @@
     "subtitle": "మీ LiveKit క్లస్టర్‌ను నిర్వహించడానికి సైన్ ఇన్ చేయండి",
     "welcome": "మళ్లీ స్వాగతం",
     "toast": {
-      "welcome": "Welcome back, Operator"
+      "welcome": "ఆపరేటర్, తిరిగి స్వాగతం"
     },
     "hero": {
-      "status": "ALL SYSTEMS OPERATIONAL",
-      "titleBefore": "The control plane for your",
-      "titleAccent": "realtime",
+      "status": "అన్ని సిస్టమ్స్ ఆపరేషనల్",
+      "titleBefore": "మీ కోసం నియంత్రణ విమానం",
+      "titleAccent": "నిజ సమయంలో",
       "titleAfter": "infrastructure.",
-      "description": "Inspect rooms, mint signed JWTs, stream logs, and watch every WebRTC transport across your fleet — from a single, fast operator console.",
+      "description": "గదులను తనిఖీ చేయండి, సంతకం చేసిన JWTs, స్ట్రీమ్ లాగ్‌లను తనిఖీ చేయండి మరియు మీ ఫ్లీట్‌లో ప్రతి WebRTC రవాణాను చూడండి — ఒకే, వేగవంతమైన ఆపరేటర్ కన్సోల్ నుండి.",
       "metric": {
-        "uptime": "Uptime",
-        "livePeers": "Live peers",
-        "nodes": "Nodes"
+        "uptime": "సమయము",
+        "livePeers": "ప్రత్యక్ష సహచరులు",
+        "nodes": "నోడ్స్"
       }
     }
   },
   "calls": {
     "action": {
-      "clear": "Clear",
-      "hangup": "Hang up",
-      "joinCall": "Join call",
-      "newCall": "New call",
-      "notLive": "Call is not live"
+      "clear": "క్లియర్",
+      "hangup": "హ్యాంగ్ అప్",
+      "joinCall": "కాల్‌లో చేరండి",
+      "newCall": "కొత్త కాల్",
+      "notLive": "కాల్ లైవ్ కాదు"
     },
     "column": {
-      "agentQueue": "Agent / Queue",
-      "campaign": "Campaign",
-      "cost": "Cost",
-      "customer": "Customer",
-      "priority": "Priority",
-      "sentiment": "Sentiment",
-      "time": "Time"
+      "agentQueue": "ఏజెంట్ / క్యూ",
+      "campaign": "ప్రచారం",
+      "cost": "ఖర్చు",
+      "customer": "కస్టమర్",
+      "priority": "ప్రాధాన్యత",
+      "sentiment": "సెంటిమెంట్",
+      "time": "సమయం"
     },
     "confirm": {
-      "hangup": "Hang up this call?"
+      "hangup": "ఈ కాల్‌ని నిలిపివేయాలా?"
     },
     "conversation": {
-      "emptyDescription": "Transcript messages sent by webhook appear here, each with its own STT / LLM / TTS cost.",
-      "emptyTitle": "No conversation yet",
-      "messageRole": "message",
+      "emptyDescription": "webhook ద్వారా పంపబడిన ట్రాన్స్క్రిప్ట్ సందేశాలు ఇక్కడ కనిపిస్తాయి, ఒక్కొక్కటి దాని స్వంత STT / LLM / TTS ధరతో ఉంటాయి.",
+      "emptyTitle": "ఇంకా సంభాషణ లేదు",
+      "messageRole": "సందేశం",
       "tokensSuffix": "tok"
     },
     "costs": {
-      "layer": "Layer",
-      "payloadTitle": "Cost & latency payload",
-      "time": "Time",
-      "tokens": "Tokens",
-      "total": "Total cost",
-      "vendorModel": "Vendor / Model"
+      "layer": "పొర",
+      "payloadTitle": "ధర & జాప్యం పేలోడ్",
+      "time": "సమయం",
+      "tokens": "టోకెన్లు",
+      "total": "మొత్తం ఖర్చు",
+      "vendorModel": "విక్రేత / మోడల్"
     },
     "crm": {
-      "classification": "Classification",
-      "customerName": "Customer name",
-      "customerRouting": "Customer & routing",
-      "flagsLabel": "Flags (comma-separated)",
-      "saveChanges": "Save changes",
+      "classification": "వర్గీకరణ",
+      "customerName": "కస్టమర్ పేరు",
+      "customerRouting": "కస్టమర్ & రూటింగ్",
+      "flagsLabel": "జెండాలు (కామాతో వేరు చేయబడినవి)",
+      "saveChanges": "మార్పులను సేవ్ చేయండి",
       "saving": "Saving...",
-      "tagsLabel": "Tags (comma-separated)"
+      "tagsLabel": "ట్యాగ్‌లు (కామాతో వేరు చేయబడినవి)"
     },
     "description": "ప్రతి ఇన్‌బౌండ్ మరియు అవుట్‌బౌండ్ కాల్‌కు సంభాషణ విశ్లేషణ, AI ఖర్చు, QA మరియు ఫాలో-అప్ వర్క్‌ఫ్లో",
     "detail": {
-      "back": "Back to calls",
-      "callPrefix": "Call #",
-      "joinLive": "Join the live room",
-      "joinRoom": "Join room",
-      "messages": "Messages",
-      "notLive": "Call is not live — nothing to join",
-      "unavailableDescription": "This call could not be found.",
-      "unavailableTitle": "Call unavailable"
+      "back": "కాల్‌లకు తిరిగి వెళ్ళు",
+      "callPrefix": "కాల్ #",
+      "joinLive": "లైవ్ రూమ్‌లో చేరండి",
+      "joinRoom": "గదిలో చేరండి",
+      "messages": "సందేశాలు",
+      "notLive": "కాల్ లైవ్ కాదు — చేరడానికి ఏమీ లేదు",
+      "unavailableDescription": "ఈ కాల్ కనుగొనబడలేదు.",
+      "unavailableTitle": "కాల్ అందుబాటులో లేదు"
     },
     "direction": {
-      "inbound": "Inbound",
-      "outbound": "Outbound"
+      "inbound": "ఇన్‌బౌండ్",
+      "outbound": "బయటికి వెళ్లింది"
     },
     "empty": {
-      "description": "Outbound attempts, inbound SIP calls, and webhook-created conversations appear here.",
-      "title": "No calls match"
+      "description": "అవుట్‌బౌండ్ ప్రయత్నాలు, ఇన్‌బౌండ్ SIP కాల్‌లు మరియు వెబ్‌హుక్ సృష్టించిన సంభాషణలు ఇక్కడ కనిపిస్తాయి.",
+      "title": "ఏ కాల్స్ సరిపోలలేదు"
     },
     "error": {
-      "fetch": "Failed to fetch calls",
-      "hangup": "Failed to hang up",
-      "load": "Failed to load call",
-      "save": "Failed to save call"
+      "fetch": "కాల్‌లను పొందడంలో విఫలమైంది",
+      "hangup": "హ్యాంగ్ అప్ చేయడంలో విఫలమైంది",
+      "load": "కాల్ లోడ్ చేయడంలో విఫలమైంది",
+      "save": "కాల్ సేవ్ చేయడంలో విఫలమైంది"
     },
     "event": {
-      "outboundCreated": "Outbound call created",
-      "outboundFailed": "Outbound call failed",
-      "outboundRinging": "Outbound call ringing",
-      "participantJoined": "Participant joined",
-      "participantLeft": "Participant left",
-      "roomFinished": "Room finished",
-      "roomStarted": "Room started",
-      "trackPublished": "Track published",
-      "trackUnpublished": "Track unpublished"
+      "outboundCreated": "అవుట్‌బౌండ్ కాల్ సృష్టించబడింది",
+      "outboundFailed": "అవుట్‌బౌండ్ కాల్ విఫలమైంది",
+      "outboundRinging": "అవుట్‌బౌండ్ కాల్ రింగ్ అవుతోంది",
+      "participantJoined": "పాల్గొనేవారు చేరారు",
+      "participantLeft": "పార్టిసిపెంట్ వెళ్ళిపోయాడు",
+      "roomFinished": "గది పూర్తయింది",
+      "roomStarted": "గది ప్రారంభమైంది",
+      "trackPublished": "ట్రాక్ ప్రచురించబడింది",
+      "trackUnpublished": "ట్రాక్ ప్రచురించబడలేదు"
     },
     "filter": {
-      "agent": "Agent",
-      "allAgents": "All agents",
-      "allCampaigns": "All campaigns",
-      "allDirections": "All directions",
-      "allPriorities": "All priorities",
-      "allQueues": "All queues",
-      "allSentiment": "All sentiment",
-      "allStatuses": "All statuses",
-      "campaign": "Campaign",
-      "direction": "Direction",
-      "from": "From",
-      "priority": "Priority",
-      "queue": "Queue",
-      "sentiment": "Sentiment",
-      "to": "To"
+      "agent": "ఏజెంట్",
+      "allAgents": "అన్ని ఏజెంట్లు",
+      "allCampaigns": "అన్ని ప్రచారాలు",
+      "allDirections": "అన్ని దిశలు",
+      "allPriorities": "అన్ని ప్రాధాన్యతలు",
+      "allQueues": "అన్ని క్యూలు",
+      "allSentiment": "అంతా సెంటిమెంట్",
+      "allStatuses": "అన్ని హోదాలు",
+      "campaign": "ప్రచారం",
+      "direction": "దిశ",
+      "from": "నుండి",
+      "priority": "ప్రాధాన్యత",
+      "queue": "క్యూ",
+      "sentiment": "సెంటిమెంట్",
+      "to": "కు"
     },
     "info": {
-      "agent": "Agent",
-      "campaign": "Campaign",
-      "company": "Company",
-      "customer": "Customer",
-      "customerId": "Customer ID",
-      "email": "Email",
-      "intent": "Intent",
-      "language": "Language",
-      "name": "Name",
-      "phone": "Phone",
-      "queue": "Queue",
-      "room": "Room",
-      "routing": "Routing",
-      "sipCallId": "SIP call id",
-      "telephony": "Telephony",
-      "telephonyVendor": "Telephony vendor",
-      "trunk": "Trunk"
+      "agent": "ఏజెంట్",
+      "campaign": "ప్రచారం",
+      "company": "కంపెనీ",
+      "customer": "కస్టమర్",
+      "customerId": "కస్టమర్ ID",
+      "email": "ఇమెయిల్",
+      "intent": "ఉద్దేశం",
+      "language": "భాష",
+      "name": "పేరు",
+      "phone": "ఫోన్",
+      "queue": "క్యూ",
+      "room": "గది",
+      "routing": "రూటింగ్",
+      "sipCallId": "SIP కాల్ ఐడి",
+      "telephony": "టెలిఫోనీ",
+      "telephonyVendor": "టెలిఫోనీ విక్రేత",
+      "trunk": "ట్రంక్"
     },
     "layer": {
-      "telephony": "Telephony"
+      "telephony": "టెలిఫోనీ"
     },
     "lifecycle": {
-      "answered": "Answered",
-      "ended": "Ended",
-      "started": "Started"
+      "answered": "సమాధానం ఇచ్చారు",
+      "ended": "ముగిసింది",
+      "started": "ప్రారంభించారు"
     },
     "metric": {
-      "avg": "avg",
-      "completed": "Completed",
-      "in": "in",
-      "liveDetail": "ringing or active",
-      "liveNow": "Live now",
-      "out": "out",
-      "spendDetail": "STT + LLM + TTS, filtered",
-      "totalCalls": "Total calls",
-      "totalSpend": "Total spend"
+      "avg": "సగటు",
+      "completed": "పూర్తయింది",
+      "in": "లో",
+      "liveDetail": "రింగింగ్ లేదా యాక్టివ్",
+      "liveNow": "ఇప్పుడు జీవించు",
+      "out": "బయటకు",
+      "spendDetail": "STT + LLM + TTS, ఫిల్టర్ చేయబడింది",
+      "totalCalls": "మొత్తం కాల్‌లు",
+      "totalSpend": "మొత్తం ఖర్చు"
     },
     "overview": {
-      "noSummary": "No summary captured."
+      "noSummary": "సారాంశం సంగ్రహించబడలేదు."
     },
     "pagination": {
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev",
-      "zero": "0 calls"
+      "next": "తదుపరి",
+      "of": "యొక్క",
+      "page": "పేజీ",
+      "prev": "మునుపటి",
+      "zero": "0 కాల్‌లు"
     },
     "raw": {
       "crm": "CRM",
-      "customFields": "Custom fields",
-      "metadata": "Metadata",
-      "transcript": "Transcript"
+      "customFields": "కస్టమ్ ఫీల్డ్‌లు",
+      "metadata": "మెటాడేటా",
+      "transcript": "ట్రాన్స్క్రిప్ట్"
     },
     "recordings": {
-      "emptyDescription": "Recording URLs delivered by webhook (recordings / egress) appear here with a player.",
-      "emptyTitle": "No recordings",
-      "label": "Recording"
+      "emptyDescription": "వెబ్‌హుక్ (రికార్డింగ్‌లు / ఎగ్రెస్) ద్వారా డెలివరీ చేయబడిన రికార్డింగ్ URLలు ప్లేయర్‌తో ఇక్కడ కనిపిస్తాయి.",
+      "emptyTitle": "రికార్డింగ్‌లు లేవు",
+      "label": "రికార్డింగ్"
     },
     "search": {
-      "placeholder": "Search customer, number, agent, queue, campaign, room, SIP id..."
+      "placeholder": "కస్టమర్, నంబర్, ఏజెంట్, క్యూ, ప్రచారం, గది, SIP ఐడిని శోధించండి..."
     },
     "section": {
-      "lifecycle": "Lifecycle",
-      "notes": "Notes",
-      "summary": "Summary"
+      "lifecycle": "జీవితచక్రం",
+      "notes": "గమనికలు",
+      "summary": "సారాంశం"
     },
     "signal": {
-      "disposition": "Disposition",
-      "intent": "Intent",
-      "quality": "Quality",
-      "sentiment": "Sentiment"
+      "disposition": "స్వభావము",
+      "intent": "ఉద్దేశం",
+      "quality": "నాణ్యత",
+      "sentiment": "సెంటిమెంట్"
     },
     "sort": {
-      "highestCost": "Highest cost",
-      "longest": "Longest duration",
-      "newest": "Newest first",
-      "oldest": "Oldest first",
-      "recentlyStarted": "Recently started"
+      "highestCost": "అత్యధిక ధర",
+      "longest": "పొడవైన వ్యవధి",
+      "newest": "మొదటిది సరికొత్తది",
+      "oldest": "మొదటిది పురాతనమైనది",
+      "recentlyStarted": "ఇటీవల ప్రారంభించారు"
     },
     "tab": {
-      "conversation": "Conversation",
-      "costs": "Costs & Vendors",
+      "conversation": "సంభాషణ",
+      "costs": "ఖర్చులు & విక్రేతలు",
       "crm": "CRM",
-      "overview": "Overview",
-      "raw": "Raw",
-      "recordings": "Recordings",
-      "timeline": "Timeline"
+      "overview": "అవలోకనం",
+      "raw": "రా",
+      "recordings": "రికార్డింగ్‌లు",
+      "timeline": "కాలక్రమం"
     },
     "timeline": {
-      "emptyDescription": "LiveKit and SIP webhook events for this call appear here in order.",
-      "emptyTitle": "No events yet"
+      "emptyDescription": "ఈ కాల్ కోసం LiveKit మరియు SIP వెబ్‌హుక్ ఈవెంట్‌లు ఇక్కడ వరుసగా కనిపిస్తాయి.",
+      "emptyTitle": "ఇంకా ఈవెంట్‌లు లేవు"
     },
     "title": "కాల్ CRM",
     "toast": {
-      "hungUp": "Call hung up",
-      "updated": "Call updated"
+      "hungUp": "కాల్ ఆగింది",
+      "updated": "కాల్ అప్‌డేట్ చేయబడింది"
     }
   },
   "common": {
@@ -254,191 +254,191 @@
   },
   "customers": {
     "empty": {
-      "description": "Customers appear here once calls have a phone number attached.",
-      "title": "No customers yet"
+      "description": "కాల్‌లకు ఫోన్ నంబర్ జోడించబడిన తర్వాత కస్టమర్‌లు ఇక్కడ కనిపిస్తారు.",
+      "title": "ఇంకా కస్టమర్‌లు లేరు"
     },
     "error": {
-      "fetch": "Failed to fetch customers"
+      "fetch": "కస్టమర్‌లను పొందడంలో విఫలమైంది"
     },
     "metric": {
-      "acrossShown": "across shown customers",
-      "calls": "Calls (page)",
-      "customers": "Customers",
-      "spend": "Spend (page)",
-      "uniqueNumbers": "unique numbers"
+      "acrossShown": "చూపిన కస్టమర్‌లలో",
+      "calls": "కాల్స్ (పేజీ)",
+      "customers": "వినియోగదారులు",
+      "spend": "ఖర్చు (పేజీ)",
+      "uniqueNumbers": "ప్రత్యేక సంఖ్యలు"
     },
     "pagination": {
-      "customers": "customers",
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev"
+      "customers": "వినియోగదారులు",
+      "next": "తదుపరి",
+      "of": "యొక్క",
+      "page": "పేజీ",
+      "prev": "మునుపటి"
     },
     "row": {
-      "unknown": "Unknown"
+      "unknown": "తెలియదు"
     },
     "search": {
-      "placeholder": "Search name, phone, company, email..."
+      "placeholder": "శోధన పేరు, ఫోన్, కంపెనీ, ఇమెయిల్..."
     },
     "sort": {
-      "calls": "Most calls",
-      "cost": "Highest spend",
-      "recent": "Most recent"
+      "calls": "చాలా కాల్స్",
+      "cost": "అత్యధిక వ్యయం",
+      "recent": "అత్యంత ఇటీవలిది"
     },
     "subtitle": "ప్రతి కాలర్‌కు కాల్ వాల్యూమ్, ఖర్చు, భావన మరియు చివరి సంప్రదింపు ఒక చూపులో",
     "table": {
-      "calls": "Calls",
-      "company": "Company",
-      "customer": "Customer",
-      "direction": "Direction",
-      "lastContact": "Last contact",
+      "calls": "కాల్స్",
+      "company": "కంపెనీ",
+      "customer": "కస్టమర్",
+      "direction": "దిశ",
+      "lastContact": "చివరి పరిచయం",
       "negSuffix": "neg",
-      "talkTime": "Talk time",
-      "totalSpend": "Total spend"
+      "talkTime": "మాట్లాడే సమయం",
+      "totalSpend": "మొత్తం ఖర్చు"
     },
     "title": "కస్టమర్లు"
   },
   "dashboard": {
-    "activeRooms": "Active rooms",
+    "activeRooms": "క్రియాశీల గదులు",
     "activity": {
-      "_": "Room activity",
-      "empty": "No active rooms",
-      "peers": "peers",
-      "subtitle": "Recent room events"
+      "_": "గది కార్యాచరణ",
+      "empty": "సక్రియ గదులు లేవు",
+      "peers": "సహచరులు",
+      "subtitle": "ఇటీవలి గది ఈవెంట్‌లు"
     },
-    "bandwidth": "Bandwidth",
+    "bandwidth": "బ్యాండ్‌విడ్త్",
     "chart": {
-      "collecting": "Collecting data…",
-      "cpuDesc": "LiveKit process",
+      "collecting": "డేటాను సేకరిస్తోంది...",
+      "cpuDesc": "LiveKit ప్రక్రియ",
       "cpuLabel": "CPU %",
-      "memoryDesc": "LiveKit process RSS",
-      "memoryLabel": "Memory (MB)",
-      "memoryTitle": "Memory",
-      "netDesc": "Bytes/sec",
+      "memoryDesc": "LiveKit ప్రాసెస్ RSS",
+      "memoryLabel": "మెమరీ (MB)",
+      "memoryTitle": "జ్ఞాపకశక్తి",
+      "netDesc": "బైట్లు/సెక",
       "netInLabel": "Rx (B/s)",
-      "netInTitle": "Network In",
+      "netInTitle": "నెట్‌వర్క్ ఇన్",
       "netOutLabel": "Tx (B/s)",
-      "netOutTitle": "Network Out",
-      "noData": "No data yet",
-      "participantsDesc": "Realtime peers across all rooms",
-      "participantsLabel": "Participants",
-      "pktDropDesc": "Packets/sec",
-      "pktDropLabel": "Drops (pps)",
-      "pktDropTitle": "Packet Drops",
-      "roomsDesc": "Live calls",
-      "roomsLabel": "Rooms",
-      "roomsTitle": "Active Rooms",
-      "setPrometheus": "Set LIVEKIT_PROMETHEUS_URL"
+      "netOutTitle": "నెట్‌వర్క్ అవుట్",
+      "noData": "ఇంకా డేటా లేదు",
+      "participantsDesc": "అన్ని గదులలో రియల్ టైమ్ పీర్‌లు",
+      "participantsLabel": "పాల్గొనేవారు",
+      "pktDropDesc": "ప్యాకెట్లు/సెక",
+      "pktDropLabel": "డ్రాప్స్ (pps)",
+      "pktDropTitle": "ప్యాకెట్ డ్రాప్స్",
+      "roomsDesc": "ప్రత్యక్ష కాల్‌లు",
+      "roomsLabel": "గదులు",
+      "roomsTitle": "క్రియాశీల గదులు",
+      "setPrometheus": "LIVEKIT_PROMETHEUS_URLని సెట్ చేయండి"
     },
-    "clients": "Connected clients",
+    "clients": "కనెక్ట్ చేయబడిన క్లయింట్లు",
     "config": {
-      "apiKey": "API Key",
-      "browserSignalingUrl": "Browser signaling URL",
-      "configured": "Configured",
-      "metricsSource": "Metrics source",
+      "apiKey": "API కీ",
+      "browserSignalingUrl": "బ్రౌజర్ సిగ్నలింగ్ URL",
+      "configured": "కాన్ఫిగర్ చేయబడింది",
+      "metricsSource": "కొలమానాల మూలం",
       "metricsSourceValue": "LiveKit /metrics",
-      "missing": "Missing",
-      "notConfigured": "Not configured",
-      "openFds": "Open FDs",
-      "serverUrl": "Server URL",
-      "title": "LiveKit configuration"
+      "missing": "తప్పిపోయింది",
+      "notConfigured": "కాన్ఫిగర్ చేయబడలేదు",
+      "openFds": "FDsని తెరవండి",
+      "serverUrl": "సర్వర్ URL",
+      "title": "LiveKit కాన్ఫిగరేషన్"
     },
-    "cpu": "CPU usage",
-    "cpuRamChart": "CPU & Memory",
+    "cpu": "CPU వినియోగం",
+    "cpuRamChart": "CPU & మెమరీ",
     "kpi": {
-      "dispatchRules": "Dispatch Rules",
-      "errors1h": "Errors (1h)",
-      "goroutines": "Goroutines",
-      "publishers": "Publishers",
-      "recordings": "Recordings",
-      "residentMemory": "resident memory",
-      "sinceRestart": "since last restart",
-      "sipTrunks": "SIP Trunks",
-      "sipTrunksHint": "inbound/outbound",
-      "warnings1h": "Warnings (1h)"
+      "dispatchRules": "పంపిణీ నియమాలు",
+      "errors1h": "లోపాలు (1h)",
+      "goroutines": "గోరుటిన్స్",
+      "publishers": "ప్రచురణకర్తలు",
+      "recordings": "రికార్డింగ్‌లు",
+      "residentMemory": "నివాస స్మృతి",
+      "sinceRestart": "చివరి పునఃప్రారంభం నుండి",
+      "sipTrunks": "SIP ట్రంక్‌లు",
+      "sipTrunksHint": "ఇన్‌బౌండ్/అవుట్‌బౌండ్",
+      "warnings1h": "హెచ్చరికలు (1h)"
     },
     "nav": {
-      "callCrm": "Call CRM",
-      "customers": "Customers",
-      "dialer": "Dialer",
-      "monitoring": "Monitoring"
+      "callCrm": "CRMకి కాల్ చేయండి",
+      "customers": "వినియోగదారులు",
+      "dialer": "డయలర్",
+      "monitoring": "మానిటరింగ్"
     },
-    "nodeHealth": "Node health",
+    "nodeHealth": "నోడ్ ఆరోగ్యం",
     "ops": {
-      "avgHandleTime": "Avg handle time",
-      "avgHandleTimeHint": "completed calls",
-      "customerLoad": "Customer load",
-      "customerLoadDetail": "people connected now",
-      "customerLoadValue": "active rooms",
-      "finished": "Finished (1h)",
-      "finishedHint": "join to leave flow",
+      "avgHandleTime": "సగటు హ్యాండిల్ సమయం",
+      "avgHandleTimeHint": "పూర్తి కాల్స్",
+      "customerLoad": "కస్టమర్ లోడ్",
+      "customerLoadDetail": "ప్రజలు ఇప్పుడు కనెక్ట్ అయ్యారు",
+      "customerLoadValue": "క్రియాశీల గదులు",
+      "finished": "పూర్తయింది (1h)",
+      "finishedHint": "ప్రవాహాన్ని విడిచిపెట్టడానికి చేరండి",
       "health": {
-        "needsAttention": "Needs attention",
-        "operational": "Operational",
-        "waiting": "Waiting for data"
+        "needsAttention": "శ్రద్ధ అవసరం",
+        "operational": "కార్యాచరణ",
+        "waiting": "డేటా కోసం వేచి ఉంది"
       },
-      "issuePressure": "Issue pressure",
-      "issuePressureDetail": "warnings in the last hour",
-      "issuePressureValue": "errors",
-      "liveCalls": "Live calls",
-      "liveCallsHint": "connected participants",
-      "recordings": "Recordings",
-      "recordingsHint": "active egress sessions",
-      "sipReadiness": "SIP readiness",
-      "sipReadinessDetail": "dispatch rules",
-      "sipReadinessIn": "in",
-      "sipReadinessOut": "out",
-      "subtitle": "Business view for call-center owners and floor managers",
-      "title": "Operations Summary"
+      "issuePressure": "ఒత్తిడిని జారీ చేయండి",
+      "issuePressureDetail": "చివరి గంటలో హెచ్చరికలు",
+      "issuePressureValue": "లోపాలు",
+      "liveCalls": "ప్రత్యక్ష కాల్‌లు",
+      "liveCallsHint": "కనెక్ట్ చేయబడిన పాల్గొనేవారు",
+      "recordings": "రికార్డింగ్‌లు",
+      "recordingsHint": "క్రియాశీల ఎగ్రెస్ సెషన్లు",
+      "sipReadiness": "SIP సంసిద్ధత",
+      "sipReadinessDetail": "పంపే నియమాలు",
+      "sipReadinessIn": "లో",
+      "sipReadinessOut": "బయటకు",
+      "subtitle": "కాల్ సెంటర్ యజమానులు మరియు ఫ్లోర్ మేనేజర్‌ల కోసం వ్యాపార వీక్షణ",
+      "title": "కార్యకలాపాల సారాంశం"
     },
-    "participants": "Participants",
-    "participantsChart": "Participants (last 60m)",
-    "ram": "Memory",
-    "streams": "Active streams",
+    "participants": "పాల్గొనేవారు",
+    "participantsChart": "పాల్గొనేవారు (చివరి 60m)",
+    "ram": "జ్ఞాపకశక్తి",
+    "streams": "యాక్టివ్ స్ట్రీమ్‌లు",
     "subtitle": "మీ LiveKit క్లస్టర్ యొక్క రియల్‌టైమ్ వీక్షణ",
     "tech": {
-      "apiCredentials": "API credentials",
-      "browserSignaling": "Browser signaling",
+      "apiCredentials": "API ఆధారాలు",
+      "browserSignaling": "బ్రౌజర్ సిగ్నలింగ్",
       "cpu": "CPU",
-      "cpuDetail": "process metric",
-      "dispatchRules": "Dispatch rules",
-      "legacy": "Legacy",
-      "livekitServer": "LiveKit server",
-      "memory": "Memory",
-      "memoryDetail": "resident memory",
-      "missing": "Missing",
-      "optional": "Optional",
+      "cpuDetail": "ప్రాసెస్ మెట్రిక్",
+      "dispatchRules": "పంపే నియమాలు",
+      "legacy": "వారసత్వం",
+      "livekitServer": "LiveKit సర్వర్",
+      "memory": "జ్ఞాపకశక్తి",
+      "memoryDetail": "నివాస స్మృతి",
+      "missing": "తప్పిపోయింది",
+      "optional": "ఐచ్ఛికం",
       "prometheus": "Prometheus",
-      "prometheusHint": "set LIVEKIT_PROMETHEUS_URL",
-      "ready": "Ready",
-      "sipTrunks": "SIP trunks",
-      "subtitle": "Setup and infrastructure checks for operators",
-      "title": "Technical Readiness"
+      "prometheusHint": "సెట్ LIVEKIT_PROMETHEUS_URL",
+      "ready": "సిద్ధంగా ఉంది",
+      "sipTrunks": "SIP ట్రంక్‌లు",
+      "subtitle": "ఆపరేటర్‌ల కోసం సెటప్ మరియు ఇన్‌ఫ్రాస్ట్రక్చర్ తనిఖీలు",
+      "title": "సాంకేతిక సంసిద్ధత"
     },
     "title": "డాష్‌బోర్డ్",
-    "trafficChart": "Network traffic",
-    "transports": "Transports",
-    "uptime": "Uptime",
+    "trafficChart": "నెట్‌వర్క్ ట్రాఫిక్",
+    "transports": "రవాణా",
+    "uptime": "సమయము",
     "trend": {
-      "vsLastHour": "vs last hour"
+      "vsLastHour": "vs చివరి గంట"
     }
   },
   "join": {
     "action": {
-      "join": "Join",
-      "reconnect": "Reconnect",
-      "reset": "Reset"
+      "join": "చేరండి",
+      "reconnect": "మళ్లీ కనెక్ట్ చేయండి",
+      "reset": "రీసెట్ చేయండి"
     },
     "empty": {
-      "description": "Enter a room and join when ready.",
-      "title": "No active room"
+      "description": "ఒక గదిలోకి ప్రవేశించి, సిద్ధంగా ఉన్నప్పుడు చేరండి.",
+      "title": "సక్రియ గది లేదు"
     },
     "field": {
-      "camera": "Camera",
-      "identity": "Identity",
+      "camera": "కెమెరా",
+      "identity": "గుర్తింపు",
       "identityPlaceholder": "agent_1234",
-      "mic": "Mic",
-      "room": "Room",
+      "mic": "మైక్",
+      "room": "గది",
       "roomPlaceholder": "support-line"
     },
     "header": {
@@ -446,267 +446,267 @@
       "title": "రూమ్‌లో చేరండి"
     },
     "session": {
-      "statusLabel": "joined"
+      "statusLabel": "చేరారు"
     },
     "setup": {
-      "subtitle": "Room, identity, media",
-      "title": "Agent setup"
+      "subtitle": "గది, గుర్తింపు, మీడియా",
+      "title": "ఏజెంట్ సెటప్"
     },
     "toast": {
-      "identityRequired": "Identity is required",
-      "roomRequired": "Room is required"
+      "identityRequired": "గుర్తింపు అవసరం",
+      "roomRequired": "గది అవసరం"
     }
   },
   "logs": {
     "autoscroll": "Auto-scroll",
     "clear": {
-      "confirm": "Delete all stored events? This cannot be undone.",
-      "failed": "Failed to clear events",
-      "success": "Events cleared"
+      "confirm": "నిల్వ చేయబడిన అన్ని ఈవెంట్‌లను తొలగించాలా? ఇది రద్దు చేయబడదు.",
+      "failed": "ఈవెంట్‌లను క్లియర్ చేయడంలో విఫలమైంది",
+      "success": "ఈవెంట్‌లు క్లియర్ చేయబడ్డాయి"
     },
     "column": {
-      "event": "Event",
-      "level": "Level",
-      "participant": "Participant",
-      "room": "Room",
-      "source": "Source",
-      "time": "Time"
+      "event": "ఈవెంట్",
+      "level": "స్థాయి",
+      "participant": "పాల్గొనేవాడు",
+      "room": "గది",
+      "source": "మూలం",
+      "time": "సమయం"
     },
-    "download": "Download",
+    "download": "డౌన్‌లోడ్ చేయండి",
     "empty": {
-      "description": "Point your LiveKit project's webhooks at /api/webhooks/livekit to start streaming events here.",
-      "filteredDescription": "Try clearing or widening the filters above.",
-      "filteredTitle": "No events match the filters",
-      "title": "No events yet"
+      "description": "స్ట్రీమింగ్ ఈవెంట్‌లను ఇక్కడ ప్రారంభించడానికి మీ LiveKit ప్రాజెక్ట్ వెబ్‌హుక్‌లను /api/webhooks/livekit వద్ద సూచించండి.",
+      "filteredDescription": "ఎగువన ఉన్న ఫిల్టర్‌లను క్లియర్ చేయడానికి లేదా విస్తరించడానికి ప్రయత్నించండి.",
+      "filteredTitle": "ఫిల్టర్‌లకు ఏ ఈవెంట్‌లు సరిపోలలేదు",
+      "title": "ఇంకా ఈవెంట్‌లు లేవు"
     },
     "error": {
-      "fetchFailed": "Failed to fetch events"
+      "fetchFailed": "ఈవెంట్‌లను పొందడంలో విఫలమైంది"
     },
     "filter": {
-      "allEvents": "All events",
-      "allLevels": "All levels",
-      "allRooms": "All rooms",
-      "allSources": "All sources",
-      "event": "Event",
-      "perPage": "/ page",
-      "room": "Room",
-      "source": "Source"
+      "allEvents": "అన్ని ఈవెంట్‌లు",
+      "allLevels": "అన్ని స్థాయిలు",
+      "allRooms": "అన్ని గదులు",
+      "allSources": "అన్ని మూలాధారాలు",
+      "event": "ఈవెంట్",
+      "perPage": "/ పేజీ",
+      "room": "గది",
+      "source": "మూలం"
     },
     "json": "JSON",
-    "level": "Level",
+    "level": "స్థాయి",
     "meta": {
-      "callId": "Call ID",
-      "eventId": "Event ID",
-      "message": "Message",
-      "sipCallId": "SIP Call ID"
+      "callId": "IDకి కాల్ చేయండి",
+      "eventId": "ఈవెంట్ ID",
+      "message": "సందేశం",
+      "sipCallId": "SIP IDకి కాల్ చేయండి"
     },
     "page": {
-      "description": "Persisted LiveKit & SIP webhook events — newest first",
-      "title": "Webhook Events"
+      "description": "కొనసాగిన LiveKit & SIP వెబ్‌హూక్ ఈవెంట్‌లు — సరికొత్త మొదటిది",
+      "title": "వెబ్‌హుక్ ఈవెంట్‌లు"
     },
     "pagination": {
-      "events": "events",
-      "next": "Next",
-      "of": "of",
-      "page": "Page",
-      "prev": "Prev"
+      "events": "సంఘటనలు",
+      "next": "తదుపరి",
+      "of": "యొక్క",
+      "page": "పేజీ",
+      "prev": "మునుపటి"
     },
-    "pause": "Pause",
-    "raw": "Raw",
-    "resume": "Resume",
+    "pause": "పాజ్ చేయండి",
+    "raw": "రా",
+    "resume": "పునఃప్రారంభించండి",
     "subtitle": "సర్వర్ లాగులను స్ట్రీమ్ చేసి శోధించండి",
     "title": "లాగులు",
     "toolbar": {
-      "auto": "Auto",
-      "clear": "Clear",
-      "searchPlaceholder": "Search event, room, participant, message..."
+      "auto": "ఆటో",
+      "clear": "క్లియర్",
+      "searchPlaceholder": "ఈవెంట్, రూమ్, పార్టిసిపెంట్, మెసేజ్ శోధించండి..."
     }
   },
   "monitoring": {
     "agents": {
-      "answer": "Answer",
-      "avgTime": "Avg time",
-      "calls": "Calls",
-      "campaigns": "Campaigns",
-      "cost": "Cost",
-      "known": "Known agents",
-      "live": "Live agents",
-      "liveLast": "live - last",
-      "negative": "Negative",
-      "noActivityDetail": "Agent names appear after calls include agent metadata.",
-      "noActivityTitle": "No agent activity yet",
-      "performanceDescription": "Recent activity, answer rate, duration, sentiment, and spend",
-      "performanceTitle": "Agent performance",
-      "queues": "Queues"
+      "answer": "సమాధానం",
+      "avgTime": "సగటు సమయం",
+      "calls": "కాల్స్",
+      "campaigns": "ప్రచారాలు",
+      "cost": "ఖర్చు",
+      "known": "తెలిసిన ఏజెంట్లు",
+      "live": "ప్రత్యక్ష ఏజెంట్లు",
+      "liveLast": "ప్రత్యక్ష - చివరి",
+      "negative": "ప్రతికూలమైనది",
+      "noActivityDetail": "ఏజెంట్ మెటాడేటాతో కూడిన కాల్‌ల తర్వాత ఏజెంట్ పేర్లు కనిపిస్తాయి.",
+      "noActivityTitle": "ఇంకా ఏజెంట్ కార్యాచరణ లేదు",
+      "performanceDescription": "ఇటీవలి కార్యాచరణ, సమాధాన రేటు, వ్యవధి, సెంటిమెంట్ మరియు ఖర్చు",
+      "performanceTitle": "ఏజెంట్ పనితీరు",
+      "queues": "క్యూలు"
     },
     "calls": {
-      "agent": "Agent",
-      "avgDuration": "Avg duration",
-      "calls24h": "Calls (24h)",
-      "cost": "Cost",
-      "cost24h": "Cost (24h)",
-      "direction": "Direction",
-      "duration": "Duration",
-      "liveNow": "Live now",
-      "mixDescription": "Status and direction distribution",
-      "mixTitle": "Call mix",
-      "noData": "No data",
-      "noRecentDetail": "Calls appear after SIP webhooks or dialer activity.",
-      "noRecentTitle": "No recent calls",
-      "recentDescription": "Latest conversations received by webhook or dialer",
-      "recentTitle": "Recent calls",
-      "status": "Status",
-      "unknownCaller": "Unknown caller"
+      "agent": "ఏజెంట్",
+      "avgDuration": "సగటు వ్యవధి",
+      "calls24h": "కాల్‌లు (24h)",
+      "cost": "ఖర్చు",
+      "cost24h": "ధర (24h)",
+      "direction": "దిశ",
+      "duration": "వ్యవధి",
+      "liveNow": "ఇప్పుడు జీవించు",
+      "mixDescription": "స్థితి మరియు దిశ పంపిణీ",
+      "mixTitle": "కాల్ మిక్స్",
+      "noData": "డేటా లేదు",
+      "noRecentDetail": "SIP వెబ్‌హుక్స్ లేదా డయలర్ యాక్టివిటీ తర్వాత కాల్‌లు కనిపిస్తాయి.",
+      "noRecentTitle": "ఇటీవలి కాల్‌లు లేవు",
+      "recentDescription": "వెబ్‌హుక్ లేదా డయలర్ ద్వారా తాజా సంభాషణలు స్వీకరించబడ్డాయి",
+      "recentTitle": "ఇటీవలి కాల్‌లు",
+      "status": "స్థితి",
+      "unknownCaller": "తెలియని కాలర్"
     },
     "cpu": "CPU",
-    "disk": "Disk",
+    "disk": "డిస్క్",
     "header": {
-      "description": "Business, call-center, SIP, agent, and technical dashboards in one place",
-      "title": "Monitoring Center"
+      "description": "వ్యాపారం, కాల్-సెంటర్, SIP, ఏజెంట్ మరియు సాంకేతిక డాష్‌బోర్డ్‌లు ఒకే చోట",
+      "title": "పర్యవేక్షణ కేంద్రం"
     },
     "health": {
-      "needsAttention": "Needs attention",
-      "operational": "Operational",
-      "ready": "Ready"
+      "needsAttention": "శ్రద్ధ అవసరం",
+      "operational": "కార్యాచరణ",
+      "ready": "సిద్ధంగా ఉంది"
     },
-    "jitter": "Jitter",
-    "network": "Network",
+    "jitter": "జిట్టర్",
+    "network": "నెట్‌వర్క్",
     "other": {
-      "activeRoomRecordings": "active room recordings",
-      "capacity": "Capacity",
-      "error": "Error",
-      "errorRate": "Error rate",
-      "errorsEvents": "errors /",
-      "eventFlowDescription": "Webhook and system event volume",
-      "eventFlowTitle": "Event flow",
-      "eventsSuffix": "events",
-      "info": "Info",
-      "noEgressTitle": "No active egress",
+      "activeRoomRecordings": "సక్రియ గది రికార్డింగ్‌లు",
+      "capacity": "కెపాసిటీ",
+      "error": "లోపం",
+      "errorRate": "లోపం రేటు",
+      "errorsEvents": "లోపాలు /",
+      "eventFlowDescription": "Webhook మరియు సిస్టమ్ ఈవెంట్ వాల్యూమ్",
+      "eventFlowTitle": "ఈవెంట్ ఫ్లో",
+      "eventsSuffix": "సంఘటనలు",
+      "info": "సమాచారం",
+      "noEgressTitle": "యాక్టివ్ ఎగ్రెస్ లేదు",
       "oneHour": "1h",
-      "participantsSuffix": "participants",
-      "recordingsDescription": "Active egress and room recordings",
-      "recordingsTitle": "Recordings",
-      "reliabilityDescription": "Events, capacity, and recording signals",
-      "reliabilityTitle": "Reliability",
-      "viewLogs": "View logs",
-      "warn": "Warn",
-      "warningRate": "Warning rate",
-      "warningsSuffix": "warnings"
+      "participantsSuffix": "పాల్గొనేవారు",
+      "recordingsDescription": "యాక్టివ్ ఎగ్రెస్ మరియు రూమ్ రికార్డింగ్‌లు",
+      "recordingsTitle": "రికార్డింగ్‌లు",
+      "reliabilityDescription": "ఈవెంట్‌లు, సామర్థ్యం మరియు రికార్డింగ్ సిగ్నల్‌లు",
+      "reliabilityTitle": "విశ్వసనీయత",
+      "viewLogs": "లాగ్‌లను వీక్షించండి",
+      "warn": "హెచ్చరించండి",
+      "warningRate": "హెచ్చరిక రేటు",
+      "warningsSuffix": "హెచ్చరికలు"
     },
     "overview": {
-      "activeRoomsDetail": "active rooms",
-      "activeSuffix": "active",
-      "aggregateTraffic": "aggregate traffic pressure",
-      "basicMode": "Basic mode",
-      "callFlow": "Call flow",
-      "connectedParticipants": "connected participants",
-      "customersWaiting": "Customers waiting",
-      "dispatchRulesSuffix": "dispatch rules",
-      "estimated": "estimated",
-      "inboundSuffix": "inbound",
-      "lastHourDetail": "in the last hour",
-      "liveSuffix": "live",
-      "memory": "Memory",
-      "network": "Network",
-      "outboundSuffix": "outbound",
-      "participantsSuffix": "participants",
+      "activeRoomsDetail": "క్రియాశీల గదులు",
+      "activeSuffix": "చురుకుగా",
+      "aggregateTraffic": "మొత్తం ట్రాఫిక్ ఒత్తిడి",
+      "basicMode": "ప్రాథమిక మోడ్",
+      "callFlow": "కాల్ ఫ్లో",
+      "connectedParticipants": "కనెక్ట్ చేయబడిన పాల్గొనేవారు",
+      "customersWaiting": "వినియోగదారులు వేచి ఉన్నారు",
+      "dispatchRulesSuffix": "పంపే నియమాలు",
+      "estimated": "అంచనా వేయబడింది",
+      "inboundSuffix": "లోపలికి",
+      "lastHourDetail": "చివరి గంటలో",
+      "liveSuffix": "జీవించు",
+      "memory": "జ్ఞాపకశక్తి",
+      "network": "నెట్‌వర్క్",
+      "outboundSuffix": "బయటికి వెళ్లింది",
+      "participantsSuffix": "పాల్గొనేవారు",
       "prometheus": "Prometheus",
-      "prometheusConnected": "Prometheus connected",
-      "recording": "Recording",
-      "roomCapacity": "Room capacity",
-      "routingSetup": "Routing setup",
-      "service": "Service",
-      "snapshotDescription": "Current pressure on staff, rooms, and infrastructure",
-      "snapshotTitle": "Operator snapshot",
-      "statusDescription": "Useful for non-technical owners and shift leads",
-      "statusTitle": "Plain-language status",
-      "technicalMetrics": "Technical metrics",
-      "todaySuffix": "today",
-      "unlimited": "unlimited",
-      "voiceSetup": "Voice setup"
+      "prometheusConnected": "Prometheus కనెక్ట్ చేయబడింది",
+      "recording": "రికార్డింగ్",
+      "roomCapacity": "గది సామర్థ్యం",
+      "routingSetup": "రూటింగ్ సెటప్",
+      "service": "సేవ",
+      "snapshotDescription": "సిబ్బంది, గదులు మరియు మౌలిక సదుపాయాలపై ప్రస్తుత ఒత్తిడి",
+      "snapshotTitle": "ఆపరేటర్ స్నాప్‌షాట్",
+      "statusDescription": "నాన్-టెక్నికల్ ఓనర్‌లు మరియు షిఫ్ట్ లీడ్‌లకు ఉపయోగపడుతుంది",
+      "statusTitle": "సాధారణ భాష స్థితి",
+      "technicalMetrics": "సాంకేతిక కొలమానాలు",
+      "todaySuffix": "నేడు",
+      "unlimited": "అపరిమిత",
+      "voiceSetup": "వాయిస్ సెటప్"
     },
-    "packetLoss": "Packet loss",
-    "ram": "Memory",
+    "packetLoss": "ప్యాకెట్ నష్టం",
+    "ram": "జ్ఞాపకశక్తి",
     "rooms": {
-      "idle": "Idle",
-      "live": "Live",
-      "noActiveDetail": "Rooms appear when sessions are live.",
-      "noActiveTitle": "No active rooms",
-      "participants": "participants",
-      "publishers": "publishers",
+      "idle": "పనిలేకుండా",
+      "live": "ప్రత్యక్షం",
+      "noActiveDetail": "సెషన్‌లు లైవ్‌లో ఉన్నప్పుడు రూమ్‌లు కనిపిస్తాయి.",
+      "noActiveTitle": "సక్రియ గదులు లేవు",
+      "participants": "పాల్గొనేవారు",
+      "publishers": "ప్రచురణకర్తలు",
       "rec": "REC"
     },
     "rtt": "RTT",
     "sip": {
-      "address": "Address",
-      "dispatchRules": "Dispatch rules",
-      "inbound": "inbound",
-      "inboundTrunks": "Inbound trunks",
-      "inventoryDescription": "Provider trunks available to inbound and outbound call flows",
-      "inventoryTitle": "SIP trunk inventory",
-      "missing": "Missing",
-      "noTrunksDetail": "Create trunks before production dialing.",
-      "noTrunksTitle": "No SIP trunks configured",
-      "numbers": "Numbers",
-      "outbound": "outbound",
-      "outboundTrunks": "Outbound trunks",
-      "readiness": "SIP readiness",
-      "ready": "Ready"
+      "address": "చిరునామా",
+      "dispatchRules": "పంపే నియమాలు",
+      "inbound": "లోపలికి",
+      "inboundTrunks": "ఇన్బౌండ్ ట్రంక్లు",
+      "inventoryDescription": "ఇన్‌బౌండ్ మరియు అవుట్‌బౌండ్ కాల్ ఫ్లోలకు ప్రొవైడర్ ట్రంక్‌లు అందుబాటులో ఉన్నాయి",
+      "inventoryTitle": "SIP ట్రంక్ ఇన్వెంటరీ",
+      "missing": "తప్పిపోయింది",
+      "noTrunksDetail": "ఉత్పత్తి డయలింగ్ ముందు ట్రంక్లను సృష్టించండి.",
+      "noTrunksTitle": "SIP ట్రంక్‌లు ఏవీ కాన్ఫిగర్ చేయబడలేదు",
+      "numbers": "సంఖ్యలు",
+      "outbound": "బయటికి వెళ్లింది",
+      "outboundTrunks": "అవుట్బౌండ్ ట్రంక్లు",
+      "readiness": "SIP సంసిద్ధత",
+      "ready": "సిద్ధంగా ఉంది"
     },
     "state": {
-      "errorDefault": "Failed to fetch monitoring data",
-      "errorTitle": "Error loading monitoring data",
-      "loading": "Loading monitoring data..."
+      "errorDefault": "పర్యవేక్షణ డేటాను పొందడంలో విఫలమైంది",
+      "errorTitle": "పర్యవేక్షణ డేటాను లోడ్ చేయడంలో లోపం",
+      "loading": "పర్యవేక్షణ డేటా లోడ్ అవుతోంది..."
     },
     "stats": {
-      "activeAgents": "Active agents",
-      "activeAgentsHint": "live / known",
-      "activeRooms": "Active rooms",
-      "activeRoomsHint": "live / total",
-      "answerRate": "Answer rate",
-      "callsLiveHint": "live",
-      "callsToday": "Calls today",
-      "errors1h": "Errors (1h)",
-      "failedHint": "failed",
-      "rulesHint": "rules",
-      "sipTrunks": "SIP trunks",
-      "warningsHint": "warnings"
+      "activeAgents": "క్రియాశీల ఏజెంట్లు",
+      "activeAgentsHint": "ప్రత్యక్ష / తెలిసిన",
+      "activeRooms": "క్రియాశీల గదులు",
+      "activeRoomsHint": "ప్రత్యక్ష / మొత్తం",
+      "answerRate": "జవాబు రేటు",
+      "callsLiveHint": "జీవించు",
+      "callsToday": "ఈ రోజు కాల్స్",
+      "errors1h": "లోపాలు (1h)",
+      "failedHint": "విఫలమయ్యారు",
+      "rulesHint": "నియమాలు",
+      "sipTrunks": "SIP ట్రంక్‌లు",
+      "warningsHint": "హెచ్చరికలు"
     },
     "subtitle": "మీ సర్వర్లలో రియల్‌టైమ్ మెట్రిక్స్",
     "tab": {
-      "agents": "Agents",
-      "calls": "Calls",
-      "other": "Other",
-      "overview": "Overview",
+      "agents": "ఏజెంట్లు",
+      "calls": "కాల్స్",
+      "other": "ఇతర",
+      "overview": "అవలోకనం",
       "sip": "SIP",
-      "technical": "Technical"
+      "technical": "సాంకేతిక"
     },
     "technical": {
-      "activeRoomsDescription": "Realtime rooms and recordings",
-      "activeRoomsTitle": "Active rooms",
-      "avgPerRoomSuffix": "avg/room",
-      "cpuRamDescription": "Infrastructure pressure",
-      "cpuRamTitle": "CPU and RAM",
-      "elevated": "elevated",
-      "excellent": "excellent",
-      "fair": "fair",
-      "good": "good",
-      "healthy": "healthy",
-      "jitter": "Jitter",
-      "network": "Network",
-      "networkDescription": "Traffic pressure",
-      "networkTitle": "Network",
-      "packetLoss": "Packet loss",
-      "publishers": "Publishers",
+      "activeRoomsDescription": "నిజ సమయ గదులు మరియు రికార్డింగ్‌లు",
+      "activeRoomsTitle": "క్రియాశీల గదులు",
+      "avgPerRoomSuffix": "సగటు/గది",
+      "cpuRamDescription": "మౌలిక సదుపాయాల ఒత్తిడి",
+      "cpuRamTitle": "CPU మరియు RAM",
+      "elevated": "ఉన్నతమైనది",
+      "excellent": "అద్భుతమైన",
+      "fair": "న్యాయమైన",
+      "good": "మంచి",
+      "healthy": "ఆరోగ్యకరమైన",
+      "jitter": "జిట్టర్",
+      "network": "నెట్‌వర్క్",
+      "networkDescription": "ట్రాఫిక్ ఒత్తిడి",
+      "networkTitle": "నెట్‌వర్క్",
+      "packetLoss": "ప్యాకెట్ నష్టం",
+      "publishers": "ప్రచురణకర్తలు",
       "rtt": "RTT",
-      "trafficPressure": "traffic pressure",
-      "watch": "watch",
-      "webrtcDescription": "Transport quality indicators",
-      "webrtcTitle": "WebRTC health"
+      "trafficPressure": "ట్రాఫిక్ ఒత్తిడి",
+      "watch": "వాచ్",
+      "webrtcDescription": "రవాణా నాణ్యత సూచికలు",
+      "webrtcTitle": "WebRTC ఆరోగ్యం"
     },
     "title": "మానిటరింగ్",
-    "transports": "Transports",
-    "webrtc": "WebRTC stats"
+    "transports": "రవాణా",
+    "webrtc": "WebRTC గణాంకాలు"
   },
   "nav": {
     "account": "ఖాతా",
@@ -731,88 +731,88 @@
   },
   "room": {
     "badge": {
-      "audio": "audio",
-      "screen": "screen",
-      "video": "video"
+      "audio": "ఆడియో",
+      "screen": "తెర",
+      "video": "వీడియో"
     },
-    "disableCam": "Disable camera",
-    "durationUnknown": "Unknown",
-    "idle": "Idle",
-    "join": "Join room",
-    "message": "Send message",
-    "mute": "Mute",
-    "remove": "Remove",
+    "disableCam": "కెమెరాను నిలిపివేయండి",
+    "durationUnknown": "తెలియదు",
+    "idle": "పనిలేకుండా",
+    "join": "గదిలో చేరండి",
+    "message": "సందేశం పంపండి",
+    "mute": "మ్యూట్ చేయండి",
+    "remove": "తొలగించు",
     "stats": {
-      "bitrate": "Bitrate (kbps)",
+      "bitrate": "బిట్రేట్ (kbps)",
       "cpuRam": "CPU / RAM",
-      "packetLoss": "Packet loss",
-      "participants": "Participants"
+      "packetLoss": "ప్యాకెట్ నష్టం",
+      "participants": "పాల్గొనేవారు"
     },
     "tabs": {
-      "events": "Events",
-      "logs": "Logs",
-      "participants": "Participants",
-      "stats": "Statistics",
-      "tracks": "Tracks"
+      "events": "ఈవెంట్స్",
+      "logs": "లాగ్‌లు",
+      "participants": "పాల్గొనేవారు",
+      "stats": "గణాంకాలు",
+      "tracks": "ట్రాక్స్"
     },
     "tracks": {
-      "inspectorPrefix": "Track inspector —",
-      "inspectorSuffix": "active media tracks across this room."
+      "inspectorPrefix": "ట్రాక్ ఇన్స్పెక్టర్ -",
+      "inspectorSuffix": "ఈ గది అంతటా క్రియాశీల మీడియా ట్రాక్‌లు."
     }
   },
   "rooms": {
-    "answerAudio": "Answer (audio)",
-    "bitrate": "Bitrate",
+    "answerAudio": "సమాధానం (ఆడియో)",
+    "bitrate": "బిట్రేట్",
     "bulk": {
-      "deleted": "Deleted",
-      "disconnectedPrefix": "Disconnected",
-      "disconnectedSuffix": "rooms",
-      "selectedSuffix": "selected"
+      "deleted": "తొలగించబడింది",
+      "disconnectedPrefix": "డిస్‌కనెక్ట్ చేయబడింది",
+      "disconnectedSuffix": "గదులు",
+      "selectedSuffix": "ఎంపిక చేయబడింది"
     },
-    "codec": "Codec",
-    "copyFailed": "Failed to copy",
-    "copyId": "Copy room ID",
+    "codec": "కోడెక్",
+    "copyFailed": "కాపీ చేయడంలో విఫలమైంది",
+    "copyId": "కాపీ గది ID",
     "create": {
-      "description": "Enter a unique room name to create a new LiveKit room.",
-      "error": "Failed to create room",
-      "nameLabel": "Room name",
-      "namePlaceholder": "e.g. marketing-demo",
-      "nameRequired": "Room name is required.",
-      "submit": "Create room",
+      "description": "కొత్త LiveKit గదిని సృష్టించడానికి ప్రత్యేకమైన గది పేరును నమోదు చేయండి.",
+      "error": "గదిని సృష్టించడం విఫలమైంది",
+      "nameLabel": "గది పేరు",
+      "namePlaceholder": "ఉదా మార్కెటింగ్-డెమో",
+      "nameRequired": "గది పేరు అవసరం.",
+      "submit": "గదిని సృష్టించండి",
       "submitting": "Creating...",
-      "successPrefix": "Room",
+      "successPrefix": "గది",
       "successSuffix": "created.",
-      "title": "Create room"
+      "title": "గదిని సృష్టించండి"
     },
-    "deleteRoom": "Delete room",
-    "disconnect": "Disconnect all",
-    "empty": "No rooms are live right now",
-    "emptyDescription": "Rooms appear here as soon as participants connect.",
+    "deleteRoom": "గదిని తొలగించండి",
+    "disconnect": "అన్నింటినీ డిస్‌కనెక్ట్ చేయండి",
+    "empty": "ప్రస్తుతం గదులు ఏవీ లైవ్‌లో లేవు",
+    "emptyDescription": "పాల్గొనేవారు కనెక్ట్ అయిన వెంటనే ఇక్కడ గదులు కనిపిస్తాయి.",
     "filter": {
-      "allRegions": "All regions"
+      "allRegions": "అన్ని ప్రాంతాలు"
     },
-    "inspect": "Inspect",
-    "invite": "Generate invite",
-    "name": "Room",
+    "inspect": "తనిఖీ చేయండి",
+    "invite": "ఆహ్వానాన్ని రూపొందించండి",
+    "name": "గది",
     "new": "కొత్త రూమ్",
     "pagination": {
-      "next": "Next",
-      "previous": "Previous",
-      "showingMiddle": "of",
-      "showingPrefix": "Showing",
-      "showingSuffix": "rooms"
+      "next": "తదుపరి",
+      "previous": "మునుపటి",
+      "showingMiddle": "యొక్క",
+      "showingPrefix": "చూపిస్తున్నారు",
+      "showingSuffix": "గదులు"
     },
-    "participants": "Participants",
-    "selectAll": "Select all",
-    "selectRow": "Select row",
+    "participants": "పాల్గొనేవారు",
+    "selectAll": "అన్నింటినీ ఎంచుకోండి",
+    "selectRow": "అడ్డు వరుసను ఎంచుకోండి",
     "subtitle": "సక్రియ సెషన్లను పరిశీలించి నిర్వహించండి",
     "title": "లైవ్ రూములు",
-    "viewLogs": "View logs",
+    "viewLogs": "లాగ్‌లను వీక్షించండి",
     "participant": {
-      "bitrate": "bitrate",
-      "ping": "ping",
-      "loss": "loss",
-      "device": "device"
+      "bitrate": "బిట్రేట్",
+      "ping": "పింగ్",
+      "loss": "నష్టం",
+      "device": "పరికరం"
     }
   },
   "server": {
@@ -829,256 +829,256 @@
   "settings": {
     "api": "API",
     "connection": {
-      "activeRooms": "Active rooms",
-      "apiKey": "API key",
-      "apiSecret": "API secret",
-      "loading": "Loading configuration…",
-      "missing": "✗ Missing",
-      "noUrl": "No URL configured",
-      "rechecked": "Connection re-checked",
-      "set": "✓ Set",
-      "subtitle": "Live status of your LiveKit cluster",
-      "test": "Test connection",
-      "testFailed": "Failed to test connection",
+      "activeRooms": "క్రియాశీల గదులు",
+      "apiKey": "API కీ",
+      "apiSecret": "API రహస్యం",
+      "loading": "కాన్ఫిగరేషన్ లోడ్ అవుతోంది…",
+      "missing": "✗ లేదు",
+      "noUrl": "URL ఏదీ కాన్ఫిగర్ చేయబడలేదు",
+      "rechecked": "కనెక్షన్ మళ్లీ తనిఖీ చేయబడింది",
+      "set": "✓ సెట్",
+      "subtitle": "మీ LiveKit క్లస్టర్ ప్రత్యక్ష స్థితి",
+      "test": "పరీక్ష కనెక్షన్",
+      "testFailed": "కనెక్షన్‌ని పరీక్షించడంలో విఫలమైంది",
       "testing": "Testing...",
-      "title": "Server connection",
-      "unhealthy": "Unhealthy"
+      "title": "సర్వర్ కనెక్షన్",
+      "unhealthy": "అనారోగ్యకరమైనది"
     },
-    "developer": "Developer",
-    "egress": "Egress",
+    "developer": "డెవలపర్",
+    "egress": "ఎగ్రెస్",
     "environment": {
-      "auto": "auto",
-      "changeNotePrefix": "To change these, update your",
-      "changeNoteSuffix": "/ deployment secrets and restart the service.",
-      "derivedUrl": "derived from LIVEKIT_URL",
-      "notSet": "not set",
-      "secretSet": "•••• set",
-      "subtitle": "Read-only — set via environment variables and loaded at boot. Secrets are never exposed here.",
-      "title": "Environment configuration"
+      "auto": "ఆటో",
+      "changeNotePrefix": "వీటిని మార్చడానికి, మీ అప్‌డేట్ చేయండి",
+      "changeNoteSuffix": "/ విస్తరణ రహస్యాలు మరియు సేవను పునఃప్రారంభించండి.",
+      "derivedUrl": "LIVEKIT_URL నుండి తీసుకోబడింది",
+      "notSet": "సెట్ చేయలేదు",
+      "secretSet": "•••• సెట్",
+      "subtitle": "చదవడానికి మాత్రమే — ఎన్విరాన్మెంట్ వేరియబుల్స్ ద్వారా సెట్ చేయబడింది మరియు బూట్ వద్ద లోడ్ చేయబడుతుంది. ఇక్కడ రహస్యాలు ఎప్పుడూ బహిర్గతం కావు.",
+      "title": "పర్యావరణ కాన్ఫిగరేషన్"
     },
-    "general": "General",
-    "limits": "Limits",
-    "recording": "Recording",
-    "security": "Security",
+    "general": "జనరల్",
+    "limits": "పరిమితులు",
+    "recording": "రికార్డింగ్",
+    "security": "భద్రత",
     "status": {
-      "connected": "Connected",
-      "error": "Connection error",
-      "notConfigured": "Not configured",
-      "unknown": "Unknown"
+      "connected": "కనెక్ట్ చేయబడింది",
+      "error": "కనెక్షన్ లోపం",
+      "notConfigured": "కాన్ఫిగర్ చేయబడలేదు",
+      "unknown": "తెలియదు"
     },
     "subtitle": "మీ LiveKit డిప్లాయ్‌మెంట్‌ను కాన్ఫిగర్ చేయండి",
     "tabs": {
-      "environment": "Environment",
-      "tokens": "Access tokens",
-      "webhooks": "Webhooks"
+      "environment": "పర్యావరణం",
+      "tokens": "యాక్సెస్ టోకెన్లు",
+      "webhooks": "వెబ్‌బూక్స్"
     },
     "title": "సెట్టింగులు",
     "tokens": {
-      "subtitle": "Mint signed LiveKit JWTs for clients, agents, or SIP dialers — including SIP admin/call grants.",
-      "title": "Access token generator"
+      "subtitle": "క్లయింట్లు, ఏజెంట్లు లేదా SIP డయలర్‌ల కోసం మింట్ LiveKit JWTsపై సంతకం చేసింది — SIP అడ్మిన్/కాల్ గ్రాంట్‌లతో సహా.",
+      "title": "యాక్సెస్ టోకెన్ జనరేటర్"
     },
     "turn": "TURN / STUN",
     "webhooks": {
-      "_": "Webhooks",
-      "copyFailed": "Copy failed",
-      "livekitDesc": "room & participant lifecycle, SIP attributes",
-      "livekitTitle": "LiveKit events",
-      "noteEvents": "LiveKit events drive the live calls table (status, numbers, duration).",
-      "notePayloadPrefix": "Send a",
-      "notePayloadSuffix": "to the SIP endpoint to see the full documented payload contract (customer, agent, transcript with per-message STT/LLM/TTS cost, recordings, custom fields).",
-      "sipDesc": "provider callbacks, transcript, costs, recordings",
-      "sipTitle": "SIP / call CRM",
-      "subtitle": "Point your LiveKit project and SIP provider at these URLs. The SIP endpoint accepts the full call/CRM payload.",
-      "title": "Webhook endpoints",
-      "urlCopied": "Webhook URL copied"
+      "_": "వెబ్‌బూక్స్",
+      "copyFailed": "కాపీ విఫలమైంది",
+      "livekitDesc": "గది & పాల్గొనేవారి జీవితచక్రం, SIP లక్షణాలు",
+      "livekitTitle": "LiveKit ఈవెంట్‌లు",
+      "noteEvents": "LiveKit ఈవెంట్‌లు లైవ్ కాల్స్ టేబుల్ (స్టేటస్, నంబర్‌లు, వ్యవధి)ని నడిపిస్తాయి.",
+      "notePayloadPrefix": "పంపండి a",
+      "notePayloadSuffix": "పూర్తి డాక్యుమెంట్ చేయబడిన పేలోడ్ ఒప్పందాన్ని చూడటానికి SIP ఎండ్‌పాయింట్‌కు (కస్టమర్, ఏజెంట్, ప్రతి సందేశానికి STT/LLM/TTS ధరతో ట్రాన్‌స్క్రిప్ట్, రికార్డింగ్‌లు, అనుకూల ఫీల్డ్‌లు).",
+      "sipDesc": "ప్రొవైడర్ కాల్‌బ్యాక్‌లు, ట్రాన్స్క్రిప్ట్, ఖర్చులు, రికార్డింగ్‌లు",
+      "sipTitle": "SIP / కాల్ CRM",
+      "subtitle": "ఈ URLల వద్ద మీ LiveKit ప్రాజెక్ట్ మరియు SIP ప్రొవైడర్‌ను సూచించండి. SIP ఎండ్‌పాయింట్ పూర్తి కాల్/CRM పేలోడ్‌ను అంగీకరిస్తుంది.",
+      "title": "Webhook ముగింపు పాయింట్లు",
+      "urlCopied": "Webhook URL కాపీ చేయబడింది"
     }
   },
   "tokens": {
-    "admin": "Admin",
-    "advancedPermissions": "Advanced permissions",
-    "canPublish": "Can publish",
-    "canPublishData": "Can publish data",
-    "canSubscribe": "Can subscribe",
-    "expires": "Expires in",
+    "admin": "అడ్మిన్",
+    "advancedPermissions": "అధునాతన అనుమతులు",
+    "canPublish": "ప్రచురించవచ్చు",
+    "canPublishData": "డేటాను ప్రచురించవచ్చు",
+    "canSubscribe": "సభ్యత్వం తీసుకోవచ్చు",
+    "expires": "లో గడువు ముగుస్తుంది",
     "generate": "టోకెన్ సృష్టించు",
-    "hidden": "Hidden participant",
-    "identity": "Identity",
-    "metadata": "Metadata",
-    "permissions": "Permissions",
-    "publishSources": "Publish sources",
-    "publisher": "Publisher",
-    "qr": "QR code",
-    "recorder": "Recorder",
-    "room": "Room",
-    "roomAdmin": "Room admin",
-    "roomCreate": "Create rooms",
-    "roomList": "List rooms",
-    "roomPermissions": "Room permissions",
-    "share": "Share link",
-    "sipAdmin": "SIP admin",
-    "sipCall": "SIP call",
-    "sipPermissions": "SIP permissions",
+    "hidden": "దాచిన పాల్గొనేవారు",
+    "identity": "గుర్తింపు",
+    "metadata": "మెటాడేటా",
+    "permissions": "అనుమతులు",
+    "publishSources": "మూలాలను ప్రచురించండి",
+    "publisher": "ప్రచురణకర్త",
+    "qr": "QR కోడ్",
+    "recorder": "రికార్డర్",
+    "room": "గది",
+    "roomAdmin": "గది నిర్వాహకుడు",
+    "roomCreate": "గదులను సృష్టించండి",
+    "roomList": "జాబితా గదులు",
+    "roomPermissions": "గది అనుమతులు",
+    "share": "లింక్‌ను భాగస్వామ్యం చేయండి",
+    "sipAdmin": "SIP అడ్మిన్",
+    "sipCall": "SIP కాల్",
+    "sipPermissions": "SIP అనుమతులు",
     "subtitle": "రూములు మరియు క్లయింట్ల కోసం సైన్ చేసిన JWTలను జారీ చేయండి",
     "title": "టోకెన్ జనరేటర్",
-    "type": "Token type",
-    "viewer": "Viewer",
-    "displayName": "Display name",
-    "optional": "optional",
+    "type": "టోకెన్ రకం",
+    "viewer": "వీక్షకుడు",
+    "displayName": "ప్రదర్శన పేరు",
+    "optional": "ఐచ్ఛికం",
     "roomPlaceholder": "support-room",
-    "invalidJson": "Metadata must be valid JSON",
-    "updateOwnMetadata": "Update own metadata",
-    "ingressAdmin": "Ingress admin",
+    "invalidJson": "మెటాడేటా తప్పనిసరిగా చెల్లుబాటు అయ్యే JSON అయి ఉండాలి",
+    "updateOwnMetadata": "స్వంత మెటాడేటాను నవీకరించండి",
+    "ingressAdmin": "ప్రవేశ నిర్వాహకుడు",
     "sip": "SIP",
-    "custom": "Custom",
+    "custom": "కస్టమ్",
     "hint": {
-      "viewer": "Subscribe-only room access",
-      "publisher": "Publish and subscribe media",
-      "admin": "Full room and SIP administration",
-      "sip": "SIP calling permissions",
-      "custom": "Build a custom grants payload"
+      "viewer": "సబ్‌స్క్రైబ్-మాత్రమే రూమ్ యాక్సెస్",
+      "publisher": "మీడియాను ప్రచురించండి మరియు సభ్యత్వాన్ని పొందండి",
+      "admin": "పూర్తి గది మరియు SIP పరిపాలన",
+      "sip": "SIP కాలింగ్ అనుమతులు",
+      "custom": "కస్టమ్ గ్రాంట్స్ పేలోడ్‌ను రూపొందించండి"
     },
     "expiry": {
-      "10m": "10 minutes",
-      "1h": "1 hour",
-      "6h": "6 hours",
-      "1d": "1 day",
-      "7d": "7 days"
+      "10m": "10 నిమిషాలు",
+      "1h": "1 గంట",
+      "6h": "6 గంటలు",
+      "1d": "1 రోజు",
+      "7d": "7 రోజులు"
     },
     "error": {
-      "identityRequired": "Identity is required",
-      "metadataInvalid": "Metadata JSON is invalid",
-      "generateFailed": "Failed to generate token"
+      "identityRequired": "గుర్తింపు అవసరం",
+      "metadataInvalid": "మెటాడేటా JSON చెల్లదు",
+      "generateFailed": "టోకెన్‌ను రూపొందించడంలో విఫలమైంది"
     },
     "toast": {
-      "generated": "Token generated",
-      "copyFailed": "Failed to copy"
+      "generated": "టోకెన్ రూపొందించబడింది",
+      "copyFailed": "కాపీ చేయడంలో విఫలమైంది"
     },
     "output": {
-      "jwtTitle": "Signed JWT",
-      "expiry": "expiry",
-      "toggleReveal": "Show or hide token",
-      "placeholder": "Generate a token to preview it here.",
-      "regenerate": "Regenerate",
-      "grantPreview": "Grant preview",
-      "signedNote": "Signed with your LiveKit API secret on the server.",
-      "tokenLabel": "Token",
-      "payloadLabel": "Payload"
+      "jwtTitle": "JWT సంతకం చేయబడింది",
+      "expiry": "గడువు ముగుస్తుంది",
+      "toggleReveal": "టోకెన్‌ని చూపండి లేదా దాచండి",
+      "placeholder": "ఇక్కడ ప్రివ్యూ చేయడానికి టోకెన్‌ను రూపొందించండి.",
+      "regenerate": "పునరుత్పత్తి చేయండి",
+      "grantPreview": "ప్రివ్యూ మంజూరు చేయండి",
+      "signedNote": "సర్వర్‌లో మీ LiveKit API రహస్యంతో సంతకం చేయబడింది.",
+      "tokenLabel": "టోకెన్",
+      "payloadLabel": "పేలోడ్"
     }
   },
   "trunks": {
     "chips": {
-      "clickToCopy": "click to copy"
+      "clickToCopy": "కాపీ చేయడానికి క్లిక్ చేయండి"
     },
     "confirm": {
-      "deleteRulePrefix": "Delete dispatch rule \"",
+      "deleteRulePrefix": "పంపే నియమాన్ని తొలగించు \"",
       "deleteRuleSuffix": "\"?",
-      "deleteTrunkPrefix": "Delete trunk \"",
+      "deleteTrunkPrefix": "ట్రంక్ తొలగించు\"",
       "deleteTrunkSuffix": "\"?"
     },
     "copy": {
-      "failed": "Failed to copy",
-      "idCopied": "ID copied",
-      "numberCopied": "Number copied"
+      "failed": "కాపీ చేయడంలో విఫలమైంది",
+      "idCopied": "ID కాపీ చేయబడింది",
+      "numberCopied": "నంబర్ కాపీ చేయబడింది"
     },
     "dispatch": {
-      "allTrunks": "All trunks",
-      "created": "Dispatch rule created",
+      "allTrunks": "అన్ని ట్రంక్లు",
+      "created": "పంపే నియమం సృష్టించబడింది",
       "dialog": {
-        "description": "Route inbound SIP calls to LiveKit rooms."
+        "description": "LiveKit రూమ్‌లకు ఇన్‌బౌండ్ SIP కాల్‌లను రూట్ చేయండి."
       },
       "empty": {
-        "description": "Dispatch rules route inbound SIP calls into LiveKit rooms.",
-        "title": "No dispatch rules"
+        "description": "SIP కాల్‌లను LiveKit రూమ్‌లకు పంపే నియమాలు.",
+        "title": "పంపే నియమాలు లేవు"
       },
-      "hidePhone": "Hide caller phone number",
-      "namePlaceholder": "Optional",
-      "new": "New dispatch rule",
-      "pin": "PIN (optional)",
+      "hidePhone": "కాలర్ ఫోన్ నంబర్‌ను దాచండి",
+      "namePlaceholder": "ఐచ్ఛికం",
+      "new": "కొత్త డిస్పాచ్ నియమం",
+      "pin": "PIN (ఐచ్ఛికం)",
       "pinPlaceholder": "1234",
-      "roomName": "Room name",
+      "roomName": "గది పేరు",
       "roomNamePlaceholder": "support-line",
-      "roomNameRequired": "Room name is required",
-      "roomPrefix": "Room prefix",
+      "roomNameRequired": "గది పేరు అవసరం",
+      "roomPrefix": "గది ఉపసర్గ",
       "roomPrefixPlaceholder": "call-",
-      "roomPrefixRequired": "Room prefix is required",
+      "roomPrefixRequired": "గది ఉపసర్గ అవసరం",
       "targetPin": "PIN",
-      "trunk": "Trunk",
-      "trunkAll": "all",
-      "trunkCountSuffix": " trunk(s)",
-      "typeDirect": "Direct — all callers into one room",
-      "typeIndividual": "Individual — a new room per caller"
+      "trunk": "ట్రంక్",
+      "trunkAll": "అన్ని",
+      "trunkCountSuffix": " ట్రంక్(లు)",
+      "typeDirect": "డైరెక్ట్ — అన్ని కాలర్లు ఒకే గదిలోకి",
+      "typeIndividual": "వ్యక్తి - ఒక కాలర్‌కు కొత్త గది"
     },
     "field": {
-      "address": "Address",
-      "authPassword": "Auth password",
-      "authUser": "Auth user",
-      "authUsername": "Auth username",
-      "metadata": "Metadata",
-      "name": "Name",
-      "numbers": "Numbers",
-      "target": "Target",
-      "transport": "Transport",
-      "trunks": "Trunks",
-      "type": "Type"
+      "address": "చిరునామా",
+      "authPassword": "ప్రమాణ పాస్‌వర్డ్",
+      "authUser": "ప్రామాణీకరణ వినియోగదారు",
+      "authUsername": "ప్రామాణీకరణ వినియోగదారు పేరు",
+      "metadata": "మెటాడేటా",
+      "name": "పేరు",
+      "numbers": "సంఖ్యలు",
+      "target": "లక్ష్యం",
+      "transport": "రవాణా",
+      "trunks": "ట్రంక్లు",
+      "type": "టైప్ చేయండి"
     },
     "form": {
-      "addressRequired": "Address is required",
-      "create": "Create",
-      "createRuleFailed": "Failed to create rule",
-      "createTrunkFailed": "Failed to create trunk",
+      "addressRequired": "చిరునామా అవసరం",
+      "create": "సృష్టించు",
+      "createRuleFailed": "నియమాన్ని రూపొందించడంలో విఫలమైంది",
+      "createTrunkFailed": "ట్రంక్ సృష్టించడం విఫలమైంది",
       "creating": "Creating...",
-      "nameRequired": "Name is required"
+      "nameRequired": "పేరు అవసరం"
     },
     "inbound": {
-      "created": "Inbound trunk created",
+      "created": "ఇన్‌బౌండ్ ట్రంక్ సృష్టించబడింది",
       "dialog": {
-        "description": "Accept calls from your SIP provider into LiveKit rooms."
+        "description": "LiveKit గదులకు మీ SIP ప్రొవైడర్ నుండి కాల్‌లను అంగీకరించండి."
       },
       "empty": {
-        "description": "Create an inbound trunk to accept calls from your SIP provider into LiveKit rooms.",
-        "title": "No inbound trunks"
+        "description": "LiveKit గదుల్లోకి మీ SIP ప్రొవైడర్ నుండి కాల్‌లను అంగీకరించడానికి ఇన్‌బౌండ్ ట్రంక్‌ను సృష్టించండి.",
+        "title": "ఇన్‌బౌండ్ ట్రంక్‌లు లేవు"
       },
       "krisp": "Krisp",
-      "krispLabel": "Enable Krisp noise cancellation",
-      "krispOff": "off",
-      "krispOn": "on",
-      "namePlaceholder": "My provider trunk",
-      "new": "New inbound trunk",
-      "numbersLabel": "Phone numbers (comma separated)"
+      "krispLabel": "Krisp నాయిస్ రద్దును ప్రారంభించండి",
+      "krispOff": "ఆఫ్",
+      "krispOn": "న",
+      "namePlaceholder": "నా ప్రొవైడర్ ట్రంక్",
+      "new": "కొత్త ఇన్‌బౌండ్ ట్రంక్",
+      "numbersLabel": "ఫోన్ నంబర్‌లు (కామాతో వేరు చేయబడ్డాయి)"
     },
     "outbound": {
-      "address": "Address",
-      "addressLabel": "SIP address (host:port)",
+      "address": "చిరునామా",
+      "addressLabel": "SIP చిరునామా (host:port)",
       "addressPlaceholder": "sip.provider.com",
       "countryPlaceholder": "US",
-      "created": "Outbound trunk created",
-      "destinationCountry": "Destination country",
+      "created": "అవుట్‌బౌండ్ ట్రంక్ సృష్టించబడింది",
+      "destinationCountry": "గమ్యం దేశం",
       "dialog": {
-        "description": "Place outbound calls through your SIP provider."
+        "description": "మీ SIP ప్రొవైడర్ ద్వారా అవుట్‌బౌండ్ కాల్‌లను చేయండి."
       },
       "empty": {
-        "description": "Add an outbound trunk pointing at your carrier to place calls from the dashboard.",
-        "title": "No outbound trunks"
+        "description": "డ్యాష్‌బోర్డ్ నుండి కాల్‌లు చేయడానికి మీ క్యారియర్‌ను సూచించే అవుట్‌బౌండ్ ట్రంక్‌ను జోడించండి.",
+        "title": "అవుట్‌బౌండ్ ట్రంక్‌లు లేవు"
       },
-      "namePlaceholder": "My provider trunk",
-      "new": "New outbound trunk",
-      "numbersLabel": "Phone numbers (comma separated)"
+      "namePlaceholder": "నా ప్రొవైడర్ ట్రంక్",
+      "new": "కొత్త అవుట్‌బౌండ్ ట్రంక్",
+      "numbersLabel": "ఫోన్ నంబర్‌లు (కామాతో వేరు చేయబడ్డాయి)"
     },
     "subtitle": "ఇన్‌బౌండ్ మరియు అవుట్‌బౌండ్ SIP ట్రంకులు, డిస్పాచ్ నియమాలను నిర్వహించండి",
     "tab": {
-      "inbound": "Inbound",
-      "outbound": "Outbound",
-      "rules": "Dispatch rules"
+      "inbound": "ఇన్‌బౌండ్",
+      "outbound": "బయటికి వెళ్లింది",
+      "rules": "పంపే నియమాలు"
     },
     "title": "SIP ట్రంకులు",
     "toast": {
-      "deleteRule": "Deleted dispatch rule",
-      "deleteRuleFailed": "Failed to delete rule",
-      "deleteTrunkFailed": "Failed to delete trunk",
-      "deleteTrunkPrefix": "Deleted trunk "
+      "deleteRule": "డిస్పాచ్ నియమం తొలగించబడింది",
+      "deleteRuleFailed": "నియమాన్ని తొలగించడంలో విఫలమైంది",
+      "deleteTrunkFailed": "ట్రంక్‌ని తొలగించడంలో విఫలమైంది",
+      "deleteTrunkPrefix": "తొలగించబడిన ట్రంక్ "
     },
     "transport": {
-      "auto": "Auto",
+      "auto": "ఆటో",
       "tcp": "TCP",
       "tls": "TLS",
       "udp": "UDP"
@@ -1086,204 +1086,204 @@
   },
   "users": {
     "count": {
-      "of": "of",
-      "participants": "participants"
+      "of": "యొక్క",
+      "participants": "పాల్గొనేవారు"
     },
     "empty": {
-      "description": "Participants appear here while they're connected to a room.",
-      "title": "No participants"
+      "description": "పాల్గొనేవారు గదికి కనెక్ట్ చేయబడినప్పుడు ఇక్కడ కనిపిస్తారు.",
+      "title": "పాల్గొనేవారు లేరు"
     },
     "filters": {
-      "allRoles": "All roles",
-      "allRooms": "All rooms",
-      "publishers": "Publishers",
-      "viewers": "Viewers"
+      "allRoles": "అన్ని పాత్రలు",
+      "allRooms": "అన్ని గదులు",
+      "publishers": "ప్రచురణకర్తలు",
+      "viewers": "వీక్షకులు"
     },
     "row": {
-      "copyIdentity": "Copy identity",
-      "removeFromRoom": "Remove from room",
-      "viewRoom": "View room"
+      "copyIdentity": "గుర్తింపును కాపీ చేయండి",
+      "removeFromRoom": "గది నుండి తీసివేయండి",
+      "viewRoom": "గదిని వీక్షించండి"
     },
     "search": {
-      "placeholder": "Search participants..."
+      "placeholder": "సెర్చ్ పార్టిసిపెంట్స్..."
     },
     "subtitle": "అన్ని రూములలో పాల్గొనేవారిని నిర్వహించండి",
     "table": {
-      "joined": "Joined",
-      "media": "Media",
-      "participant": "Participant",
-      "role": "Role",
-      "room": "Room"
+      "joined": "చేరారు",
+      "media": "మీడియా",
+      "participant": "పాల్గొనేవాడు",
+      "role": "పాత్ర",
+      "room": "గది"
     },
     "time": {
-      "hoursAgo": "h ago",
-      "justNow": "Just now",
-      "minutesAgo": "m ago"
+      "hoursAgo": "h క్రితం",
+      "justNow": "ఇప్పుడే",
+      "minutesAgo": "m క్రితం"
     },
     "title": "పాల్గొనేవారు",
     "toast": {
-      "copyFailed": "Failed to copy",
-      "identityCopied": "Identity copied",
-      "removeFailed": "Failed to remove participant",
-      "removedMiddle": " — room ",
-      "removedPrefix": "Removed: "
+      "copyFailed": "కాపీ చేయడంలో విఫలమైంది",
+      "identityCopied": "గుర్తింపు కాపీ చేయబడింది",
+      "removeFailed": "పాల్గొనేవారిని తీసివేయడంలో విఫలమైంది",
+      "removedMiddle": " - గది ",
+      "removedPrefix": "తీసివేయబడింది: "
     }
   },
   "dialer": {
-    "title": "Dialer",
-    "subtitle": "Place outbound SIP calls and manage the agent audio room",
+    "title": "డయలర్",
+    "subtitle": "అవుట్‌బౌండ్ SIP కాల్‌లను చేయండి మరియు ఏజెంట్ ఆడియో గదిని నిర్వహించండి",
     "agent": {
-      "ready": "Ready",
-      "onCall": "On call"
+      "ready": "సిద్ధంగా ఉంది",
+      "onCall": "కాల్‌లో"
     },
     "audio": {
-      "live": "Live",
-      "joining": "Joining",
-      "reconnecting": "Reconnecting",
-      "failed": "Failed",
-      "idle": "Idle"
+      "live": "ప్రత్యక్షం",
+      "joining": "చేరడం",
+      "reconnecting": "మళ్లీ కనెక్ట్ అవుతోంది",
+      "failed": "విఫలమైంది",
+      "idle": "పనిలేకుండా"
     },
     "metric": {
-      "agent": "Agent",
-      "line": "Line",
-      "callState": "Call state",
-      "room": "Room",
-      "participants": "participants"
+      "agent": "ఏజెంట్",
+      "line": "లైన్",
+      "callState": "రాష్ట్రానికి కాల్ చేయండి",
+      "room": "గది",
+      "participants": "పాల్గొనేవారు"
     },
     "line": {
-      "noTrunk": "No trunk",
-      "trunkDefault": "Trunk default",
-      "selectTrunk": "Select trunk",
-      "routing": "Line routing",
-      "routingHint": "Choose the outbound SIP trunk and caller ID",
-      "outboundTrunk": "Outbound trunk",
-      "noTrunks": "No outbound trunks yet.",
-      "createOne": "Create one",
-      "callerId": "Caller ID",
-      "trunkDefaultPlaceholder": "Use trunk default",
-      "selectedTrunk": "Selected trunk"
+      "noTrunk": "ట్రంక్ లేదు",
+      "trunkDefault": "ట్రంక్ డిఫాల్ట్",
+      "selectTrunk": "ట్రంక్ ఎంచుకోండి",
+      "routing": "లైన్ రూటింగ్",
+      "routingHint": "అవుట్‌బౌండ్ SIP ట్రంక్ మరియు కాలర్ IDని ఎంచుకోండి",
+      "outboundTrunk": "అవుట్బౌండ్ ట్రంక్",
+      "noTrunks": "ఇంకా అవుట్‌బౌండ్ ట్రంక్‌లు లేవు.",
+      "createOne": "ఒకదాన్ని సృష్టించండి",
+      "callerId": "కాలర్ ID",
+      "trunkDefaultPlaceholder": "ట్రంక్ డిఫాల్ట్ ఉపయోగించండి",
+      "selectedTrunk": "ఎంచుకున్న ట్రంక్"
     },
     "recent": {
-      "title": "Recent calls",
-      "empty": "No recent calls",
-      "emptyHint": "Placed calls appear here after dialer activity.",
-      "unknown": "Unknown caller"
+      "title": "ఇటీవలి కాల్‌లు",
+      "empty": "ఇటీవలి కాల్‌లు లేవు",
+      "emptyHint": "డయలర్ కార్యకలాపం తర్వాత చేసిన కాల్‌లు ఇక్కడ కనిపిస్తాయి.",
+      "unknown": "తెలియని కాలర్"
     },
     "toast": {
-      "selectTrunk": "Select an outbound trunk first",
-      "dialing": "Dialing",
-      "placeFailed": "Failed to place call",
-      "callEnded": "Call ended",
-      "callSaved": "Call saved",
-      "saveFailed": "Failed to save call"
+      "selectTrunk": "ముందుగా అవుట్‌బౌండ్ ట్రంక్‌ను ఎంచుకోండి",
+      "dialing": "డయల్ చేస్తోంది",
+      "placeFailed": "కాల్ చేయడంలో విఫలమైంది",
+      "callEnded": "కాల్ ముగిసింది",
+      "callSaved": "కాల్ సేవ్ చేయబడింది",
+      "saveFailed": "కాల్ సేవ్ చేయడంలో విఫలమైంది"
     },
     "console": {
-      "outboundCall": "Outbound call",
-      "unknownNumber": "Unknown number",
-      "audio": "Audio",
-      "people": "People",
-      "voiceChannel": "Voice channel",
-      "liveRoom": "Live room",
-      "newCall": "New call",
-      "agent": "Agent",
-      "agentAudio": "Agent audio",
-      "callEnded": "Call ended",
-      "wrapUpHint": "Add wrap-up notes before closing.",
-      "noRoomYet": "Waiting for the LiveKit room to become available."
+      "outboundCall": "అవుట్‌బౌండ్ కాల్",
+      "unknownNumber": "తెలియని నంబర్",
+      "audio": "ఆడియో",
+      "people": "ప్రజలు",
+      "voiceChannel": "వాయిస్ ఛానల్",
+      "liveRoom": "ప్రత్యక్ష గది",
+      "newCall": "కొత్త కాల్",
+      "agent": "ఏజెంట్",
+      "agentAudio": "ఏజెంట్ ఆడియో",
+      "callEnded": "కాల్ ముగిసింది",
+      "wrapUpHint": "మూసివేసే ముందు ర్యాప్-అప్ గమనికలను జోడించండి.",
+      "noRoomYet": "LiveKit గది అందుబాటులోకి రావడానికి వేచి ఉంది."
     },
     "dialpad": {
-      "console": "Dial console",
-      "readyToDial": "Ready to dial",
-      "ready": "Ready",
-      "waiting": "Waiting",
-      "numberToDial": "Number to dial",
-      "backspace": "Backspace",
-      "dialingAs": "Dialing as",
-      "usingLine": "Using line",
+      "console": "డయల్ కన్సోల్",
+      "readyToDial": "డయల్ చేయడానికి సిద్ధంగా ఉంది",
+      "ready": "సిద్ధంగా ఉంది",
+      "waiting": "వేచి ఉంది",
+      "numberToDial": "డయల్ చేయవలసిన నంబర్",
+      "backspace": "బ్యాక్‌స్పేస్",
+      "dialingAs": "ఇలా డయల్ చేస్తోంది",
+      "usingLine": "లైన్ ఉపయోగించి",
       "dialing": "Dialing...",
-      "startCall": "Start call",
-      "keypad": "Keypad"
+      "startCall": "కాల్ ప్రారంభించండి",
+      "keypad": "కీప్యాడ్"
     },
     "field": {
-      "customer": "Customer",
-      "customerName": "Customer name"
+      "customer": "కస్టమర్",
+      "customerName": "కస్టమర్ పేరు"
     },
     "wrap": {
-      "liveNotes": "Live notes",
+      "liveNotes": "ప్రత్యక్ష గమనికలు",
       "wrapUp": "Wrap-up",
       "crm": "CRM",
-      "disposition": "Disposition",
-      "select": "Select",
-      "priority": "Priority",
-      "notesPlaceholder": "Capture outcomes, next steps, and context for the CRM...",
-      "discard": "Discard",
-      "saveClose": "Save and close",
-      "saveNotes": "Save notes",
+      "disposition": "స్వభావము",
+      "select": "ఎంచుకోండి",
+      "priority": "ప్రాధాన్యత",
+      "notesPlaceholder": "CRM కోసం ఫలితాలు, తదుపరి దశలు మరియు సందర్భాన్ని క్యాప్చర్ చేయండి...",
+      "discard": "విస్మరించండి",
+      "saveClose": "సేవ్ చేసి మూసివేయండి",
+      "saveNotes": "గమనికలను సేవ్ చేయండి",
       "saving": "Saving...",
-      "roomOpenHint": "The agent audio room is still open while notes are saved."
+      "roomOpenHint": "గమనికలు సేవ్ చేయబడినప్పుడు ఏజెంట్ ఆడియో గది ఇప్పటికీ తెరిచి ఉంటుంది."
     },
     "disposition": {
-      "resolved": "Resolved",
-      "follow_up": "Follow up",
-      "callback": "Callback",
-      "no_answer": "No answer",
-      "not_interested": "Not interested",
-      "sale": "Sale",
-      "voicemail": "Voicemail"
+      "resolved": "పరిష్కరించబడింది",
+      "follow_up": "అనుసరించండి",
+      "callback": "తిరిగి కాల్ చేయండి",
+      "no_answer": "సమాధానం లేదు",
+      "not_interested": "ఆసక్తి లేదు",
+      "sale": "అమ్మకం",
+      "voicemail": "వాయిస్ మెయిల్"
     }
   },
   "command": {
-    "searchPlaceholder": "Type a command or search...",
-    "empty": "No results found.",
+    "searchPlaceholder": "ఆదేశాన్ని టైప్ చేయండి లేదా శోధించండి...",
+    "empty": "ఫలితాలు ఏవీ కనుగొనబడలేదు.",
     "group": {
-      "navigate": "Navigate",
-      "actions": "Actions"
+      "navigate": "నావిగేట్ చేయండి",
+      "actions": "చర్యలు"
     },
     "action": {
-      "generateToken": "Generate new token",
-      "restartServer": "Restart LiveKit server"
+      "generateToken": "కొత్త టోకెన్‌ని రూపొందించండి",
+      "restartServer": "LiveKit సర్వర్‌ని పునఃప్రారంభించండి"
     }
   },
   "shell": {
-    "openMenu": "Open menu",
-    "navigation": "Navigation",
-    "primaryNavigation": "Primary navigation menu",
-    "changeLanguage": "Change language",
-    "notifications": "Notifications",
-    "commandPalette": "Command palette",
-    "clusterHealthy": "Cluster healthy"
+    "openMenu": "మెనుని తెరవండి",
+    "navigation": "నావిగేషన్",
+    "primaryNavigation": "ప్రాథమిక నావిగేషన్ మెను",
+    "changeLanguage": "భాషను మార్చండి",
+    "notifications": "నోటిఫికేషన్‌లు",
+    "commandPalette": "కమాండ్ పాలెట్",
+    "clusterHealthy": "క్లస్టర్ ఆరోగ్యంగా ఉంది"
   },
   "account": {
-    "operator": "Operator",
-    "profile": "Profile"
+    "operator": "ఆపరేటర్",
+    "profile": "ప్రొఫైల్"
   },
   "errorBoundary": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. Try refreshing the page.",
-    "reload": "Reload page"
+    "title": "ఏదో తప్పు జరిగింది",
+    "description": "ఊహించని లోపం సంభవించింది. పేజీని రిఫ్రెష్ చేయడానికి ప్రయత్నించండి.",
+    "reload": "పేజీని రీలోడ్ చేయండి"
   },
   "livekitSession": {
-    "callRoom": "Call room",
-    "agentPreview": "Agent preview",
-    "cameraOff": "Camera off",
-    "remoteVideo": "Remote video",
-    "mute": "Mute",
-    "unmute": "Unmute",
-    "turnCameraOff": "Turn camera off",
-    "turnCameraOn": "Turn camera on",
-    "hangUp": "Hang up",
-    "leave": "Leave",
-    "retry": "Retry",
-    "waitingParticipants": "Waiting for room participants",
-    "participants": "Participants",
-    "you": "You",
-    "unknownParticipant": "Unknown",
+    "callRoom": "కాల్ గది",
+    "agentPreview": "ఏజెంట్ ప్రివ్యూ",
+    "cameraOff": "కెమెరా ఆఫ్ చేయబడింది",
+    "remoteVideo": "రిమోట్ వీడియో",
+    "mute": "మ్యూట్ చేయండి",
+    "unmute": "అన్‌మ్యూట్ చేయండి",
+    "turnCameraOff": "కెమెరా ఆఫ్ చేయండి",
+    "turnCameraOn": "కెమెరాను ఆన్ చేయండి",
+    "hangUp": "హ్యాంగ్ అప్",
+    "leave": "వదిలేయండి",
+    "retry": "మళ్లీ ప్రయత్నించండి",
+    "waitingParticipants": "గదిలో పాల్గొనేవారి కోసం వేచి ఉంది",
+    "participants": "పాల్గొనేవారు",
+    "you": "మీరు",
+    "unknownParticipant": "తెలియదు",
     "status": {
-      "audioLive": "Audio live",
-      "joining": "Joining",
-      "reconnecting": "Reconnecting",
-      "connectionFailed": "Connection failed",
-      "audioIdle": "Audio idle"
+      "audioLive": "ఆడియో ప్రత్యక్ష ప్రసారం",
+      "joining": "చేరడం",
+      "reconnecting": "మళ్లీ కనెక్ట్ అవుతోంది",
+      "connectionFailed": "కనెక్షన్ విఫలమైంది",
+      "audioIdle": "ఆడియో నిష్క్రియంగా ఉంది"
     }
   }
 }
