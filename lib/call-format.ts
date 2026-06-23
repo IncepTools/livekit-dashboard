@@ -75,6 +75,13 @@ export interface CallFacets {
   queues: string[]
 }
 
+export interface CallLifecycleEvent {
+  ts: number
+  source?: string | null
+  event?: string | null
+  participant?: string | null
+}
+
 export type Channel = "stt" | "llm" | "tts"
 
 export const STATUS_OPTIONS = ["created", "ringing", "active", "completed", "failed", "no_answer", "busy", "canceled"] as const
@@ -188,31 +195,118 @@ export function fmtDurationExact(sec: number | null): string {
   return fmtDuration(rounded)
 }
 
-function dateMs(value: string | null | undefined): number | null {
+function dateMs(value: string | Date | null | undefined): number | null {
   if (!value) return null
-  const d = new Date(value)
+  const d = value instanceof Date ? value : new Date(value)
   const ms = d.getTime()
   return Number.isNaN(ms) ? null : ms
 }
 
-export function callLifecycleMetrics(call: CallRow, now = Date.now()) {
-  const startedMs = dateMs(call.startedAt) ?? dateMs(call.createdAt)
-  const answeredMs = dateMs(call.answeredAt)
-  const endedMs = dateMs(call.endedAt)
+function eventMs(event: CallLifecycleEvent | undefined): number | null {
+  return event && Number.isFinite(event.ts) ? event.ts * 1000 : null
+}
+
+function isSipIdentity(value: string | null | undefined): boolean {
+  return Boolean(value && /^sip[_-]/i.test(value))
+}
+
+function isSipEvent(event: CallLifecycleEvent, call: Pick<CallRow, "participantIdentity">): boolean {
+  return event.source === "sip" || event.participant === call.participantIdentity || isSipIdentity(event.participant)
+}
+
+function firstEventMs(
+  events: CallLifecycleEvent[],
+  predicate: (event: CallLifecycleEvent) => boolean,
+): number | null {
+  return eventMs(events.find(predicate))
+}
+
+function lastEventMs(
+  events: CallLifecycleEvent[],
+  predicate: (event: CallLifecycleEvent) => boolean,
+): number | null {
+  for (let i = events.length - 1; i >= 0; i -= 1) {
+    if (predicate(events[i])) return eventMs(events[i])
+  }
+  return null
+}
+
+function lifecycleDateMs(call: CallRow, key: string): number | null {
+  const lifecycle = asRecord(asRecord(call.metadata).lifecycle)
+  return dateMs(stringValue(lifecycle[key]))
+}
+
+function durationBetween(startMs: number | null, endMs: number | null): number | null {
+  if (startMs === null || endMs === null) return null
+  return Math.max(0, Math.round((endMs - startMs) / 1000))
+}
+
+export function callLifecycleMetrics(call: CallRow, now = Date.now(), events: CallLifecycleEvent[] = []) {
+  const roomStartedMs = lifecycleDateMs(call, "roomStartedAt")
+    ?? firstEventMs(events, (event) => event.event === "room_started")
+  const sipJoinedMs = lifecycleDateMs(call, "sipJoinedAt")
+    ?? lifecycleDateMs(call, "callerJoinedAt")
+    ?? firstEventMs(events, (event) => event.event === "participant_joined" && isSipEvent(event, call))
+  const agentJoinedMs = lifecycleDateMs(call, "agentJoinedAt")
+    ?? firstEventMs(events, (event) => event.event === "participant_joined" && !isSipEvent(event, call))
+  const firstCallerMediaMs = lifecycleDateMs(call, "firstCallerMediaAt")
+    ?? firstEventMs(events, (event) => event.event === "track_published" && isSipEvent(event, call))
+  const firstAgentMediaMs = lifecycleDateMs(call, "firstAgentMediaAt")
+    ?? firstEventMs(events, (event) => event.event === "track_published" && !isSipEvent(event, call))
+  const sipLeftMs = lifecycleDateMs(call, "sipLeftAt")
+    ?? lifecycleDateMs(call, "callerLeftAt")
+    ?? lastEventMs(events, (event) => event.event === "participant_left" && isSipEvent(event, call))
+  const agentLeftMs = lifecycleDateMs(call, "agentLeftAt")
+    ?? lastEventMs(events, (event) => event.event === "participant_left" && !isSipEvent(event, call))
+  const roomFinishedMs = lifecycleDateMs(call, "roomFinishedAt")
+    ?? lastEventMs(events, (event) => event.event === "room_finished")
+  const roomDeletedMs = lifecycleDateMs(call, "roomDeletedAt")
+    ?? lastEventMs(events, (event) => event.event === "call.room.deleted")
+
+  const rowStartedMs = dateMs(call.startedAt) ?? dateMs(call.createdAt)
+  const startedMs = call.direction === "inbound"
+    ? (sipJoinedMs ?? rowStartedMs ?? roomStartedMs)
+    : (rowStartedMs ?? sipJoinedMs ?? roomStartedMs)
+  const rowAnsweredMs = dateMs(call.answeredAt)
+  const answeredMs = call.direction === "inbound"
+    ? (agentJoinedMs ?? (rowAnsweredMs !== null && startedMs !== null && rowAnsweredMs > startedMs ? rowAnsweredMs : null))
+    : (rowAnsweredMs ?? sipJoinedMs ?? agentJoinedMs)
+  const endedMs = dateMs(call.endedAt) ?? sipLeftMs ?? agentLeftMs ?? roomFinishedMs
   const isOpen = STATUS_OPTIONS.includes(call.status as (typeof STATUS_OPTIONS)[number])
     && !["completed", "failed", "no_answer", "busy", "canceled"].includes(call.status)
   const endOrNow = endedMs ?? (isOpen ? now : null)
-  const pickupDelaySec = startedMs !== null && answeredMs !== null
-    ? Math.max(0, Math.round((answeredMs - startedMs) / 1000))
-    : null
-  const talkTimeSec = answeredMs !== null
-    ? Math.max(0, Math.round(((endedMs ?? now) - answeredMs) / 1000))
-    : endedMs !== null ? 0 : null
-  const totalElapsedSec = startedMs !== null && endOrNow !== null
-    ? Math.max(0, Math.round((endOrNow - startedMs) / 1000))
-    : null
 
-  return { pickupDelaySec, talkTimeSec, totalElapsedSec }
+  const pickupDelaySec = durationBetween(startedMs, answeredMs)
+  const talkTimeSec = answeredMs !== null ? durationBetween(answeredMs, endedMs ?? now) : endedMs !== null ? 0 : null
+  const totalElapsedSec = durationBetween(startedMs, endOrNow)
+  const roomLifetimeSec = durationBetween(roomStartedMs, roomFinishedMs ?? endOrNow)
+  const sipLegSec = durationBetween(sipJoinedMs, sipLeftMs ?? endedMs ?? (isOpen ? now : null))
+  const agentLegSec = durationBetween(agentJoinedMs, agentLeftMs ?? endedMs ?? (isOpen ? now : null))
+  const callerMediaLeadSec = durationBetween(sipJoinedMs, firstCallerMediaMs)
+  const agentMediaLeadSec = durationBetween(agentJoinedMs, firstAgentMediaMs)
+  const cleanupSec = durationBetween(endedMs, roomDeletedMs)
+
+  return {
+    pickupDelaySec,
+    talkTimeSec,
+    totalElapsedSec,
+    roomLifetimeSec,
+    sipLegSec,
+    agentLegSec,
+    callerMediaLeadSec,
+    agentMediaLeadSec,
+    cleanupSec,
+    timestamps: {
+      roomStartedAt: roomStartedMs ? new Date(roomStartedMs).toISOString() : null,
+      callerJoinedAt: sipJoinedMs ? new Date(sipJoinedMs).toISOString() : null,
+      agentJoinedAt: agentJoinedMs ? new Date(agentJoinedMs).toISOString() : null,
+      answeredAt: answeredMs ? new Date(answeredMs).toISOString() : null,
+      callerLeftAt: sipLeftMs ? new Date(sipLeftMs).toISOString() : null,
+      agentLeftAt: agentLeftMs ? new Date(agentLeftMs).toISOString() : null,
+      roomFinishedAt: roomFinishedMs ? new Date(roomFinishedMs).toISOString() : null,
+      roomDeletedAt: roomDeletedMs ? new Date(roomDeletedMs).toISOString() : null,
+    },
+  }
 }
 
 export function fmtMs(ms: number | null): string {

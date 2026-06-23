@@ -25,6 +25,10 @@ function attr(attrs: Record<string, string>, ...keys: string[]): string | null {
   return null
 }
 
+function isSipIdentity(value: string | null | undefined): boolean {
+  return Boolean(value && /^sip[_-]/i.test(value))
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value)
 }
@@ -46,6 +50,14 @@ function dateValue(value: unknown): Date | null {
 
 function earliestDate(a: Date | null, b: Date): Date {
   return a && a.getTime() <= b.getTime() ? a : b
+}
+
+function lifecycleMetadata(input: Record<string, unknown>) {
+  const lifecycle: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(input)) {
+    if (value !== undefined && value !== null && value !== "") lifecycle[key] = value
+  }
+  return Object.keys(lifecycle).length ? { lifecycle } : {}
 }
 
 function callIdOf(call: Record<string, unknown> | null): string | null {
@@ -170,7 +182,7 @@ async function handlePOST(req: Request) {
     const remoteNumber = attr(attrs, "sip.phoneNumber", "sip.callFrom", "sip.call.from", "sipPhoneNumber")
     const trunkNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.callTo", "sip.call.to", "sipTrunkPhoneNumber")
     // ParticipantInfo_Kind.SIP === 3
-    const isSip = Boolean(sipCallId) || (ev.participant as { kind?: number } | undefined)?.kind === 3
+    const isSip = Boolean(sipCallId) || (ev.participant as { kind?: number } | undefined)?.kind === 3 || isSipIdentity(participant)
     const ts = Number(ev.createdAt ?? Math.floor(Date.now() / 1000))
     const roomMetadata = parseMaybeJson((ev.room as { metadata?: string } | undefined)?.metadata)
     const participantMetadata = parseMaybeJson((ev.participant as { metadata?: string } | undefined)?.metadata)
@@ -263,6 +275,13 @@ async function handlePOST(req: Request) {
           metadata: {
             ...(isRecord(normalized.patch.metadata) ? normalized.patch.metadata : {}),
             attributes: attrs,
+            ...lifecycleMetadata({
+              callerJoinedAt: happenedAt.toISOString(),
+              sipJoinedAt: happenedAt.toISOString(),
+              inboundRingStartedAt: direction === "inbound" ? happenedAt.toISOString() : undefined,
+              answeredAt: direction === "outbound" ? happenedAt.toISOString() : undefined,
+              pickupDelaySec: direction === "outbound" ? secondsBetween(str(existing?.startedAt) ?? str(existing?.createdAt), happenedAt) : undefined,
+            }),
             sipParticipant: { identity: participant, sid: participantSid, joinedAt: happenedAt.toISOString() },
           },
         })) as Record<string, unknown>
@@ -291,14 +310,28 @@ async function handlePOST(req: Request) {
           })
         }
       } else if (event === "participant_joined" && existing) {
-        const wasAnswered = Boolean(existingAnsweredAt || currentStatus === "active")
+        const startedAt = dateValue(existing?.startedAt) ?? dateValue(existing?.createdAt)
+        const staleInboundAnswer = direction === "inbound"
+          && existingAnsweredAt !== null
+          && startedAt !== null
+          && existingAnsweredAt.getTime() <= startedAt.getTime()
+        const answeredAt = direction === "inbound"
+          ? (staleInboundAnswer ? happenedAt : existingAnsweredAt ?? happenedAt)
+          : (existingAnsweredAt ?? happenedAt)
+        const waitSec = secondsBetween(startedAt, answeredAt)
+        const wasAnswered = Boolean(!staleInboundAnswer && existingAnsweredAt && currentStatus === "active")
         const updated = (await mergeCallData(match, {
           ...agentPatch(normalized.patch, participant, participantSid, participantName),
           direction,
           status: "active",
-          answeredAt: existingAnsweredAt ?? happenedAt,
+          answeredAt,
           metadata: {
             ...(isRecord(normalized.patch.metadata) ? normalized.patch.metadata : {}),
+            ...lifecycleMetadata({
+              agentJoinedAt: happenedAt.toISOString(),
+              answeredAt: answeredAt.toISOString(),
+              pickupDelaySec: waitSec ?? undefined,
+            }),
             agentParticipant: { identity: participant, sid: participantSid, name: participantName, joinedAt: happenedAt.toISOString() },
           },
         })) as Record<string, unknown>
@@ -309,7 +342,7 @@ async function handlePOST(req: Request) {
           participant,
           call: updated,
           sipCallId: str(updated.sipCallId),
-          message: wasAnswered ? "Agent joined the active call" : `Call answered after ${secondsBetween(str(updated.startedAt) ?? str(updated.createdAt), happenedAt) ?? 0}s`,
+          message: wasAnswered ? "Agent joined the active call" : `Call answered after ${waitSec ?? 0}s`,
           raw: { direction, participantKind: "agent", wasAnswered },
         })
       } else if ((event === "participant_left" || event === "participant_connection_aborted") && existing) {
@@ -334,6 +367,14 @@ async function handlePOST(req: Request) {
             disconnectReason: reason,
             metadata: {
               ...(isRecord(patch.metadata) ? patch.metadata : {}),
+              ...lifecycleMetadata({
+                endedAt: happenedAt.toISOString(),
+                callerLeftAt: isSip ? happenedAt.toISOString() : undefined,
+                sipLeftAt: isSip ? happenedAt.toISOString() : undefined,
+                agentLeftAt: isSip ? undefined : happenedAt.toISOString(),
+                talkTimeSec: durationSec,
+                totalElapsedSec: secondsBetween(str(existing.startedAt) ?? str(existing.createdAt), happenedAt) ?? undefined,
+              }),
               leftParticipant: {
                 identity: participant,
                 sid: participantSid,
@@ -375,6 +416,13 @@ async function handlePOST(req: Request) {
           trunkId,
           fromNumber,
           toNumber,
+          metadata: lifecycleMetadata({
+            endedAt: happenedAt.toISOString(),
+            callerLeftAt: happenedAt.toISOString(),
+            sipLeftAt: happenedAt.toISOString(),
+            talkTimeSec: 0,
+            totalElapsedSec: 0,
+          }),
         })) as Record<string, unknown>
         await recordLifecycle({
           event: "call.lifecycle.ended",
@@ -401,6 +449,11 @@ async function handlePOST(req: Request) {
           endedAt: happenedAt,
           durationSec,
           disconnectReason: "room_finished",
+          metadata: lifecycleMetadata({
+            roomFinishedAt: happenedAt.toISOString(),
+            endedAt: happenedAt.toISOString(),
+            talkTimeSec: durationSec,
+          }),
         })) as Record<string, unknown>
         await recordLifecycle({
           event: "call.lifecycle.ended",
@@ -414,10 +467,22 @@ async function handlePOST(req: Request) {
           raw: { direction, terminalStatus, durationSec },
         })
       } else if (isSip) {
-        await mergeCallData(match, normalized.patch)
+        await mergeCallData(match, {
+          ...normalized.patch,
+          metadata: {
+            ...(isRecord(normalized.patch.metadata) ? normalized.patch.metadata : {}),
+            ...lifecycleMetadata({
+              firstCallerMediaAt: event === "track_published" ? happenedAt.toISOString() : undefined,
+            }),
+          },
+        })
       } else if (existing) {
         await mergeCallData(match, {
           metadata: {
+            ...lifecycleMetadata({
+              firstAgentMediaAt: event === "track_published" ? happenedAt.toISOString() : undefined,
+              roomFinishedAt: event === "room_finished" ? happenedAt.toISOString() : undefined,
+            }),
             livekitParticipant: {
               identity: participant,
               sid: participantSid,

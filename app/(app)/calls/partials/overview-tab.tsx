@@ -3,21 +3,29 @@
 import { Clock, FileText } from "lucide-react"
 import { type CallRow, callLifecycleMetrics, fmtDate, fmtDurationExact, qualityScore } from "@/lib/call-format"
 import { useI18n } from "@/lib/i18n"
+import type { CallEvent } from "../calls.types"
 import { Signal, SectionTitle } from "./detail-pieces"
 
-export function OverviewTab({ call }: { call: CallRow }) {
+export function OverviewTab({ call, events = [] }: { call: CallRow; events?: CallEvent[] }) {
   const { t } = useI18n()
   const quality = qualityScore(call)
-  const metrics = callLifecycleMetrics(call)
+  const metrics = callLifecycleMetrics(call, Date.now(), events)
   const lifecycle: Array<[string, string]> = [
     [t("common.created"), fmtDate(call.createdAt)],
     [t("calls.lifecycle.started"), fmtDate(call.startedAt)],
-    [t("calls.lifecycle.answered"), fmtDate(call.answeredAt)],
+    [t("calls.lifecycle.callerJoined"), fmtDate(metrics.timestamps.callerJoinedAt ?? call.startedAt)],
+    [t("calls.lifecycle.agentJoined"), fmtDate(metrics.timestamps.agentJoinedAt)],
+    [t("calls.lifecycle.answered"), fmtDate(metrics.timestamps.answeredAt ?? call.answeredAt)],
     [t("calls.lifecycle.ended"), fmtDate(call.endedAt)],
+    [t("calls.lifecycle.roomFinished"), fmtDate(metrics.timestamps.roomFinishedAt)],
   ]
   const timing: Array<[string, string]> = [
-    [t("calls.lifecycle.pickupDelay"), fmtDurationExact(metrics.pickupDelaySec)],
-    [t("calls.lifecycle.talkTime"), fmtDurationExact(metrics.talkTimeSec)],
+    [t(call.direction === "inbound" ? "calls.lifecycle.callerWait" : "calls.lifecycle.pickupDelay"), fmtDurationExact(metrics.pickupDelaySec)],
+    [t("calls.lifecycle.connectedTalk"), fmtDurationExact(metrics.talkTimeSec)],
+    [t("calls.lifecycle.sipLeg"), fmtDurationExact(metrics.sipLegSec)],
+    [t("calls.lifecycle.agentLeg"), fmtDurationExact(metrics.agentLegSec)],
+    [t("calls.lifecycle.roomLifetime"), fmtDurationExact(metrics.roomLifetimeSec)],
+    [t("calls.lifecycle.cleanup"), fmtDurationExact(metrics.cleanupSec)],
     [t("calls.lifecycle.totalElapsed"), fmtDurationExact(metrics.totalElapsedSec)],
   ]
   return (
@@ -43,7 +51,7 @@ export function OverviewTab({ call }: { call: CallRow }) {
 
       <div className="border-t border-border pt-4">
         <SectionTitle icon={Clock} title={t("calls.section.lifecycle")} />
-        <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="mt-3 grid grid-cols-2 xl:grid-cols-4 gap-3">
           {lifecycle.map(([label, value]) => (
             <div key={label} className="rounded-xl bg-accent/35 ring-1 ring-border p-3">
               <div className="text-[11px] text-muted-foreground">{label}</div>
@@ -51,7 +59,7 @@ export function OverviewTab({ call }: { call: CallRow }) {
             </div>
           ))}
         </div>
-        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="mt-3 grid grid-cols-2 xl:grid-cols-4 gap-3">
           {timing.map(([label, value]) => (
             <div key={label} className="rounded-xl bg-accent/35 ring-1 ring-border p-3">
               <div className="text-[11px] text-muted-foreground">{label}</div>

@@ -157,9 +157,18 @@
       "telephony": "Telephony"
     },
     "lifecycle": {
+      "agentJoined": "Agent joined",
+      "agentLeg": "Agent leg",
       "answered": "Answered",
+      "callerJoined": "Caller joined",
+      "callerWait": "Caller wait",
+      "cleanup": "Cleanup",
+      "connectedTalk": "Connected talk",
       "ended": "Ended",
       "pickupDelay": "Pickup delay",
+      "roomFinished": "Room finished",
+      "roomLifetime": "Room lifetime",
+      "sipLeg": "SIP leg",
       "talkTime": "Talk time",
       "totalElapsed": "Total elapsed",
       "started": "Started"

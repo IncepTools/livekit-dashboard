@@ -179,10 +179,10 @@ export function CallDetailView({ callId }: { callId: number }) {
               <TabsTrigger value="raw"><AlertTriangle className="size-4" /> {t("calls.tab.raw")}</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="overview" className="pt-4"><OverviewTab call={call} /></TabsContent>
+            <TabsContent value="overview" className="pt-4"><OverviewTab call={call} events={events} /></TabsContent>
             <TabsContent value="conversation" className="pt-4"><ConversationTab call={call} /></TabsContent>
             <TabsContent value="costs" className="pt-4"><CostsTab call={call} /></TabsContent>
-            <TabsContent value="timeline" className="pt-4"><TimelineTab events={events} /></TabsContent>
+            <TabsContent value="timeline" className="pt-4"><TimelineTab call={call} events={events} /></TabsContent>
             <TabsContent value="recordings" className="pt-4"><RecordingsTab call={call} /></TabsContent>
             <TabsContent value="crm" className="pt-4"><CrmEditor call={call} onUpdated={(c) => setCall(c)} /></TabsContent>
             <TabsContent value="raw" className="pt-4"><RawTab call={call} /></TabsContent>
