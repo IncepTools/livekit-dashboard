@@ -1,67 +1,88 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
-import { Phone, PhoneIncoming, PhoneOutgoing, RefreshCw, Plus, ChevronLeft, ChevronRight, Search, PhoneOff, Link2 } from "lucide-react"
+import { useEffect, useState, useCallback, useMemo } from "react"
+import Link from "next/link"
+import { useRouter, useSearchParams } from "next/navigation"
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Flag,
+  Link2,
+  Phone,
+  PhoneIncoming,
+  PhoneOff,
+  PhoneOutgoing,
+  Plus,
+  RefreshCw,
+  Search,
+  WalletCards,
+  Activity,
+  CheckCircle2,
+  X,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { PageHeader } from "@/components/ui/page-header"
 import { EmptyState } from "@/components/ui/empty-state"
 import { TableSkeletonRows } from "@/components/ui/table-skeleton"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
+import {
+  type CallRow,
+  type CallStats,
+  type CallFacets,
+  STATUS_OPTIONS,
+  PRIORITY_OPTIONS,
+  SENTIMENT_OPTIONS,
+  statusStyles,
+  priorityStyles,
+  sentimentStyles,
+  fmtDuration,
+  fmtMoney,
+  fmtRelative,
+  fmtDate,
+  totalCost,
+  currencyFor,
+  labelsFrom,
+  customerLabel,
+  customerPhone,
+} from "@/lib/call-format"
 
-interface CallRow {
-  id: number
-  direction: "inbound" | "outbound"
-  status: string
-  room: string | null
-  participantIdentity: string | null
-  sipCallId: string | null
-  trunkId: string | null
-  fromNumber: string | null
-  toNumber: string | null
-  durationSec: number | null
-  disconnectReason: string | null
-  error: string | null
-  createdAt: string
-  answeredAt: string | null
-  endedAt: string | null
-}
+const SORT_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: "createdAt:DESC", label: "Newest first" },
+  { value: "createdAt:ASC", label: "Oldest first" },
+  { value: "durationSec:DESC", label: "Longest duration" },
+  { value: "costTotal:DESC", label: "Highest cost" },
+  { value: "startedAt:DESC", label: "Recently started" },
+]
 
-interface OutboundTrunk { id: string; name: string; address: string; numbers: string[] }
-
-const statusStyles: Record<string, string> = {
-  created: "text-muted-foreground bg-muted ring-border",
-  ringing: "text-warning bg-warning/10 ring-warning/20",
-  active: "text-success bg-success/10 ring-success/20",
-  completed: "text-chart-2 bg-chart-2/10 ring-chart-2/20",
-  failed: "text-destructive bg-destructive/10 ring-destructive/20",
-  no_answer: "text-destructive bg-destructive/10 ring-destructive/20",
-  busy: "text-destructive bg-destructive/10 ring-destructive/20",
-  canceled: "text-muted-foreground bg-muted ring-border",
-}
-
-function fmtDuration(sec: number | null): string {
-  if (!sec || sec <= 0) return "—"
-  const m = Math.floor(sec / 60)
-  const s = sec % 60
-  return m > 0 ? `${m}m ${s}s` : `${s}s`
-}
+const EMPTY_STATS: CallStats = { total: 0, costSum: 0, avgDurationSec: 0, durationSumSec: 0, live: 0, statusCounts: {}, directionCounts: {} }
 
 export function CallsView() {
+  const router = useRouter()
+  const initialQ = useSearchParams().get("q") ?? ""
   const [calls, setCalls] = useState<CallRow[]>([])
+  const [stats, setStats] = useState<CallStats>(EMPTY_STATS)
+  const [facets, setFacets] = useState<CallFacets>({ agents: [], campaigns: [], queues: [] })
   const [total, setTotal] = useState(0)
   const [totalPages, setTotalPages] = useState(1)
   const [page, setPage] = useState(1)
   const [pageSize] = useState(50)
   const [direction, setDirection] = useState("all")
   const [status, setStatus] = useState("all")
-  const [q, setQ] = useState("")
-  const [debouncedQ, setDebouncedQ] = useState("")
+  const [priority, setPriority] = useState("all")
+  const [sentiment, setSentiment] = useState("all")
+  const [agent, setAgent] = useState("all")
+  const [campaign, setCampaign] = useState("all")
+  const [queue, setQueue] = useState("all")
+  const [from, setFrom] = useState("")
+  const [to, setTo] = useState("")
+  const [sort, setSort] = useState("createdAt:DESC")
+  const [q, setQ] = useState(initialQ)
+  const [debouncedQ, setDebouncedQ] = useState(initialQ)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -70,52 +91,66 @@ export function CallsView() {
     return () => clearTimeout(id)
   }, [q])
 
-  useEffect(() => { setPage(1) }, [direction, status, debouncedQ])
+  useEffect(() => { setPage(1) }, [direction, status, priority, sentiment, agent, campaign, queue, from, to, sort, debouncedQ])
 
   const fetchCalls = useCallback(async (spinner = false) => {
     if (spinner) setLoading(true)
     try {
-      const p = new URLSearchParams({ page: String(page), pageSize: String(pageSize) })
+      const [sortField, sortOrder] = sort.split(":")
+      const p = new URLSearchParams({ page: String(page), pageSize: String(pageSize), sort: sortField, order: sortOrder })
       if (direction !== "all") p.set("direction", direction)
       if (status !== "all") p.set("status", status)
+      if (priority !== "all") p.set("priority", priority)
+      if (sentiment !== "all") p.set("sentiment", sentiment)
+      if (agent !== "all") p.set("agent", agent)
+      if (campaign !== "all") p.set("campaign", campaign)
+      if (queue !== "all") p.set("queue", queue)
+      if (from) p.set("from", String(Math.floor(new Date(from).getTime() / 1000)))
+      if (to) p.set("to", String(Math.floor(new Date(to).getTime() / 1000)))
       if (debouncedQ) p.set("q", debouncedQ)
       const res = await fetch(`/api/calls?${p}`)
+      const data = await res.json().catch(() => ({}))
       if (res.ok) {
-        const data = await res.json()
-        setCalls(data.calls || [])
+        setCalls((data.calls || []) as CallRow[])
+        setStats((data.stats as CallStats) || EMPTY_STATS)
+        if (data.facets) setFacets(data.facets as CallFacets)
         setTotal(data.total || 0)
         setTotalPages(data.totalPages || 1)
         setError(null)
       } else {
-        const data = await res.json().catch(() => ({}))
-        const message = data.error || `HTTP ${res.status}`
-        setCalls([])
-        setTotal(0)
-        setTotalPages(1)
-        setError(message)
+        setCalls([]); setStats(EMPTY_STATS); setTotal(0); setTotalPages(1)
+        setError(data.error || `HTTP ${res.status}`)
       }
     } catch (err) {
-      console.error("Failed to fetch calls:", err)
       setError(err instanceof Error ? err.message : "Failed to fetch calls")
     } finally {
       setLoading(false)
     }
-  }, [page, pageSize, direction, status, debouncedQ])
+  }, [page, pageSize, direction, status, priority, sentiment, agent, campaign, queue, from, to, sort, debouncedQ])
 
   useEffect(() => { fetchCalls(true) }, [fetchCalls])
   useEffect(() => {
     if (page !== 1) return
-    const id = setInterval(() => fetchCalls(false), 4000)
+    const id = setInterval(() => fetchCalls(false), 5000)
     return () => clearInterval(id)
   }, [page, fetchCalls])
 
   const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1
   const rangeEnd = Math.min(total, page * pageSize)
 
+  const filtersActive = useMemo(
+    () => [direction, status, priority, sentiment, agent, campaign, queue].some((v) => v !== "all") || Boolean(from || to || debouncedQ),
+    [direction, status, priority, sentiment, agent, campaign, queue, from, to, debouncedQ],
+  )
+
+  function resetFilters() {
+    setDirection("all"); setStatus("all"); setPriority("all"); setSentiment("all")
+    setAgent("all"); setCampaign("all"); setQueue("all"); setFrom(""); setTo(""); setQ("")
+  }
+
   function pickupCall(call: CallRow) {
     if (!call.room) return
-    const url = `/join?room=${encodeURIComponent(call.room)}&mic=1&video=0`
-    window.open(url, "_blank", "noopener,noreferrer")
+    window.open(`/join?room=${encodeURIComponent(call.room)}&mic=1&video=0`, "_blank", "noopener,noreferrer")
   }
 
   async function hangupCall(call: CallRow) {
@@ -131,125 +166,139 @@ export function CallsView() {
     }
   }
 
+  const completed = (stats.statusCounts.completed ?? 0)
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
-        title="Calls"
-        description="Inbound & outbound SIP call operations"
+        title="Calls CRM"
+        description="Every inbound & outbound call with conversation intelligence, per-message AI cost, QA and follow-up workflow"
         actions={
           <>
             <Button variant="outline" size="sm" onClick={() => fetchCalls(true)}><RefreshCw className="size-4" /> Refresh</Button>
-            <NewOutboundCallDialog onPlaced={() => fetchCalls(true)} />
+            <Button size="sm" asChild><Link href="/dialer"><Plus className="size-4" /> New call</Link></Button>
           </>
         }
       />
 
-      <div className="rounded-2xl bg-card ring-1 ring-border p-3 flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search className="size-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search number, room, SIP call id..." className="ps-9" />
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+        <MiniMetric icon={Phone} label="Total calls" value={stats.total.toLocaleString()} detail={`${stats.directionCounts.inbound ?? 0} in · ${stats.directionCounts.outbound ?? 0} out`} />
+        <MiniMetric icon={Activity} label="Live now" value={String(stats.live)} detail="ringing or active" tone={stats.live > 0 ? "live" : "default"} />
+        <MiniMetric icon={CheckCircle2} label="Completed" value={completed.toLocaleString()} detail={`avg ${fmtDuration(stats.avgDurationSec)}`} />
+        <MiniMetric icon={WalletCards} label="Total spend" value={fmtMoney(stats.costSum, "USD")} detail="STT + LLM + TTS, filtered" />
+      </div>
+
+      <div className="rounded-xl bg-card ring-1 ring-border p-3 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative flex-1 min-w-[240px]">
+            <Search className="size-4 absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search customer, number, agent, queue, campaign, room, SIP id..." className="ps-9" />
+          </div>
+          <Select value={sort} onValueChange={setSort}>
+            <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
+            <SelectContent>{SORT_OPTIONS.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+          </Select>
+          {filtersActive && (
+            <Button variant="ghost" size="sm" onClick={resetFilters}><X className="size-4" /> Clear</Button>
+          )}
         </div>
-        <Select value={direction} onValueChange={setDirection}>
-          <SelectTrigger className="w-36"><SelectValue placeholder="Direction" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All directions</SelectItem>
-            <SelectItem value="inbound">Inbound</SelectItem>
-            <SelectItem value="outbound">Outbound</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select value={status} onValueChange={setStatus}>
-          <SelectTrigger className="w-36"><SelectValue placeholder="Status" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            {["created", "ringing", "active", "completed", "failed", "no_answer", "busy", "canceled"].map((s) => (
-              <SelectItem key={s} value={s}>{s}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterSelect value={direction} onChange={setDirection} placeholder="Direction" options={[["all", "All directions"], ["inbound", "Inbound"], ["outbound", "Outbound"]]} />
+          <FilterSelect value={status} onChange={setStatus} placeholder="Status" options={[["all", "All statuses"], ...STATUS_OPTIONS.map((s) => [s, s] as [string, string])]} />
+          <FilterSelect value={priority} onChange={setPriority} placeholder="Priority" options={[["all", "All priorities"], ...PRIORITY_OPTIONS.map((s) => [s, s] as [string, string])]} />
+          <FilterSelect value={sentiment} onChange={setSentiment} placeholder="Sentiment" options={[["all", "All sentiment"], ...SENTIMENT_OPTIONS.map((s) => [s, s] as [string, string])]} />
+          {facets.agents.length > 0 && <FilterSelect value={agent} onChange={setAgent} placeholder="Agent" options={[["all", "All agents"], ...facets.agents.map((s) => [s, s] as [string, string])]} />}
+          {facets.campaigns.length > 0 && <FilterSelect value={campaign} onChange={setCampaign} placeholder="Campaign" options={[["all", "All campaigns"], ...facets.campaigns.map((s) => [s, s] as [string, string])]} />}
+          {facets.queues.length > 0 && <FilterSelect value={queue} onChange={setQueue} placeholder="Queue" options={[["all", "All queues"], ...facets.queues.map((s) => [s, s] as [string, string])]} />}
+          <div className="flex items-center gap-1.5">
+            <Clock className="size-4 text-muted-foreground" />
+            <Input type="datetime-local" value={from} onChange={(e) => setFrom(e.target.value)} className="w-[200px]" title="From" />
+            <span className="text-muted-foreground text-xs">→</span>
+            <Input type="datetime-local" value={to} onChange={(e) => setTo(e.target.value)} className="w-[200px]" title="To" />
+          </div>
+        </div>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-          {error}
-        </div>
+        <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</div>
       )}
 
-      <div className="rounded-2xl bg-card ring-1 ring-border overflow-hidden">
+      <div className="rounded-xl bg-card ring-1 ring-border overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent border-border">
-                <TableHead className="w-40">Time</TableHead>
-                <TableHead>Dir</TableHead>
+                <TableHead className="w-36">Time</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Agent / Queue</TableHead>
+                <TableHead>Campaign</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>From</TableHead>
-                <TableHead>To</TableHead>
-                <TableHead>Room</TableHead>
-                <TableHead>Duration</TableHead>
-                <TableHead>SIP Call ID</TableHead>
-                <TableHead>Trunk</TableHead>
-                <TableHead className="w-[160px] text-end">Actions</TableHead>
+                <TableHead>Priority</TableHead>
+                <TableHead>Sentiment</TableHead>
+                <TableHead className="text-end">Cost</TableHead>
+                <TableHead className="text-end">Duration</TableHead>
+                <TableHead className="w-[112px] text-end">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableSkeletonRows rows={6} cols={10} />
+                <TableSkeletonRows rows={10} cols={10} />
               ) : calls.length === 0 ? (
                 <TableRow className="hover:bg-transparent"><TableCell colSpan={10} className="p-0">
-                  <EmptyState icon={PhoneOutgoing} title="No calls yet" description="Place an outbound call, or receive one through an inbound SIP trunk. Calls appear here in real time." />
+                  <EmptyState icon={PhoneOutgoing} title="No calls match" description="Outbound attempts, inbound SIP calls, and webhook-created conversations appear here." />
                 </TableCell></TableRow>
               ) : (
-                calls.map((c) => (
-                  <TableRow key={c.id} className="border-border">
-                    <TableCell className="text-xs font-mono text-muted-foreground whitespace-nowrap">{new Date(c.createdAt).toLocaleString()}</TableCell>
-                    <TableCell>
-                      <span className={cn("inline-flex items-center gap-1 text-xs", c.direction === "inbound" ? "text-chart-2" : "text-primary")}>
-                        {c.direction === "inbound" ? <PhoneIncoming className="size-3.5" /> : <PhoneOutgoing className="size-3.5" />}
-                        {c.direction}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      <span className={cn("text-[11px] font-semibold px-2 py-0.5 rounded-md ring-1", statusStyles[c.status] || statusStyles.created)} title={c.error || c.disconnectReason || ""}>
-                        {c.status}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-sm font-mono">{c.fromNumber || "—"}</TableCell>
-                    <TableCell className="text-sm font-mono">{c.toNumber || "—"}</TableCell>
-                    <TableCell className="text-sm font-mono text-primary truncate max-w-[160px]">{c.room || "—"}</TableCell>
-                    <TableCell className="text-sm tabular-nums">{fmtDuration(c.durationSec)}</TableCell>
-                    <TableCell className="text-[11px] font-mono text-muted-foreground truncate max-w-[140px]">{c.sipCallId || "—"}</TableCell>
-                    <TableCell className="text-[11px] font-mono text-muted-foreground truncate max-w-[120px]">{c.trunkId || "—"}</TableCell>
-                    <TableCell className="text-end">
-                      <div className="inline-flex items-center gap-1.5">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={!c.room}
-                          onClick={() => pickupCall(c)}
-                          title={c.room ? "Join call" : "Room unknown"}
-                        >
-                          <Link2 className="size-4" /> Pick up
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-destructive hover:text-destructive"
-                          disabled={!c.room || !c.participantIdentity || !["ringing", "active"].includes(c.status)}
-                          onClick={() => hangupCall(c)}
-                          title={!c.room || !c.participantIdentity ? "Not hangup-ready yet" : "Hang up"}
-                        >
-                          <PhoneOff className="size-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))
+                calls.map((call) => {
+                  const flags = labelsFrom(call.flags)
+                  const phone = customerPhone(call)
+                  const joinable = Boolean(call.room) && ["ringing", "active"].includes(call.status)
+                  return (
+                    <TableRow key={call.id} className="border-border cursor-pointer" onClick={() => router.push(`/calls/${call.id}`)}>
+                      <TableCell className="whitespace-nowrap">
+                        <div className="text-xs font-medium">{fmtRelative(call.createdAt)}</div>
+                        <div className="text-[10px] text-muted-foreground font-mono" title={fmtDate(call.createdAt)}>#{call.id}</div>
+                      </TableCell>
+                      <TableCell>
+                        <div className="min-w-[170px]">
+                          <div className="flex items-center gap-2 text-sm font-medium">
+                            {call.direction === "inbound" ? <PhoneIncoming className="size-3.5 text-chart-2 shrink-0" /> : <PhoneOutgoing className="size-3.5 text-primary shrink-0" />}
+                            <span className="truncate max-w-[200px]">{customerLabel(call)}</span>
+                          </div>
+                          <div className="text-[11px] text-muted-foreground font-mono truncate max-w-[220px]">{phone || call.sipCallId || "-"}</div>
+                        </div>
+                      </TableCell>
+                      <TableCell>
+                        <div className="text-sm truncate max-w-[160px]">{call.agentName || call.participantIdentity || "-"}</div>
+                        <div className="text-[11px] text-muted-foreground truncate max-w-[160px]">{call.queueName || call.room || "-"}</div>
+                      </TableCell>
+                      <TableCell className="text-sm text-muted-foreground truncate max-w-[140px]">{call.campaignName || "-"}</TableCell>
+                      <TableCell><StatusPill value={call.status} styles={statusStyles} title={call.error || call.disconnectReason || ""} /></TableCell>
+                      <TableCell><StatusPill value={call.priority || "normal"} styles={priorityStyles} /></TableCell>
+                      <TableCell><StatusPill value={call.sentiment || "neutral"} styles={sentimentStyles} /></TableCell>
+                      <TableCell className="text-end text-sm tabular-nums">{fmtMoney(totalCost(call), currencyFor(call.costs) || call.currency || "USD")}</TableCell>
+                      <TableCell className="text-end text-sm tabular-nums">{fmtDuration(call.durationSec)}</TableCell>
+                      <TableCell className="text-end">
+                        <div className="inline-flex items-center gap-1">
+                          {flags.length > 0 && <Flag className="size-4 text-warning" />}
+                          <Button size="icon" variant="outline" disabled={!joinable} onClick={(e) => { e.stopPropagation(); pickupCall(call) }} title={joinable ? "Join call" : "Call is not live"}>
+                            <Link2 className="size-4" />
+                          </Button>
+                          <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive"
+                            disabled={!call.room || !call.participantIdentity || !["ringing", "active"].includes(call.status)}
+                            onClick={(e) => { e.stopPropagation(); hangupCall(call) }} title="Hang up">
+                            <PhoneOff className="size-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })
               )}
             </TableBody>
           </Table>
         </div>
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-border text-xs text-muted-foreground">
-          <span>{total > 0 ? `${rangeStart}–${rangeEnd} of ${total}` : "0 calls"}</span>
+          <span>{total > 0 ? `${rangeStart}-${rangeEnd} of ${total.toLocaleString()}` : "0 calls"}</span>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}><ChevronLeft className="size-4" /> Prev</Button>
             <span className="tabular-nums">Page {page} / {totalPages}</span>
@@ -261,98 +310,34 @@ export function CallsView() {
   )
 }
 
-function NewOutboundCallDialog({ onPlaced }: { onPlaced: () => void }) {
-  const [open, setOpen] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [trunks, setTrunks] = useState<OutboundTrunk[]>([])
-  const [trunkId, setTrunkId] = useState("")
-  const [toNumber, setToNumber] = useState("")
-  const [roomName, setRoomName] = useState("")
-  const [participantName, setParticipantName] = useState("")
-  const [fromNumber, setFromNumber] = useState("")
-
-  useEffect(() => {
-    if (!open) return
-    fetch("/api/trunks").then((r) => r.json()).then((d) => {
-      const out = (d.outbound || []) as OutboundTrunk[]
-      setTrunks(out)
-      if (out.length && !trunkId) setTrunkId(out[0].id)
-    }).catch(() => {})
-  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  async function place() {
-    if (!trunkId) return toast.error("Select an outbound trunk")
-    if (!toNumber.trim()) return toast.error("Destination number is required")
-    setBusy(true)
-    try {
-      const res = await fetch("/api/calls", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          trunkId,
-          toNumber: toNumber.trim(),
-          roomName: roomName.trim() || undefined,
-          participantName: participantName.trim() || undefined,
-          fromNumber: fromNumber.trim() || undefined,
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
-      toast.success(`Calling ${toNumber} — ${data.participant?.sipCallId || "placed"}`)
-      setOpen(false)
-      setToNumber(""); setRoomName(""); setParticipantName(""); setFromNumber("")
-      onPlaced()
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to place call")
-    } finally {
-      setBusy(false)
-    }
-  }
-
+function FilterSelect({ value, onChange, placeholder, options }: { value: string; onChange: (v: string) => void; placeholder: string; options: Array<[string, string]> }) {
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button size="sm"><Plus className="size-4" /> New outbound call</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><PhoneOutgoing className="size-4" /> Place outbound call</DialogTitle>
-          <DialogDescription>Dial a number through an outbound SIP trunk into a LiveKit room.</DialogDescription>
-        </DialogHeader>
-        <div className="space-y-3">
-          <Field label="Outbound trunk">
-            {trunks.length === 0 ? (
-              <p className="text-xs text-muted-foreground">No outbound trunks. Create one on the SIP Trunks page first.</p>
-            ) : (
-              <Select value={trunkId} onValueChange={setTrunkId}>
-                <SelectTrigger><SelectValue placeholder="Select trunk" /></SelectTrigger>
-                <SelectContent>
-                  {trunks.map((tr) => <SelectItem key={tr.id} value={tr.id}>{tr.name || tr.id} {tr.address ? `· ${tr.address}` : ""}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            )}
-          </Field>
-          <Field label="Destination number"><Input value={toNumber} onChange={(e) => setToNumber(e.target.value)} placeholder="+14155550123" /></Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Room (optional)"><Input value={roomName} onChange={(e) => setRoomName(e.target.value)} placeholder="auto-generated" /></Field>
-            <Field label="From number (optional)"><Input value={fromNumber} onChange={(e) => setFromNumber(e.target.value)} placeholder="trunk default" /></Field>
-          </div>
-          <Field label="Caller name (optional)"><Input value={participantName} onChange={(e) => setParticipantName(e.target.value)} placeholder="Outbound Caller" /></Field>
-        </div>
-        <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>Cancel</Button>
-          <Button onClick={place} disabled={busy || trunks.length === 0}><Phone className="size-4" /> {busy ? "Placing…" : "Call"}</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger className="w-36"><SelectValue placeholder={placeholder} /></SelectTrigger>
+      <SelectContent>{options.map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}</SelectContent>
+    </Select>
   )
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function StatusPill({ value, styles, title }: { value: string; styles: Record<string, string>; title?: string }) {
   return (
-    <div className="space-y-1.5">
-      <Label className="text-xs font-medium">{label}</Label>
-      {children}
+    <span className={cn("text-[11px] font-semibold px-2 py-0.5 rounded-md ring-1 whitespace-nowrap", styles[value] || styles.normal || styles.created)} title={title}>
+      {value}
+    </span>
+  )
+}
+
+function MiniMetric({ icon: Icon, label, value, detail, tone = "default" }: { icon: React.ElementType; label: string; value: string; detail: string; tone?: "default" | "live" }) {
+  return (
+    <div className="rounded-xl bg-card ring-1 ring-border p-3.5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{label}</div>
+        <div className={cn("size-7 rounded-lg grid place-items-center ring-1", tone === "live" ? "bg-success/10 ring-success/20" : "bg-primary/10 ring-primary/20")}>
+          <Icon className={cn("size-3.5", tone === "live" ? "text-success" : "text-primary")} />
+        </div>
+      </div>
+      <div className="mt-2 text-xl font-semibold tabular-nums">{value}</div>
+      <div className="mt-0.5 text-xs text-muted-foreground">{detail}</div>
     </div>
   )
 }

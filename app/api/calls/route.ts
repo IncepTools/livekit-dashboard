@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getSipClient } from "@/lib/livekit-server"
-import { listCalls, createCall, upsertCall } from "@/lib/db/repo"
+import { listCalls, createCall, upsertCall, callStats, callFacets, type CallFilters } from "@/lib/db/repo"
 import { logServerEvent, withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -8,19 +8,38 @@ export const runtime = "nodejs"
 
 async function handleGET(req: Request) {
   const url = new URL(req.url)
+  const sp = url.searchParams
   const num = (k: string, d: number) => {
-    const v = Number(url.searchParams.get(k))
+    const v = Number(sp.get(k))
     return Number.isFinite(v) && v > 0 ? v : d
   }
+  const epoch = (k: string): number | null => {
+    const v = sp.get(k)
+    if (!v) return null
+    const n = Number(v)
+    if (Number.isFinite(n) && n > 0) return n > 1e12 ? Math.floor(n / 1000) : n
+    const d = Date.parse(v)
+    return Number.isNaN(d) ? null : Math.floor(d / 1000)
+  }
+  const filters: CallFilters = {
+    direction: sp.get("direction"),
+    status: sp.get("status"),
+    priority: sp.get("priority"),
+    sentiment: sp.get("sentiment"),
+    agent: sp.get("agent"),
+    campaign: sp.get("campaign"),
+    queue: sp.get("queue"),
+    from: epoch("from"),
+    to: epoch("to"),
+    q: sp.get("q"),
+  }
   try {
-    const result = await listCalls({
-      page: num("page", 1),
-      pageSize: num("pageSize", 50),
-      direction: url.searchParams.get("direction"),
-      status: url.searchParams.get("status"),
-      q: url.searchParams.get("q"),
-    })
-    return NextResponse.json(result)
+    const [result, stats, facets] = await Promise.all([
+      listCalls({ ...filters, page: num("page", 1), pageSize: num("pageSize", 50), sort: sp.get("sort"), order: sp.get("order") }),
+      callStats(filters),
+      callFacets(),
+    ])
+    return NextResponse.json({ ...result, stats, facets })
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to load calls", calls: [], total: 0 },
@@ -50,12 +69,14 @@ async function handlePOST(req: Request) {
   const participantIdentity = String(body.participantIdentity ?? "").trim() || `sip-${Date.now()}`
   const participantName = String(body.participantName ?? "").trim() || "Outbound Caller"
   const fromNumber = String(body.fromNumber ?? "").trim() || undefined
+  const customerName = String(body.customerName ?? "").trim() || undefined
 
   if (!trunkId || !toNumber) {
     return NextResponse.json({ error: "trunkId and toNumber are required." }, { status: 400 })
   }
 
   // Record the attempt up front so it shows in the calls table immediately.
+  // For outbound, the dialed number IS the customer, so seed customerPhone now.
   const call = await createCall({
     direction: "outbound",
     status: "created",
@@ -64,6 +85,8 @@ async function handlePOST(req: Request) {
     trunkId,
     toNumber,
     fromNumber: fromNumber ?? null,
+    customerName: customerName ?? null,
+    customerPhone: toNumber,
     region: process.env.LIVEKIT_REGION ?? null,
   })
   await logServerEvent({

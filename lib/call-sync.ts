@@ -15,7 +15,7 @@ const RING_TIMEOUT_MS = 90_000
 
 // ParticipantInfo_Kind.SIP === 3
 function isSipParticipant(p: { kind?: number; attributes?: Record<string, string> }): boolean {
-  return p.kind === 3 || Boolean(attr(p.attributes ?? {}, "sip.callID", "sip.callId", "sip.call_id"))
+  return p.kind === 3 || Boolean(attr(p.attributes ?? {}, "sip.callID", "sip.callId", "sip.call_id", "sipCallId", "sipCallID"))
 }
 
 function key(sipCallId: string | null, room: string | null, identity: string | null): string {
@@ -48,10 +48,10 @@ export async function reconcileCalls(): Promise<void> {
       const attrs = (p.attributes ?? {}) as Record<string, string>
       if (!isSipParticipant({ kind: (p as { kind?: number }).kind, attributes: attrs })) continue
 
-      const sipCallId = attr(attrs, "sip.callID", "sip.callId", "sip.call_id")
-      const trunkId = attr(attrs, "sip.trunkID", "sip.trunkId", "sip.trunk_id")
-      const fromNumber = attr(attrs, "sip.phoneNumber", "sip.from", "sip.callFrom", "sip.call.from")
-      const toNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.to", "sip.callTo", "sip.call.to")
+      const sipCallId = attr(attrs, "sip.callID", "sip.callId", "sip.call_id", "sipCallId", "sipCallID")
+      const trunkId = attr(attrs, "sip.trunkID", "sip.trunkId", "sip.trunk_id", "sipTrunkId", "sipTrunkID")
+      const fromNumber = attr(attrs, "sip.phoneNumber", "sip.from", "sip.callFrom", "sip.call.from", "sipPhoneNumber")
+      const toNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.to", "sip.callTo", "sip.call.to", "sipTrunkPhoneNumber")
       const identity = p.identity || null
       liveKeys.add(key(sipCallId, room.name, identity))
 
