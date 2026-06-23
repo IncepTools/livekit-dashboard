@@ -6,11 +6,11 @@ import { LayoutDashboard, Radio, Users, PhoneCall, Activity, ScrollText, Setting
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
 
-// Grouped by who uses it: agents/managers (Operations), the realtime SIP plumbing
-// (Telephony), and the technical tooling (Developer).
+// Two audiences: day-to-day business operation (agents, managers) and the
+// technical/management surfaces used to run and debug the platform.
 const groups = [
   {
-    labelKey: "nav.group.operations",
+    labelKey: "nav.group.business",
     items: [
       { href: "/dashboard", icon: LayoutDashboard, key: "nav.dashboard" },
       { href: "/dialer", icon: PhoneOutgoing, key: "nav.dialer" },
@@ -19,16 +19,11 @@ const groups = [
     ],
   },
   {
-    labelKey: "nav.group.telephony",
+    labelKey: "nav.group.system",
     items: [
       { href: "/trunks", icon: PhoneCall, key: "nav.trunks" },
       { href: "/rooms", icon: Radio, key: "nav.rooms" },
       { href: "/users", icon: Users, key: "nav.users" },
-    ],
-  },
-  {
-    labelKey: "nav.group.developer",
-    items: [
       { href: "/tokens", icon: KeyRound, key: "nav.tokens" },
       { href: "/monitoring", icon: Activity, key: "nav.monitoring" },
       { href: "/logs", icon: ScrollText, key: "nav.logs" },

@@ -208,6 +208,10 @@ export interface UpsertCallInput {
 
 const jsonMergeFields = ["metadata", "vendor", "costs", "latency", "quality", "crm"] as const
 const jsonArrayMergeFields = ["tags", "flags"] as const
+// Identity columns are captured once and must not be wiped by a later event that
+// arrives without SIP attributes (a common LiveKit timing race). A null/empty
+// incoming value for these is treated as "no update", never an overwrite.
+const stickyIdentityFields = ["sipCallId", "trunkId", "fromNumber", "toNumber", "participantId", "participantIdentity", "region", "room"] as const
 
 type JsonRecord = Record<string, unknown>
 
@@ -221,6 +225,19 @@ function stripUndefined<T extends Record<string, unknown>>(input: T): Partial<T>
     if (value !== undefined) out[key as keyof T] = value as T[keyof T]
   }
   return out
+}
+
+/** Drop sticky identity fields whose incoming value is empty so a later
+ *  attribute-less event cannot wipe a value captured earlier. Mutates `next`. */
+function dropEmptyStickyFields(next: Record<string, unknown>, rowJson: JsonRecord): void {
+  for (const field of stickyIdentityFields) {
+    if (!(field in next)) continue
+    const incoming = next[field]
+    const isEmpty = incoming === null || incoming === ""
+    const existing = rowJson[field]
+    const hasExisting = existing !== null && existing !== undefined && existing !== ""
+    if (isEmpty && hasExisting) delete next[field]
+  }
 }
 
 function deepMerge(existing: unknown, incoming: unknown): unknown {
@@ -321,6 +338,7 @@ function callWithJoinedCustomer(row: Record<string, unknown>): Record<string, un
 function mergeCallPatch(rowJson: JsonRecord | null, patch: Partial<UpsertCallInput>): Partial<UpsertCallInput> {
   const next = stripUndefined(patch as Record<string, unknown>) as Partial<UpsertCallInput>
   if (!rowJson) return next
+  dropEmptyStickyFields(next as Record<string, unknown>, rowJson)
   for (const field of jsonMergeFields) {
     if (field in next) next[field] = deepMerge(rowJson[field], next[field])
   }
@@ -678,8 +696,10 @@ export async function upsertCall(match: { sipCallId?: string | null; room?: stri
   const rowJson = row ? (row.toJSON() as unknown as JsonRecord) : null
   const next = { ...patch } as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }
   await resolveCustomer(next, rowJson)
+  const stripped = stripUndefined(next as Record<string, unknown>)
+  if (rowJson) dropEmptyStickyFields(stripped, rowJson)
   const callFields = applyLifecycleDurations(
-    stripCustomerProfileFields(stripUndefined(next as Record<string, unknown>) as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }) as Record<string, unknown>,
+    stripCustomerProfileFields(stripped as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }) as Record<string, unknown>,
     rowJson,
   )
 
@@ -840,6 +860,7 @@ export interface CallFilters {
   from?: number | null // epoch seconds, createdAt >=
   to?: number | null // epoch seconds, createdAt <=
   q?: string | null
+  live?: boolean | null // restrict to in-progress calls (created/ringing/active)
 }
 
 const SORTABLE: Record<string, string> = {
@@ -855,7 +876,8 @@ const SORTABLE: Record<string, string> = {
 function buildCallWhere(opts: CallFilters): Record<string, unknown> {
   const where: Record<string, unknown> = {}
   if (opts.direction && opts.direction !== "all") where.direction = opts.direction
-  if (opts.status && opts.status !== "all") where.status = opts.status
+  if (opts.live) where.status = { [Op.in]: openCallStatuses }
+  else if (opts.status && opts.status !== "all") where.status = opts.status
   if (opts.priority && opts.priority !== "all") where.priority = opts.priority
   if (opts.sentiment && opts.sentiment !== "all") where.sentiment = opts.sentiment
   if (opts.agent && opts.agent !== "all") where.agentName = opts.agent

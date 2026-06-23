@@ -334,7 +334,21 @@ function normalizeStringArray(roots: JsonRecord[], keys: string[]): unknown[] | 
   return normalized.length ? normalized : undefined
 }
 
-export function normalizeCallWebhook(input: Record<string, unknown>, defaults: Partial<UpsertCallInput> = {}): NormalizedCallWebhookData {
+export interface NormalizeCallWebhookOptions {
+  // LiveKit transport events (participant_joined / participant_left / room_finished)
+  // describe connection plumbing, NOT call outcome. Inferring a call status from
+  // those names (e.g. "left" -> completed) corrupts the lifecycle. Callers that
+  // receive transport events should pass false; semantic SIP-provider webhooks
+  // (call.answered, call.completed, ...) keep the default true.
+  inferStatusFromEvent?: boolean
+}
+
+export function normalizeCallWebhook(
+  input: Record<string, unknown>,
+  defaults: Partial<UpsertCallInput> = {},
+  options: NormalizeCallWebhookOptions = {},
+): NormalizedCallWebhookData {
+  const { inferStatusFromEvent = true } = options
   const attrs = objectAt(input, "attributes")
   const crm = objectAt(input, "crm")
   const call = objectAt(input, "call")
@@ -346,7 +360,8 @@ export function normalizeCallWebhook(input: Record<string, unknown>, defaults: P
   const roots = [input, attrs, crm, call, payload, data, customer, contact, agent]
 
   const event = firstString(roots, ["event", "type", "name"])
-  const status = statusValue(firstString(roots, ["status", "callStatus", "state"])) ?? statusFromEvent(event)
+  const status = statusValue(firstString(roots, ["status", "callStatus", "state"]))
+    ?? (inferStatusFromEvent ? statusFromEvent(event) : undefined)
   const direction = directionValue(firstString(roots, ["direction", "callDirection"])) ?? defaults.direction
   const startedAt = dateFromValue(firstValue(roots, ["startedAt", "startTime", "callStartedAt"]))
   const answeredAt = dateFromValue(firstValue(roots, ["answeredAt", "answerTime", "callAnsweredAt"]))

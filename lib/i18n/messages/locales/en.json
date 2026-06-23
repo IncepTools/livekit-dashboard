@@ -752,6 +752,7 @@
     "dashboard": "Dashboard",
     "dialer": "Dialer",
     "group": {
+      "business": "Business",
       "developer": "Developer",
       "observability": "Observability",
       "operations": "Operations",
@@ -1206,13 +1207,24 @@
       "emptyHint": "Placed calls appear here after dialer activity.",
       "unknown": "Unknown caller"
     },
+    "live": {
+      "title": "Live calls",
+      "empty": "No live calls",
+      "emptyHint": "Incoming and in-progress calls appear here.",
+      "join": "Join",
+      "answer": "Answer",
+      "incoming": "Incoming"
+    },
     "toast": {
       "selectTrunk": "Select an outbound trunk first",
       "dialing": "Dialing",
       "placeFailed": "Failed to place call",
       "callEnded": "Call ended",
       "callSaved": "Call saved",
-      "saveFailed": "Failed to save call"
+      "saveFailed": "Failed to save call",
+      "joining": "Joining call",
+      "joinFailed": "Failed to join call",
+      "callCut": "Call was cut"
     },
     "console": {
       "outboundCall": "Outbound call",

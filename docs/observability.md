@@ -1,8 +1,10 @@
 # Observability: metrics & logs
 
 The dashboard is self-contained — it acts as its own tiny metrics collector and
-log store, backed by **SQLite** (`node:sqlite`, no native dependency). No
-external Prometheus/Grafana/Loki stack is required.
+log store. The **metrics** time-series uses the built-in `node:sqlite` (no
+native dependency); the **logs/calls** store uses Sequelize over SQLite
+(`sqlite3`) by default, or PostgreSQL when `DATABASE_URL` is set. No external
+Prometheus/Grafana/Loki stack is required.
 
 ## Architecture
 
@@ -43,6 +45,24 @@ Three independent paths (any/all can be active):
    if you prefer an external scheduler or run multiple replicas.
 
 Logs retention runs hourly (boot hook) and on demand via `/api/cron`.
+
+## Call reconciliation & room cleanup
+Each metrics scrape (and `POST /api/cron` with `action: metrics`/`all`) also runs
+`reconcileCalls()`, a webhook-free reconciler that keeps the `calls` table honest
+even if webhooks are misconfigured, and prunes wasted LiveKit rooms:
+
+- Live SIP participants are upserted onto their matching call row (status,
+  numbers, trunk, timing).
+- Calls no longer present are closed: `active` → `completed`; a call still
+  `ringing` past the ring timeout → `no_answer`.
+- **Idle-room cleanup**: a room holding only an agent with no SIP/customer for
+  more than the agent-alone grace is cut (call marked `dropped`, room drained);
+  a room with zero participants past the empty-room grace is deleted.
+
+Thresholds (in `lib/call-lifecycle.ts`): `RING_TIMEOUT_MS` 90s,
+`AGENT_ALONE_GRACE_MS` 30s, `EMPTY_ROOM_GRACE_MS` 60s. Because cleanup runs on
+the scrape/cron path, schedule `/api/cron` (or keep the in-process collector
+running) so idle rooms are actually pruned.
 
 ## Configuration (env)
 | Variable | Default | Purpose |

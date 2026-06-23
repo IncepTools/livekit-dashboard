@@ -35,7 +35,14 @@ Inspect rooms, manage participants, mint tokens, run SIP telephony, and watch re
 
 ---
 
-## ✨ Features
+The sidebar is organized into two audiences: **Business** (Dashboard, Dialer, Calls, Customers) for agents and managers, and **System** (Trunks, Rooms, Participants, Tokens, Monitoring, Logs, Settings) for operators and developers.
+
+### Calls & Dialer (CRM)
+- **Agent dialer** — a browser softphone: dialpad, outbound calling over a chosen SIP trunk/caller-ID, live audio room, and call wrap-up (disposition, priority, notes).
+- **Live & incoming calls** — a panel lists in-progress inbound and outbound calls; **Answer** an inbound ring or **Join** any live call with one click. Removal from a room is reflected immediately as a cut/`dropped` call.
+- **Calls CRM** — searchable, filterable call history with transcripts, per-message AI cost breakdowns, lifecycle timeline, recordings, and QA/follow-up fields.
+- **Customers** — rolled-up per-contact view: call volume, spend, sentiment, last contact.
+- **Accurate lifecycle** — distinct terminal statuses (`completed`, `no_answer`, `busy`, `canceled`, `failed`, `dropped`); missed/abandoned calls are never mislabeled as completed.
 
 ### Operations
 - **Real-time room monitoring** — active sessions, participant counts, codecs, recording state, live history charts.
@@ -46,7 +53,8 @@ Inspect rooms, manage participants, mint tokens, run SIP telephony, and watch re
 ### Telephony (SIP)
 - **Trunk management** — create & manage **inbound** and **outbound** SIP trunks.
 - **Dispatch rules** — route inbound calls to rooms (direct or per-caller), with PIN support.
-- **Call analytics** — session lifecycle, join/leave counts, and durations derived from webhook events.
+- **Call analytics** — session lifecycle, join/leave counts, and durations derived from webhook events and live reconciliation.
+- **Automatic room cleanup** — idle rooms are pruned: an agent left alone with no customer for 30s is cut, and empty rooms are deleted after 60s, so no LiveKit room lingers unused.
 
 ### Observability — self-contained, no external stack
 - **Real metrics** — the app scrapes LiveKit's Prometheus `/metrics` endpoint + the server SDK and stores a **local SQLite time-series** (`node:sqlite`, zero native deps). CPU, memory, uptime, goroutines, network throughput, packet rates.
@@ -197,13 +205,21 @@ Serverless routes that proxy the LiveKit SDK and serve the dashboard's data:
 | `GET/POST` | `/api/rooms` | List / create rooms |
 | `GET/DELETE` | `/api/rooms/:name` | Room detail / terminate / kick |
 | `POST` | `/api/tokens` | Mint access tokens |
+| `GET/POST` | `/api/calls` | List calls (filters incl. `?live=1`) / place an outbound call |
+| `GET/PATCH` | `/api/calls/:id` | Call detail (transcript, recordings) / update CRM fields |
+| `POST` | `/api/calls/:id/hangup` | End a call and drain its room |
+| `GET` | `/api/calls/:id/events` | Lifecycle events for a call |
+| `GET` | `/api/customers` | Rolled-up per-customer call stats |
+| `GET` | `/api/users` | Participants across all rooms |
 | `GET/POST` | `/api/egress` | List / control recordings |
 | `GET/POST/DELETE` | `/api/trunks` | Manage SIP trunks |
 | `GET/POST/DELETE` | `/api/dispatch-rules` | Manage SIP dispatch rules |
 | `GET` | `/api/metrics` | Live + host metrics + chart history |
+| `GET` | `/api/monitoring` | System health snapshot |
 | `GET` | `/api/events` | Filterable webhook/log list |
-| `POST` | `/api/webhooks/livekit` | Signature-verified webhook receiver |
-| `POST` | `/api/cron` | Authenticated scrape/prune trigger |
+| `POST` | `/api/webhooks/livekit` | Signature-verified LiveKit webhook receiver |
+| `POST` | `/api/webhooks/livekit-sip` | Flexible SIP-provider webhook (JSON) |
+| `POST` | `/api/cron` | Authenticated scrape/prune/reconcile trigger |
 
 **→ Full request/response shapes: [docs/api-reference.md](docs/api-reference.md)**
 
@@ -213,10 +229,12 @@ Serverless routes that proxy the LiveKit SDK and serve the dashboard's data:
 
 | Doc | Contents |
 |-----|----------|
-| [Architecture](docs/architecture.md) | System design, data flow, module layout |
-| [Development](docs/development.md) | Local setup, conventions, adding features, auth |
+| [Architecture](docs/architecture.md) | System design, data flow, call lifecycle, module layout |
+| [Development](docs/development.md) | Local setup, adding pages/routes/translations, auth |
+| [Coding Standards](docs/coding-standards.md) | Structure, layering, conventions, domain/call rules |
 | [API Reference](docs/api-reference.md) | Endpoint request/response details |
-| [Observability](docs/observability.md) | Metrics + logs pipeline, triggering, LiveKit setup |
+| [Agent & Call-Data Integration](docs/agent-integration.md) | How agents push conversation, AI cost, transcripts & recordings |
+| [Observability](docs/observability.md) | Metrics + logs pipeline, reconciliation, LiveKit setup |
 
 ---
 

@@ -6,7 +6,13 @@ import { logServerEvent } from "@/lib/server-logger"
 import type { CallStatus } from "@/lib/db/models/call"
 
 export const OPEN_CALL_STATUSES = ["created", "ringing", "active"] as const
-export const TERMINAL_CALL_STATUSES = ["completed", "failed", "no_answer", "busy", "canceled"] as const
+export const TERMINAL_CALL_STATUSES = ["completed", "failed", "no_answer", "busy", "canceled", "dropped"] as const
+
+// Idle-room cleanup thresholds, shared by the reconciler and any caller that
+// prunes wasted LiveKit rooms.
+export const RING_TIMEOUT_MS = 90_000 // unanswered attempt -> no_answer
+export const AGENT_ALONE_GRACE_MS = 30_000 // agent in room with no customer -> dropped
+export const EMPTY_ROOM_GRACE_MS = 60_000 // room with zero participants -> deleted
 
 export function isOpenCallStatus(status: unknown): boolean {
   return typeof status === "string" && (OPEN_CALL_STATUSES as readonly string[]).includes(status)
@@ -20,12 +26,19 @@ export function terminalStatusForDisconnect(input: {
   currentStatus?: string | null
   answeredAt?: Date | string | null
   normalizedStatus?: CallStatus | null
+  participantKind?: "agent" | "sip" | null
 }): CallStatus {
   if (input.normalizedStatus && isTerminalCallStatus(input.normalizedStatus) && input.normalizedStatus !== "completed") {
     return input.normalizedStatus
   }
   if (input.currentStatus === "active" || input.answeredAt) return "completed"
-  return input.normalizedStatus === "completed" ? "completed" : "canceled"
+  // Never answered — this was not a successful call, so it must never be
+  // "completed" (which would inflate connect/handle metrics).
+  // - agent leaving first: they went live before the customer connected -> dropped
+  // - the SIP leg (caller/callee) leaving without an answer -> no_answer (missed)
+  if (input.participantKind === "agent") return "dropped"
+  if (input.participantKind === "sip") return "no_answer"
+  return "canceled"
 }
 
 export function secondsBetween(start: Date | string | number | null | undefined, end: Date | string | number | null | undefined): number | null {

@@ -530,7 +530,12 @@ ngrok http 3000
 
 **Event Storage:**
 
-Received events are stored in-memory (max 500) and can be retrieved via `GET /api/events`.
+Received events are persisted to the logs/calls store (SQLite by default, or PostgreSQL when `DATABASE_URL` is set) and can be retrieved via `GET /api/events`. The same events drive the call lifecycle (see [Calls](#calls)).
+
+**Data-mapping rules (important):**
+
+- **Status is not inferred from the event name.** LiveKit transport events (`participant_joined` / `participant_left` / `room_finished`) describe connection plumbing, not call outcome. The handler derives the real status from the lifecycle (answered → `completed`; SIP leg leaves unanswered → `no_answer`; agent leaves unanswered → `dropped`). Only the semantic SIP-provider webhook (`/api/webhooks/livekit-sip`) infers status from its event names.
+- **Identity columns are sticky.** `sipCallId`, `trunkId`, `fromNumber`, `toNumber`, `participantId`, `participantIdentity`, `region`, and `room` are captured once and never overwritten with an empty value — so a later event that arrives without `sip.*` attributes (a common LiveKit timing race) cannot wipe `from → to`/trunk.
 
 ---
 
@@ -545,6 +550,18 @@ Returns informational response about the webhook endpoint.
   "info": "POST LiveKit webhook events here. Set Content-Type: application/webhook+json."
 }
 ```
+
+---
+
+### `POST /api/webhooks/livekit-sip`
+
+Flexible JSON endpoint for your **AI agent / SIP provider** to push conversation messages, per-message AI cost, transcripts, recordings, and CRM detail into a call. Accepts arbitrary JSON; payloads merge additively into the matching call (idempotent on re-send). Unlike the LiveKit webhook, status **is** inferred from the `event` name here.
+
+Minimum body: a matching key — `sipCallId` (preferred) or `room` + `participant`. `GET /api/webhooks/livekit-sip` returns a self-describing example.
+
+**Response:** `200 OK` — `{ "ok": true }`
+
+**→ Full contract, cost model, and examples: [Agent & Call-Data Integration](agent-integration.md)**
 
 ---
 
@@ -593,7 +610,113 @@ Returns the list of recorded webhook events.
 | `egress_started` | A recording session started |
 | `egress_ended` | A recording session ended |
 
-**Note:** Events are stored in-memory and reset on every redeploy. For production, persist to a database.
+**Note:** Events are persisted to SQLite (or PostgreSQL when `DATABASE_URL` is set) and pruned per `LOGS_RETENTION_SECONDS` (default 14 days).
+
+---
+
+## Calls
+
+The calls API backs the **Dialer** and **Calls CRM**. A call row maps LiveKit identifiers (room, participant, SIP call id, trunk) to full dialer/CRM detail and lifecycle timing. Rows are created when an outbound call is placed and updated from webhooks and live reconciliation.
+
+### Call status
+
+| Status | Meaning |
+|--------|---------|
+| `created` | request accepted, not yet ringing |
+| `ringing` | awaiting answer (outbound) / awaiting an agent (inbound) |
+| `active` | answered, media flowing |
+| `completed` | answered then ended normally |
+| `no_answer` | never answered — caller/callee gave up while ringing (missed) |
+| `busy` | peer busy |
+| `canceled` | initiator hung up before connect |
+| `failed` | dial/setup error |
+| `dropped` | force-ended: agent removed from room, agent live before the customer connected, or idle cleanup |
+
+`disconnectReason` carries the detail, e.g. `agent_hangup`, `no_answer`, `agent_left_before_answer`, `no_customer`, `agent_alone_no_customer`, `empty_room_cleanup`, `room_finished`.
+
+### `GET /api/calls`
+
+List calls, paginated, with SQL-side stats and facets.
+
+**Query Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `live` | `1`/`true` | Only in-progress calls (`created`/`ringing`/`active`). Used by the dialer's live-calls panel. |
+| `direction` | `inbound`/`outbound` | Filter by direction |
+| `status` | string | Filter by status (ignored when `live` is set) |
+| `priority` / `sentiment` / `agent` / `campaign` / `queue` | string | CRM filters |
+| `from` / `to` | epoch seconds | `createdAt` range |
+| `q` | string | Free-text search (number, customer, room, sipCallId, …) |
+| `page` / `pageSize` | number | Pagination (`pageSize` max 200, default 50) |
+| `sort` / `order` | string | Sort column and `asc`/`desc` |
+
+**Response:** `200 OK` — `{ calls, total, page, pageSize, totalPages, stats, facets }`
+
+### `POST /api/calls`
+
+Place an outbound call: dials `toNumber` through `trunkId` into a room via LiveKit `CreateSIPParticipant`, and records it.
+
+**Request Body:**
+
+```json
+{
+  "trunkId": "ST_xxx",
+  "toNumber": "+14155550123",
+  "fromNumber": "+18001234567",
+  "customerName": "Jane Doe",
+  "roomName": "optional-explicit-room",
+  "participantIdentity": "optional-explicit-identity"
+}
+```
+
+**Response:** `200 OK` — `{ ok, call, participant: { participantId, sipCallId, roomName } }`
+
+### `GET /api/calls/:id`
+
+Full call detail including assembled `transcript[]` and `recordings[]`.
+
+**Response:** `200 OK` — `{ call }`
+
+### `PATCH /api/calls/:id`
+
+Update CRM/wrap-up fields (`status`, `disposition`, `priority`, `notes`, `customerName`, `tags`, `sentiment`, `summary`, …).
+
+**Response:** `200 OK` — `{ ok, call }`
+
+### `POST /api/calls/:id/hangup`
+
+End a call: drains the room (removes participants, deletes the room) and marks the call `completed` (if it was active) or `canceled`, with `disconnectReason: agent_hangup`.
+
+**Response:** `200 OK` — `{ ok, cleanup: { removed, failedRemovals, deleted, deleteError } }`
+
+### `GET /api/calls/:id/events`
+
+Lifecycle events for a call, matched on call id + sipCallId + room + participantIdentity.
+
+**Response:** `200 OK` — `{ events }`
+
+---
+
+## Customers
+
+### `GET /api/customers`
+
+Rolled-up per-contact view (call volume, total spend, sentiment, last contact), derived from the calls table.
+
+**Query Parameters:** `page`, `pageSize`, `q`, `sort`
+
+**Response:** `200 OK` — `{ customers, total, page, pageSize }`
+
+---
+
+## Participants
+
+### `GET /api/users`
+
+Participants across all live rooms (search/filter by role, room, joined time).
+
+**Response:** `200 OK` — `{ participants }`
 
 ---
 

@@ -15,7 +15,8 @@ export type CallStatus =
   | "failed"
   | "no_answer"
   | "busy"
-  | "canceled";
+  | "canceled"
+  | "dropped"; // force-ended: agent removed, agent-alone-before-customer, or idle cleanup
 
 export interface CallAttrs {
   id: number;
