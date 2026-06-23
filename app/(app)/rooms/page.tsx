@@ -1,4 +1,4 @@
-import { RoomsView } from "@/components/rooms/rooms-view"
+import { RoomsView } from "./partials/rooms-view"
 
 export default function RoomsPage() {
   return <RoomsView />

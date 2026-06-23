@@ -1,4 +1,4 @@
-import { TokensView } from "@/components/tokens/tokens-view"
+import { TokensView } from "./partials/tokens-view"
 
 export default function TokensPage() {
   return <TokensView />

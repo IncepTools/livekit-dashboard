@@ -32,7 +32,7 @@ import { EmptyState } from "@/components/ui/empty-state"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { statusStyles, PRIORITY_OPTIONS } from "@/lib/call-format"
-import { LiveKitCallSession, type CallSessionSnapshot, type CallSessionStatus } from "@/components/calls/livekit-call-session"
+import { LiveKitCallSession, type CallSessionSnapshot, type CallSessionStatus } from "@/components/shared/livekit-call-session"
 import { normalizeDialNumber } from "@/lib/phone-number"
 
 interface Trunk { id: string; name: string; address: string; numbers: string[] }

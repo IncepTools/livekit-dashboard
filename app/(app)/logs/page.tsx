@@ -1,4 +1,4 @@
-import { LogsView } from "@/components/logs/logs-view"
+import { LogsView } from "./partials/logs-view"
 
 export default function LogsPage() {
   return <LogsView />

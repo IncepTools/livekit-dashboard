@@ -1,4 +1,4 @@
-import { DashboardView } from "@/components/dashboard/dashboard-view"
+import { DashboardView } from "./partials/dashboard-view"
 
 export default function DashboardPage() {
   return <DashboardView />

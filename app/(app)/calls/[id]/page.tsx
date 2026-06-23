@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import { CallDetailView } from "@/components/calls/call-detail-view"
+import { CallDetailView } from "../partials/call-detail-view"
 
 export default async function CallDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

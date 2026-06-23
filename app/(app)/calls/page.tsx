@@ -1,4 +1,4 @@
-import { CallsView } from "@/components/calls/calls-view"
+import { CallsView } from "./partials/calls-view"
 
 export const dynamic = "force-dynamic"
 
