@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.11.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.10.0...v1.11.0) (2026-06-23)
+
+
+### Features
+
+* **calls:** live-call join, dropped status, automatic room cleanup, and webhook mapping fixes ([#45](https://github.com/IncepTools/livekit-dashboard/issues/45)) ([0e55762](https://github.com/IncepTools/livekit-dashboard/commit/0e55762346ccd76a8798261d82e0c318077c1816))
+
 ## [1.10.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.9.0...v1.10.0) (2026-06-23)
 
 
