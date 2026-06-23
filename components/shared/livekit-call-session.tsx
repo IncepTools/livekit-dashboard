@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { prepareLiveKitSignalPath } from "@/lib/livekit-client-compat"
 import { toWebsocketLiveKitUrl } from "@/lib/livekit-url"
+import { useI18n } from "@/lib/i18n"
 
 export type CallSessionStatus = "idle" | "connecting" | "connected" | "reconnecting" | "failed"
 
@@ -91,16 +92,16 @@ function formatDuration(total: number) {
     : `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`
 }
 
-function connectionLabel(status: CallSessionStatus) {
-  if (status === "connected") return "Audio live"
-  if (status === "connecting") return "Joining"
-  if (status === "reconnecting") return "Reconnecting"
-  if (status === "failed") return "Connection failed"
-  return "Audio idle"
+function connectionLabelKey(status: CallSessionStatus) {
+  if (status === "connected") return "livekitSession.status.audioLive"
+  if (status === "connecting") return "livekitSession.status.joining"
+  if (status === "reconnecting") return "livekitSession.status.reconnecting"
+  if (status === "failed") return "livekitSession.status.connectionFailed"
+  return "livekitSession.status.audioIdle"
 }
 
-function participantLabel(participant: CallSessionParticipant) {
-  return participant.name || participant.identity || "Unknown"
+function participantLabel(participant: CallSessionParticipant, unknownLabel: string) {
+  return participant.name || participant.identity || unknownLabel
 }
 
 async function requestToken(roomName: string, identity: string, displayName: string | undefined, canPublish: boolean) {
@@ -148,6 +149,7 @@ export function LiveKitCallSession({
   onDisconnected,
   onHangup,
 }: LiveKitCallSessionProps) {
+  const { t } = useI18n()
   const [status, setStatus] = useState<CallSessionStatus>("idle")
   const [error, setError] = useState<string | null>(null)
   const [muted, setMuted] = useState(!initialMicEnabled)
@@ -166,7 +168,7 @@ export function LiveKitCallSession({
   const localVideoRef = useRef<HTMLVideoElement | null>(null)
   const remoteElementsRef = useRef<Map<string, HTMLMediaElement[]>>(new Map())
 
-  const roomTitle = title || roomName || "Call room"
+  const roomTitle = title || roomName || t("livekitSession.callRoom")
   const canUseCamera = allowCamera && showVideo
 
   useEffect(() => {
@@ -567,7 +569,7 @@ export function LiveKitCallSession({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className={cn("inline-flex items-center gap-1 font-medium", statusTone)}>
             {status === "connected" ? <Wifi className="size-3.5" /> : <WifiOff className="size-3.5" />}
-            {connectionLabel(status)}
+            {t(connectionLabelKey(status))}
           </span>
           <span className="tabular-nums text-muted-foreground">{formatDuration(duration)}</span>
           <span className="inline-flex items-center gap-1 text-muted-foreground">
@@ -587,17 +589,17 @@ export function LiveKitCallSession({
         {showVideo && (
           <div className={cn("grid gap-3", compact ? "grid-cols-1" : "grid-cols-1 xl:grid-cols-[260px_minmax(0,1fr)]")}>
             <div className="space-y-2">
-              <div className="text-xs font-medium text-muted-foreground">Agent preview</div>
+              <div className="text-xs font-medium text-muted-foreground">{t("livekitSession.agentPreview")}</div>
               <div className="aspect-video overflow-hidden rounded-lg bg-black ring-1 ring-border">
                 {cameraEnabled ? (
                   <video ref={localVideoRef} className="h-full w-full object-cover" />
                 ) : (
-                  <div className="grid h-full place-items-center text-xs text-muted-foreground">Camera off</div>
+                  <div className="grid h-full place-items-center text-xs text-muted-foreground">{t("livekitSession.cameraOff")}</div>
                 )}
               </div>
             </div>
             <div className="space-y-2">
-              <div className="text-xs font-medium text-muted-foreground">Remote video</div>
+              <div className="text-xs font-medium text-muted-foreground">{t("livekitSession.remoteVideo")}</div>
               <div ref={remoteVideoRef} className="grid min-h-40 grid-cols-1 gap-2 md:grid-cols-2" />
             </div>
           </div>
@@ -611,8 +613,8 @@ export function LiveKitCallSession({
             className={cn(compact ? "rounded-full" : "rounded-full size-12 p-0")}
             disabled={status !== "connected"}
             onClick={toggleMute}
-            title={muted ? "Unmute" : "Mute"}
-            aria-label={muted ? "Unmute" : "Mute"}
+            title={muted ? t("livekitSession.unmute") : t("livekitSession.mute")}
+            aria-label={muted ? t("livekitSession.unmute") : t("livekitSession.mute")}
           >
             {muted ? <MicOff className="size-5 text-destructive" /> : <Mic className="size-5" />}
           </Button>
@@ -624,8 +626,8 @@ export function LiveKitCallSession({
               className={cn(compact ? "rounded-full" : "rounded-full size-12 p-0")}
               disabled={status !== "connected"}
               onClick={toggleCamera}
-              title={cameraEnabled ? "Turn camera off" : "Turn camera on"}
-              aria-label={cameraEnabled ? "Turn camera off" : "Turn camera on"}
+              title={cameraEnabled ? t("livekitSession.turnCameraOff") : t("livekitSession.turnCameraOn")}
+              aria-label={cameraEnabled ? t("livekitSession.turnCameraOff") : t("livekitSession.turnCameraOn")}
             >
               {cameraEnabled ? <Video className="size-5" /> : <VideoOff className="size-5 text-muted-foreground" />}
             </Button>
@@ -636,8 +638,8 @@ export function LiveKitCallSession({
             className={cn("rounded-full bg-destructive text-white hover:bg-destructive/90", !compact && "size-14 p-0")}
             onClick={leaveOrHangup}
             disabled={status === "connecting" || status === "reconnecting"}
-            title={onHangup ? "Hang up" : "Leave"}
-            aria-label={onHangup ? "Hang up" : "Leave"}
+            title={onHangup ? t("livekitSession.hangUp") : t("livekitSession.leave")}
+            aria-label={onHangup ? t("livekitSession.hangUp") : t("livekitSession.leave")}
           >
             <PhoneOff className="size-5" />
           </Button>
@@ -648,8 +650,8 @@ export function LiveKitCallSession({
               size={compact ? "icon" : "lg"}
               className={cn(compact ? "rounded-full" : "rounded-full size-12 p-0")}
               onClick={retry}
-              title="Retry"
-              aria-label="Retry"
+              title={t("livekitSession.retry")}
+              aria-label={t("livekitSession.retry")}
             >
               <RotateCcw className="size-5" />
             </Button>
@@ -671,10 +673,12 @@ function ParticipantRoster({
   participants: CallSessionParticipant[]
   compact: boolean
 }) {
+  const { t } = useI18n()
+
   if (participants.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-xs text-muted-foreground">
-        Waiting for room participants
+        {t("livekitSession.waitingParticipants")}
       </div>
     )
   }
@@ -684,7 +688,7 @@ function ParticipantRoster({
       <div className="flex items-center justify-between gap-2">
         <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <UsersRound className="size-3.5" />
-          Participants
+          {t("livekitSession.participants")}
         </div>
         <span className="text-xs tabular-nums text-muted-foreground">{participants.length}</span>
       </div>
@@ -705,8 +709,8 @@ function ParticipantRoster({
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="truncate text-sm font-medium">{participantLabel(participant)}</span>
-                {participant.isLocal && <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">You</Badge>}
+                <span className="truncate text-sm font-medium">{participantLabel(participant, t("livekitSession.unknownParticipant"))}</span>
+                {participant.isLocal && <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">{t("livekitSession.you")}</Badge>}
               </div>
               <div className="truncate text-[11px] text-muted-foreground">{participant.identity}</div>
             </div>

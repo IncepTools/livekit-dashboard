@@ -31,6 +31,7 @@ import {
 import { EmptyState } from "@/components/ui/empty-state"
 import { TableSkeletonRows } from "@/components/ui/table-skeleton"
 import { toast } from "sonner"
+import { useI18n } from "@/lib/i18n"
 
 interface InboundTrunk {
   id: string
@@ -64,10 +65,10 @@ interface DispatchRule {
   createdAt: string | null
 }
 
-function copyId(id: string) {
+function copyId(id: string, success: string, failed: string) {
   navigator.clipboard.writeText(id).then(
-    () => toast.success("ID copied"),
-    () => toast.error("Failed to copy"),
+    () => toast.success(success),
+    () => toast.error(failed),
   )
 }
 
@@ -100,7 +101,7 @@ function formatPhone(raw: string): string {
 
 const MAX_VISIBLE_NUMBERS = 3
 
-function NumberChips({ numbers }: { numbers: string[] }) {
+function NumberChips({ numbers, copiedLabel, failedLabel, clickToCopyLabel }: { numbers: string[]; copiedLabel: string; failedLabel: string; clickToCopyLabel: string }) {
   if (!numbers.length) {
     return <span className="text-sm text-muted-foreground">—</span>
   }
@@ -110,8 +111,8 @@ function NumberChips({ numbers }: { numbers: string[] }) {
 
   const copy = (n: string) =>
     navigator.clipboard.writeText(n).then(
-      () => toast.success("Number copied"),
-      () => toast.error("Failed to copy"),
+      () => toast.success(copiedLabel),
+      () => toast.error(failedLabel),
     )
 
   return (
@@ -128,7 +129,7 @@ function NumberChips({ numbers }: { numbers: string[] }) {
               {formatPhone(n)}
             </button>
           </TooltipTrigger>
-          <TooltipContent className="font-mono text-xs">{n} · click to copy</TooltipContent>
+          <TooltipContent className="font-mono text-xs">{n} · {clickToCopyLabel}</TooltipContent>
         </Tooltip>
       ))}
       {overflow.length > 0 && (
@@ -152,6 +153,7 @@ function NumberChips({ numbers }: { numbers: string[] }) {
 }
 
 export function TrunksView() {
+  const { t } = useI18n()
   const [inbound, setInbound] = useState<InboundTrunk[]>([])
   const [outbound, setOutbound] = useState<OutboundTrunk[]>([])
   const [rules, setRules] = useState<DispatchRule[]>([])
@@ -187,32 +189,32 @@ export function TrunksView() {
   }, [fetchAll])
 
   async function deleteTrunk(id: string, name: string) {
-    if (!confirm(`Delete trunk "${name}"?`)) return
+    if (!confirm(`${t("trunks.confirm.deleteTrunkPrefix")}${name}${t("trunks.confirm.deleteTrunkSuffix")}`)) return
     try {
       const res = await fetch(`/api/trunks?id=${encodeURIComponent(id)}`, { method: "DELETE" })
       if (!res.ok) {
         const data = await res.json()
         throw new Error(data.error || `HTTP ${res.status}`)
       }
-      toast.success(`Deleted trunk ${name}`)
+      toast.success(`${t("trunks.toast.deleteTrunkPrefix")}${name}`)
       await fetchAll()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to delete trunk")
+      toast.error(err instanceof Error ? err.message : t("trunks.toast.deleteTrunkFailed"))
     }
   }
 
   async function deleteRule(id: string, name: string) {
-    if (!confirm(`Delete dispatch rule "${name || id}"?`)) return
+    if (!confirm(`${t("trunks.confirm.deleteRulePrefix")}${name || id}${t("trunks.confirm.deleteRuleSuffix")}`)) return
     try {
       const res = await fetch(`/api/dispatch-rules?id=${encodeURIComponent(id)}`, { method: "DELETE" })
       if (!res.ok) {
         const data = await res.json()
         throw new Error(data.error || `HTTP ${res.status}`)
       }
-      toast.success("Deleted dispatch rule")
+      toast.success(t("trunks.toast.deleteRule"))
       await fetchAll()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to delete rule")
+      toast.error(err instanceof Error ? err.message : t("trunks.toast.deleteRuleFailed"))
     }
   }
 
@@ -220,26 +222,26 @@ export function TrunksView() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">SIP Trunks</h1>
+          <h1 className="text-2xl lg:text-3xl font-semibold tracking-tight">{t("trunks.title")}</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage inbound &amp; outbound SIP trunks and dispatch rules
+            {t("trunks.subtitle")}
           </p>
         </div>
         <Button onClick={fetchAll} variant="outline" size="sm">
-          <RefreshCw className="size-4" /> Refresh
+          <RefreshCw className="size-4" /> {t("common.refresh")}
         </Button>
       </div>
 
       <Tabs defaultValue="inbound" className="space-y-4">
         <TabsList>
           <TabsTrigger value="inbound">
-            <PhoneIncoming className="size-4" /> Inbound ({inbound.length})
+            <PhoneIncoming className="size-4" /> {t("trunks.tab.inbound")} ({inbound.length})
           </TabsTrigger>
           <TabsTrigger value="outbound">
-            <PhoneOutgoing className="size-4" /> Outbound ({outbound.length})
+            <PhoneOutgoing className="size-4" /> {t("trunks.tab.outbound")} ({outbound.length})
           </TabsTrigger>
           <TabsTrigger value="rules">
-            <Route className="size-4" /> Dispatch rules ({rules.length})
+            <Route className="size-4" /> {t("trunks.tab.rules")} ({rules.length})
           </TabsTrigger>
         </TabsList>
 
@@ -252,11 +254,11 @@ export function TrunksView() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent border-border">
-                  <TableHead>Name</TableHead>
-                  <TableHead>Numbers</TableHead>
-                  <TableHead>Auth user</TableHead>
-                  <TableHead>Krisp</TableHead>
-                  <TableHead>Created</TableHead>
+                  <TableHead>{t("trunks.field.name")}</TableHead>
+                  <TableHead>{t("trunks.field.numbers")}</TableHead>
+                  <TableHead>{t("trunks.field.authUser")}</TableHead>
+                  <TableHead>{t("trunks.inbound.krisp")}</TableHead>
+                  <TableHead>{t("common.created")}</TableHead>
                   <TableHead className="w-20" />
                 </TableRow>
               </TableHeader>
@@ -264,22 +266,22 @@ export function TrunksView() {
                 {loading ? (
                   <TableSkeletonRows rows={3} cols={6} />
                 ) : inbound.length === 0 ? (
-                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={PhoneIncoming} title="No inbound trunks" description="Create an inbound trunk to accept calls from your SIP provider into LiveKit rooms." /></TableCell></TableRow>
+                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={PhoneIncoming} title={t("trunks.inbound.empty.title")} description={t("trunks.inbound.empty.description")} /></TableCell></TableRow>
                 ) : (
-                  inbound.map((t) => (
-                    <TableRow key={t.id} className="border-border">
+                  inbound.map((trunk) => (
+                    <TableRow key={trunk.id} className="border-border">
                       <TableCell>
-                        <div className="text-sm font-medium">{t.name || "—"}</div>
-                        <button onClick={() => copyId(t.id)} className="text-[11px] text-muted-foreground font-mono hover:text-foreground inline-flex items-center gap-1">
-                          {t.id} <Copy className="size-3" />
+                        <div className="text-sm font-medium">{trunk.name || "—"}</div>
+                        <button onClick={() => copyId(trunk.id, t("trunks.copy.idCopied"), t("trunks.copy.failed"))} className="text-[11px] text-muted-foreground font-mono hover:text-foreground inline-flex items-center gap-1">
+                          {trunk.id} <Copy className="size-3" />
                         </button>
                       </TableCell>
-                      <TableCell><NumberChips numbers={t.numbers} /></TableCell>
-                      <TableCell className="text-sm">{t.authUsername || "—"}</TableCell>
-                      <TableCell className="text-sm">{t.krispEnabled ? "on" : "off"}</TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{fmtDate(t.createdAt)}</TableCell>
+                      <TableCell><NumberChips numbers={trunk.numbers} copiedLabel={t("trunks.copy.numberCopied")} failedLabel={t("trunks.copy.failed")} clickToCopyLabel={t("trunks.chips.clickToCopy")} /></TableCell>
+                      <TableCell className="text-sm">{trunk.authUsername || "—"}</TableCell>
+                      <TableCell className="text-sm">{trunk.krispEnabled ? t("trunks.inbound.krispOn") : t("trunks.inbound.krispOff")}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{fmtDate(trunk.createdAt)}</TableCell>
                       <TableCell>
-                        <Button variant="ghost" size="icon" className="size-8 text-destructive" onClick={() => deleteTrunk(t.id, t.name)}>
+                        <Button variant="ghost" size="icon" className="size-8 text-destructive" onClick={() => deleteTrunk(trunk.id, trunk.name)}>
                           <Trash2 className="size-4" />
                         </Button>
                       </TableCell>
@@ -300,11 +302,11 @@ export function TrunksView() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent border-border">
-                  <TableHead>Name</TableHead>
-                  <TableHead>Address</TableHead>
-                  <TableHead>Transport</TableHead>
-                  <TableHead>Numbers</TableHead>
-                  <TableHead>Created</TableHead>
+                  <TableHead>{t("trunks.field.name")}</TableHead>
+                  <TableHead>{t("trunks.field.address")}</TableHead>
+                  <TableHead>{t("trunks.field.transport")}</TableHead>
+                  <TableHead>{t("trunks.field.numbers")}</TableHead>
+                  <TableHead>{t("common.created")}</TableHead>
                   <TableHead className="w-20" />
                 </TableRow>
               </TableHeader>
@@ -312,22 +314,22 @@ export function TrunksView() {
                 {loading ? (
                   <TableSkeletonRows rows={3} cols={6} />
                 ) : outbound.length === 0 ? (
-                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={PhoneOutgoing} title="No outbound trunks" description="Add an outbound trunk pointing at your carrier to place calls from the dashboard." /></TableCell></TableRow>
+                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={PhoneOutgoing} title={t("trunks.outbound.empty.title")} description={t("trunks.outbound.empty.description")} /></TableCell></TableRow>
                 ) : (
-                  outbound.map((t) => (
-                    <TableRow key={t.id} className="border-border">
+                  outbound.map((trunk) => (
+                    <TableRow key={trunk.id} className="border-border">
                       <TableCell>
-                        <div className="text-sm font-medium">{t.name || "—"}</div>
-                        <button onClick={() => copyId(t.id)} className="text-[11px] text-muted-foreground font-mono hover:text-foreground inline-flex items-center gap-1">
-                          {t.id} <Copy className="size-3" />
+                        <div className="text-sm font-medium">{trunk.name || "—"}</div>
+                        <button onClick={() => copyId(trunk.id, t("trunks.copy.idCopied"), t("trunks.copy.failed"))} className="text-[11px] text-muted-foreground font-mono hover:text-foreground inline-flex items-center gap-1">
+                          {trunk.id} <Copy className="size-3" />
                         </button>
                       </TableCell>
-                      <TableCell className="text-sm font-mono">{t.address}</TableCell>
-                      <TableCell className="text-sm uppercase">{t.transport}</TableCell>
-                      <TableCell><NumberChips numbers={t.numbers} /></TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{fmtDate(t.createdAt)}</TableCell>
+                      <TableCell className="text-sm font-mono">{trunk.address}</TableCell>
+                      <TableCell className="text-sm uppercase">{trunk.transport}</TableCell>
+                      <TableCell><NumberChips numbers={trunk.numbers} copiedLabel={t("trunks.copy.numberCopied")} failedLabel={t("trunks.copy.failed")} clickToCopyLabel={t("trunks.chips.clickToCopy")} /></TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{fmtDate(trunk.createdAt)}</TableCell>
                       <TableCell>
-                        <Button variant="ghost" size="icon" className="size-8 text-destructive" onClick={() => deleteTrunk(t.id, t.name)}>
+                        <Button variant="ghost" size="icon" className="size-8 text-destructive" onClick={() => deleteTrunk(trunk.id, trunk.name)}>
                           <Trash2 className="size-4" />
                         </Button>
                       </TableCell>
@@ -348,11 +350,11 @@ export function TrunksView() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent border-border">
-                  <TableHead>Name</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Target</TableHead>
-                  <TableHead>Trunks</TableHead>
-                  <TableHead>Created</TableHead>
+                  <TableHead>{t("trunks.field.name")}</TableHead>
+                  <TableHead>{t("trunks.field.type")}</TableHead>
+                  <TableHead>{t("trunks.field.target")}</TableHead>
+                  <TableHead>{t("trunks.field.trunks")}</TableHead>
+                  <TableHead>{t("common.created")}</TableHead>
                   <TableHead className="w-20" />
                 </TableRow>
               </TableHeader>
@@ -360,23 +362,23 @@ export function TrunksView() {
                 {loading ? (
                   <TableSkeletonRows rows={3} cols={6} />
                 ) : rules.length === 0 ? (
-                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={Route} title="No dispatch rules" description="Dispatch rules route inbound SIP calls into LiveKit rooms." /></TableCell></TableRow>
+                  <TableRow className="hover:bg-transparent"><TableCell colSpan={6} className="p-0"><EmptyState icon={Route} title={t("trunks.dispatch.empty.title")} description={t("trunks.dispatch.empty.description")} /></TableCell></TableRow>
                 ) : (
                   rules.map((r) => (
                     <TableRow key={r.id} className="border-border">
                       <TableCell>
                         <div className="text-sm font-medium">{r.name || "—"}</div>
-                        <button onClick={() => copyId(r.id)} className="text-[11px] text-muted-foreground font-mono hover:text-foreground inline-flex items-center gap-1">
+                        <button onClick={() => copyId(r.id, t("trunks.copy.idCopied"), t("trunks.copy.failed"))} className="text-[11px] text-muted-foreground font-mono hover:text-foreground inline-flex items-center gap-1">
                           {r.id} <Copy className="size-3" />
                         </button>
                       </TableCell>
                       <TableCell className="text-sm capitalize">{r.type}</TableCell>
                       <TableCell className="text-sm font-mono">
                         {r.type === "direct" ? r.roomName : r.type === "individual" ? `${r.roomPrefix}*` : "—"}
-                        {r.pin ? <span className="text-muted-foreground"> · PIN</span> : null}
+                        {r.pin ? <span className="text-muted-foreground"> · {t("trunks.dispatch.targetPin")}</span> : null}
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">
-                        {r.trunkIds.length ? `${r.trunkIds.length} trunk(s)` : "all"}
+                        {r.trunkIds.length ? `${r.trunkIds.length}${t("trunks.dispatch.trunkCountSuffix")}` : t("trunks.dispatch.trunkAll")}
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">{fmtDate(r.createdAt)}</TableCell>
                       <TableCell>
@@ -403,6 +405,7 @@ function useSubmit() {
 }
 
 function CreateInboundDialog({ onCreated }: { onCreated: () => void }) {
+  const { t } = useI18n()
   const { open, setOpen, busy, setBusy } = useSubmit()
   const [name, setName] = useState("")
   const [numbers, setNumbers] = useState("")
@@ -412,7 +415,7 @@ function CreateInboundDialog({ onCreated }: { onCreated: () => void }) {
   const [metadata, setMetadata] = useState("")
 
   async function submit() {
-    if (!name.trim()) return toast.error("Name is required")
+    if (!name.trim()) return toast.error(t("trunks.form.nameRequired"))
     setBusy(true)
     try {
       const res = await fetch("/api/trunks", {
@@ -432,12 +435,12 @@ function CreateInboundDialog({ onCreated }: { onCreated: () => void }) {
         const data = await res.json()
         throw new Error(data.error || `HTTP ${res.status}`)
       }
-      toast.success("Inbound trunk created")
+      toast.success(t("trunks.inbound.created"))
       setOpen(false)
       setName(""); setNumbers(""); setAuthUsername(""); setAuthPassword(""); setKrispEnabled(false); setMetadata("")
       onCreated()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create trunk")
+      toast.error(err instanceof Error ? err.message : t("trunks.form.createTrunkFailed"))
     } finally {
       setBusy(false)
     }
@@ -446,29 +449,29 @@ function CreateInboundDialog({ onCreated }: { onCreated: () => void }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm"><Plus className="size-4" /> New inbound trunk</Button>
+        <Button size="sm"><Plus className="size-4" /> {t("trunks.inbound.new")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New inbound trunk</DialogTitle>
-          <DialogDescription>Accept calls from your SIP provider into LiveKit rooms.</DialogDescription>
+          <DialogTitle>{t("trunks.inbound.new")}</DialogTitle>
+          <DialogDescription>{t("trunks.inbound.dialog.description")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
-          <Field label="Name"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="My provider trunk" /></Field>
-          <Field label="Phone numbers (comma separated)"><Input value={numbers} onChange={(e) => setNumbers(e.target.value)} placeholder="+14155550100, +14155550101" /></Field>
+          <Field label={t("trunks.field.name")}><Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("trunks.inbound.namePlaceholder")} /></Field>
+          <Field label={t("trunks.inbound.numbersLabel")}><Input value={numbers} onChange={(e) => setNumbers(e.target.value)} placeholder="+14155550100, +14155550101" /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Auth username"><Input value={authUsername} onChange={(e) => setAuthUsername(e.target.value)} /></Field>
-            <Field label="Auth password"><Input type="password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} /></Field>
+            <Field label={t("trunks.field.authUsername")}><Input value={authUsername} onChange={(e) => setAuthUsername(e.target.value)} /></Field>
+            <Field label={t("trunks.field.authPassword")}><Input type="password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} /></Field>
           </div>
           <div className="flex items-center gap-2">
             <Switch checked={krispEnabled} onCheckedChange={setKrispEnabled} id="krisp" />
-            <Label htmlFor="krisp">Enable Krisp noise cancellation</Label>
+            <Label htmlFor="krisp">{t("trunks.inbound.krispLabel")}</Label>
           </div>
-          <Field label="Metadata"><Textarea value={metadata} onChange={(e) => setMetadata(e.target.value)} rows={2} /></Field>
+          <Field label={t("trunks.field.metadata")}><Textarea value={metadata} onChange={(e) => setMetadata(e.target.value)} rows={2} /></Field>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>Cancel</Button>
-          <Button onClick={submit} disabled={busy}>{busy ? "Creating..." : "Create"}</Button>
+          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>{t("common.cancel")}</Button>
+          <Button onClick={submit} disabled={busy}>{busy ? t("trunks.form.creating") : t("trunks.form.create")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -476,6 +479,7 @@ function CreateInboundDialog({ onCreated }: { onCreated: () => void }) {
 }
 
 function CreateOutboundDialog({ onCreated }: { onCreated: () => void }) {
+  const { t } = useI18n()
   const { open, setOpen, busy, setBusy } = useSubmit()
   const [name, setName] = useState("")
   const [address, setAddress] = useState("")
@@ -487,8 +491,8 @@ function CreateOutboundDialog({ onCreated }: { onCreated: () => void }) {
   const [metadata, setMetadata] = useState("")
 
   async function submit() {
-    if (!name.trim()) return toast.error("Name is required")
-    if (!address.trim()) return toast.error("Address is required")
+    if (!name.trim()) return toast.error(t("trunks.form.nameRequired"))
+    if (!address.trim()) return toast.error(t("trunks.form.addressRequired"))
     setBusy(true)
     try {
       const res = await fetch("/api/trunks", {
@@ -510,12 +514,12 @@ function CreateOutboundDialog({ onCreated }: { onCreated: () => void }) {
         const data = await res.json()
         throw new Error(data.error || `HTTP ${res.status}`)
       }
-      toast.success("Outbound trunk created")
+      toast.success(t("trunks.outbound.created"))
       setOpen(false)
       setName(""); setAddress(""); setTransport("auto"); setNumbers(""); setDestinationCountry(""); setAuthUsername(""); setAuthPassword(""); setMetadata("")
       onCreated()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create trunk")
+      toast.error(err instanceof Error ? err.message : t("trunks.form.createTrunkFailed"))
     } finally {
       setBusy(false)
     }
@@ -524,40 +528,40 @@ function CreateOutboundDialog({ onCreated }: { onCreated: () => void }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm"><Plus className="size-4" /> New outbound trunk</Button>
+        <Button size="sm"><Plus className="size-4" /> {t("trunks.outbound.new")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New outbound trunk</DialogTitle>
-          <DialogDescription>Place outbound calls through your SIP provider.</DialogDescription>
+          <DialogTitle>{t("trunks.outbound.new")}</DialogTitle>
+          <DialogDescription>{t("trunks.outbound.dialog.description")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
-          <Field label="Name"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="My provider trunk" /></Field>
-          <Field label="SIP address (host:port)"><Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="sip.provider.com" /></Field>
+          <Field label={t("trunks.field.name")}><Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("trunks.outbound.namePlaceholder")} /></Field>
+          <Field label={t("trunks.outbound.addressLabel")}><Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t("trunks.outbound.addressPlaceholder")} /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Transport">
+            <Field label={t("trunks.field.transport")}>
               <Select value={transport} onValueChange={setTransport}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="auto">Auto</SelectItem>
+                  <SelectItem value="auto">{t("trunks.transport.auto")}</SelectItem>
                   <SelectItem value="udp">UDP</SelectItem>
                   <SelectItem value="tcp">TCP</SelectItem>
                   <SelectItem value="tls">TLS</SelectItem>
                 </SelectContent>
               </Select>
             </Field>
-            <Field label="Destination country"><Input value={destinationCountry} onChange={(e) => setDestinationCountry(e.target.value)} placeholder="US" /></Field>
+            <Field label={t("trunks.outbound.destinationCountry")}><Input value={destinationCountry} onChange={(e) => setDestinationCountry(e.target.value)} placeholder={t("trunks.outbound.countryPlaceholder")} /></Field>
           </div>
-          <Field label="Phone numbers (comma separated)"><Input value={numbers} onChange={(e) => setNumbers(e.target.value)} placeholder="+14155550100" /></Field>
+          <Field label={t("trunks.outbound.numbersLabel")}><Input value={numbers} onChange={(e) => setNumbers(e.target.value)} placeholder="+14155550100" /></Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Auth username"><Input value={authUsername} onChange={(e) => setAuthUsername(e.target.value)} /></Field>
-            <Field label="Auth password"><Input type="password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} /></Field>
+            <Field label={t("trunks.field.authUsername")}><Input value={authUsername} onChange={(e) => setAuthUsername(e.target.value)} /></Field>
+            <Field label={t("trunks.field.authPassword")}><Input type="password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} /></Field>
           </div>
-          <Field label="Metadata"><Textarea value={metadata} onChange={(e) => setMetadata(e.target.value)} rows={2} /></Field>
+          <Field label={t("trunks.field.metadata")}><Textarea value={metadata} onChange={(e) => setMetadata(e.target.value)} rows={2} /></Field>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>Cancel</Button>
-          <Button onClick={submit} disabled={busy}>{busy ? "Creating..." : "Create"}</Button>
+          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>{t("common.cancel")}</Button>
+          <Button onClick={submit} disabled={busy}>{busy ? t("trunks.form.creating") : t("trunks.form.create")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -565,6 +569,7 @@ function CreateOutboundDialog({ onCreated }: { onCreated: () => void }) {
 }
 
 function CreateRuleDialog({ inbound, onCreated }: { inbound: InboundTrunk[]; onCreated: () => void }) {
+  const { t } = useI18n()
   const { open, setOpen, busy, setBusy } = useSubmit()
   const [name, setName] = useState("")
   const [type, setType] = useState("direct")
@@ -575,8 +580,8 @@ function CreateRuleDialog({ inbound, onCreated }: { inbound: InboundTrunk[]; onC
   const [hidePhoneNumber, setHidePhoneNumber] = useState(false)
 
   async function submit() {
-    if (type === "direct" && !roomName.trim()) return toast.error("Room name is required")
-    if (type === "individual" && !roomPrefix.trim()) return toast.error("Room prefix is required")
+    if (type === "direct" && !roomName.trim()) return toast.error(t("trunks.dispatch.roomNameRequired"))
+    if (type === "individual" && !roomPrefix.trim()) return toast.error(t("trunks.dispatch.roomPrefixRequired"))
     setBusy(true)
     try {
       const res = await fetch("/api/dispatch-rules", {
@@ -596,12 +601,12 @@ function CreateRuleDialog({ inbound, onCreated }: { inbound: InboundTrunk[]; onC
         const data = await res.json()
         throw new Error(data.error || `HTTP ${res.status}`)
       }
-      toast.success("Dispatch rule created")
+      toast.success(t("trunks.dispatch.created"))
       setOpen(false)
       setName(""); setRoomName(""); setRoomPrefix("call-"); setPin(""); setTrunkId("all"); setHidePhoneNumber(false)
       onCreated()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create rule")
+      toast.error(err instanceof Error ? err.message : t("trunks.form.createRuleFailed"))
     } finally {
       setBusy(false)
     }
@@ -610,38 +615,38 @@ function CreateRuleDialog({ inbound, onCreated }: { inbound: InboundTrunk[]; onC
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm"><Plus className="size-4" /> New dispatch rule</Button>
+        <Button size="sm"><Plus className="size-4" /> {t("trunks.dispatch.new")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>New dispatch rule</DialogTitle>
-          <DialogDescription>Route inbound SIP calls to LiveKit rooms.</DialogDescription>
+          <DialogTitle>{t("trunks.dispatch.new")}</DialogTitle>
+          <DialogDescription>{t("trunks.dispatch.dialog.description")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
-          <Field label="Name"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Optional" /></Field>
-          <Field label="Type">
+          <Field label={t("trunks.field.name")}><Input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("trunks.dispatch.namePlaceholder")} /></Field>
+          <Field label={t("trunks.field.type")}>
             <Select value={type} onValueChange={setType}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="direct">Direct — all callers into one room</SelectItem>
-                <SelectItem value="individual">Individual — a new room per caller</SelectItem>
+                <SelectItem value="direct">{t("trunks.dispatch.typeDirect")}</SelectItem>
+                <SelectItem value="individual">{t("trunks.dispatch.typeIndividual")}</SelectItem>
               </SelectContent>
             </Select>
           </Field>
           {type === "direct" ? (
-            <Field label="Room name"><Input value={roomName} onChange={(e) => setRoomName(e.target.value)} placeholder="support-line" /></Field>
+            <Field label={t("trunks.dispatch.roomName")}><Input value={roomName} onChange={(e) => setRoomName(e.target.value)} placeholder={t("trunks.dispatch.roomNamePlaceholder")} /></Field>
           ) : (
-            <Field label="Room prefix"><Input value={roomPrefix} onChange={(e) => setRoomPrefix(e.target.value)} placeholder="call-" /></Field>
+            <Field label={t("trunks.dispatch.roomPrefix")}><Input value={roomPrefix} onChange={(e) => setRoomPrefix(e.target.value)} placeholder={t("trunks.dispatch.roomPrefixPlaceholder")} /></Field>
           )}
           <div className="grid grid-cols-2 gap-3">
-            <Field label="PIN (optional)"><Input value={pin} onChange={(e) => setPin(e.target.value)} placeholder="1234" /></Field>
-            <Field label="Trunk">
+            <Field label={t("trunks.dispatch.pin")}><Input value={pin} onChange={(e) => setPin(e.target.value)} placeholder={t("trunks.dispatch.pinPlaceholder")} /></Field>
+            <Field label={t("trunks.dispatch.trunk")}>
               <Select value={trunkId} onValueChange={setTrunkId}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All trunks</SelectItem>
-                  {inbound.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>{t.name || t.id}</SelectItem>
+                  <SelectItem value="all">{t("trunks.dispatch.allTrunks")}</SelectItem>
+                  {inbound.map((trunk) => (
+                    <SelectItem key={trunk.id} value={trunk.id}>{trunk.name || trunk.id}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
@@ -649,12 +654,12 @@ function CreateRuleDialog({ inbound, onCreated }: { inbound: InboundTrunk[]; onC
           </div>
           <div className="flex items-center gap-2">
             <Switch checked={hidePhoneNumber} onCheckedChange={setHidePhoneNumber} id="hide" />
-            <Label htmlFor="hide">Hide caller phone number</Label>
+            <Label htmlFor="hide">{t("trunks.dispatch.hidePhone")}</Label>
           </div>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>Cancel</Button>
-          <Button onClick={submit} disabled={busy}>{busy ? "Creating..." : "Create"}</Button>
+          <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>{t("common.cancel")}</Button>
+          <Button onClick={submit} disabled={busy}>{busy ? t("trunks.form.creating") : t("trunks.form.create")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

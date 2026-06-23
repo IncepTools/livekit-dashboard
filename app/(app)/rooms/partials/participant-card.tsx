@@ -115,21 +115,21 @@ export function ParticipantCard({ participant: p }: ParticipantCardProps) {
 
       <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] font-mono">
         <div className="rounded-lg bg-accent/40 ring-1 ring-border px-2 py-1.5">
-          <div className="text-muted-foreground">bitrate</div>
+          <div className="text-muted-foreground">{t("rooms.participant.bitrate")}</div>
           <div className="text-foreground tabular-nums">
             {formatBytes(p.bitrateKbps)}
           </div>
         </div>
         <div className="rounded-lg bg-accent/40 ring-1 ring-border px-2 py-1.5">
-          <div className="text-muted-foreground">ping</div>
+          <div className="text-muted-foreground">{t("rooms.participant.ping")}</div>
           <div className="text-foreground tabular-nums">{p.pingMs}ms</div>
         </div>
         <div className="rounded-lg bg-accent/40 ring-1 ring-border px-2 py-1.5">
-          <div className="text-muted-foreground">loss</div>
+          <div className="text-muted-foreground">{t("rooms.participant.loss")}</div>
           <div className="text-foreground tabular-nums">{p.packetLoss}%</div>
         </div>
         <div className="rounded-lg bg-accent/40 ring-1 ring-border px-2 py-1.5 truncate">
-          <div className="text-muted-foreground">device</div>
+          <div className="text-muted-foreground">{t("rooms.participant.device")}</div>
           <div className="text-foreground truncate">{p.device}</div>
         </div>
       </div>

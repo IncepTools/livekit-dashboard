@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils"
 import type { LucideIcon } from "lucide-react"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { useI18n } from "@/lib/i18n"
 
 export type StatsCardProps = {
   label: string
@@ -23,6 +24,7 @@ const accents: Record<NonNullable<StatsCardProps["accent"]>, string> = {
 }
 
 export function StatsCard({ label, value, hint, icon: Icon, trend, accent = "primary", className }: StatsCardProps) {
+  const { t } = useI18n()
   const up = (trend ?? 0) >= 0
   return (
     <div
@@ -55,7 +57,7 @@ export function StatsCard({ label, value, hint, icon: Icon, trend, accent = "pri
             {up ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
             {Math.abs(trend).toFixed(1)}%
           </span>
-          <span className="text-muted-foreground">vs last hour</span>
+          <span className="text-muted-foreground">{t("dashboard.trend.vsLastHour")}</span>
         </div>
       )}
       <div className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-primary/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />

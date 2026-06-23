@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { LayoutDashboard, Radio, KeyRound, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog } from "lucide-react"

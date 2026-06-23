@@ -418,7 +418,10 @@
     "title": "डैशबोर्ड",
     "trafficChart": "नेटवर्क ट्रैफ़िक",
     "transports": "ट्रांसपोर्ट",
-    "uptime": "अपटाइम"
+    "uptime": "अपटाइम",
+    "trend": {
+      "vsLastHour": "पिछले घंटे की तुलना में"
+    }
   },
   "join": {
     "action": {
@@ -804,7 +807,13 @@
     "selectRow": "पंक्ति चुनें",
     "subtitle": "सक्रिय सत्रों का निरीक्षण और प्रबंधन करें",
     "title": "लाइव रूम",
-    "viewLogs": "लॉग देखें"
+    "viewLogs": "लॉग देखें",
+    "participant": {
+      "bitrate": "बिटरेट",
+      "ping": "पिंग",
+      "loss": "लॉस",
+      "device": "डिवाइस"
+    }
   },
   "server": {
     "api": "API",
@@ -1252,5 +1261,29 @@
     "title": "कुछ गलत हो गया",
     "description": "एक अनपेक्षित त्रुटि हुई। पृष्ठ को रिफ्रेश करके देखें।",
     "reload": "पृष्ठ पुनः लोड करें"
+  },
+  "livekitSession": {
+    "callRoom": "कॉल रूम",
+    "agentPreview": "एजेंट प्रीव्यू",
+    "cameraOff": "कैमरा बंद",
+    "remoteVideo": "रिमोट वीडियो",
+    "mute": "म्यूट",
+    "unmute": "अनम्यूट",
+    "turnCameraOff": "कैमरा बंद करें",
+    "turnCameraOn": "कैमरा चालू करें",
+    "hangUp": "कॉल काटें",
+    "leave": "छोड़ें",
+    "retry": "फिर कोशिश करें",
+    "waitingParticipants": "रूम प्रतिभागियों की प्रतीक्षा है",
+    "participants": "प्रतिभागी",
+    "you": "आप",
+    "unknownParticipant": "अज्ञात",
+    "status": {
+      "audioLive": "ऑडियो लाइव",
+      "joining": "जुड़ रहा है",
+      "reconnecting": "फिर जुड़ रहा है",
+      "connectionFailed": "कनेक्शन विफल",
+      "audioIdle": "ऑडियो निष्क्रिय"
+    }
   }
 }

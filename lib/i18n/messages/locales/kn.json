@@ -418,7 +418,10 @@
     "title": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     "trafficChart": "Network traffic",
     "transports": "Transports",
-    "uptime": "Uptime"
+    "uptime": "Uptime",
+    "trend": {
+      "vsLastHour": "vs last hour"
+    }
   },
   "join": {
     "action": {
@@ -804,7 +807,13 @@
     "selectRow": "Select row",
     "subtitle": "ಸಕ್ರಿಯ ಸೆಷನ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನಿರ್ವಹಿಸಿ",
     "title": "ಲೈವ್ ರೂಮ್‌ಗಳು",
-    "viewLogs": "View logs"
+    "viewLogs": "View logs",
+    "participant": {
+      "bitrate": "bitrate",
+      "ping": "ping",
+      "loss": "loss",
+      "device": "device"
+    }
   },
   "server": {
     "api": "API",
@@ -1252,5 +1261,29 @@
     "title": "Something went wrong",
     "description": "An unexpected error occurred. Try refreshing the page.",
     "reload": "Reload page"
+  },
+  "livekitSession": {
+    "callRoom": "Call room",
+    "agentPreview": "Agent preview",
+    "cameraOff": "Camera off",
+    "remoteVideo": "Remote video",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "turnCameraOff": "Turn camera off",
+    "turnCameraOn": "Turn camera on",
+    "hangUp": "Hang up",
+    "leave": "Leave",
+    "retry": "Retry",
+    "waitingParticipants": "Waiting for room participants",
+    "participants": "Participants",
+    "you": "You",
+    "unknownParticipant": "Unknown",
+    "status": {
+      "audioLive": "Audio live",
+      "joining": "Joining",
+      "reconnecting": "Reconnecting",
+      "connectionFailed": "Connection failed",
+      "audioIdle": "Audio idle"
+    }
   }
 }
