@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.7.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.6.0...v1.7.0) (2026-06-23)
+
+
+### Features
+
+* improve call center dialer session flow ([#40](https://github.com/IncepTools/livekit-dashboard/issues/40)) ([3837f98](https://github.com/IncepTools/livekit-dashboard/commit/3837f98969185fdb164797a9b3b4ff5330f7c666))
+
 ## [1.6.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.5.0...v1.6.0) (2026-06-23)
 
 
