@@ -8,6 +8,14 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.10.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.9.0...v1.10.0) (2026-06-23)
+
+
+### Features
+
+* add call lifecycle metrics and visualization to timeline UI ([70a76f2](https://github.com/IncepTools/livekit-dashboard/commit/70a76f250191430346af0cb1c6bcfe8a7f0352d0))
+* enhance calls dashboard with granular metrics, updated table layout, and new sorting options ([26adee6](https://github.com/IncepTools/livekit-dashboard/commit/26adee6e03fd30be9e3783992d192d7e74f7b2b1))
+
 ## [1.9.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.8.0...v1.9.0) (2026-06-23)
 
 
