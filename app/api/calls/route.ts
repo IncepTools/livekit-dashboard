@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getSipClient } from "@/lib/livekit-server"
 import { listCalls, createCall, upsertCall, callStats, callFacets, type CallFilters } from "@/lib/db/repo"
 import { logServerEvent, withApiLogging } from "@/lib/server-logger"
+import { normalizeDialNumber } from "@/lib/phone-number"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -64,19 +65,22 @@ async function handlePOST(req: Request) {
   }
 
   const trunkId = String(body.trunkId ?? "").trim()
-  const toNumber = String(body.toNumber ?? "").trim()
+  const normalizedToNumber = normalizeDialNumber(String(body.toNumber ?? ""))
   const roomName = String(body.roomName ?? "").trim() || `outbound-${Date.now()}`
   const participantIdentity = String(body.participantIdentity ?? "").trim() || `sip-${Date.now()}`
   const participantName = String(body.participantName ?? "").trim() || "Outbound Caller"
   const fromNumber = String(body.fromNumber ?? "").trim() || undefined
   const customerName = String(body.customerName ?? "").trim() || undefined
 
-  if (!trunkId || !toNumber) {
-    return NextResponse.json({ error: "trunkId and toNumber are required." }, { status: 400 })
+  if (!trunkId) {
+    return NextResponse.json({ error: "trunkId is required." }, { status: 400 })
   }
+  if (!normalizedToNumber.ok) {
+    return NextResponse.json({ error: normalizedToNumber.error }, { status: 400 })
+  }
+  const toNumber = normalizedToNumber.value
 
   // Record the attempt up front so it shows in the calls table immediately.
-  // For outbound, the dialed number IS the customer, so seed customerPhone now.
   const call = await createCall({
     direction: "outbound",
     status: "created",

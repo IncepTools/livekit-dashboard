@@ -117,7 +117,7 @@ function fmtDuration(sec: number | null | undefined): string {
 function fmtMoney(amount: number | null | undefined, currency = "USD"): string {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) return "-"
   try {
-    return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: 4 }).format(amount)
+    return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 4 }).format(amount)
   } catch {
     return `${amount.toFixed(4)} ${currency}`
   }

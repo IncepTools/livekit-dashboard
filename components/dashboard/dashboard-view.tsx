@@ -81,7 +81,8 @@ export function DashboardView() {
     ? formatPct(((metrics?.calls.leaves1h ?? 0) / Math.max(1, metrics?.calls.joins1h ?? 0)) * 100)
     : "n/a"
   const setupItems = [
-    { label: "LiveKit URL", value: setupState(Boolean(config?.url)), done: Boolean(config?.url) },
+    { label: "LiveKit server", value: setupState(Boolean(config?.url)), done: Boolean(config?.url) },
+    { label: "Browser signaling", value: config?.clientSignalPath === "v0" ? "Legacy" : setupState(Boolean(config?.clientUrl)), done: Boolean(config?.clientUrl) },
     { label: "API credentials", value: setupState(Boolean(config?.hasApiKey)), done: Boolean(config?.hasApiKey) },
     { label: "SIP trunks", value: `${metrics?.sip.inbound ?? 0}/${metrics?.sip.outbound ?? 0}`, done: Boolean((metrics?.sip.inbound ?? 0) + (metrics?.sip.outbound ?? 0)) },
     { label: "Dispatch rules", value: String(metrics?.sip.rules ?? 0), done: Boolean(metrics?.sip.rules) },
@@ -255,6 +256,10 @@ export function DashboardView() {
             <div className="rounded-xl bg-accent/40 ring-1 ring-border p-4">
               <div className="font-semibold">Server URL</div>
               <div className="text-xs">{config?.url ?? "Not configured"}</div>
+            </div>
+            <div className="rounded-xl bg-accent/40 ring-1 ring-border p-4">
+              <div className="font-semibold">Browser signaling URL</div>
+              <div className="text-xs">{config?.clientUrl ?? "Not configured"} · {config?.clientSignalPath ?? "auto"}</div>
             </div>
             <div className="rounded-xl bg-accent/40 ring-1 ring-border p-4">
               <div className="font-semibold">API Key</div>

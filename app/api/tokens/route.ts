@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { createAccessToken, isLiveKitConfigured, type TokenGrants } from "@/lib/livekit-server"
+import { createAccessToken, getLiveKitClientSignalPath, getLiveKitConfig, isLiveKitConfigured, type TokenGrants } from "@/lib/livekit-server"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -15,9 +15,12 @@ async function handlePOST(req: Request) {
       return NextResponse.json({ error: "identity is required." }, { status: 400 })
     }
     const token = await createAccessToken(grants)
+    const cfg = getLiveKitConfig()
+    const signalPath = await getLiveKitClientSignalPath()
     return NextResponse.json({
       token,
-      url: process.env.LIVEKIT_URL,
+      url: cfg.clientUrl,
+      signalPath,
       identity: grants.identity,
       expiresIn: grants.ttlSeconds ?? 21600,
     })
