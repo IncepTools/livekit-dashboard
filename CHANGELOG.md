@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.9.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.8.0...v1.9.0) (2026-06-23)
+
+
+### Features
+
+* implement call lifecycle metrics and tracking logic with UI updates to display duration and timing details ([d599adc](https://github.com/IncepTools/livekit-dashboard/commit/d599adc11afdced49b69261cc2123e516c38a9a3))
+
 ## [1.8.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.7.0...v1.8.0) (2026-06-23)
 
 
