@@ -15,7 +15,7 @@
 pnpm install
 
 # 2. Configure environment
-cp .env.local.example .env.local
+cp .env.example .env.local
 # Edit .env.local with your LiveKit credentials
 
 # 3. Start LiveKit server (in a separate terminal)
@@ -94,28 +94,27 @@ export function YourFeatureView() {
 
 ### Step 3: Add Navigation
 
-Add a navigation item in `components/shell/sidebar-nav.tsx`:
+Navigation lives in `components/shell/sidebar-nav.tsx` as two groups — **Business** (`nav.group.business`) and **System** (`nav.group.system`). Add your entry to the right group's `items` array:
 
 ```tsx
-// Find the navItems array and add your entry:
-{
-  name: t("nav.yourFeature"),
-  href: "/your-feature",
-  icon: YourIcon,
-}
+// Inside the matching group in the `groups` array:
+{ href: "/your-feature", icon: YourIcon, key: "nav.yourFeature" }
 ```
+
+Then mirror it in the mobile list (`components/shell/topbar.tsx`) and, optionally, the command palette (`components/shell/command-palette.tsx`).
 
 ### Step 4: Add Translations
 
-Add translation keys in `lib/i18n.tsx` for both languages:
+Translations are JSON dictionaries under `lib/i18n/messages/locales/` (10 locales). **`en.json` is the source of truth** — `t()` falls back to English, then to the raw key, so adding a key to `en.json` alone is enough to ship; other locales can be filled in later.
 
-```typescript
-// In the `en` dictionary:
-"nav.yourFeature": "Your Feature",
-
-// In the `hi` dictionary:
-"nav.yourFeature": "आपकी सुविधा",
+```jsonc
+// lib/i18n/messages/locales/en.json — under the "nav" object:
+"nav": {
+  "yourFeature": "Your Feature"
+}
 ```
+
+Use the key in components via `const { t } = useI18n()` → `t("nav.yourFeature")`.
 
 ## Adding an API Route
 
@@ -370,7 +369,7 @@ LIVEKIT_REGION=auto
 
 ### Adding New Variables
 
-1. Add to `.env.local.example` with a comment
+1. Add to `.env.example` with a comment
 2. Access via `process.env.VARIABLE_NAME`
 3. Add to `LiveKitConfig` interface if related to LiveKit
 
@@ -448,7 +447,7 @@ cd livekit-server && docker compose logs -f livekit
 
 ### "LiveKit is not configured"
 
-1. Verify `.env.local` exists (not just `.env.local.example`)
+1. Verify `.env.local` exists (not just `.env.example`)
 2. Check that `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` are set
 3. Restart the dev server after changing env vars
 

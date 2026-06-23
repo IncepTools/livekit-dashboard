@@ -56,10 +56,11 @@ The LiveKit Dashboard is a **single-page Next.js application** that acts as an a
 │  └──────────────────────┬────────────────────────────────────┘  │
 │                         │                                        │
 │  ┌──────────────────────┴────────────────────────────────────┐  │
-│  │              lib/webhook-store.ts                          │  │
+│  │              lib/db/ (Sequelize)                           │  │
 │  │                                                             │  │
-│  │  • In-memory event store (max 500 events)                  │  │
-│  │  • recordWebhookEvent() / listWebhookEvents()              │  │
+│  │  • SQLite (sqlite3) or PostgreSQL via DATABASE_URL         │  │
+│  │  • models: Call, Customer, WebhookEvent, ...               │  │
+│  │  • repo.ts: recordEvent() / listEvents() / call upserts    │  │
 │  │                                                             │  │
 │  └───────────────────────────────────────────────────────────┘  │
 │                                                                   │
@@ -100,15 +101,21 @@ The `app/` directory contains all pages and API routes using Next.js 16's App Ro
 | `app/login/page.tsx` | Demo login page (no real authentication) |
 | `app/(app)/layout.tsx` | App shell layout (sidebar + topbar wrapper) |
 | `app/(app)/dashboard/` | Main overview dashboard |
+| `app/(app)/dialer/` | Agent softphone (dialpad, live/incoming calls, join, wrap-up); UI in `partials/` |
+| `app/(app)/calls/` | Calls CRM (list + `[id]` detail) |
+| `app/(app)/customers/` | Per-customer rollups |
 | `app/(app)/rooms/` | Room listing and detail pages |
 | `app/(app)/users/` | Participants view |
+| `app/(app)/join/` | Manual room join |
 | `app/(app)/tokens/` | Token generator page |
 | `app/(app)/monitoring/` | System monitoring page |
 | `app/(app)/logs/` | Server logs page |
 | `app/(app)/settings/` | Settings page |
 | `app/api/` | All server-side API routes (Node.js runtime) |
 
-**Why the `(app)` route group?** Pages inside `(app)/` share a common layout with sidebar navigation and topbar. The parentheses make `(app)` a route group — it doesn't appear in the URL path.
+**Why the `(app)` route group?** Pages inside `(app)/` share a common layout with sidebar navigation and topbar. The parentheses make `(app)` a route group — it doesn't appear in the URL path. The sidebar groups these routes into two audiences: **Business** (dashboard, dialer, calls, customers) and **System** (trunks, rooms, participants, tokens, monitoring, logs, settings).
+
+**Page-local `partials/`.** Pages with substantial UI keep their view components in a local `partials/` folder (e.g. `app/(app)/dialer/partials/`) plus `*.types.ts` / `*.constants.ts` / `*.utils.ts` siblings, rather than under `components/`.
 
 ### `components/` — React Components
 
@@ -140,10 +147,13 @@ The `app/` directory contains all pages and API routes using Next.js 16's App Ro
 
 | File | Purpose |
 |------|---------|
-| `lib/livekit-server.ts` | LiveKit Server SDK initialization and client management |
-| `lib/mock-data.ts` | TypeScript type definitions (Room, Participant, LogEntry, etc.) |
-| `lib/webhook-store.ts` | In-memory webhook event storage |
-| `lib/i18n.tsx` | Internationalization provider (en/hi) |
+| `lib/livekit-server.ts` | LiveKit Server SDK clients (RoomService, Egress, SIP, WebhookReceiver, AccessToken) |
+| `lib/db/` | Sequelize setup (`sequelize.ts`), models (`models/*` — Call, Customer, CallMessage, CallRecording, WebhookEvent), and the data-access layer (`repo.ts`) |
+| `lib/call-crm.ts` | `normalizeCallWebhook()` — maps arbitrary webhook/CRM payloads into the call schema |
+| `lib/call-lifecycle.ts` | Terminal-status derivation, `drainCallRoom()`, and idle-cleanup thresholds |
+| `lib/call-sync.ts` | `reconcileCalls()` — webhook-free reconciliation + idle-room cleanup from polling |
+| `lib/call-format.ts` | Status options/styles and duration formatting shared by the UI |
+| `lib/i18n/` | Internationalization provider + 10 locale JSON dictionaries (en is source of truth) |
 | `lib/utils.ts` | Utility functions: `cn()`, `formatDuration()`, `formatBytes()` |
 
 ### `livekit-server/` — Docker Compose
@@ -250,15 +260,47 @@ API route: POST /api/webhooks/livekit
        │      │
        │      └── Validates JWT signature against API key/secret
        │
-       ├── recordWebhookEvent({ id, event, room, participant, raw })
+       ├── recordEvent({ id, event, room, participant, raw })
        │      │
-       │      └── Stores in-memory (max 500 events)
+       │      └── Persists to webhook_events (SQLite / Postgres via Sequelize)
        │
        └── NextResponse.json({ ok: true })
               │
               ▼
 User views events on /logs via GET /api/events
 ```
+
+### 4. Call Lifecycle & Reconciliation Flow
+
+A call has two legs — the **SIP** participant (the phone caller/callee) and the **agent** (a browser participant). Both flow into a single `calls` row.
+
+```
+Outbound: POST /api/calls → CreateSIPParticipant → row {status: ringing}
+Inbound:  SIP dispatch → participant_joined(SIP) → row {status: ringing}
+                                   │
+   participant_joined(SIP, outbound) / participant_joined(agent) → answeredAt, status: active
+                                   │
+   participant_left / room_finished → terminalStatusForDisconnect()
+                                   │
+   answered      → completed
+   SIP unanswered→ no_answer       (caller/callee gave up)
+   agent unanswered→ dropped       (agent went live before the customer)
+                                   │
+                            drainCallRoom() — removes participants, deletes room
+```
+
+Two correctness rules live in this path:
+
+- **Status is never inferred from the transport event name.** `normalizeCallWebhook(..., { inferStatusFromEvent: false })` is used for LiveKit webhooks, so `participant_left` is not read as "completed". The real outcome comes from `terminalStatusForDisconnect()` using `answeredAt`/`currentStatus`/participant kind. (The semantic `/api/webhooks/livekit-sip` endpoint keeps event-based inference.)
+- **Identity columns are sticky.** `mergeCallData`/`upsertCall` drop empty incoming values for `sipCallId`/`trunkId`/`fromNumber`/`toNumber`/`participantId`/`participantIdentity`/`region`/`room`, so an attribute-less follow-up event cannot wipe `from → to`/trunk captured earlier.
+
+**`reconcileCalls()` (`lib/call-sync.ts`)** is the webhook-free fallback and the idle-room janitor. Triggered from the metrics scrape and `POST /api/cron`, it polls live LiveKit rooms and:
+
+- upserts SIP-participant detail onto the matching call row;
+- closes calls no longer present (active → `completed`; ringing past 90s → `no_answer`);
+- **prunes wasted rooms**: an agent left alone with no SIP/customer for > **30s** → call marked `dropped` (`no_customer`) and room drained; any room empty for > **60s** → deleted. Thresholds are `AGENT_ALONE_GRACE_MS` / `EMPTY_ROOM_GRACE_MS` / `RING_TIMEOUT_MS` in `lib/call-lifecycle.ts`.
+
+How an AI agent pushes conversation, AI cost, transcripts, and recordings onto a call is documented in [Agent & Call-Data Integration](agent-integration.md); the rules above are summarized for contributors in [Coding Standards](coding-standards.md).
 
 ## Key Design Decisions
 
@@ -347,13 +389,13 @@ app/(app)/* pages
     │                               │
     │                               └── livekit-server-sdk (npm package)
     │
-    └── lib/i18n.tsx (translations)
+    └── lib/i18n/ (translations)
 
 app/api/* routes
     │
-    ├── lib/livekit-server.ts
-    ├── lib/webhook-store.ts
-    └── lib/mock-data.ts (types)
+    ├── lib/livekit-server.ts   (SDK clients)
+    ├── lib/db/repo.ts          (Sequelize data access)
+    └── lib/call-*.ts           (lifecycle, normalization, reconciliation)
 ```
 
 ## Extension Points
@@ -366,14 +408,14 @@ Replace the demo login by:
 3. Protecting the `(app)` route group in middleware
 4. Updating `/login` to use the real auth flow
 
-### Adding Persistent Webhook Storage
+### Extending the Call/Event Schema
 
-Replace `lib/webhook-store.ts` with:
-- **PostgreSQL:** Use Prisma or Drizzle ORM
-- **Redis:** Use Upstash or self-hosted Redis
-- **File-based:** Append to JSON lines file (for small deployments)
+Persistence already exists via Sequelize (`lib/db/`) — SQLite by default, PostgreSQL when `DATABASE_URL` is set. To add fields or tables:
+1. Add the column/model in `lib/db/models/*` (Sequelize syncs the schema).
+2. Map incoming webhook/CRM payloads to it in `lib/call-crm.ts` (`normalizeCallWebhook`).
+3. Expose it through `lib/db/repo.ts` and the relevant `app/api/*` route.
 
-Keep the same function signatures (`recordWebhookEvent`, `listWebhookEvents`, `clearWebhookEvents`) for a drop-in replacement.
+For a new external call/CRM provider, post to `POST /api/webhooks/livekit-sip` — its flexible normalizer accepts arbitrary JSON shapes.
 
 ### Adding Real-Time Updates via WebSockets
 

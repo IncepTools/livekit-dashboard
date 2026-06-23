@@ -24,11 +24,12 @@ Open an issue using the templates (Bug report / Feature request). For bugs, incl
 
 1. Fork the repo and create a branch off `main`.
 2. Keep changes focused; match the existing code style and structure.
-3. Update documentation when you change behavior or APIs.
+3. Update documentation when you change behavior or APIs — the README, [`docs/`](docs/) (architecture, api-reference, development, observability), and [`AGENTS.md`](AGENTS.md). New user-facing strings go in `lib/i18n/messages/locales/en.json` (other locales fall back to English).
 4. Verify locally before pushing:
    ```sh
    pnpm build        # production build must succeed
    pnpm typecheck    # report-only; avoid introducing new type errors
+   pnpm lint         # eslint
    ```
    CI runs the same build plus a Docker image build on every PR.
 5. Open the PR using the template and link any related issues.
