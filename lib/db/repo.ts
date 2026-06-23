@@ -168,6 +168,13 @@ export interface UpsertCallInput {
   answeredAt?: Date | null
   endedAt?: Date | null
   durationSec?: number | null
+  waitDurationSec?: number | null
+  talkDurationSec?: number | null
+  totalDurationSec?: number | null
+  roomDurationSec?: number | null
+  cleanupDurationSec?: number | null
+  callerDurationSec?: number | null
+  agentDurationSec?: number | null
   disconnectReason?: string | null
   error?: string | null
   customerId?: string | null
@@ -323,6 +330,120 @@ function mergeCallPatch(rowJson: JsonRecord | null, patch: Partial<UpsertCallInp
   return next
 }
 
+function dateMs(value: unknown): number | null {
+  if (value instanceof Date) {
+    const ms = value.getTime()
+    return Number.isNaN(ms) ? null : ms
+  }
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return value > 1e12 ? value : value * 1000
+  }
+  if (typeof value === "string" && value.trim()) {
+    const ms = Date.parse(value)
+    return Number.isNaN(ms) ? null : ms
+  }
+  return null
+}
+
+function secBetween(startMs: number | null, endMs: number | null): number | null {
+  if (startMs === null || endMs === null) return null
+  return Math.max(0, Math.round((endMs - startMs) / 1000))
+}
+
+function lifecycleFrom(patch: Record<string, unknown>, rowJson: JsonRecord | null): JsonRecord {
+  const metadata = patch.metadata !== undefined ? deepMerge(rowJson?.metadata, patch.metadata) : rowJson?.metadata
+  return rec(rec(metadata).lifecycle)
+}
+
+function firstDateMs(record: JsonRecord, keys: string[]): number | null {
+  for (const key of keys) {
+    const value = dateMs(record[key])
+    if (value !== null) return value
+  }
+  return null
+}
+
+function firstNum(record: JsonRecord, keys: string[]): number | null {
+  for (const key of keys) {
+    const value = num(record[key])
+    if (value !== null) return Math.max(0, Math.round(value))
+  }
+  return null
+}
+
+function setComputedDuration(patch: Record<string, unknown>, key: string, value: number | null): void {
+  if (patch[key] !== undefined || value === null) return
+  patch[key] = value
+}
+
+function applyLifecycleDurations<T extends Record<string, unknown>>(patch: T, rowJson: JsonRecord | null): T {
+  const target = patch as Record<string, unknown>
+  const lifecycle = lifecycleFrom(patch, rowJson)
+  const startedMs = dateMs(patch.startedAt ?? rowJson?.startedAt ?? rowJson?.createdAt)
+    ?? firstDateMs(lifecycle, ["startedAt", "callerJoinedAt", "sipJoinedAt", "roomStartedAt"])
+  const answeredMs = dateMs(patch.answeredAt ?? rowJson?.answeredAt)
+    ?? firstDateMs(lifecycle, ["answeredAt", "agentJoinedAt"])
+  const endedMs = dateMs(patch.endedAt ?? rowJson?.endedAt)
+    ?? firstDateMs(lifecycle, ["endedAt", "callerLeftAt", "sipLeftAt", "agentLeftAt", "roomFinishedAt"])
+  const callerJoinedMs = firstDateMs(lifecycle, ["callerJoinedAt", "sipJoinedAt"])
+  const callerLeftMs = firstDateMs(lifecycle, ["callerLeftAt", "sipLeftAt"])
+  const agentJoinedMs = firstDateMs(lifecycle, ["agentJoinedAt"])
+  const agentLeftMs = firstDateMs(lifecycle, ["agentLeftAt"])
+  const roomStartedMs = firstDateMs(lifecycle, ["roomStartedAt"])
+  const roomFinishedMs = firstDateMs(lifecycle, ["roomFinishedAt"])
+  const roomDeletedMs = firstDateMs(lifecycle, ["roomDeletedAt"])
+
+  const explicitTalk = num(patch.durationSec) ?? num(rowJson?.durationSec)
+  setComputedDuration(
+    patch,
+    "waitDurationSec",
+    firstNum(lifecycle, ["pickupDelaySec", "waitDurationSec", "callerWaitSec"])
+      ?? secBetween(startedMs, answeredMs),
+  )
+  setComputedDuration(
+    patch,
+    "talkDurationSec",
+    firstNum(lifecycle, ["talkTimeSec", "talkDurationSec"])
+      ?? (patch.durationSec !== undefined ? num(patch.durationSec) : null)
+      ?? secBetween(answeredMs, endedMs)
+      ?? explicitTalk,
+  )
+  setComputedDuration(
+    patch,
+    "totalDurationSec",
+    firstNum(lifecycle, ["totalElapsedSec", "totalDurationSec"])
+      ?? secBetween(startedMs, endedMs),
+  )
+  setComputedDuration(
+    patch,
+    "roomDurationSec",
+    firstNum(lifecycle, ["roomLifetimeSec", "roomDurationSec"])
+      ?? secBetween(roomStartedMs, roomFinishedMs),
+  )
+  setComputedDuration(
+    patch,
+    "cleanupDurationSec",
+    firstNum(lifecycle, ["cleanupSec", "cleanupDurationSec"])
+      ?? secBetween(endedMs, roomDeletedMs),
+  )
+  setComputedDuration(
+    patch,
+    "callerDurationSec",
+    firstNum(lifecycle, ["sipLegSec", "callerDurationSec"])
+      ?? secBetween(callerJoinedMs, callerLeftMs ?? endedMs),
+  )
+  setComputedDuration(
+    patch,
+    "agentDurationSec",
+    firstNum(lifecycle, ["agentLegSec", "agentDurationSec"])
+      ?? secBetween(agentJoinedMs, agentLeftMs ?? endedMs),
+  )
+  if (target.durationSec === undefined && target.talkDurationSec !== undefined) {
+    target.durationSec = target.talkDurationSec
+  }
+  return patch
+}
+
 // ---- Customers ----
 
 interface CustomerProfile {
@@ -366,7 +487,7 @@ export async function recomputeCustomerStats(customerRefId: number): Promise<voi
     attributes: [
       [fn("COUNT", col("id")), "calls"],
       [fn("SUM", col("cost_total")), "costSum"],
-      [fn("SUM", col("duration_sec")), "durationSum"],
+      [fn("SUM", lit("COALESCE(talk_duration_sec, duration_sec)")), "durationSum"],
       [fn("SUM", lit("CASE WHEN direction = 'inbound' THEN 1 ELSE 0 END")), "inbound"],
       [fn("SUM", lit("CASE WHEN direction = 'outbound' THEN 1 ELSE 0 END")), "outbound"],
       [fn("SUM", lit("CASE WHEN sentiment = 'negative' THEN 1 ELSE 0 END")), "negative"],
@@ -537,14 +658,15 @@ export async function createCall(input: UpsertCallInput) {
   const patch = { ...input } as Partial<UpsertCallInput> & { direction: CallDirection; customerRefId?: number }
   await resolveCustomer(patch, null)
   const callFields = stripCustomerProfileFields(patch)
-  const row = await Call.create({
+  const createFields = applyLifecycleDurations({
     ...callFields,
     direction: input.direction,
     status: input.status ?? "created",
     startedAt: input.startedAt ?? new Date(),
     costTotal: summarizeCallCost(input.costs, []) ?? null,
     currency: input.costs ? currencyOf(input.costs) : null,
-  } as never)
+  }, null)
+  const row = await Call.create(createFields as never)
   if (patch.customerRefId) await recomputeCustomerStats(patch.customerRefId)
   return (await getCallById(row.get("id") as number)) ?? row.toJSON()
 }
@@ -556,10 +678,13 @@ export async function upsertCall(match: { sipCallId?: string | null; room?: stri
   const rowJson = row ? (row.toJSON() as unknown as JsonRecord) : null
   const next = { ...patch } as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }
   await resolveCustomer(next, rowJson)
-  const callFields = stripCustomerProfileFields(stripUndefined(next as Record<string, unknown>) as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number })
+  const callFields = applyLifecycleDurations(
+    stripCustomerProfileFields(stripUndefined(next as Record<string, unknown>) as Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }) as Record<string, unknown>,
+    rowJson,
+  )
 
   if (!row) {
-    const created = await Call.create({
+    const createFields = applyLifecycleDurations({
       direction: next.direction ?? "inbound",
       status: next.status ?? "active",
       startedAt: next.startedAt ?? new Date(),
@@ -567,7 +692,8 @@ export async function upsertCall(match: { sipCallId?: string | null; room?: stri
       room: match.room ?? null,
       participantIdentity: match.participantIdentity ?? null,
       ...callFields,
-    } as never)
+    }, null)
+    const created = await Call.create(createFields as never)
     if (next.customerRefId) await recomputeCustomerStats(next.customerRefId)
     return (await getCallById(created.get("id") as number)) ?? created.toJSON()
   }
@@ -596,10 +722,13 @@ export async function mergeCallData(
   let row = await findCallRow(match)
   const rowJson = row ? (row.toJSON() as unknown as JsonRecord) : null
   await resolveCustomer(next, rowJson)
-  const merged = stripCustomerProfileFields(mergeCallPatch(rowJson, next))
+  const merged = applyLifecycleDurations(
+    stripCustomerProfileFields(mergeCallPatch(rowJson, next)) as Record<string, unknown>,
+    rowJson,
+  )
 
   if (!row) {
-    row = await Call.create({
+    const createFields = applyLifecycleDurations({
       direction: next.direction ?? "inbound",
       status: next.status ?? "active",
       startedAt: next.startedAt ?? new Date(),
@@ -607,7 +736,8 @@ export async function mergeCallData(
       room: match.room ?? null,
       participantIdentity: match.participantIdentity ?? null,
       ...merged,
-    } as never)
+    }, null)
+    row = await Call.create(createFields as never)
   } else {
     await row.update(merged as never)
   }
@@ -691,7 +821,8 @@ export async function updateCallById(id: number, patch: Partial<UpsertCallInput>
   const next = stripUndefined(fields as Record<string, unknown>) as Partial<UpsertCallInput> & { customerRefId?: number }
   const previousRefId = (row.get("customerRefId") as number | null) ?? null
   await resolveCustomer(next, rowJson)
-  await row.update(stripCustomerProfileFields(next) as never)
+  const updateFields = applyLifecycleDurations(stripCustomerProfileFields(next) as Record<string, unknown>, rowJson)
+  await row.update(updateFields as never)
   const refId = (row.get("customerRefId") as number | null) ?? null
   if (previousRefId && previousRefId !== refId) await recomputeCustomerStats(previousRefId)
   if (refId) await recomputeCustomerStats(refId)
@@ -715,6 +846,9 @@ const SORTABLE: Record<string, string> = {
   createdAt: "created_at",
   startedAt: "started_at",
   durationSec: "duration_sec",
+  waitDurationSec: "wait_duration_sec",
+  talkDurationSec: "talk_duration_sec",
+  totalDurationSec: "total_duration_sec",
   costTotal: "cost_total",
 }
 
@@ -796,6 +930,7 @@ export async function callStats(opts: CallFilters = {}) {
   const include = [{ model: Customer, as: "customer", required: false, attributes: [] }]
   const callStatus = lit('"Call"."status"') as unknown as string
   const callDirection = lit('"Call"."direction"') as unknown as string
+  const talkDuration = lit('COALESCE("Call"."talk_duration_sec", "Call"."duration_sec")')
 
   const [totals, byStatus, byDirection] = await Promise.all([
     Call.findOne({
@@ -804,8 +939,8 @@ export async function callStats(opts: CallFilters = {}) {
       attributes: [
         [fn("COUNT", lit('"Call"."id"')), "total"],
         [fn("SUM", lit('"Call"."cost_total"')), "costSum"],
-        [fn("AVG", lit('"Call"."duration_sec"')), "avgDuration"],
-        [fn("SUM", lit('"Call"."duration_sec"')), "durationSum"],
+        [fn("AVG", talkDuration), "avgDuration"],
+        [fn("SUM", talkDuration), "durationSum"],
       ],
       raw: true,
     }) as unknown as Promise<{ total: number; costSum: number | null; avgDuration: number | null; durationSum: number | null }>,
@@ -977,7 +1112,14 @@ export async function markCallEnded(id: number, status: CallStatus, reason?: str
   const durationSec = answered
     ? Math.max(0, Math.round((endedAt.getTime() - new Date(answered).getTime()) / 1000))
     : isOpenStatus(row.get("status")) ? 0 : row.get("durationSec")
-  await row.update({ status, endedAt, durationSec, disconnectReason: reason ?? row.get("disconnectReason") } as never)
+  const updateFields = applyLifecycleDurations({
+    status,
+    endedAt,
+    durationSec,
+    talkDurationSec: durationSec,
+    disconnectReason: reason ?? row.get("disconnectReason"),
+  }, row.toJSON() as unknown as JsonRecord)
+  await row.update(updateFields as never)
 }
 
 export async function callsSummary(windowSeconds: number) {
@@ -986,9 +1128,11 @@ export async function callsSummary(windowSeconds: number) {
   const [active, finished, recent] = await Promise.all([
     Call.count({ where: { status: "active" } }),
     Call.count({ where: { status: "completed", createdAt: { [Op.gte]: since } } as Record<string, unknown> }),
-    Call.findAll({ where: { endedAt: { [Op.ne]: null }, createdAt: { [Op.gte]: since } } as Record<string, unknown>, attributes: ["durationSec"], raw: true }),
+    Call.findAll({ where: { endedAt: { [Op.ne]: null }, createdAt: { [Op.gte]: since } } as Record<string, unknown>, attributes: ["talkDurationSec", "durationSec"], raw: true }),
   ])
-  const durations = (recent as Array<{ durationSec: number | null }>).map((r) => r.durationSec || 0).filter((d) => d > 0)
+  const durations = (recent as Array<{ talkDurationSec: number | null; durationSec: number | null }>)
+    .map((r) => r.talkDurationSec ?? r.durationSec ?? 0)
+    .filter((d) => d > 0)
   const avg = durations.length ? Math.round(durations.reduce((a, b) => a + b, 0) / durations.length) : 0
   return { active, finished, avgDurationSec: avg }
 }

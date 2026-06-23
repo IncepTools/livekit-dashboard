@@ -36,6 +36,13 @@ export interface CallAttrs {
   answeredAt: Date | null;
   endedAt: Date | null;
   durationSec: number | null;
+  waitDurationSec: number | null; // caller/request start -> answer
+  talkDurationSec: number | null; // answered -> ended
+  totalDurationSec: number | null; // started -> ended
+  roomDurationSec: number | null; // LiveKit room_started -> room_finished
+  cleanupDurationSec: number | null; // call ended -> room deleted
+  callerDurationSec: number | null; // SIP/caller participant joined -> left
+  agentDurationSec: number | null; // agent participant joined -> left
   disconnectReason: string | null;
   error: string | null;
   // Call-center CRM detail populated from webhooks and editable from the UI.
@@ -85,6 +92,13 @@ type CreationAttrs = Optional<
   | "answeredAt"
   | "endedAt"
   | "durationSec"
+  | "waitDurationSec"
+  | "talkDurationSec"
+  | "totalDurationSec"
+  | "roomDurationSec"
+  | "cleanupDurationSec"
+  | "callerDurationSec"
+  | "agentDurationSec"
   | "disconnectReason"
   | "error"
   | "metadata"
@@ -133,6 +147,13 @@ export class Call extends Model<CallAttrs, CreationAttrs> implements CallAttrs {
   declare answeredAt: Date | null;
   declare endedAt: Date | null;
   declare durationSec: number | null;
+  declare waitDurationSec: number | null;
+  declare talkDurationSec: number | null;
+  declare totalDurationSec: number | null;
+  declare roomDurationSec: number | null;
+  declare cleanupDurationSec: number | null;
+  declare callerDurationSec: number | null;
+  declare agentDurationSec: number | null;
   declare disconnectReason: string | null;
   declare error: string | null;
   declare customerRefId: number | null;
@@ -189,6 +210,13 @@ export function initCall(sequelize: Sequelize): typeof Call {
       answeredAt: { type: DataTypes.DATE, allowNull: true },
       endedAt: { type: DataTypes.DATE, allowNull: true },
       durationSec: { type: DataTypes.INTEGER, allowNull: true },
+      waitDurationSec: { type: DataTypes.INTEGER, allowNull: true },
+      talkDurationSec: { type: DataTypes.INTEGER, allowNull: true },
+      totalDurationSec: { type: DataTypes.INTEGER, allowNull: true },
+      roomDurationSec: { type: DataTypes.INTEGER, allowNull: true },
+      cleanupDurationSec: { type: DataTypes.INTEGER, allowNull: true },
+      callerDurationSec: { type: DataTypes.INTEGER, allowNull: true },
+      agentDurationSec: { type: DataTypes.INTEGER, allowNull: true },
       disconnectReason: { type: DataTypes.STRING, allowNull: true },
       error: { type: DataTypes.TEXT, allowNull: true },
       customerRefId: { type: DataTypes.INTEGER, allowNull: true },
@@ -226,6 +254,8 @@ export function initCall(sequelize: Sequelize): typeof Call {
       tableName: "calls",
       indexes: [
         { fields: ["direction", "status"] },
+        { fields: ["direction", "created_at"] },
+        { fields: ["status", "created_at"] },
         { fields: ["room"] },
         { fields: ["sip_call_id"], unique: true },
         { fields: ["trunk_id"] },
@@ -237,6 +267,9 @@ export function initCall(sequelize: Sequelize): typeof Call {
         { fields: ["sentiment"] },
         { fields: ["created_at"] },
         { fields: ["started_at"] },
+        { fields: ["wait_duration_sec"] },
+        { fields: ["talk_duration_sec"] },
+        { fields: ["total_duration_sec"] },
         { fields: ["cost_total"] },
         { fields: ["customer_id"] },
         { fields: ["customer_ref_id"] },

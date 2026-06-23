@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto"
 
 import { getRoomService, isLiveKitConfigured } from "@/lib/livekit-server"
+import { findLatestCallByRoom, mergeCallData } from "@/lib/db/repo"
 import { logServerEvent } from "@/lib/server-logger"
 import type { CallStatus } from "@/lib/db/models/call"
 
@@ -54,6 +55,42 @@ function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err)
 }
 
+function str(value: unknown): string | null {
+  if (typeof value === "string" && value.trim()) return value.trim()
+  if (typeof value === "number" || typeof value === "boolean") return String(value)
+  return null
+}
+
+function epochSeconds(): number {
+  return Math.floor(Date.now() / 1000)
+}
+
+async function persistRoomLifecycle(input: DrainCallRoomInput, lifecycle: Record<string, unknown>): Promise<void> {
+  try {
+    const call = await findLatestCallByRoom(input.room)
+    const sipCallId = str(call?.sipCallId) ?? input.sipCallId ?? null
+    const participantIdentity = str(call?.participantIdentity)
+    if (!sipCallId && !participantIdentity) return
+    await mergeCallData(
+      { sipCallId, room: input.room, participantIdentity },
+      { metadata: { lifecycle } },
+    )
+  } catch (err) {
+    await logServerEvent({
+      id: randomUUID(),
+      ts: epochSeconds(),
+      source: "system",
+      level: "warn",
+      event: "call.room.lifecycle_update_failed",
+      room: input.room,
+      callId: input.callId === undefined || input.callId === null ? null : String(input.callId),
+      sipCallId: input.sipCallId ?? null,
+      message: errorMessage(err),
+      raw: { reason: input.reason },
+    })
+  }
+}
+
 export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCallRoomResult> {
   const result: DrainCallRoomResult = {
     removed: 0,
@@ -80,7 +117,7 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
   } catch (err) {
     await logServerEvent({
       id: randomUUID(),
-      ts: input.eventTs,
+      ts: epochSeconds(),
       source: "system",
       level: "warn",
       event: "call.room.participant_list_failed",
@@ -103,9 +140,10 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
     }
   }
 
+  const drainedAt = new Date()
   await logServerEvent({
     id: randomUUID(),
-    ts: input.eventTs,
+    ts: Math.floor(drainedAt.getTime() / 1000),
     source: "system",
     level: result.failedRemovals.length ? "warn" : "info",
     event: "call.room.drained",
@@ -115,6 +153,7 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
     message: `Removed ${result.removed} participant(s) from ${room}`,
     raw: { reason: input.reason, failedRemovals: result.failedRemovals },
   })
+  await persistRoomLifecycle(input, { roomDrainedAt: drainedAt.toISOString() })
 
   try {
     await svc.deleteRoom(room)
@@ -123,9 +162,10 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
     result.deleteError = errorMessage(err)
   }
 
+  const deletedAt = new Date()
   await logServerEvent({
     id: randomUUID(),
-    ts: input.eventTs,
+    ts: Math.floor(deletedAt.getTime() / 1000),
     source: "system",
     level: result.deleted ? "info" : "warn",
     event: "call.room.deleted",
@@ -134,6 +174,10 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
     sipCallId: input.sipCallId ?? null,
     message: result.deleted ? `Deleted room ${room}` : `Room ${room} cleanup attempted`,
     raw: { reason: input.reason, deleted: result.deleted, deleteError: result.deleteError },
+  })
+  await persistRoomLifecycle(input, {
+    roomCleanupAttemptedAt: deletedAt.toISOString(),
+    roomDeletedAt: result.deleted ? deletedAt.toISOString() : undefined,
   })
 
   return result

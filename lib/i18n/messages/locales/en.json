@@ -41,11 +41,17 @@
     "column": {
       "agentQueue": "Agent / Queue",
       "campaign": "Campaign",
+      "contact": "Contact",
       "cost": "Cost",
       "customer": "Customer",
+      "directionLine": "Direction / Line",
+      "elapsed": "Elapsed",
+      "endReason": "End reason",
       "priority": "Priority",
       "sentiment": "Sentiment",
-      "time": "Time"
+      "talk": "Talk",
+      "time": "Time",
+      "wait": "Wait"
     },
     "confirm": {
       "hangup": "Hang up this call?"
@@ -108,6 +114,7 @@
       "agentJoined": "Agent joined",
       "roomDrained": "Room participants removed",
       "roomDeleted": "Room deleted",
+      "roomLifecycleUpdateFailed": "Room lifecycle update failed",
       "roomParticipantListFailed": "Room participant list failed",
       "hangup": "Call hangup requested",
       "participantJoined": "Participant joined",
@@ -208,6 +215,11 @@
     "search": {
       "placeholder": "Search customer, number, agent, queue, campaign, room, SIP id..."
     },
+    "row": {
+      "awaitingAnswer": "Awaiting answer",
+      "notAnswered": "Not answered",
+      "waitingForAgent": "Waiting for agent"
+    },
     "section": {
       "lifecycle": "Lifecycle",
       "notes": "Notes",
@@ -222,6 +234,9 @@
     "sort": {
       "highestCost": "Highest cost",
       "longest": "Longest duration",
+      "longestElapsed": "Longest elapsed",
+      "longestTalk": "Longest talk",
+      "longestWait": "Longest wait",
       "newest": "Newest first",
       "oldest": "Oldest first",
       "recentlyStarted": "Recently started"

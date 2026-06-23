@@ -57,6 +57,13 @@ export interface CallRow {
   startedAt: string | null
   answeredAt: string | null
   endedAt: string | null
+  waitDurationSec: number | null
+  talkDurationSec: number | null
+  totalDurationSec: number | null
+  roomDurationSec: number | null
+  cleanupDurationSec: number | null
+  callerDurationSec: number | null
+  agentDurationSec: number | null
 }
 
 export interface CallStats {
@@ -276,15 +283,16 @@ export function callLifecycleMetrics(call: CallRow, now = Date.now(), events: Ca
     && !["completed", "failed", "no_answer", "busy", "canceled"].includes(call.status)
   const endOrNow = endedMs ?? (isOpen ? now : null)
 
-  const pickupDelaySec = durationBetween(startedMs, answeredMs)
-  const talkTimeSec = answeredMs !== null ? durationBetween(answeredMs, endedMs ?? now) : endedMs !== null ? 0 : null
-  const totalElapsedSec = durationBetween(startedMs, endOrNow)
-  const roomLifetimeSec = durationBetween(roomStartedMs, roomFinishedMs ?? endOrNow)
-  const sipLegSec = durationBetween(sipJoinedMs, sipLeftMs ?? endedMs ?? (isOpen ? now : null))
-  const agentLegSec = durationBetween(agentJoinedMs, agentLeftMs ?? endedMs ?? (isOpen ? now : null))
+  const pickupDelaySec = call.waitDurationSec ?? durationBetween(startedMs, answeredMs)
+  const talkTimeSec = call.talkDurationSec
+    ?? (answeredMs !== null ? durationBetween(answeredMs, endedMs ?? now) : endedMs !== null ? 0 : null)
+  const totalElapsedSec = call.totalDurationSec ?? durationBetween(startedMs, endOrNow)
+  const roomLifetimeSec = call.roomDurationSec ?? durationBetween(roomStartedMs, roomFinishedMs ?? endOrNow)
+  const sipLegSec = call.callerDurationSec ?? durationBetween(sipJoinedMs, sipLeftMs ?? endedMs ?? (isOpen ? now : null))
+  const agentLegSec = call.agentDurationSec ?? durationBetween(agentJoinedMs, agentLeftMs ?? endedMs ?? (isOpen ? now : null))
   const callerMediaLeadSec = durationBetween(sipJoinedMs, firstCallerMediaMs)
   const agentMediaLeadSec = durationBetween(agentJoinedMs, firstAgentMediaMs)
-  const cleanupSec = durationBetween(endedMs, roomDeletedMs)
+  const cleanupSec = call.cleanupDurationSec ?? durationBetween(endedMs, roomDeletedMs)
 
   return {
     pickupDelaySec,

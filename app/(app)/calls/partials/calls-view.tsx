@@ -41,6 +41,7 @@ import {
   priorityStyles,
   sentimentStyles,
   fmtDuration,
+  fmtDurationExact,
   fmtMoney,
   fmtRelative,
   fmtDate,
@@ -49,11 +50,21 @@ import {
   labelsFrom,
   customerLabel,
   customerPhone,
+  callLifecycleMetrics,
 } from "@/lib/call-format"
 import { SORT_OPTIONS, COUNT_FORMATTER, EMPTY_STATS } from "../calls.constants"
 import { FilterSelect } from "./filter-select"
 import { StatusPill } from "./status-pill"
 import { MiniMetric } from "./mini-metric"
+
+function humanizeReason(value: string | null | undefined): string | null {
+  if (!value) return null
+  return value
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+}
 
 export function CallsView() {
   const { t } = useI18n()
@@ -224,22 +235,23 @@ export function CallsView() {
             <TableHeader>
               <TableRow className="hover:bg-transparent border-border">
                 <TableHead className="w-36">{t("calls.column.time")}</TableHead>
-                <TableHead>{t("calls.column.customer")}</TableHead>
+                <TableHead>{t("calls.column.contact")}</TableHead>
+                <TableHead>{t("calls.column.directionLine")}</TableHead>
                 <TableHead>{t("calls.column.agentQueue")}</TableHead>
-                <TableHead>{t("calls.column.campaign")}</TableHead>
                 <TableHead>{t("common.status")}</TableHead>
-                <TableHead>{t("calls.column.priority")}</TableHead>
-                <TableHead>{t("calls.column.sentiment")}</TableHead>
+                <TableHead className="text-end">{t("calls.column.wait")}</TableHead>
+                <TableHead className="text-end">{t("calls.column.talk")}</TableHead>
+                <TableHead className="text-end">{t("calls.column.elapsed")}</TableHead>
+                <TableHead>{t("calls.column.endReason")}</TableHead>
                 <TableHead className="text-end">{t("calls.column.cost")}</TableHead>
-                <TableHead className="text-end">{t("common.duration")}</TableHead>
                 <TableHead className="w-[112px] text-end">{t("common.actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableSkeletonRows rows={10} cols={10} />
+                <TableSkeletonRows rows={10} cols={11} />
               ) : calls.length === 0 ? (
-                <TableRow className="hover:bg-transparent"><TableCell colSpan={10} className="p-0">
+                <TableRow className="hover:bg-transparent"><TableCell colSpan={11} className="p-0">
                   <EmptyState icon={PhoneOutgoing} title={t("calls.empty.title")} description={t("calls.empty.description")} />
                 </TableCell></TableRow>
               ) : (
@@ -247,6 +259,17 @@ export function CallsView() {
                   const flags = labelsFrom(call.flags)
                   const phone = customerPhone(call)
                   const joinable = Boolean(call.room) && (call.status === "active" || (call.direction === "inbound" && call.status === "ringing"))
+                  const metrics = callLifecycleMetrics(call)
+                  const from = call.fromNumber || "-"
+                  const to = call.toNumber || "-"
+                  const routeDetail = [call.queueName, call.campaignName].filter(Boolean).join(" / ")
+                  const agentLabel = call.agentName || call.agentId
+                    || (call.status === "ringing" ? t("calls.row.waitingForAgent") : call.status === "no_answer" ? t("calls.row.notAnswered") : "-")
+                  const lineMeta = call.trunkId || call.region || call.sipCallId || "-"
+                  const endReason = humanizeReason(call.error || call.disconnectReason || call.disposition)
+                    || (call.status === "active" ? t("common.live") : call.status === "ringing" ? t("calls.row.awaitingAnswer") : "-")
+                  const showPriority = Boolean(call.priority && call.priority !== "normal")
+                  const showSentiment = Boolean(call.sentiment && call.sentiment !== "neutral")
                   return (
                     <TableRow key={call.id} className="border-border cursor-pointer" onClick={() => router.push(`/calls/${call.id}`)}>
                       <TableCell className="whitespace-nowrap">
@@ -256,22 +279,44 @@ export function CallsView() {
                       <TableCell>
                         <div className="min-w-[170px]">
                           <div className="flex items-center gap-2 text-sm font-medium">
-                            {call.direction === "inbound" ? <PhoneIncoming className="size-3.5 text-chart-2 shrink-0" /> : <PhoneOutgoing className="size-3.5 text-primary shrink-0" />}
                             <span className="truncate max-w-[200px]">{customerLabel(call)}</span>
                           </div>
                           <div className="text-[11px] text-muted-foreground font-mono truncate max-w-[220px]">{phone || call.sipCallId || "-"}</div>
+                          {call.customerCompany && <div className="text-[11px] text-muted-foreground truncate max-w-[220px]">{call.customerCompany}</div>}
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="text-sm truncate max-w-[160px]">{call.agentName || call.agentId || "-"}</div>
-                        <div className="text-[11px] text-muted-foreground truncate max-w-[160px]">{call.queueName || call.room || "-"}</div>
+                        <div className="min-w-[190px]">
+                          <div className="flex items-center gap-2 text-sm font-medium">
+                            {call.direction === "inbound" ? <PhoneIncoming className="size-3.5 text-chart-2 shrink-0" /> : <PhoneOutgoing className="size-3.5 text-primary shrink-0" />}
+                            <span>{t(`calls.direction.${call.direction}`)}</span>
+                          </div>
+                          <div className="text-[11px] text-muted-foreground font-mono truncate max-w-[230px]">{from} -&gt; {to}</div>
+                          <div className="text-[11px] text-muted-foreground truncate max-w-[230px]">{lineMeta}</div>
+                        </div>
                       </TableCell>
-                      <TableCell className="text-sm text-muted-foreground truncate max-w-[140px]">{call.campaignName || "-"}</TableCell>
-                      <TableCell><StatusPill value={call.status} styles={statusStyles} title={call.error || call.disconnectReason || ""} /></TableCell>
-                      <TableCell><StatusPill value={call.priority || "normal"} styles={priorityStyles} /></TableCell>
-                      <TableCell><StatusPill value={call.sentiment || "neutral"} styles={sentimentStyles} /></TableCell>
+                      <TableCell>
+                        <div className="text-sm truncate max-w-[170px]">{agentLabel}</div>
+                        <div className="text-[11px] text-muted-foreground truncate max-w-[170px]">{routeDetail || "-"}</div>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex flex-col items-start gap-1">
+                          <StatusPill value={call.status} styles={statusStyles} title={call.error || call.disconnectReason || ""} />
+                          {(showPriority || showSentiment) && (
+                            <div className="flex flex-wrap gap-1">
+                              {showPriority && <StatusPill value={call.priority || "normal"} styles={priorityStyles} />}
+                              {showSentiment && <StatusPill value={call.sentiment || "neutral"} styles={sentimentStyles} />}
+                            </div>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell className="text-end text-sm tabular-nums">{fmtDurationExact(metrics.pickupDelaySec)}</TableCell>
+                      <TableCell className="text-end text-sm tabular-nums">{fmtDurationExact(metrics.talkTimeSec ?? call.durationSec)}</TableCell>
+                      <TableCell className="text-end text-sm tabular-nums">{fmtDurationExact(metrics.totalElapsedSec)}</TableCell>
+                      <TableCell className="text-sm text-muted-foreground">
+                        <div className="max-w-[170px] truncate" title={call.error || call.disconnectReason || call.disposition || ""}>{endReason}</div>
+                      </TableCell>
                       <TableCell className="text-end text-sm tabular-nums">{fmtMoney(totalCost(call), currencyFor(call.costs) || call.currency || "USD")}</TableCell>
-                      <TableCell className="text-end text-sm tabular-nums">{fmtDuration(call.durationSec)}</TableCell>
                       <TableCell className="text-end">
                         <div className="inline-flex items-center gap-1">
                           {flags.length > 0 && <Flag className="size-4 text-warning" />}
