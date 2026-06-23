@@ -275,6 +275,11 @@ function rec(value: unknown): JsonRecord {
 }
 
 const customerProfileFields = ["customerId", "customerName", "customerPhone", "customerEmail", "customerCompany"] as const
+const openCallStatuses = ["created", "ringing", "active"] as const
+
+function isOpenStatus(value: unknown): boolean {
+  return typeof value === "string" && (openCallStatuses as readonly string[]).includes(value)
+}
 
 function normalizeCustomerPhone(value: unknown): string | null {
   const phone = str(value)
@@ -487,6 +492,22 @@ async function findCallRow(match: { sipCallId?: string | null; room?: string | n
     return Call.findOne({ where: { room: match.room, participantIdentity: match.participantIdentity }, order: [["created_at", "DESC"]] })
   }
   return null
+}
+
+export async function findCallByMatch(match: { sipCallId?: string | null; room?: string | null; participantIdentity?: string | null }) {
+  const row = await findCallRow(match)
+  return row ? (row.toJSON() as unknown as Record<string, unknown>) : null
+}
+
+export async function findLatestCallByRoom(room: string, opts: { openOnly?: boolean } = {}) {
+  const { Call } = await db()
+  const where: Record<string, unknown> = { room }
+  if (opts.openOnly) where.status = { [Op.in]: openCallStatuses }
+  const row = await Call.findOne({
+    where,
+    order: [["created_at", "DESC"]],
+  })
+  return row ? (row.toJSON() as unknown as Record<string, unknown>) : null
 }
 
 /** Resolve (and denormalize) the customer for a call from phone + direction. */
@@ -895,6 +916,8 @@ export async function listCustomers(opts: { page?: number; pageSize?: number; q?
 /** Webhook/system events tied to a specific call (by SIP id, room+identity, or call id). */
 export async function listCallEvents(call: { id: number; sipCallId?: string | null; room?: string | null; participantIdentity?: string | null }, limit = 200) {
   const { WebhookEvent } = await db()
+  const requestedLimit = Math.min(1000, Math.max(1, limit))
+  const queryLimit = Math.min(5000, Math.max(requestedLimit, requestedLimit * 5))
   const or: Array<Record<string, unknown>> = [{ callId: String(call.id) }]
   if (call.sipCallId) {
     or.push({ sipCallId: call.sipCallId }, { callId: call.sipCallId })
@@ -902,19 +925,43 @@ export async function listCallEvents(call: { id: number; sipCallId?: string | nu
   if (call.room && call.participantIdentity) {
     or.push({ room: call.room, participant: call.participantIdentity })
   }
+  if (call.room) {
+    or.push({ room: call.room })
+  }
   const rows = await WebhookEvent.findAll({
     where: { [Op.or]: or } as Record<string, unknown>,
     order: [["ts", "ASC"], ["created_at", "ASC"]],
-    limit: Math.min(1000, Math.max(1, limit)),
+    limit: queryLimit,
   })
-  return rows.map((r) => r.toJSON())
+  const callId = String(call.id)
+  const eventBelongsToCall = (event: Record<string, unknown>): boolean => {
+    const eventRoom = str(event.room)
+    const eventSipCallId = str(event.sipCallId)
+    const eventCallId = str(event.callId)
+
+    if (call.room && eventRoom && eventRoom !== call.room) return false
+    if (call.sipCallId && eventSipCallId && eventSipCallId !== call.sipCallId) return false
+
+    if (call.room && eventRoom === call.room) return true
+    if (call.sipCallId && (eventSipCallId === call.sipCallId || eventCallId === call.sipCallId)) return true
+
+    // Numeric call ids are only safe when the event has no stronger room/SIP
+    // identity. SQLite ids can be reused across local dev resets, and old
+    // outbound events must not leak into a later inbound call with the same id.
+    return eventCallId === callId && !eventRoom && !eventSipCallId
+  }
+
+  return rows
+    .map((r) => r.toJSON() as unknown as Record<string, unknown>)
+    .filter(eventBelongsToCall)
+    .slice(0, requestedLimit)
 }
 
 /** Calls still in progress (created/ringing/active) — used by the poll-based reconciler. */
 export async function findOpenCalls() {
   const { Call } = await db()
   const rows = await Call.findAll({
-    where: { status: { [Op.in]: ["created", "ringing", "active"] } },
+    where: { status: { [Op.in]: openCallStatuses } },
     order: [["created_at", "ASC"]],
   })
   return rows.map((r) => r.toJSON())
@@ -926,10 +973,11 @@ export async function markCallEnded(id: number, status: CallStatus, reason?: str
   const row = await Call.findByPk(id)
   if (!row) return
   const answered = row.get("answeredAt") as Date | null
-  const startedAt = (row.get("startedAt") as Date | null) || (row.get("createdAt") as Date)
-  const base = answered || startedAt
-  const durationSec = base ? Math.max(0, Math.round((Date.now() - new Date(base).getTime()) / 1000)) : null
-  await row.update({ status, endedAt: new Date(), durationSec, disconnectReason: reason ?? row.get("disconnectReason") } as never)
+  const endedAt = (row.get("endedAt") as Date | null) || new Date()
+  const durationSec = answered
+    ? Math.max(0, Math.round((endedAt.getTime() - new Date(answered).getTime()) / 1000))
+    : isOpenStatus(row.get("status")) ? 0 : row.get("durationSec")
+  await row.update({ status, endedAt, durationSec, disconnectReason: reason ?? row.get("disconnectReason") } as never)
 }
 
 export async function callsSummary(windowSeconds: number) {

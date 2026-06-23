@@ -30,4 +30,12 @@ export const EVENT_LABEL_KEYS: Record<string, string> = {
   "call.outbound.created": "calls.event.outboundCreated",
   "call.outbound.ringing": "calls.event.outboundRinging",
   "call.outbound.failed": "calls.event.outboundFailed",
+  "call.inbound.ringing": "calls.event.inboundRinging",
+  "call.lifecycle.answered": "calls.event.lifecycleAnswered",
+  "call.lifecycle.ended": "calls.event.lifecycleEnded",
+  "call.agent.joined": "calls.event.agentJoined",
+  "call.room.drained": "calls.event.roomDrained",
+  "call.room.deleted": "calls.event.roomDeleted",
+  "call.room.participant_list_failed": "calls.event.roomParticipantListFailed",
+  "call.hangup": "calls.event.hangup",
 }

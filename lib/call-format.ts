@@ -181,6 +181,40 @@ export function fmtDuration(sec: number | null): string {
   return m > 0 ? `${m}m ${s}s` : `${s}s`
 }
 
+export function fmtDurationExact(sec: number | null): string {
+  if (sec === null || !Number.isFinite(sec) || sec < 0) return "-"
+  const rounded = Math.round(sec)
+  if (rounded === 0) return "0s"
+  return fmtDuration(rounded)
+}
+
+function dateMs(value: string | null | undefined): number | null {
+  if (!value) return null
+  const d = new Date(value)
+  const ms = d.getTime()
+  return Number.isNaN(ms) ? null : ms
+}
+
+export function callLifecycleMetrics(call: CallRow, now = Date.now()) {
+  const startedMs = dateMs(call.startedAt) ?? dateMs(call.createdAt)
+  const answeredMs = dateMs(call.answeredAt)
+  const endedMs = dateMs(call.endedAt)
+  const isOpen = STATUS_OPTIONS.includes(call.status as (typeof STATUS_OPTIONS)[number])
+    && !["completed", "failed", "no_answer", "busy", "canceled"].includes(call.status)
+  const endOrNow = endedMs ?? (isOpen ? now : null)
+  const pickupDelaySec = startedMs !== null && answeredMs !== null
+    ? Math.max(0, Math.round((answeredMs - startedMs) / 1000))
+    : null
+  const talkTimeSec = answeredMs !== null
+    ? Math.max(0, Math.round(((endedMs ?? now) - answeredMs) / 1000))
+    : endedMs !== null ? 0 : null
+  const totalElapsedSec = startedMs !== null && endOrNow !== null
+    ? Math.max(0, Math.round((endOrNow - startedMs) / 1000))
+    : null
+
+  return { pickupDelaySec, talkTimeSec, totalElapsedSec }
+}
+
 export function fmtMs(ms: number | null): string {
   if (ms === null || ms <= 0) return "-"
   if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`

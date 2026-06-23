@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server"
 import { getWebhookReceiver, isLiveKitConfigured } from "@/lib/livekit-server"
 import { normalizeCallWebhook, parseMaybeJson } from "@/lib/call-crm"
-import { mergeCallData, recordEvent } from "@/lib/db/repo"
+import { drainCallRoom, isTerminalCallStatus, secondsBetween, terminalStatusForDisconnect } from "@/lib/call-lifecycle"
+import { findCallByMatch, findLatestCallByRoom, mergeCallData, recordEvent, type UpsertCallInput } from "@/lib/db/repo"
 import type { EventLevel } from "@/lib/db/models/webhook-event"
-import type { CallDirection } from "@/lib/db/models/call"
+import type { CallDirection, CallStatus } from "@/lib/db/models/call"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -26,6 +27,114 @@ function attr(attrs: Record<string, string>, ...keys: string[]): string | null {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value)
+}
+
+function str(value: unknown): string | null {
+  if (typeof value === "string" && value.trim()) return value.trim()
+  if (typeof value === "number" || typeof value === "boolean") return String(value)
+  return null
+}
+
+function dateValue(value: unknown): Date | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value
+  if (typeof value === "string" && value.trim()) {
+    const d = new Date(value)
+    return Number.isNaN(d.getTime()) ? null : d
+  }
+  return null
+}
+
+function earliestDate(a: Date | null, b: Date): Date {
+  return a && a.getTime() <= b.getTime() ? a : b
+}
+
+function callIdOf(call: Record<string, unknown> | null): string | null {
+  const id = call?.id
+  return id === undefined || id === null ? null : String(id)
+}
+
+function directionOf(call: Record<string, unknown> | null, fallback: CallDirection): CallDirection {
+  const direction = str(call?.direction)
+  return direction === "outbound" || direction === "inbound" ? direction : fallback
+}
+
+function matchForCall(
+  call: Record<string, unknown> | null,
+  fallback: { sipCallId?: string | null; room?: string | null; participantIdentity?: string | null },
+) {
+  return {
+    sipCallId: str(call?.sipCallId) ?? fallback.sipCallId ?? null,
+    room: str(call?.room) ?? fallback.room ?? null,
+    participantIdentity: str(call?.participantIdentity) ?? fallback.participantIdentity ?? null,
+  }
+}
+
+function agentPatch(
+  patch: Partial<UpsertCallInput> & { direction?: CallDirection },
+  participant: string | null,
+  participantId: string | null,
+  participantName: string | null,
+) {
+  const rest = { ...patch }
+  delete rest.participantIdentity
+  delete rest.participantId
+  delete rest.sipCallId
+  delete rest.fromNumber
+  delete rest.toNumber
+  return {
+    ...rest,
+    agentId: participant ?? patch.agentId,
+    agentName: participantName ?? patch.agentName ?? participant ?? undefined,
+    metadata: {
+      ...(isRecord(patch.metadata) ? patch.metadata : {}),
+      agentParticipant: {
+        identity: participant,
+        sid: participantId,
+        name: participantName,
+      },
+    },
+  }
+}
+
+async function findExistingCall(input: {
+  sipCallId: string | null
+  room: string | null
+  participant: string | null
+  allowRoomFallback: boolean
+}) {
+  const matched = await findCallByMatch({
+    sipCallId: input.sipCallId,
+    room: input.room,
+    participantIdentity: input.participant,
+  })
+  if (matched || !input.room || !input.allowRoomFallback) return matched
+  return (await findLatestCallByRoom(input.room, { openOnly: true })) ?? (await findLatestCallByRoom(input.room))
+}
+
+async function recordLifecycle(input: {
+  event: string
+  ts: number
+  level?: EventLevel
+  room?: string | null
+  participant?: string | null
+  call?: Record<string, unknown> | null
+  sipCallId?: string | null
+  message?: string | null
+  raw?: unknown
+}) {
+  await recordEvent({
+    id: crypto.randomUUID(),
+    ts: input.ts,
+    source: "system",
+    level: input.level ?? "info",
+    event: input.event,
+    room: input.room ?? str(input.call?.room),
+    participant: input.participant ?? null,
+    callId: callIdOf(input.call ?? null),
+    sipCallId: input.sipCallId ?? str(input.call?.sipCallId),
+    message: input.message ?? null,
+    raw: input.raw,
+  })
 }
 
 /**
@@ -79,20 +188,33 @@ async function handlePOST(req: Request) {
       raw: ev,
     })
 
-    // Maintain the calls table for SIP lifecycle events.
-    if (isSip && room) {
-      const { Call } = await import("@/lib/db")
-      // Resolve the call first so we know its direction before mapping numbers.
-      const existing = sipCallId
-        ? await Call.findOne({ where: { sipCallId } })
-        : await Call.findOne({ where: { room, participantIdentity: participant }, order: [["created_at", "DESC"]] })
-      const direction: CallDirection = (existing?.get("direction") as CallDirection) ?? "inbound"
+    // Maintain call lifecycle for both telephony and browser participants.
+    if (room) {
+      const existing = await findExistingCall({
+        sipCallId,
+        room,
+        participant,
+        allowRoomFallback: !isSip || event === "participant_left" || event === "participant_connection_aborted" || event === "room_finished",
+      })
+      const provisional = normalizeCallWebhook({
+        ...(isRecord(roomMetadata) ? roomMetadata : {}),
+        ...(isRecord(participantMetadata) ? participantMetadata : {}),
+        event,
+        room,
+        participant,
+        participantIdentity: participant,
+        participantId: ev.participant?.sid ?? null,
+        sipCallId,
+        trunkId,
+        attributes: attrs,
+      }, { room, participantIdentity: participant, participantId: ev.participant?.sid ?? null, sipCallId, trunkId })
+
+      const direction = directionOf(existing, provisional.patch.direction ?? "inbound")
       // Outbound: we dial the remote party, so to = remote, from = our trunk.
       // Inbound: the remote party dials our trunk, so from = remote, to = trunk.
-      const fromNumber = direction === "outbound" ? trunkNumber : remoteNumber
-      const toNumber = direction === "outbound" ? remoteNumber : trunkNumber
-
-      const webhookData = {
+      const fromNumber = isSip ? (direction === "outbound" ? trunkNumber : remoteNumber) : undefined
+      const toNumber = isSip ? (direction === "outbound" ? remoteNumber : trunkNumber) : undefined
+      const normalized = normalizeCallWebhook({
         ...(isRecord(roomMetadata) ? roomMetadata : {}),
         ...(isRecord(participantMetadata) ? participantMetadata : {}),
         event,
@@ -106,8 +228,7 @@ async function handlePOST(req: Request) {
         fromNumber,
         toNumber,
         attributes: attrs,
-      }
-      const normalized = normalizeCallWebhook(webhookData, {
+      }, {
         direction,
         room,
         participantIdentity: participant,
@@ -117,14 +238,23 @@ async function handlePOST(req: Request) {
         fromNumber,
         toNumber,
       })
-      const match = normalized.match
-      if (event === "participant_joined") {
-        await mergeCallData(match, {
+      const match = matchForCall(existing, normalized.match)
+      const happenedAt = new Date(ts * 1000)
+      const currentStatus = str(existing?.status)
+      const existingAnsweredAt = dateValue(existing?.answeredAt)
+      const participantSid = ev.participant?.sid ?? null
+      const participantName = ev.participant?.name || participant
+
+      if (event === "participant_joined" && isSip) {
+        const answeredAt = direction === "outbound" ? happenedAt : existingAnsweredAt
+        const status: CallStatus = direction === "outbound" || currentStatus === "active" ? "active" : "ringing"
+        const updated = (await mergeCallData(match, {
           ...normalized.patch,
           direction,
-          status: "active",
-          answeredAt: new Date(ts * 1000),
-          participantId: ev.participant?.sid ?? null,
+          status,
+          startedAt: earliestDate(dateValue(existing?.startedAt), happenedAt),
+          answeredAt,
+          participantId: participantSid,
           participantIdentity: participant,
           sipCallId,
           trunkId,
@@ -133,19 +263,170 @@ async function handlePOST(req: Request) {
           metadata: {
             ...(isRecord(normalized.patch.metadata) ? normalized.patch.metadata : {}),
             attributes: attrs,
+            sipParticipant: { identity: participant, sid: participantSid, joinedAt: happenedAt.toISOString() },
+          },
+        })) as Record<string, unknown>
+        if (direction === "outbound") {
+          const waitSec = secondsBetween(str(updated.startedAt) ?? str(updated.createdAt), happenedAt)
+          await recordLifecycle({
+            event: "call.lifecycle.answered",
+            ts,
+            room,
+            participant,
+            call: updated,
+            sipCallId,
+            message: waitSec === null ? "Outbound call answered" : `Outbound call answered after ${waitSec}s`,
+            raw: { direction, waitSec },
+          })
+        } else {
+          await recordLifecycle({
+            event: "call.inbound.ringing",
+            ts,
+            room,
+            participant,
+            call: updated,
+            sipCallId,
+            message: "Inbound caller is waiting for an agent",
+            raw: { direction },
+          })
+        }
+      } else if (event === "participant_joined" && existing) {
+        const wasAnswered = Boolean(existingAnsweredAt || currentStatus === "active")
+        const updated = (await mergeCallData(match, {
+          ...agentPatch(normalized.patch, participant, participantSid, participantName),
+          direction,
+          status: "active",
+          answeredAt: existingAnsweredAt ?? happenedAt,
+          metadata: {
+            ...(isRecord(normalized.patch.metadata) ? normalized.patch.metadata : {}),
+            agentParticipant: { identity: participant, sid: participantSid, name: participantName, joinedAt: happenedAt.toISOString() },
+          },
+        })) as Record<string, unknown>
+        await recordLifecycle({
+          event: wasAnswered ? "call.agent.joined" : "call.lifecycle.answered",
+          ts,
+          room,
+          participant,
+          call: updated,
+          sipCallId: str(updated.sipCallId),
+          message: wasAnswered ? "Agent joined the active call" : `Call answered after ${secondsBetween(str(updated.startedAt) ?? str(updated.createdAt), happenedAt) ?? 0}s`,
+          raw: { direction, participantKind: "agent", wasAnswered },
+        })
+      } else if ((event === "participant_left" || event === "participant_connection_aborted") && existing) {
+        const alreadyEnded = isTerminalCallStatus(existing.status) && Boolean(existing.endedAt)
+        if (alreadyEnded) {
+          await drainCallRoom({ room, callId: callIdOf(existing), sipCallId: str(existing.sipCallId), reason: "participant_left_after_terminal", eventTs: ts })
+        } else {
+          const terminalStatus = terminalStatusForDisconnect({
+            currentStatus,
+            answeredAt: existingAnsweredAt,
+            normalizedStatus: normalized.patch.status as CallStatus | null,
+          })
+          const reason = `${isSip ? "sip" : "agent"}_participant_left`
+          const durationSec = existingAnsweredAt ? secondsBetween(existingAnsweredAt, happenedAt) ?? 0 : 0
+          const patch = isSip ? normalized.patch : agentPatch(normalized.patch, participant, participantSid, participantName)
+          const updated = (await mergeCallData(match, {
+            ...patch,
+            direction,
+            status: terminalStatus,
+            endedAt: happenedAt,
+            durationSec,
+            disconnectReason: reason,
+            metadata: {
+              ...(isRecord(patch.metadata) ? patch.metadata : {}),
+              leftParticipant: {
+                identity: participant,
+                sid: participantSid,
+                kind: isSip ? "sip" : "agent",
+                leftAt: happenedAt.toISOString(),
+              },
+            },
+          })) as Record<string, unknown>
+          await recordLifecycle({
+            event: "call.lifecycle.ended",
+            ts,
+            level: terminalStatus === "completed" ? "info" : "warn",
+            room,
+            participant,
+            call: updated,
+            sipCallId: str(updated.sipCallId),
+            message: `Call ended because ${participant || "a participant"} left`,
+            raw: { direction, reason, terminalStatus, durationSec },
+          })
+          await drainCallRoom({ room, callId: str(updated.id), sipCallId: str(updated.sipCallId), reason, eventTs: ts })
+        }
+      } else if ((event === "participant_left" || event === "participant_connection_aborted") && isSip) {
+        const terminalStatus = terminalStatusForDisconnect({
+          currentStatus,
+          answeredAt: null,
+          normalizedStatus: normalized.patch.status as CallStatus | null,
+        })
+        const reason = "sip_participant_left"
+        const updated = (await mergeCallData(match, {
+          ...normalized.patch,
+          direction,
+          status: terminalStatus,
+          endedAt: happenedAt,
+          durationSec: 0,
+          disconnectReason: reason,
+          participantId: participantSid,
+          participantIdentity: participant,
+          sipCallId,
+          trunkId,
+          fromNumber,
+          toNumber,
+        })) as Record<string, unknown>
+        await recordLifecycle({
+          event: "call.lifecycle.ended",
+          ts,
+          level: "warn",
+          room,
+          participant,
+          call: updated,
+          sipCallId: str(updated.sipCallId),
+          message: `Call ended because ${participant || "the SIP participant"} left`,
+          raw: { direction, reason, terminalStatus, durationSec: 0 },
+        })
+        await drainCallRoom({ room, callId: str(updated.id), sipCallId: str(updated.sipCallId), reason, eventTs: ts })
+      } else if (event === "room_finished" && existing && !isTerminalCallStatus(existing.status)) {
+        const terminalStatus = terminalStatusForDisconnect({
+          currentStatus,
+          answeredAt: existingAnsweredAt,
+          normalizedStatus: normalized.patch.status as CallStatus | null,
+        })
+        const durationSec = existingAnsweredAt ? secondsBetween(existingAnsweredAt, happenedAt) ?? 0 : 0
+        const updated = (await mergeCallData(match, {
+          direction,
+          status: terminalStatus,
+          endedAt: happenedAt,
+          durationSec,
+          disconnectReason: "room_finished",
+        })) as Record<string, unknown>
+        await recordLifecycle({
+          event: "call.lifecycle.ended",
+          ts,
+          level: terminalStatus === "completed" ? "info" : "warn",
+          room,
+          participant,
+          call: updated,
+          sipCallId: str(updated.sipCallId),
+          message: "Call ended when the LiveKit room finished",
+          raw: { direction, terminalStatus, durationSec },
+        })
+      } else if (isSip) {
+        await mergeCallData(match, normalized.patch)
+      } else if (existing) {
+        await mergeCallData(match, {
+          metadata: {
+            livekitParticipant: {
+              identity: participant,
+              sid: participantSid,
+              name: participantName,
+              lastEvent: event,
+              at: happenedAt.toISOString(),
+            },
           },
         })
-      } else if (event === "participant_left") {
-        const answered = existing?.get("answeredAt") as Date | null
-        const startMs = answered ? new Date(answered).getTime() : ts * 1000
-        await mergeCallData(match, {
-          ...normalized.patch,
-          status: "completed",
-          endedAt: new Date(ts * 1000),
-          durationSec: Math.max(0, Math.round((ts * 1000 - startMs) / 1000)),
-        })
-      } else {
-        await mergeCallData(match, normalized.patch)
       }
     }
 

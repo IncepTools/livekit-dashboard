@@ -102,6 +102,14 @@
       "outboundCreated": "Outbound call created",
       "outboundFailed": "Outbound call failed",
       "outboundRinging": "Outbound call ringing",
+      "inboundRinging": "Inbound caller waiting",
+      "lifecycleAnswered": "Call answered",
+      "lifecycleEnded": "Call ended",
+      "agentJoined": "Agent joined",
+      "roomDrained": "Room participants removed",
+      "roomDeleted": "Room deleted",
+      "roomParticipantListFailed": "Room participant list failed",
+      "hangup": "Call hangup requested",
       "participantJoined": "Participant joined",
       "participantLeft": "Participant left",
       "roomFinished": "Room finished",
@@ -151,6 +159,9 @@
     "lifecycle": {
       "answered": "Answered",
       "ended": "Ended",
+      "pickupDelay": "Pickup delay",
+      "talkTime": "Talk time",
+      "totalElapsed": "Total elapsed",
       "started": "Started"
     },
     "metric": {
@@ -216,8 +227,10 @@
       "timeline": "Timeline"
     },
     "timeline": {
+      "afterPrevious": "After previous event",
       "emptyDescription": "LiveKit and SIP webhook events for this call appear here in order.",
-      "emptyTitle": "No events yet"
+      "emptyTitle": "No events yet",
+      "sinceStart": "Since first event"
     },
     "title": "Calls CRM",
     "toast": {
@@ -1189,7 +1202,8 @@
       "agentAudio": "Agent audio",
       "callEnded": "Call ended",
       "wrapUpHint": "Add wrap-up notes before closing.",
-      "noRoomYet": "Waiting for the LiveKit room to become available."
+      "noRoomYet": "Waiting for the LiveKit room to become available.",
+      "waitingForAnswer": "Waiting for the other side to answer. Agent audio opens automatically after pickup."
     },
     "dialpad": {
       "console": "Dial console",

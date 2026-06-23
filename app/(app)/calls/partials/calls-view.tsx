@@ -246,7 +246,7 @@ export function CallsView() {
                 calls.map((call) => {
                   const flags = labelsFrom(call.flags)
                   const phone = customerPhone(call)
-                  const joinable = Boolean(call.room) && ["ringing", "active"].includes(call.status)
+                  const joinable = Boolean(call.room) && (call.status === "active" || (call.direction === "inbound" && call.status === "ringing"))
                   return (
                     <TableRow key={call.id} className="border-border cursor-pointer" onClick={() => router.push(`/calls/${call.id}`)}>
                       <TableCell className="whitespace-nowrap">
@@ -263,7 +263,7 @@ export function CallsView() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="text-sm truncate max-w-[160px]">{call.agentName || call.participantIdentity || "-"}</div>
+                        <div className="text-sm truncate max-w-[160px]">{call.agentName || call.agentId || "-"}</div>
                         <div className="text-[11px] text-muted-foreground truncate max-w-[160px]">{call.queueName || call.room || "-"}</div>
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground truncate max-w-[140px]">{call.campaignName || "-"}</TableCell>
@@ -279,7 +279,7 @@ export function CallsView() {
                             <Link2 className="size-4" />
                           </Button>
                           <Button size="icon" variant="ghost" className="text-destructive hover:text-destructive"
-                            disabled={!call.room || !call.participantIdentity || !["ringing", "active"].includes(call.status)}
+                            disabled={!call.room || !["ringing", "active"].includes(call.status)}
                             onClick={(e) => { e.stopPropagation(); hangupCall(call) }} title={t("calls.action.hangup")}>
                             <PhoneOff className="size-4" />
                           </Button>

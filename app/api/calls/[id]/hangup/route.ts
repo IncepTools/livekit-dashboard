@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
-import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
+import { isLiveKitConfigured } from "@/lib/livekit-server"
+import { drainCallRoom } from "@/lib/call-lifecycle"
 import { db } from "@/lib/db"
 import { markCallEnded } from "@/lib/db/repo"
 import { logServerEvent, withApiLogging } from "@/lib/server-logger"
@@ -30,19 +31,22 @@ async function handlePOST(_req: Request, ctx: Ctx) {
       return NextResponse.json({ error: "Call not found." }, { status: 404 })
 
     const room = (row.get("room") as string | null) || null
-    const participantIdentity =
-      (row.get("participantIdentity") as string | null) || null
     const currentStatus = String(row.get("status") ?? "")
 
-    if (!room || !participantIdentity) {
+    if (!room) {
       return NextResponse.json(
-        { error: "Call is missing room or participant identity." },
+        { error: "Call is missing room." },
         { status: 400 },
       )
     }
 
-    const svc = getRoomService()
-    await svc.removeParticipant(room, participantIdentity)
+    const sipCallId = (row.get("sipCallId") as string | null) || null
+    const cleanup = await drainCallRoom({
+      room,
+      callId,
+      sipCallId,
+      reason: "agent_hangup",
+    })
 
     await markCallEnded(
       callId,
@@ -54,13 +58,13 @@ async function handlePOST(_req: Request, ctx: Ctx) {
       level: "warn",
       event: "call.hangup",
       room,
-      participant: participantIdentity,
+      participant: (row.get("participantIdentity") as string | null) || null,
       callId: String(callId),
-      sipCallId: (row.get("sipCallId") as string | null) || null,
+      sipCallId,
       message: `Agent hangup requested for call ${callId}`,
-      raw: { callId, room, participantIdentity, previousStatus: currentStatus },
+      raw: { callId, room, cleanup, previousStatus: currentStatus },
     })
-    return NextResponse.json({ ok: true })
+    return NextResponse.json({ ok: true, cleanup })
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to hang up" },

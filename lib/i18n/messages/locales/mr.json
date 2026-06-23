@@ -19,10 +19,10 @@
     },
     "hero": {
       "status": "सर्व यंत्रणा कार्यरत",
-      "titleBefore": "आपल्यासाठी नियंत्रण विमान",
+      "titleBefore": "आपल्या",
       "titleAccent": "रिअलटाइम",
-      "titleAfter": "infrastructure.",
-      "description": "खोल्यांचे निरीक्षण करा, मिंट स्वाक्षरी केलेले JWTs, प्रवाह लॉग आणि प्रत्येक WebRTC वाहतूक तुमच्या फ्लीटमध्ये पहा — एकाच, वेगवान ऑपरेटर कन्सोलवरून.",
+      "titleAfter": "इन्फ्रास्ट्रक्चरसाठी नियंत्रण केंद्र.",
+      "description": "खोल्यांची तपासणी करा, स्वाक्षरी केलेले JWT तयार करा, लॉग स्ट्रीम करा आणि एका वेगवान ऑपरेटर कन्सोलमधून तुमच्या फ्लीटमधील प्रत्येक WebRTC ट्रान्सपोर्टचे निरीक्षण करा.",
       "metric": {
         "uptime": "अपटाइम",
         "livePeers": "जिवंत समवयस्क",
@@ -54,7 +54,7 @@
       "emptyDescription": "वेबहुकद्वारे पाठवलेले ट्रान्सक्रिप्ट संदेश येथे दिसतात, प्रत्येकाची स्वतःची STT / LLM / TTS किंमत आहे.",
       "emptyTitle": "अजून संभाषण नाही",
       "messageRole": "संदेश",
-      "tokensSuffix": "टोक"
+      "tokensSuffix": "टोकन"
     },
     "costs": {
       "layer": "थर",
@@ -70,7 +70,7 @@
       "customerRouting": "ग्राहक आणि राउटिंग",
       "flagsLabel": "ध्वज (स्वल्पविरामाने विभक्त)",
       "saveChanges": "बदल जतन करा",
-      "saving": "Saving...",
+      "saving": "सेव्ह करत आहे...",
       "tagsLabel": "टॅग्ज (स्वल्पविरामाने विभक्त)"
     },
     "description": "प्रत्येक इनबाउंड आणि आउटबाउंड कॉलसाठी संभाषण विश्लेषण, AI खर्च, QA आणि फॉलो-अप वर्कफ्लो",
@@ -292,7 +292,7 @@
       "customer": "ग्राहक",
       "direction": "दिशा",
       "lastContact": "शेवटचा संपर्क",
-      "negSuffix": "neg",
+      "negSuffix": "नकारात्मक",
       "talkTime": "बोलण्याचा वेळ",
       "totalSpend": "एकूण खर्च"
     },
@@ -420,7 +420,7 @@
     "transports": "वाहतूक",
     "uptime": "अपटाइम",
     "trend": {
-      "vsLastHour": "शेवटचा तास वि"
+      "vsLastHour": "मागील तासाच्या तुलनेत"
     }
   },
   "join": {
@@ -458,7 +458,7 @@
     }
   },
   "logs": {
-    "autoscroll": "Auto-scroll",
+    "autoscroll": "स्वयं-स्क्रोल",
     "clear": {
       "confirm": "सर्व संग्रहित कार्यक्रम हटवायचे? हे पूर्ववत केले जाऊ शकत नाही.",
       "failed": "इव्हेंट साफ करण्यात अयशस्वी",
@@ -498,7 +498,7 @@
       "callId": "ID वर कॉल करा",
       "eventId": "इव्हेंट ID",
       "message": "संदेश",
-      "sipCallId": "SIP ID वर कॉल करा"
+      "sipCallId": "SIP कॉल ID"
     },
     "page": {
       "description": "कायम LiveKit आणि SIP वेबहुक इव्हेंट — सर्वात नवीन प्रथम",
@@ -779,9 +779,9 @@
       "namePlaceholder": "उदा. विपणन-डेमो",
       "nameRequired": "खोलीचे नाव आवश्यक आहे.",
       "submit": "खोली तयार करा",
-      "submitting": "Creating...",
+      "submitting": "तयार करत आहे...",
       "successPrefix": "खोली",
-      "successSuffix": "created.",
+      "successSuffix": "तयार केले.",
       "title": "खोली तयार करा"
     },
     "deleteRoom": "खोली हटवा",
@@ -840,7 +840,7 @@
       "subtitle": "तुमच्या LiveKit क्लस्टरची थेट स्थिती",
       "test": "चाचणी कनेक्शन",
       "testFailed": "कनेक्शनची चाचणी घेण्यात अयशस्वी",
-      "testing": "Testing...",
+      "testing": "चाचणी करत आहे...",
       "title": "सर्व्हर कनेक्शन",
       "unhealthy": "अस्वस्थ"
     },
@@ -874,7 +874,7 @@
     },
     "title": "सेटिंग्ज",
     "tokens": {
-      "subtitle": "मिंटने क्लायंट, एजंट किंवा SIP डायलर्ससाठी LiveKit JWTs स्वाक्षरी केली — SIP प्रशासक/कॉल अनुदानांसह.",
+      "subtitle": "क्लायंट, एजंट किंवा SIP डायलर्ससाठी स्वाक्षरी केलेले LiveKit JWT तयार करा — SIP प्रशासक/कॉल ग्रँट्ससह.",
       "title": "टोकन जनरेटरमध्ये प्रवेश करा"
     },
     "turn": "TURN / STUN",
@@ -884,8 +884,8 @@
       "livekitDesc": "खोली आणि सहभागी जीवनचक्र, SIP विशेषता",
       "livekitTitle": "LiveKit कार्यक्रम",
       "noteEvents": "LiveKit इव्हेंट थेट कॉल टेबल (स्थिती, संख्या, कालावधी) चालवतात.",
-      "notePayloadPrefix": "ए पाठवा",
-      "notePayloadSuffix": "पूर्ण दस्तऐवजित पेलोड करार (ग्राहक, एजंट, प्रति-संदेश STT/LLM/TTS किंमत, रेकॉर्डिंग, सानुकूल फील्डसह ट्रान्सक्रिप्ट) पाहण्यासाठी SIP एंडपॉइंटवर.",
+      "notePayloadPrefix": "पूर्ण पेलोड करार पाहण्यासाठी SIP एंडपॉइंटवर एक",
+      "notePayloadSuffix": "पाठवा (ग्राहक, एजंट, प्रति-संदेश STT/LLM/TTS खर्चासह ट्रान्सक्रिप्ट, रेकॉर्डिंग, कस्टम फील्ड).",
       "sipDesc": "प्रदाता कॉलबॅक, उतारा, खर्च, रेकॉर्डिंग",
       "sipTitle": "SIP / कॉल CRM",
       "subtitle": "तुमचा LiveKit प्रकल्प आणि SIP प्रदाता या URL वर निर्देशित करा. SIP एंडपॉइंट पूर्ण कॉल/CRM पेलोड स्वीकारतो.",
@@ -1026,7 +1026,7 @@
       "create": "तयार करा",
       "createRuleFailed": "नियम तयार करण्यात अयशस्वी",
       "createTrunkFailed": "ट्रंक तयार करण्यात अयशस्वी",
-      "creating": "Creating...",
+      "creating": "तयार करत आहे...",
       "nameRequired": "नाव आवश्यक आहे"
     },
     "inbound": {
@@ -1200,7 +1200,7 @@
       "backspace": "बॅकस्पेस",
       "dialingAs": "म्हणून डायल करत आहे",
       "usingLine": "ओळ वापरणे",
-      "dialing": "Dialing...",
+      "dialing": "डायल करत आहे...",
       "startCall": "कॉल सुरू करा",
       "keypad": "कीपॅड"
     },
@@ -1210,7 +1210,7 @@
     },
     "wrap": {
       "liveNotes": "थेट नोट्स",
-      "wrapUp": "Wrap-up",
+      "wrapUp": "समारोप",
       "crm": "CRM",
       "disposition": "स्वभाव",
       "select": "निवडा",
@@ -1219,7 +1219,7 @@
       "discard": "टाकून द्या",
       "saveClose": "जतन करा आणि बंद करा",
       "saveNotes": "नोट्स जतन करा",
-      "saving": "Saving...",
+      "saving": "सेव्ह करत आहे...",
       "roomOpenHint": "एजंट ऑडिओ रूम नोट्स सेव्ह करत असतानाही खुला आहे."
     },
     "disposition": {

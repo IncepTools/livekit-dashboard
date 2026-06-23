@@ -9,6 +9,7 @@
 
 import { getRoomService, isLiveKitConfigured } from "@/lib/livekit-server"
 import { upsertCall, findOpenCalls, markCallEnded } from "@/lib/db/repo"
+import { drainCallRoom } from "@/lib/call-lifecycle"
 
 // Grace period before an unanswered outbound attempt is marked no_answer.
 const RING_TIMEOUT_MS = 90_000
@@ -94,11 +95,15 @@ export async function reconcileCalls(): Promise<void> {
     if (liveKeys.has(k)) continue
     if (c.status === "active") {
       await markCallEnded(c.id, "completed", "participant_gone")
+      if (c.room) await drainCallRoom({ room: c.room, callId: c.id, sipCallId: c.sipCallId ?? null, reason: "participant_gone" })
     } else {
       // created/ringing and never seen live — only expire after the ring timeout.
       const createdAt = (c as typeof c & { createdAt?: Date | string }).createdAt
       const age = Date.now() - new Date(c.startedAt || createdAt || Date.now()).getTime()
-      if (age > RING_TIMEOUT_MS) await markCallEnded(c.id, "no_answer", "ring_timeout")
+      if (age > RING_TIMEOUT_MS) {
+        await markCallEnded(c.id, "no_answer", "ring_timeout")
+        if (c.room) await drainCallRoom({ room: c.room, callId: c.id, sipCallId: c.sipCallId ?? null, reason: "ring_timeout" })
+      }
     }
   }
 }

@@ -126,7 +126,7 @@ export function CallConsole({
             </div>
           ) : (
             <div className="rounded-lg border border-warning/30 bg-warning/10 px-3 py-3 text-sm text-warning">
-              {t("dialer.console.noRoomYet")}
+              {t(status === "ringing" ? "dialer.console.waitingForAnswer" : "dialer.console.noRoomYet")}
             </div>
           )}
         </section>

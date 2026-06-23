@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState, useCallback } from "react"
-import { useRouter } from "next/navigation"
 import {
   Activity,
   AlertTriangle,
@@ -52,7 +51,6 @@ import { CrmEditor } from "./crm-editor"
 
 export function CallDetailView({ callId }: { callId: number }) {
   const { t } = useI18n()
-  const router = useRouter()
   const [call, setCall] = useState<CallRow | null>(null)
   const [events, setEvents] = useState<CallEvent[]>([])
   const [loading, setLoading] = useState(true)
@@ -120,8 +118,8 @@ export function CallDetailView({ callId }: { callId: number }) {
   const phone = customerPhone(call)
   const flags = labelsFrom(call.flags)
   const tags = labelsFrom(call.tags)
-  const canHangup = Boolean(call.room && call.participantIdentity && ["ringing", "active"].includes(call.status))
-  const canJoin = Boolean(call.room) && ["ringing", "active"].includes(call.status)
+  const canHangup = Boolean(call.room && ["ringing", "active"].includes(call.status))
+  const canJoin = Boolean(call.room) && (call.status === "active" || (call.direction === "inbound" && call.status === "ringing"))
 
   return (
     <div className="space-y-5">

@@ -1,18 +1,24 @@
 "use client"
 
 import { Clock, FileText } from "lucide-react"
-import { type CallRow, fmtDate, qualityScore } from "@/lib/call-format"
+import { type CallRow, callLifecycleMetrics, fmtDate, fmtDurationExact, qualityScore } from "@/lib/call-format"
 import { useI18n } from "@/lib/i18n"
 import { Signal, SectionTitle } from "./detail-pieces"
 
 export function OverviewTab({ call }: { call: CallRow }) {
   const { t } = useI18n()
   const quality = qualityScore(call)
+  const metrics = callLifecycleMetrics(call)
   const lifecycle: Array<[string, string]> = [
     [t("common.created"), fmtDate(call.createdAt)],
     [t("calls.lifecycle.started"), fmtDate(call.startedAt)],
     [t("calls.lifecycle.answered"), fmtDate(call.answeredAt)],
     [t("calls.lifecycle.ended"), fmtDate(call.endedAt)],
+  ]
+  const timing: Array<[string, string]> = [
+    [t("calls.lifecycle.pickupDelay"), fmtDurationExact(metrics.pickupDelaySec)],
+    [t("calls.lifecycle.talkTime"), fmtDurationExact(metrics.talkTimeSec)],
+    [t("calls.lifecycle.totalElapsed"), fmtDurationExact(metrics.totalElapsedSec)],
   ]
   return (
     <div className="space-y-5">
@@ -42,6 +48,14 @@ export function OverviewTab({ call }: { call: CallRow }) {
             <div key={label} className="rounded-xl bg-accent/35 ring-1 ring-border p-3">
               <div className="text-[11px] text-muted-foreground">{label}</div>
               <div className="mt-1 text-xs font-medium">{value}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {timing.map(([label, value]) => (
+            <div key={label} className="rounded-xl bg-accent/35 ring-1 ring-border p-3">
+              <div className="text-[11px] text-muted-foreground">{label}</div>
+              <div className="mt-1 text-xs font-medium tabular-nums">{value}</div>
             </div>
           ))}
         </div>

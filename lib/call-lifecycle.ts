@@ -1,0 +1,140 @@
+import { randomUUID } from "node:crypto"
+
+import { getRoomService, isLiveKitConfigured } from "@/lib/livekit-server"
+import { logServerEvent } from "@/lib/server-logger"
+import type { CallStatus } from "@/lib/db/models/call"
+
+export const OPEN_CALL_STATUSES = ["created", "ringing", "active"] as const
+export const TERMINAL_CALL_STATUSES = ["completed", "failed", "no_answer", "busy", "canceled"] as const
+
+export function isOpenCallStatus(status: unknown): boolean {
+  return typeof status === "string" && (OPEN_CALL_STATUSES as readonly string[]).includes(status)
+}
+
+export function isTerminalCallStatus(status: unknown): boolean {
+  return typeof status === "string" && (TERMINAL_CALL_STATUSES as readonly string[]).includes(status)
+}
+
+export function terminalStatusForDisconnect(input: {
+  currentStatus?: string | null
+  answeredAt?: Date | string | null
+  normalizedStatus?: CallStatus | null
+}): CallStatus {
+  if (input.normalizedStatus && isTerminalCallStatus(input.normalizedStatus) && input.normalizedStatus !== "completed") {
+    return input.normalizedStatus
+  }
+  if (input.currentStatus === "active" || input.answeredAt) return "completed"
+  return input.normalizedStatus === "completed" ? "completed" : "canceled"
+}
+
+export function secondsBetween(start: Date | string | number | null | undefined, end: Date | string | number | null | undefined): number | null {
+  if (!start || !end) return null
+  const startMs = start instanceof Date ? start.getTime() : typeof start === "number" ? start : new Date(start).getTime()
+  const endMs = end instanceof Date ? end.getTime() : typeof end === "number" ? end : new Date(end).getTime()
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return null
+  return Math.max(0, Math.round((endMs - startMs) / 1000))
+}
+
+export interface DrainCallRoomInput {
+  room: string
+  callId?: string | number | null
+  sipCallId?: string | null
+  reason: string
+  eventTs?: number
+}
+
+export interface DrainCallRoomResult {
+  removed: number
+  failedRemovals: Array<{ identity: string; error: string }>
+  deleted: boolean
+  deleteError: string | null
+}
+
+function errorMessage(err: unknown): string {
+  return err instanceof Error ? err.message : String(err)
+}
+
+export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCallRoomResult> {
+  const result: DrainCallRoomResult = {
+    removed: 0,
+    failedRemovals: [],
+    deleted: false,
+    deleteError: null,
+  }
+
+  if (!isLiveKitConfigured()) {
+    result.deleteError = "LiveKit is not configured."
+    return result
+  }
+
+  const room = input.room.trim()
+  if (!room) {
+    result.deleteError = "Room is missing."
+    return result
+  }
+
+  const svc = getRoomService()
+  let participants: Array<{ identity?: string }> = []
+  try {
+    participants = await svc.listParticipants(room)
+  } catch (err) {
+    await logServerEvent({
+      id: randomUUID(),
+      ts: input.eventTs,
+      source: "system",
+      level: "warn",
+      event: "call.room.participant_list_failed",
+      room,
+      callId: input.callId === undefined || input.callId === null ? null : String(input.callId),
+      sipCallId: input.sipCallId ?? null,
+      message: errorMessage(err),
+      raw: { reason: input.reason },
+    })
+  }
+
+  for (const participant of participants) {
+    const identity = participant.identity
+    if (!identity) continue
+    try {
+      await svc.removeParticipant(room, identity)
+      result.removed += 1
+    } catch (err) {
+      result.failedRemovals.push({ identity, error: errorMessage(err) })
+    }
+  }
+
+  await logServerEvent({
+    id: randomUUID(),
+    ts: input.eventTs,
+    source: "system",
+    level: result.failedRemovals.length ? "warn" : "info",
+    event: "call.room.drained",
+    room,
+    callId: input.callId === undefined || input.callId === null ? null : String(input.callId),
+    sipCallId: input.sipCallId ?? null,
+    message: `Removed ${result.removed} participant(s) from ${room}`,
+    raw: { reason: input.reason, failedRemovals: result.failedRemovals },
+  })
+
+  try {
+    await svc.deleteRoom(room)
+    result.deleted = true
+  } catch (err) {
+    result.deleteError = errorMessage(err)
+  }
+
+  await logServerEvent({
+    id: randomUUID(),
+    ts: input.eventTs,
+    source: "system",
+    level: result.deleted ? "info" : "warn",
+    event: "call.room.deleted",
+    room,
+    callId: input.callId === undefined || input.callId === null ? null : String(input.callId),
+    sipCallId: input.sipCallId ?? null,
+    message: result.deleted ? `Deleted room ${room}` : `Room ${room} cleanup attempted`,
+    raw: { reason: input.reason, deleted: result.deleted, deleteError: result.deleteError },
+  })
+
+  return result
+}

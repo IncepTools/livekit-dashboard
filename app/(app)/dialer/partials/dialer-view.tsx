@@ -95,7 +95,8 @@ export function DialerView() {
         const next = d.call as CallPollRow | undefined
         if (next) {
           if (next.status) setStatus(next.status)
-          if (next.room) setRoomSessionOpen(true)
+          if (next.status === "active" && next.room) setRoomSessionOpen(true)
+          if (next.status && TERMINAL.includes(next.status)) setRoomSessionOpen(false)
           setCall((current) => {
             if (!current || current.id !== id) return current
             return {
@@ -149,7 +150,7 @@ export function DialerView() {
       setToNumber(normalized.value)
       setCall(placed)
       setAgentIdentity(`agent-${placed.id}-${Date.now()}`)
-      setRoomSessionOpen(Boolean(placed.room))
+      setRoomSessionOpen(data.call.status === "active" && Boolean(placed.room))
       setStatus(data.call.status || "ringing")
       toast.success(`${t("dialer.toast.dialing")} ${placed.toNumber}`)
       pollStatus(placed.id)
@@ -167,7 +168,7 @@ export function DialerView() {
     } catch { /* ignore */ }
     stopPolling()
     setRoomSessionOpen(false)
-    setStatus("completed")
+    setStatus(status === "active" ? "completed" : "canceled")
     toast.success(t("dialer.toast.callEnded"))
   }
 

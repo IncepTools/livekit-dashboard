@@ -15,7 +15,7 @@ export function InfoSidebar({ call }: { call: CallRow }) {
     [t("calls.info.customerId"), call.customerId || "-"],
   ]
   const routing: Array<[string, string]> = [
-    [t("calls.info.agent"), call.agentName || call.participantIdentity || "-"],
+    [t("calls.info.agent"), call.agentName || call.agentId || "-"],
     [t("calls.info.queue"), call.queueName || "-"],
     [t("calls.info.campaign"), call.campaignName || "-"],
     [t("calls.info.language"), call.language || "-"],

@@ -1,12 +1,28 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured } from "@/lib/livekit-server"
 import { normalizeCallWebhook } from "@/lib/call-crm"
-import { mergeCallData, recordEvent } from "@/lib/db/repo"
+import { drainCallRoom, isTerminalCallStatus, secondsBetween } from "@/lib/call-lifecycle"
+import { findCallByMatch, findLatestCallByRoom, mergeCallData, recordEvent } from "@/lib/db/repo"
 import type { EventLevel } from "@/lib/db/models/webhook-event"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
+
+function str(value: unknown): string | null {
+  if (typeof value === "string" && value.trim()) return value.trim()
+  if (typeof value === "number" || typeof value === "boolean") return String(value)
+  return null
+}
+
+function dateValue(value: unknown): Date | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value
+  if (typeof value === "string" && value.trim()) {
+    const d = new Date(value)
+    return Number.isNaN(d.getTime()) ? null : d
+  }
+  return null
+}
 
 /**
  * Flexible webhook endpoint for your SIP provider's own call events
@@ -41,8 +57,26 @@ async function handlePOST(req: Request) {
       sipCallId: normalized.patch.sipCallId ?? (body.sipCallId as string) ?? (body.callId as string) ?? null,
       raw: body,
     })
+    const existing = await findCallByMatch(normalized.match)
+      ?? (normalized.match.room ? await findLatestCallByRoom(normalized.match.room, { openOnly: true }) : null)
     if (normalized.match.sipCallId || (normalized.match.room && normalized.match.participantIdentity)) {
-      await mergeCallData(normalized.match, normalized.patch)
+      const endedAt = normalized.patch.endedAt ?? (isTerminalCallStatus(normalized.patch.status) ? new Date() : undefined)
+      const answeredAt = dateValue(normalized.patch.answeredAt) ?? dateValue(existing?.answeredAt)
+      const durationSec = normalized.patch.durationSec
+        ?? (endedAt && answeredAt ? secondsBetween(answeredAt, endedAt) ?? undefined : undefined)
+      const updated = await mergeCallData(normalized.match, {
+        ...normalized.patch,
+        endedAt,
+        durationSec,
+      })
+      if (isTerminalCallStatus(updated.status) && updated.room) {
+        await drainCallRoom({
+          room: str(updated.room)!,
+          callId: str(updated.id),
+          sipCallId: str(updated.sipCallId),
+          reason: str(updated.disconnectReason) ?? "sip_webhook_terminal",
+        })
+      }
     }
     return NextResponse.json({ ok: true })
   } catch (err) {
