@@ -8,9 +8,15 @@ import type { Model, ModelStatic } from "sequelize"
 import { getSequelize } from "./sequelize"
 import { initWebhookEvent, WebhookEvent } from "./models/webhook-event"
 import { initCall, Call } from "./models/call"
+import { initCustomer, Customer } from "./models/customer"
+import { initCallMessage, CallMessage } from "./models/call-message"
+import { initCallRecording, CallRecording } from "./models/call-recording"
 
 export { WebhookEvent } from "./models/webhook-event"
 export { Call } from "./models/call"
+export { Customer } from "./models/customer"
+export { CallMessage } from "./models/call-message"
+export { CallRecording } from "./models/call-recording"
 export type { EventSource, EventLevel } from "./models/webhook-event"
 export type { CallDirection, CallStatus } from "./models/call"
 
@@ -51,12 +57,28 @@ export function initDb(): Promise<void> {
     const sequelize = getSequelize()
     initWebhookEvent(sequelize)
     initCall(sequelize)
+    initCustomer(sequelize)
+    initCallMessage(sequelize)
+    initCallRecording(sequelize)
+
+    // Relations (FK columns are plain integers; we keep constraints: false so
+    // sync order and SQLite stay simple, and join manually in the repo).
+    Customer.hasMany(Call, { foreignKey: "customerRefId", constraints: false })
+    Call.belongsTo(Customer, { foreignKey: "customerRefId", as: "customer", constraints: false })
+    Call.hasMany(CallMessage, { foreignKey: "callId", constraints: false })
+    CallMessage.belongsTo(Call, { foreignKey: "callId", constraints: false })
+    Call.hasMany(CallRecording, { foreignKey: "callId", constraints: false })
+    CallRecording.belongsTo(Call, { foreignKey: "callId", constraints: false })
+
     await sequelize.authenticate()
     // Sync each model explicitly (CREATE TABLE IF NOT EXISTS). We avoid both
     // alter:true (unreliable on SQLite) and sequelize.sync() (iterates the
     // model map by name, which production minification mangles).
     await syncModel(WebhookEvent)
+    await syncModel(Customer)
     await syncModel(Call)
+    await syncModel(CallMessage)
+    await syncModel(CallRecording)
   })().catch((err) => {
     // Don't cache a rejected init — allow the next request to retry.
     ready = null
@@ -68,5 +90,5 @@ export function initDb(): Promise<void> {
 /** Await schema readiness, returning the models. */
 export async function db() {
   await initDb()
-  return { WebhookEvent, Call }
+  return { WebhookEvent, Call, Customer, CallMessage, CallRecording }
 }

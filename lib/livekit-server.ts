@@ -35,8 +35,19 @@ export interface TokenGrants {
   canPublish?: boolean
   canSubscribe?: boolean
   canPublishData?: boolean
+  canPublishSources?: string[]
+  canUpdateOwnMetadata?: boolean
+  hidden?: boolean
+  roomCreate?: boolean
+  roomList?: boolean
+  roomAdmin?: boolean
+  roomRecord?: boolean
+  ingressAdmin?: boolean
+  sipAdmin?: boolean
+  sipCall?: boolean
   ttlSeconds?: number
   name?: string
+  metadata?: string
 }
 
 /**
@@ -176,19 +187,34 @@ export async function createAccessToken(grants: TokenGrants): Promise<string> {
   const at = new AccessToken(cfg.apiKey, cfg.apiSecret, {
     identity: grants.identity,
     name: grants.name,
+    metadata: grants.metadata,
     ttl: grants.ttlSeconds ? Math.floor(grants.ttlSeconds) : 6 * 60 * 60, // default 6 hours
   })
 
-  // Build video grant with room and permissions
+  // Build the full video grant. roomJoin is only meaningful with a room, so we
+  // omit it for pure admin/SIP service tokens that don't join a specific room.
   const videoGrant: VideoGrant = {
-    roomJoin: true,
-    room: grants.room || '',
     canPublish: grants.canPublish ?? false,
     canSubscribe: grants.canSubscribe ?? false,
     canPublishData: grants.canPublishData ?? false,
+    canPublishSources: grants.canPublishSources?.length ? (grants.canPublishSources as unknown as VideoGrant["canPublishSources"]) : undefined,
+    canUpdateOwnMetadata: grants.canUpdateOwnMetadata ?? false,
+    hidden: grants.hidden ?? false,
+    roomCreate: grants.roomCreate ?? false,
+    roomList: grants.roomList ?? false,
+    roomAdmin: grants.roomAdmin ?? false,
+    roomRecord: grants.roomRecord ?? false,
+    ingressAdmin: grants.ingressAdmin ?? false,
   }
-
+  if (grants.room) {
+    videoGrant.roomJoin = true
+    videoGrant.room = grants.room
+  }
   at.addGrant(videoGrant)
+
+  if (grants.sipAdmin || grants.sipCall) {
+    at.addSIPGrant({ admin: grants.sipAdmin ?? false, call: grants.sipCall ?? false })
+  }
 
   return await at.toJwt()
 }

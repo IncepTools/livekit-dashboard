@@ -18,11 +18,16 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Kbd } from "@/components/ui/kbd"
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
-import { LayoutDashboard, Radio, KeyRound, Activity, ScrollText, Settings } from "lucide-react"
+import { LayoutDashboard, Radio, KeyRound, Activity, ScrollText, Settings, PhoneOutgoing, Headset, Contact, PhoneCall, Users } from "lucide-react"
 
 const items = [
   { href: "/dashboard", icon: LayoutDashboard, key: "nav.dashboard" },
+  { href: "/dialer", icon: PhoneOutgoing, key: "nav.dialer" },
+  { href: "/calls", icon: Headset, key: "nav.calls" },
+  { href: "/customers", icon: Contact, key: "nav.customers" },
+  { href: "/trunks", icon: PhoneCall, key: "nav.trunks" },
   { href: "/rooms", icon: Radio, key: "nav.rooms" },
+  { href: "/users", icon: Users, key: "nav.users" },
   { href: "/tokens", icon: KeyRound, key: "nav.tokens" },
   { href: "/monitoring", icon: Activity, key: "nav.monitoring" },
   { href: "/logs", icon: ScrollText, key: "nav.logs" },
@@ -35,7 +40,7 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-30 h-16 border-b border-border bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 h-14 border-b border-border bg-background/70 backdrop-blur-xl">
       <div className="h-full flex items-center gap-2 px-4 lg:px-6">
         {/* Mobile menu */}
         <Sheet>

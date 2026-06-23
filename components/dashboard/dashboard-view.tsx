@@ -1,7 +1,25 @@
 "use client"
 
 import Link from "next/link"
-import { Activity, Cpu, MemoryStick, Clock4, Globe2, Radio, Users, Video, CircleDot } from "lucide-react"
+import type { ElementType } from "react"
+import {
+  Activity,
+  AlertTriangle,
+  CheckCircle2,
+  CircleDot,
+  Clock4,
+  Cpu,
+  Gauge,
+  Globe2,
+  Headphones,
+  MemoryStick,
+  PhoneCall,
+  Radio,
+  ShieldCheck,
+  Users,
+  Video,
+  WalletCards,
+} from "lucide-react"
 import { StatsCard } from "@/components/dashboard/stats-card"
 import { SeriesChart } from "@/components/dashboard/series-chart"
 import { StatusBadge } from "@/components/dashboard/status-badge"
@@ -29,6 +47,14 @@ function formatUptime(seconds: number | null): string {
   return `${m}m`
 }
 
+function formatPct(value: number): string {
+  return `${Math.round(value * 10) / 10}%`
+}
+
+function setupState(done: boolean): "Ready" | "Missing" {
+  return done ? "Ready" : "Missing"
+}
+
 export function DashboardView() {
   const { t } = useI18n()
   const { rooms } = useRooms()
@@ -44,8 +70,23 @@ export function DashboardView() {
 
   const region = metrics?.region ?? config?.region ?? "auto"
   const nodes = host?.nodes ?? null
-  const nodeLabel = nodes ? `${nodes} node${nodes === 1 ? "" : "s"} • ${region}` : region
+  const nodeLabel = nodes ? `${nodes} node${nodes === 1 ? "" : "s"} - ${region}` : region
   const isLive = Boolean(metrics?.updatedAt && Date.now() - metrics.updatedAt < 60_000)
+  const callHealth = (metrics?.logs.error1h ?? 0) > 0
+    ? "Needs attention"
+    : isLive
+      ? "Operational"
+      : "Waiting for data"
+  const answerFlow = metrics?.calls.leaves1h || metrics?.calls.joins1h
+    ? formatPct(((metrics?.calls.leaves1h ?? 0) / Math.max(1, metrics?.calls.joins1h ?? 0)) * 100)
+    : "n/a"
+  const setupItems = [
+    { label: "LiveKit URL", value: setupState(Boolean(config?.url)), done: Boolean(config?.url) },
+    { label: "API credentials", value: setupState(Boolean(config?.hasApiKey)), done: Boolean(config?.hasApiKey) },
+    { label: "SIP trunks", value: `${metrics?.sip.inbound ?? 0}/${metrics?.sip.outbound ?? 0}`, done: Boolean((metrics?.sip.inbound ?? 0) + (metrics?.sip.outbound ?? 0)) },
+    { label: "Dispatch rules", value: String(metrics?.sip.rules ?? 0), done: Boolean(metrics?.sip.rules) },
+    { label: "Prometheus", value: host?.prometheusConfigured ? "Ready" : "Optional", done: Boolean(host?.prometheusConfigured) },
+  ]
 
   // Compute simple trend vs the first point in the visible window
   function pctTrend(xs?: { t: number; value: number }[] | null): number | undefined {
@@ -73,6 +114,62 @@ export function DashboardView() {
             {isLive ? t("common.live") : t("common.offline")}
           </StatusBadge>
           <span className="text-xs text-muted-foreground font-mono">{nodeLabel}</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-4">
+        <div className="rounded-2xl bg-card ring-1 ring-border p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+            <div>
+              <h2 className="text-base font-semibold">Operations Summary</h2>
+              <p className="text-xs text-muted-foreground mt-1">Business view for call-center owners and floor managers</p>
+            </div>
+            <StatusBadge variant={callHealth === "Needs attention" ? "ending" : isLive ? "live" : "idle"} pulse={isLive}>
+              {callHealth}
+            </StatusBadge>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+            <CompactStat icon={Headphones} label="Live calls" value={metrics?.calls.active ?? 0} hint={`${live?.participants ?? 0} connected participants`} />
+            <CompactStat icon={PhoneCall} label="Finished (1h)" value={metrics?.calls.finished ?? 0} hint={`${answerFlow} join to leave flow`} />
+            <CompactStat icon={Clock4} label="Avg handle time" value={formatDuration(metrics?.calls.avgDurationSec ?? 0)} hint="completed calls" />
+            <CompactStat icon={WalletCards} label="Recordings" value={live?.recordings ?? 0} hint="active egress sessions" />
+          </div>
+          <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <SignalTile label="Customer load" value={`${live?.activeRooms ?? 0} active rooms`} detail={`${live?.participants ?? 0} people connected now`} tone={(live?.participants ?? 0) > 0 ? "good" : "neutral"} />
+            <SignalTile label="Issue pressure" value={`${metrics?.logs.error1h ?? 0} errors`} detail={`${metrics?.logs.warn1h ?? 0} warnings in the last hour`} tone={(metrics?.logs.error1h ?? 0) > 0 ? "bad" : (metrics?.logs.warn1h ?? 0) > 0 ? "warn" : "good"} />
+            <SignalTile label="SIP readiness" value={`${metrics?.sip.inbound ?? 0} in / ${metrics?.sip.outbound ?? 0} out`} detail={`${metrics?.sip.rules ?? 0} dispatch rules`} tone={(metrics?.sip.inbound ?? 0) || (metrics?.sip.outbound ?? 0) ? "good" : "warn"} />
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button asChild size="sm"><Link href="/dialer"><PhoneCall className="size-4" /> Dialer</Link></Button>
+            <Button asChild size="sm" variant="outline"><Link href="/calls"><Headphones className="size-4" /> Call CRM</Link></Button>
+            <Button asChild size="sm" variant="outline"><Link href="/customers"><Users className="size-4" /> Customers</Link></Button>
+            <Button asChild size="sm" variant="outline"><Link href="/monitoring"><Gauge className="size-4" /> Monitoring</Link></Button>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-card ring-1 ring-border p-5">
+          <div className="flex items-start justify-between gap-3 mb-5">
+            <div>
+              <h2 className="text-base font-semibold">Technical Readiness</h2>
+              <p className="text-xs text-muted-foreground mt-1">Setup and infrastructure checks for operators</p>
+            </div>
+            <ShieldCheck className="size-5 text-primary" />
+          </div>
+          <div className="space-y-2">
+            {setupItems.map((item) => (
+              <div key={item.label} className="flex items-center justify-between gap-3 rounded-xl bg-accent/35 ring-1 ring-border px-3 py-2.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  {item.done ? <CheckCircle2 className="size-4 text-success shrink-0" /> : <AlertTriangle className="size-4 text-warning shrink-0" />}
+                  <span className="text-sm font-medium truncate">{item.label}</span>
+                </div>
+                <span className="text-xs text-muted-foreground font-mono shrink-0">{item.value}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <SignalTile label="CPU" value={hostVal(host?.cpu, (n) => `${n.toFixed(1)}%`)} detail={hostHint ?? "process metric"} tone={(host?.cpu ?? 0) > 80 ? "bad" : "neutral"} />
+            <SignalTile label="Memory" value={hostVal(host?.memBytes, formatBytes)} detail={hostHint ?? "resident memory"} tone="neutral" />
+          </div>
         </div>
       </div>
 
@@ -233,6 +330,64 @@ export function DashboardView() {
           emptyHint={promOff ? "Set LIVEKIT_PROMETHEUS_URL" : "Collecting data…"}
         />
       </div>
+    </div>
+  )
+}
+
+function CompactStat({
+  icon: Icon,
+  label,
+  value,
+  hint,
+}: {
+  icon: ElementType
+  label: string
+  value: string | number
+  hint: string
+}) {
+  return (
+    <div className="rounded-xl bg-accent/35 ring-1 ring-border p-4 min-h-[112px]">
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-xs font-medium text-muted-foreground">{label}</div>
+        <div className="size-8 rounded-lg bg-primary/10 ring-1 ring-primary/20 grid place-items-center">
+          <Icon className="size-4 text-primary" />
+        </div>
+      </div>
+      <div className="mt-3 text-2xl font-semibold tabular-nums">{value}</div>
+      <div className="mt-1 text-xs text-muted-foreground">{hint}</div>
+    </div>
+  )
+}
+
+function SignalTile({
+  label,
+  value,
+  detail,
+  tone,
+}: {
+  label: string
+  value: string
+  detail: string
+  tone: "good" | "warn" | "bad" | "neutral"
+}) {
+  return (
+    <div className="rounded-xl bg-accent/30 ring-1 ring-border p-3 min-h-[86px]">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] text-muted-foreground">{label}</span>
+        <span
+          className={
+            tone === "good"
+              ? "size-2 rounded-full bg-success"
+              : tone === "warn"
+                ? "size-2 rounded-full bg-warning"
+                : tone === "bad"
+                  ? "size-2 rounded-full bg-destructive"
+                  : "size-2 rounded-full bg-muted-foreground"
+          }
+        />
+      </div>
+      <div className="mt-2 text-sm font-semibold truncate">{value}</div>
+      <div className="mt-1 text-[11px] text-muted-foreground truncate">{detail}</div>
     </div>
   )
 }

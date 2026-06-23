@@ -8,7 +8,7 @@ export const runtime = "nodejs"
 async function handleGET(_req: Request) {
   const cfg = getLiveKitConfig()
   const configured = isLiveKitConfigured()
-  
+
   let connectionStatus = "unknown"
   let roomCount = 0
   let error: string | null = null
@@ -39,4 +39,4 @@ async function handleGET(_req: Request) {
   })
 }
 
-export const GET = withApiLogging("api.config.check", handleGET, { persistGetSuccess: true })
+export const GET = withApiLogging("api.config.check", handleGET)

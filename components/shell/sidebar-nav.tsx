@@ -2,19 +2,39 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Radio, Users, PhoneCall, PhoneOutgoing, Activity, ScrollText, Settings, ServerCog } from "lucide-react"
+import { LayoutDashboard, Radio, Users, PhoneCall, Activity, ScrollText, Settings, ServerCog, KeyRound, Headset, Contact, PhoneOutgoing } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
 
-const items = [
-  { href: "/dashboard", icon: LayoutDashboard, key: "nav.dashboard" },
-  { href: "/rooms", icon: Radio, key: "nav.rooms" },
-  { href: "/users", icon: Users, key: "nav.users" },
-  { href: "/trunks", icon: PhoneCall, key: "nav.trunks" },
-  { href: "/calls", icon: PhoneOutgoing, key: "nav.calls" },
-  { href: "/monitoring", icon: Activity, key: "nav.monitoring" },
-  { href: "/logs", icon: ScrollText, key: "nav.logs" },
-  { href: "/settings", icon: Settings, key: "nav.settings" },
+// Grouped by who uses it: agents/managers (Operations), the realtime SIP plumbing
+// (Telephony), and the technical tooling (Developer).
+const groups = [
+  {
+    labelKey: "nav.group.operations",
+    items: [
+      { href: "/dashboard", icon: LayoutDashboard, key: "nav.dashboard" },
+      { href: "/dialer", icon: PhoneOutgoing, key: "nav.dialer" },
+      { href: "/calls", icon: Headset, key: "nav.calls" },
+      { href: "/customers", icon: Contact, key: "nav.customers" },
+    ],
+  },
+  {
+    labelKey: "nav.group.telephony",
+    items: [
+      { href: "/trunks", icon: PhoneCall, key: "nav.trunks" },
+      { href: "/rooms", icon: Radio, key: "nav.rooms" },
+      { href: "/users", icon: Users, key: "nav.users" },
+    ],
+  },
+  {
+    labelKey: "nav.group.developer",
+    items: [
+      { href: "/tokens", icon: KeyRound, key: "nav.tokens" },
+      { href: "/monitoring", icon: Activity, key: "nav.monitoring" },
+      { href: "/logs", icon: ScrollText, key: "nav.logs" },
+      { href: "/settings", icon: Settings, key: "nav.settings" },
+    ],
+  },
 ] as const
 
 export function SidebarNav({ className }: { className?: string }) {
@@ -28,7 +48,7 @@ export function SidebarNav({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="flex items-center gap-2 px-5 h-16 border-b border-border">
+      <div className="flex items-center gap-2 px-4 h-14 border-b border-border">
         <div className="size-8 rounded-xl bg-primary/15 grid place-items-center ring-1 ring-primary/30">
           <ServerCog className="size-4 text-primary" />
         </div>
@@ -38,26 +58,33 @@ export function SidebarNav({ className }: { className?: string }) {
         </div>
       </div>
 
-      <nav className="flex-1 p-3 space-y-1">
-        {items.map((it) => {
-          const active = pathname === it.href || pathname.startsWith(it.href + "/")
-          const Icon = it.icon
-          return (
-            <Link
-              key={it.href}
-              href={it.href}
-              className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all",
-                "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent",
-                active && "bg-sidebar-accent text-foreground ring-1 ring-border",
-              )}
-            >
-              <Icon className={cn("size-4", active && "text-primary")} />
-              <span className="font-medium">{t(it.key)}</span>
-              {active && <span className="ms-auto size-1.5 rounded-full bg-primary animate-pulse-dot" />}
-            </Link>
-          )
-        })}
+      <nav className="flex-1 overflow-y-auto p-3 space-y-5">
+        {groups.map((group) => (
+          <div key={group.labelKey} className="space-y-1">
+            <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+              {t(group.labelKey)}
+            </div>
+            {group.items.map((it) => {
+              const active = pathname === it.href || pathname.startsWith(it.href + "/")
+              const Icon = it.icon
+              return (
+                <Link
+                  key={it.href}
+                  href={it.href}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all",
+                    "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent",
+                    active && "bg-sidebar-accent text-foreground ring-1 ring-border",
+                  )}
+                >
+                  <Icon className={cn("size-4", active && "text-primary")} />
+                  <span className="font-medium">{t(it.key)}</span>
+                  {active && <span className="ms-auto size-1.5 rounded-full bg-primary animate-pulse-dot" />}
+                </Link>
+              )
+            })}
+          </div>
+        ))}
       </nav>
 
       <div className="p-3 border-t border-border">
