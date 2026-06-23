@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.6.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.5.0...v1.6.0) (2026-06-23)
+
+
+### Features
+
+* add call CRM dashboard workflows ([#38](https://github.com/IncepTools/livekit-dashboard/issues/38)) ([2d34bd4](https://github.com/IncepTools/livekit-dashboard/commit/2d34bd4dd64cd3aa1c6a2223bc3c35922dce10e0))
+
 ## [1.5.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.4.0...v1.5.0) (2026-06-22)
 
 
