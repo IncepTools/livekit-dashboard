@@ -104,9 +104,6 @@ function agentPatch(
   delete rest.sipCallId
   delete rest.fromNumber
   delete rest.toNumber
-  // Store the stable agent uuid (mapped via the agents table), not the raw
-  // LiveKit identity. The display name is resolved by join on read, so it is
-  // never duplicated onto the call row.
   return {
     ...rest,
     agentId: agent?.uuid ?? patch.agentId,
