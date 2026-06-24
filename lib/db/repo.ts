@@ -1393,6 +1393,48 @@ export async function createServiceAgent(input: { name: string }): Promise<{
   }
 }
 
+export async function updateAgentByUuid(uuid: string, patch: Partial<Pick<AgentAttrs, "name" | "email" | "status" | "role" | "liveKitIdentity">>): Promise<AgentRow | null> {
+  const { Agent, Call } = await db()
+  const row = await Agent.findOne({ where: { uuid } })
+  if (!row) return null
+
+  const next: Partial<Pick<AgentAttrs, "name" | "email" | "status" | "role" | "liveKitIdentity">> = {}
+  if ("name" in patch) next.name = patch.name
+  if ("email" in patch) next.email = patch.email
+  if ("status" in patch && patch.status) next.status = patch.status
+  if ("role" in patch && patch.role) next.role = patch.role
+  if ("liveKitIdentity" in patch && patch.liveKitIdentity) next.liveKitIdentity = patch.liveKitIdentity
+
+  await row.update(next)
+  const a = row.toJSON() as AgentAttrs & { createdAt: string | null }
+  const callCount = await Call.count({ where: { agentId: a.uuid } })
+  return {
+    uuid: a.uuid,
+    email: a.email,
+    name: a.name,
+    image: a.image,
+    provider: a.provider,
+    status: a.status,
+    role: a.role,
+    kind: a.kind,
+    liveKitIdentity: a.liveKitIdentity,
+    apiKeyId: a.apiKeyId,
+    lastLoginAt: a.lastLoginAt ? new Date(a.lastLoginAt).toISOString() : null,
+    createdAt: a.createdAt ? new Date(a.createdAt).toISOString() : null,
+    callCount,
+  }
+}
+
+export async function deleteAgentByUuid(uuid: string): Promise<"deleted" | "has_calls" | "not_found"> {
+  const { Agent, Call } = await db()
+  const row = await Agent.findOne({ where: { uuid } })
+  if (!row) return "not_found"
+  const callCount = await Call.count({ where: { agentId: uuid } })
+  if (callCount > 0) return "has_calls"
+  await row.destroy()
+  return "deleted"
+}
+
 /** Look up a service agent by its public API key id (for request auth). */
 export async function findAgentByApiKeyId(keyId: string): Promise<AgentAttrs | null> {
   const { Agent } = await db()

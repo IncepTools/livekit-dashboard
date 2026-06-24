@@ -11,6 +11,7 @@ import {
   Link2,
   ListTree,
   MessageSquareText,
+  PhoneCall,
   PhoneIncoming,
   PhoneOff,
   PhoneOutgoing,
@@ -48,6 +49,7 @@ import { TimelineTab } from "./timeline-tab"
 import { RecordingsTab } from "./recordings-tab"
 import { RawTab } from "./raw-tab"
 import { CrmEditor } from "./crm-editor"
+import { VendorTab } from "./vendor-tab"
 
 export function CallDetailView({ callId }: { callId: number }) {
   const { t } = useI18n()
@@ -175,6 +177,7 @@ export function CallDetailView({ callId }: { callId: number }) {
               <TabsTrigger value="costs"><BadgeDollarSign className="size-4" /> {t("calls.tab.costs")}</TabsTrigger>
               <TabsTrigger value="timeline"><ListTree className="size-4" /> {t("calls.tab.timeline")}</TabsTrigger>
               <TabsTrigger value="recordings"><Headphones className="size-4" /> {t("calls.tab.recordings")}</TabsTrigger>
+              <TabsTrigger value="vendor"><PhoneCall className="size-4" /> Vendor</TabsTrigger>
               <TabsTrigger value="crm"><FileText className="size-4" /> {t("calls.tab.crm")}</TabsTrigger>
               <TabsTrigger value="raw"><AlertTriangle className="size-4" /> {t("calls.tab.raw")}</TabsTrigger>
             </TabsList>
@@ -184,6 +187,7 @@ export function CallDetailView({ callId }: { callId: number }) {
             <TabsContent value="costs" className="pt-4"><CostsTab call={call} /></TabsContent>
             <TabsContent value="timeline" className="pt-4"><TimelineTab call={call} events={events} /></TabsContent>
             <TabsContent value="recordings" className="pt-4"><RecordingsTab call={call} /></TabsContent>
+            <TabsContent value="vendor" className="pt-4"><VendorTab call={call} /></TabsContent>
             <TabsContent value="crm" className="pt-4"><CrmEditor call={call} onUpdated={(c) => setCall(c)} /></TabsContent>
             <TabsContent value="raw" className="pt-4"><RawTab call={call} /></TabsContent>
           </Tabs>

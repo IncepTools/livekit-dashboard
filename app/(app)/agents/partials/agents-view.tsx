@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { Search, Filter, UserCog, Plus, Copy, Bot, KeyRound } from "lucide-react"
+import { Search, Filter, UserCog, Plus, Copy, Bot, KeyRound, Pencil, Trash2 } from "lucide-react"
 import { EmptyState } from "@/components/ui/empty-state"
 import { TableSkeletonRows } from "@/components/ui/table-skeleton"
 import { Button } from "@/components/ui/button"
@@ -17,6 +17,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
@@ -50,6 +60,8 @@ const STATUS_VARIANT: Record<AgentRow["status"], "live" | "ending" | "down" | "n
 }
 
 const STATUS_OPTIONS = ["all", "approved", "pending", "suspended", "unmapped"] as const
+const EDIT_STATUS_OPTIONS = ["approved", "pending", "suspended", "unmapped"] as const
+const ROLE_OPTIONS = ["agent", "admin"] as const
 
 function formatDate(iso: string | null): string {
   if (!iso) return "—"
@@ -86,6 +98,15 @@ export function AgentsView() {
   const [newName, setNewName] = useState("")
   const [creating, setCreating] = useState(false)
   const [created, setCreated] = useState<NewCredentials | null>(null)
+  const [editAgent, setEditAgent] = useState<AgentRow | null>(null)
+  const [editName, setEditName] = useState("")
+  const [editEmail, setEditEmail] = useState("")
+  const [editIdentity, setEditIdentity] = useState("")
+  const [editStatus, setEditStatus] = useState<AgentRow["status"]>("approved")
+  const [editRole, setEditRole] = useState<AgentRow["role"]>("agent")
+  const [savingEdit, setSavingEdit] = useState(false)
+  const [deleteAgent, setDeleteAgent] = useState<AgentRow | null>(null)
+  const [deleting, setDeleting] = useState(false)
 
   const fetchAgents = useCallback(async () => {
     try {
@@ -147,6 +168,64 @@ export function AgentsView() {
     setNewName("")
   }, [])
 
+  const openEdit = useCallback((agent: AgentRow) => {
+    setEditAgent(agent)
+    setEditName(agent.name || "")
+    setEditEmail(agent.email || "")
+    setEditIdentity(agent.liveKitIdentity)
+    setEditStatus(agent.status)
+    setEditRole(agent.role)
+  }, [])
+
+  const closeEdit = useCallback(() => {
+    setEditAgent(null)
+    setSavingEdit(false)
+  }, [])
+
+  const submitEdit = useCallback(async () => {
+    if (!editAgent || !editIdentity.trim()) return
+    setSavingEdit(true)
+    try {
+      const res = await fetch(`/api/agents/${encodeURIComponent(editAgent.uuid)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: editName.trim() || null,
+          email: editEmail.trim() || null,
+          liveKitIdentity: editIdentity.trim(),
+          status: editStatus,
+          role: editRole,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
+      setAgents((rows) => rows.map((row) => row.uuid === editAgent.uuid ? data.agent : row))
+      toast.success("Agent updated")
+      closeEdit()
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to update agent")
+    } finally {
+      setSavingEdit(false)
+    }
+  }, [editAgent, editName, editEmail, editIdentity, editStatus, editRole, closeEdit])
+
+  const confirmDelete = useCallback(async () => {
+    if (!deleteAgent) return
+    setDeleting(true)
+    try {
+      const res = await fetch(`/api/agents/${encodeURIComponent(deleteAgent.uuid)}`, { method: "DELETE" })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
+      setAgents((rows) => rows.filter((row) => row.uuid !== deleteAgent.uuid))
+      toast.success("Agent deleted")
+      setDeleteAgent(null)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to delete agent")
+    } finally {
+      setDeleting(false)
+    }
+  }, [deleteAgent])
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -199,14 +278,15 @@ export function AgentsView() {
               <TableHead>{t("common.status")}</TableHead>
               <TableHead className="text-end">{t("agents.table.calls")}</TableHead>
               <TableHead>{t("agents.table.lastLogin")}</TableHead>
+              <TableHead className="text-end">{t("common.actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableSkeletonRows rows={6} cols={6} />
+              <TableSkeletonRows rows={6} cols={7} />
             ) : filtered.length === 0 ? (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={6} className="p-0">
+                <TableCell colSpan={7} className="p-0">
                   <EmptyState icon={UserCog} title={t("agents.empty.title")} description={t("agents.empty.description")} />
                 </TableCell>
               </TableRow>
@@ -231,6 +311,24 @@ export function AgentsView() {
                   </TableCell>
                   <TableCell className="text-end tabular-nums">{a.callCount}</TableCell>
                   <TableCell className="text-muted-foreground text-xs">{formatDate(a.lastLoginAt)}</TableCell>
+                  <TableCell>
+                    <div className="flex justify-end gap-1">
+                      <Button type="button" variant="ghost" size="icon" className="size-8" onClick={() => openEdit(a)} title="Edit agent">
+                        <Pencil className="size-4" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 text-destructive hover:text-destructive"
+                        onClick={() => setDeleteAgent(a)}
+                        title={a.callCount > 0 ? "Agents with calls cannot be deleted" : "Delete agent"}
+                        disabled={a.callCount > 0}
+                      >
+                        <Trash2 className="size-4" />
+                      </Button>
+                    </div>
+                  </TableCell>
                 </TableRow>
               ))
             )}
@@ -291,6 +389,72 @@ export function AgentsView() {
           )}
         </DialogContent>
       </Dialog>
+
+      <Dialog open={Boolean(editAgent)} onOpenChange={(open) => { if (!open) closeEdit() }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit agent</DialogTitle>
+            <DialogDescription>Update dashboard access, status, and LiveKit identity mapping.</DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-3 py-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-agent-name">Name</Label>
+              <Input id="edit-agent-name" value={editName} onChange={(e) => setEditName(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-agent-email">Email</Label>
+              <Input id="edit-agent-email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} placeholder="agent@example.com" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="edit-agent-identity">LiveKit identity</Label>
+              <Input id="edit-agent-identity" value={editIdentity} onChange={(e) => setEditIdentity(e.target.value)} className="font-mono" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <Label>Status</Label>
+                <Select value={editStatus} onValueChange={(value) => setEditStatus(value as AgentRow["status"])}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {EDIT_STATUS_OPTIONS.map((opt) => <SelectItem key={opt} value={opt}>{t(`agents.status.${opt}`)}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label>Role</Label>
+                <Select value={editRole} onValueChange={(value) => setEditRole(value as AgentRow["role"])}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {ROLE_OPTIONS.map((opt) => <SelectItem key={opt} value={opt}>{opt}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={closeEdit}>{t("common.cancel")}</Button>
+            <Button onClick={submitEdit} disabled={savingEdit || !editIdentity.trim()}>
+              {savingEdit ? "Saving..." : t("common.save")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={Boolean(deleteAgent)} onOpenChange={(open) => { if (!open) setDeleteAgent(null) }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete agent?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This permanently removes {deleteAgent?.name || deleteAgent?.liveKitIdentity || "this agent"}. Agents with mapped calls are blocked to preserve call history.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} disabled={deleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+              {deleting ? "Deleting..." : t("common.delete")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
