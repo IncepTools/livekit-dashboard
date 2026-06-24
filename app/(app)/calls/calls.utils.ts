@@ -13,7 +13,6 @@ export function initForm(call: CallRow) {
     customerPhone: call.customerPhone || "",
     customerEmail: call.customerEmail || "",
     customerCompany: call.customerCompany || "",
-    agentName: call.agentName || "",
     queueName: call.queueName || "",
     campaignName: call.campaignName || "",
     language: call.language || "",

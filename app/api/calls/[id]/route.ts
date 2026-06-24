@@ -69,7 +69,6 @@ async function handlePATCH(req: Request, ctx: Ctx) {
     customerEmail: text(body.customerEmail),
     customerCompany: text(body.customerCompany),
     agentId: text(body.agentId),
-    agentName: text(body.agentName),
     queueName: text(body.queueName),
     campaignName: text(body.campaignName),
     vendorName: text(body.vendorName),

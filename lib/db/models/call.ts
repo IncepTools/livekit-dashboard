@@ -48,13 +48,7 @@ export interface CallAttrs {
   error: string | null;
   // Call-center CRM detail populated from webhooks and editable from the UI.
   customerRefId: number | null; // FK -> customers.id
-  customerId: string | null; // external CRM id
-  customerName: string | null;
-  customerPhone: string | null;
-  customerEmail: string | null;
-  customerCompany: string | null;
   agentId: string | null;
-  agentName: string | null;
   queueName: string | null;
   campaignName: string | null;
   vendorName: string | null;
@@ -104,13 +98,7 @@ type CreationAttrs = Optional<
   | "error"
   | "metadata"
   | "customerRefId"
-  | "customerId"
-  | "customerName"
-  | "customerPhone"
-  | "customerEmail"
-  | "customerCompany"
   | "agentId"
-  | "agentName"
   | "queueName"
   | "campaignName"
   | "vendorName"
@@ -158,13 +146,7 @@ export class Call extends Model<CallAttrs, CreationAttrs> implements CallAttrs {
   declare disconnectReason: string | null;
   declare error: string | null;
   declare customerRefId: number | null;
-  declare customerId: string | null;
-  declare customerName: string | null;
-  declare customerPhone: string | null;
-  declare customerEmail: string | null;
-  declare customerCompany: string | null;
   declare agentId: string | null;
-  declare agentName: string | null;
   declare queueName: string | null;
   declare campaignName: string | null;
   declare vendorName: string | null;
@@ -221,13 +203,7 @@ export function initCall(sequelize: Sequelize): typeof Call {
       disconnectReason: { type: DataTypes.STRING, allowNull: true },
       error: { type: DataTypes.TEXT, allowNull: true },
       customerRefId: { type: DataTypes.INTEGER, allowNull: true },
-      customerId: { type: DataTypes.STRING, allowNull: true },
-      customerName: { type: DataTypes.STRING, allowNull: true },
-      customerPhone: { type: DataTypes.STRING, allowNull: true },
-      customerEmail: { type: DataTypes.STRING, allowNull: true },
-      customerCompany: { type: DataTypes.STRING, allowNull: true },
       agentId: { type: DataTypes.STRING, allowNull: true },
-      agentName: { type: DataTypes.STRING, allowNull: true },
       queueName: { type: DataTypes.STRING, allowNull: true },
       campaignName: { type: DataTypes.STRING, allowNull: true },
       vendorName: { type: DataTypes.STRING, allowNull: true },

@@ -12,6 +12,7 @@ import { initCustomer, Customer } from "./models/customer"
 import { initCallMessage, CallMessage } from "./models/call-message"
 import { initCallRecording, CallRecording } from "./models/call-recording"
 import { initAgent, Agent } from "./models/agent"
+import { initVendorCallData, VendorCallData } from "./models/vendor-call-data"
 
 export { WebhookEvent } from "./models/webhook-event"
 export { Call } from "./models/call"
@@ -19,6 +20,7 @@ export { Customer } from "./models/customer"
 export { CallMessage } from "./models/call-message"
 export { CallRecording } from "./models/call-recording"
 export { Agent } from "./models/agent"
+export { VendorCallData } from "./models/vendor-call-data"
 export type { EventSource, EventLevel } from "./models/webhook-event"
 export type { CallDirection, CallStatus } from "./models/call"
 export type { AgentRole, AgentStatus, AgentKind } from "./models/agent"
@@ -64,41 +66,26 @@ export function initDb(): Promise<void> {
     initCallMessage(sequelize)
     initCallRecording(sequelize)
     initAgent(sequelize)
-
-    // Relations (FK columns are plain integers; we keep constraints: false so
-    // sync order and SQLite stay simple, and join manually in the repo).
+    initVendorCallData(sequelize)
     Customer.hasMany(Call, { foreignKey: "customerRefId", constraints: false })
     Call.belongsTo(Customer, { foreignKey: "customerRefId", as: "customer", constraints: false })
     Call.hasMany(CallMessage, { foreignKey: "callId", constraints: false })
     CallMessage.belongsTo(Call, { foreignKey: "callId", constraints: false })
     Call.hasMany(CallRecording, { foreignKey: "callId", constraints: false })
     CallRecording.belongsTo(Call, { foreignKey: "callId", constraints: false })
-    // Calls reference agents by the stable uuid; the display name is resolved by
-    // join (never duplicated onto the call).
+    Call.hasOne(VendorCallData, { foreignKey: "callId", as: "vendorData", constraints: false })
+    VendorCallData.belongsTo(Call, { foreignKey: "callId", constraints: false })
     Agent.hasMany(Call, { foreignKey: "agentId", sourceKey: "uuid", constraints: false })
     Call.belongsTo(Agent, { foreignKey: "agentId", targetKey: "uuid", as: "agent", constraints: false })
 
     await sequelize.authenticate()
-    // Sync each model explicitly (CREATE TABLE IF NOT EXISTS). We avoid both
-    // alter:true (unreliable on SQLite) and sequelize.sync() (iterates the
-    // model map by name, which production minification mangles).
     await syncModel(WebhookEvent)
     await syncModel(Agent)
-    // agents.email became nullable (auto-created mapping rows have no email).
-    // Relax the constraint on tables created before this change. Best-effort:
-    // a fresh table is already nullable, and SQLite may not support the alter.
-    try {
-      await sequelize.getQueryInterface().changeColumn("agents", "email", {
-        type: DataTypes.STRING,
-        allowNull: true,
-      })
-    } catch {
-      // ignore — column is already nullable or the dialect can't alter it
-    }
     await syncModel(Customer)
     await syncModel(Call)
     await syncModel(CallMessage)
     await syncModel(CallRecording)
+    await syncModel(VendorCallData)
   })().catch((err) => {
     // Don't cache a rejected init — allow the next request to retry.
     ready = null
@@ -110,5 +97,5 @@ export function initDb(): Promise<void> {
 /** Await schema readiness, returning the models. */
 export async function db() {
   await initDb()
-  return { WebhookEvent, Call, Customer, CallMessage, CallRecording, Agent }
+  return { WebhookEvent, Call, Customer, CallMessage, CallRecording, Agent, VendorCallData }
 }

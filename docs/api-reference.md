@@ -553,6 +553,20 @@ Returns informational response about the webhook endpoint.
 
 ---
 
+### `POST /api/webhooks/call-vendor`
+
+Accepts calling-vendor callback JSON and maps it into Calls CRM data: numbers, lifecycle timings, status, disposition, notes, campaign/skill, customer rollups, and audio recordings.
+
+Minimum body: `CallerID`. Matching is best-effort by phone number plus `StartTime` / `EndTime`. Vendor ids such as `monitorUCID`, `CallID`, and `UCID` are stored in `vendor_call_data.vendorCallId` for reference, not used as dashboard call ids.
+
+Vendor `AgentID` / `AgentName` are stored in `vendor_call_data` only. They do not create dashboard agents or set `calls.agentId`.
+
+**Response:** `200 OK` — `{ "ok": true }`
+
+**→ Full vendor mapping table and examples: [Vendor Call-Data Integration](agent-integration.md)**
+
+---
+
 ### `POST /api/webhooks/livekit-sip`
 
 Flexible JSON endpoint for your **AI agent / SIP provider** to push conversation messages, per-message AI cost, transcripts, recordings, and CRM detail into a call. Accepts arbitrary JSON; payloads merge additively into the matching call (idempotent on re-send). Unlike the LiveKit webhook, status **is** inferred from the `event` name here.
@@ -560,8 +574,6 @@ Flexible JSON endpoint for your **AI agent / SIP provider** to push conversation
 Minimum body: a matching key — `sipCallId` (preferred) or `room` + `participant`. `GET /api/webhooks/livekit-sip` returns a self-describing example.
 
 **Response:** `200 OK` — `{ "ok": true }`
-
-**→ Full contract, cost model, and examples: [Agent & Call-Data Integration](agent-integration.md)**
 
 ---
 

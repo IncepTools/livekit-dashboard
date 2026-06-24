@@ -8,7 +8,7 @@ import { Op } from "sequelize"
 import { db } from "./index"
 import { generateCredentials } from "@/lib/agent-credentials"
 import { summarizeCallCost, currencyOf } from "@/lib/call-crm"
-import { normalizeDialNumber } from "@/lib/phone-number"
+import { normalizeDialNumber, phoneMatchVariants } from "@/lib/phone-number"
 import type { EventLevel, EventSource } from "./models/webhook-event"
 import type { CallDirection, CallStatus } from "./models/call"
 import type { AgentAttrs } from "./models/agent"
@@ -187,7 +187,6 @@ export interface UpsertCallInput {
   customerEmail?: string | null
   customerCompany?: string | null
   agentId?: string | null
-  agentName?: string | null
   queueName?: string | null
   campaignName?: string | null
   vendorName?: string | null
@@ -341,12 +340,12 @@ function callWithRelations(row: Record<string, unknown>): Record<string, unknown
   if (Object.keys(agent).length) {
     out = {
       ...out,
-      // agentId stays the stable uuid; the name is resolved from the agents
-      // table (join), with the CRM-editable column as a manual override.
-      agentName: str(out.agentName) ?? str(agent.name),
+      agentName: str(agent.name),
       agent: { uuid: agent.uuid, name: agent.name, email: agent.email, status: agent.status },
     }
   }
+  const vendorData = rec(row.vendorData)
+  if (Object.keys(vendorData).length) out = { ...out, vendorData }
   return out
 }
 
@@ -489,7 +488,7 @@ interface CustomerProfile {
 }
 
 /** Find-or-create a customer by phone, filling in any newly-known profile fields. */
-export async function upsertCustomer(profile: CustomerProfile) {
+export async function upsertCustomer(profile: CustomerProfile, opts: { overwrite?: boolean } = {}) {
   if (!profile.phone) return null
   const { Customer } = await db()
   const [row] = await Customer.findOrCreate({
@@ -502,11 +501,14 @@ export async function upsertCustomer(profile: CustomerProfile) {
       externalId: profile.externalId ?? null,
     } as never,
   })
+  // Webhooks fill only blank fields (never clobber); explicit UI edits overwrite.
   const fill: Record<string, unknown> = {}
-  if (profile.name && !row.get("name")) fill.name = profile.name
-  if (profile.email && !row.get("email")) fill.email = profile.email
-  if (profile.company && !row.get("company")) fill.company = profile.company
-  if (profile.externalId && !row.get("externalId")) fill.externalId = profile.externalId
+  const take = (value: string | null | undefined, current: unknown) =>
+    Boolean(value) && (opts.overwrite ? value !== current : !current)
+  if (take(profile.name, row.get("name"))) fill.name = profile.name
+  if (take(profile.email, row.get("email"))) fill.email = profile.email
+  if (take(profile.company, row.get("company"))) fill.company = profile.company
+  if (take(profile.externalId, row.get("externalId"))) fill.externalId = profile.externalId
   if (Object.keys(fill).length) await row.update(fill as never)
   return row
 }
@@ -626,6 +628,45 @@ async function persistRecordings(callId: number, recordings: unknown): Promise<n
   return rows.length
 }
 
+export async function upsertVendorCallData(callId: number, input: Record<string, unknown>) {
+  const { VendorCallData } = await db()
+  const next = stripUndefined({
+    callId,
+    vendorCallId: str(input.vendorCallId),
+    agentVendorId: str(input.agentVendorId),
+    agentName: str(input.agentName),
+    agentUniqueId: str(input.agentUniqueId),
+    agentPhoneNumber: str(input.agentPhoneNumber),
+    phoneName: str(input.phoneName),
+    userName: str(input.userName),
+    apiKey: str(input.apiKey),
+    campaignStatus: str(input.campaignStatus),
+    fallbackRule: str(input.fallbackRule),
+    transferType: str(input.transferType),
+    transferredTo: str(input.transferredTo),
+    participantAgentName: str(input.participantAgentName),
+    participantNumber: str(input.participantNumber),
+    pickupTime: str(input.pickupTime),
+    exitStatus: str(input.exitStatus),
+    dialCount: str(input.dialCount),
+    dialDid: str(input.dialDid),
+    uui: str(input.uui),
+    wrapUpDuration: str(input.wrapUpDuration),
+    holdDuration: str(input.holdDuration),
+    confDuration: str(input.confDuration),
+    audioFile: str(input.audioFile),
+    callerConfAudioFile: str(input.callerConfAudioFile),
+    raw: input.raw ?? null,
+  })
+  const existing = await VendorCallData.findOne({ where: { callId } })
+  if (existing) {
+    await existing.update(next as never)
+    return existing.toJSON()
+  }
+  const created = await VendorCallData.create(next as never)
+  return created.toJSON()
+}
+
 /** Recompute a call's denormalized cost_total from its message rows + call-level JSON. */
 async function recomputeCallCostTotal(callId: number, callJson: JsonRecord): Promise<{ costTotal: number | null; currency: string | null }> {
   const { CallMessage } = await db()
@@ -637,8 +678,14 @@ async function recomputeCallCostTotal(callId: number, callJson: JsonRecord): Pro
   return { costTotal: total, currency }
 }
 
-async function findCallRow(match: { sipCallId?: string | null; room?: string | null; participantIdentity?: string | null }) {
+type CallMatch = { id?: number | null; sipCallId?: string | null; room?: string | null; participantIdentity?: string | null }
+
+async function findCallRow(match: CallMatch) {
   const { Call } = await db()
+  if (match.id) {
+    const byPk = await Call.findByPk(match.id)
+    if (byPk) return byPk
+  }
   if (match.sipCallId) {
     const byId = await Call.findOne({ where: { sipCallId: match.sipCallId } })
     if (byId) return byId
@@ -654,6 +701,62 @@ export async function findCallByMatch(match: { sipCallId?: string | null; room?:
   return row ? (row.toJSON() as unknown as Record<string, unknown>) : null
 }
 
+function timeDistanceMs(call: JsonRecord, target: Date): number {
+  const targetMs = target.getTime()
+  const values = [call.startedAt, call.endedAt, call.createdAt]
+    .map(dateMs)
+    .filter((ms): ms is number => ms !== null)
+  if (!values.length) return Number.POSITIVE_INFINITY
+  return Math.min(...values.map((ms) => Math.abs(ms - targetMs)))
+}
+
+export async function findCallForVendorPhoneTime(input: {
+  phone?: string | null
+  fromNumber?: string | null
+  toNumber?: string | null
+  startedAt?: Date | string | null
+  endedAt?: Date | string | null
+  windowMinutes?: number
+}): Promise<Record<string, unknown> | null> {
+  const { Call, Customer } = await db()
+  const rawPhone = str(input.phone ?? input.fromNumber ?? input.toNumber)
+  if (!rawPhone) return null
+  // Match across every stored representation (+91 / 91 / 0 / bare / sip-uri).
+  const phones = phoneMatchVariants(rawPhone)
+  if (!phones.length) return null
+  const targetStartMs = dateMs(input.startedAt)
+  const targetEndMs = dateMs(input.endedAt)
+  const target = targetStartMs !== null ? new Date(targetStartMs) : targetEndMs !== null ? new Date(targetEndMs) : null
+  const windowMs = Math.max(5, input.windowMinutes ?? 45) * 60 * 1000
+  const where: Record<string, unknown> = {
+    [Op.or as unknown as string]: [
+      { fromNumber: { [Op.in]: phones } },
+      { toNumber: { [Op.in]: phones } },
+      { "$customer.phone$": { [Op.in]: phones } },
+    ],
+  }
+  if (target) {
+    const lower = new Date(target.getTime() - windowMs)
+    const upper = new Date(target.getTime() + windowMs)
+    where[Op.and as unknown as string] = [{
+      [Op.or]: [
+        { startedAt: { [Op.between]: [lower, upper] } },
+        { endedAt: { [Op.between]: [lower, upper] } },
+        { createdAt: { [Op.between]: [lower, upper] } },
+      ],
+    }]
+  }
+  const candidates = (await Call.findAll({
+    where,
+    include: [{ model: Customer, as: "customer", required: false }],
+    order: [["created_at", "DESC"]],
+    limit: target ? 25 : 5,
+  })).map((row) => callWithRelations(row.toJSON() as unknown as Record<string, unknown>))
+  if (!candidates.length) return null
+  if (!target) return candidates[0]
+  return candidates.sort((a, b) => timeDistanceMs(a, target) - timeDistanceMs(b, target))[0]
+}
+
 export async function findLatestCallByRoom(room: string, opts: { openOnly?: boolean } = {}) {
   const { Call } = await db()
   const where: Record<string, unknown> = { room }
@@ -666,22 +769,26 @@ export async function findLatestCallByRoom(room: string, opts: { openOnly?: bool
 }
 
 /** Resolve (and denormalize) the customer for a call from phone + direction. */
-async function resolveCustomer(patch: Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }, rowJson: JsonRecord | null): Promise<void> {
+async function resolveCustomer(patch: Partial<UpsertCallInput> & { direction?: CallDirection; customerRefId?: number }, rowJson: JsonRecord | null, opts: { overwrite?: boolean } = {}): Promise<void> {
+  const { Customer } = await db()
+  const existingCustomer = rowJson?.customerRefId
+    ? await Customer.findByPk(rowJson.customerRefId as number, { raw: true }) as unknown as JsonRecord | null
+    : null
   const direction = patch.direction ?? (rowJson?.direction as CallDirection) ?? "inbound"
   const phone = normalizeCustomerPhone(
     patch.customerPhone
-    ?? (rowJson?.customerPhone as string | null)
+    ?? (existingCustomer?.phone as string | null)
     ?? (direction === "inbound" ? (patch.fromNumber ?? (rowJson?.fromNumber as string | null)) : (patch.toNumber ?? (rowJson?.toNumber as string | null)))
     ?? null,
   )
   if (!phone) return
   const customer = await upsertCustomer({
     phone,
-    name: patch.customerName ?? (rowJson?.customerName as string | null),
-    email: patch.customerEmail ?? (rowJson?.customerEmail as string | null),
-    company: patch.customerCompany ?? (rowJson?.customerCompany as string | null),
-    externalId: patch.customerId ?? (rowJson?.customerId as string | null),
-  })
+    name: patch.customerName ?? (existingCustomer?.name as string | null),
+    email: patch.customerEmail ?? (existingCustomer?.email as string | null),
+    company: patch.customerCompany ?? (existingCustomer?.company as string | null),
+    externalId: patch.customerId ?? (existingCustomer?.externalId as string | null),
+  }, opts)
   if (customer) {
     patch.customerRefId = customer.get("id") as number
   }
@@ -747,7 +854,7 @@ export async function upsertCall(match: { sipCallId?: string | null; room?: stri
  * transcript messages / recordings, then refreshes denormalized rollups.
  */
 export async function mergeCallData(
-  match: { sipCallId?: string | null; room?: string | null; participantIdentity?: string | null },
+  match: CallMatch,
   patch: Partial<UpsertCallInput> & { direction?: CallDirection },
 ) {
   const { Call } = await db()
@@ -831,11 +938,12 @@ function assembleTranscript(rows: Array<Record<string, unknown>>): unknown[] {
 
 /** Load a call and reassemble its transcript + recordings from the child tables. */
 export async function getCallById(id: number): Promise<Record<string, unknown> | null> {
-  const { Call, Customer, CallMessage, CallRecording, Agent } = await db()
+  const { Call, Customer, CallMessage, CallRecording, Agent, VendorCallData } = await db()
   const row = await Call.findByPk(id, {
     include: [
       { model: Customer, as: "customer", required: false },
       { model: Agent, as: "agent", required: false, attributes: ["uuid", "name", "email", "status"] },
+      { model: VendorCallData, as: "vendorData", required: false },
     ],
   })
   if (!row) return null
@@ -861,7 +969,7 @@ export async function updateCallById(id: number, patch: Partial<UpsertCallInput>
   const rowJson = row.toJSON() as unknown as JsonRecord
   const next = stripUndefined(fields as Record<string, unknown>) as Partial<UpsertCallInput> & { customerRefId?: number }
   const previousRefId = (row.get("customerRefId") as number | null) ?? null
-  await resolveCustomer(next, rowJson)
+  await resolveCustomer(next, rowJson, { overwrite: true })
   const updateFields = applyLifecycleDurations(stripCustomerProfileFields(next) as Record<string, unknown>, rowJson)
   await row.update(updateFields as never)
   const refId = (row.get("customerRefId") as number | null) ?? null
@@ -913,15 +1021,10 @@ function buildCallWhere(opts: CallFilters): Record<string, unknown> {
     where[Op.or as unknown as string] = [
       { toNumber: { [Op.like]: like } },
       { fromNumber: { [Op.like]: like } },
-      { customerName: { [Op.like]: like } },
-      { customerPhone: { [Op.like]: like } },
-      { customerEmail: { [Op.like]: like } },
-      { customerCompany: { [Op.like]: like } },
       { "$customer.name$": { [Op.like]: like } },
       { "$customer.phone$": { [Op.like]: like } },
       { "$customer.email$": { [Op.like]: like } },
       { "$customer.company$": { [Op.like]: like } },
-      { agentName: { [Op.like]: like } },
       { "$agent.name$": { [Op.like]: like } },
       { queueName: { [Op.like]: like } },
       { campaignName: { [Op.like]: like } },

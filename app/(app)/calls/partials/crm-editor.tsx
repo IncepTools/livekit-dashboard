@@ -36,7 +36,6 @@ export function CrmEditor({ call, onUpdated }: { call: CallRow; onUpdated: (call
           customerEmail: form.customerEmail,
           customerCompany: form.customerCompany,
           customerPhone: form.customerPhone,
-          agentName: form.agentName,
           queueName: form.queueName,
           campaignName: form.campaignName,
           disposition: form.disposition,
@@ -69,7 +68,6 @@ export function CrmEditor({ call, onUpdated }: { call: CallRow; onUpdated: (call
         <FieldInput label={t("calls.info.phone")} value={form.customerPhone} onChange={set("customerPhone")} />
         <FieldInput label={t("calls.info.email")} value={form.customerEmail} onChange={set("customerEmail")} />
         <FieldInput label={t("calls.info.company")} value={form.customerCompany} onChange={set("customerCompany")} />
-        <FieldInput label={t("calls.info.agent")} value={form.agentName} onChange={set("agentName")} />
         <FieldInput label={t("calls.info.queue")} value={form.queueName} onChange={set("queueName")} />
         <FieldInput label={t("calls.info.campaign")} value={form.campaignName} onChange={set("campaignName")} />
         <FieldInput label={t("calls.info.language")} value={form.language} onChange={set("language")} />
