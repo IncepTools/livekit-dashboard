@@ -51,6 +51,7 @@ export interface CallRow {
   quality: unknown
   recordings: unknown
   crm: unknown
+  vendorData: unknown
   metadata: unknown
   createdAt: string
   updatedAt: string

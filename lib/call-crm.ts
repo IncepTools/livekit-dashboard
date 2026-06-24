@@ -392,7 +392,6 @@ export function normalizeCallWebhook(
     customerEmail: firstString(roots, ["customerEmail", "customer.email", "contactEmail", "contact.email"]) ?? defaults.customerEmail,
     customerCompany: firstString(roots, ["customerCompany", "customer.company", "contactCompany", "contact.company"]) ?? defaults.customerCompany,
     agentId: firstString(roots, ["agentId", "agent.id", "assigneeId"]) ?? defaults.agentId,
-    agentName: firstString(roots, ["agentName", "agent.name", "assignee", "assigneeName"]) ?? defaults.agentName,
     queueName: firstString(roots, ["queueName", "queue", "queue.name"]) ?? defaults.queueName,
     campaignName: firstString(roots, ["campaignName", "campaign", "campaign.name"]) ?? defaults.campaignName,
     vendorName: firstString(roots, ["vendorName", "vendor.name", "providerName", "provider.name"]) ?? (typeof vendor?.name === "string" ? vendor.name : undefined) ?? defaults.vendorName,

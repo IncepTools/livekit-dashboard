@@ -10,6 +10,7 @@ export function RawTab({ call }: { call: CallRow }) {
   return (
     <div className="space-y-3">
       {Object.keys(custom).length > 0 && <JsonBlock title={t("calls.raw.customFields")} value={custom} />}
+      <JsonBlock title="Vendor data" value={call.vendorData} />
       <JsonBlock title={t("calls.raw.crm")} value={call.crm} />
       <JsonBlock title={t("calls.raw.metadata")} value={call.metadata} />
       <JsonBlock title={t("calls.raw.transcript")} value={call.transcript} />

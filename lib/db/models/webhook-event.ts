@@ -1,5 +1,5 @@
 /**
- * WebhookEvent — every LiveKit / SIP webhook event, stored verbatim with
+ * WebhookEvent — LiveKit / SIP / system events, stored verbatim with
  * indexed columns for fast filtering and pagination on the Logs page.
  */
 
