@@ -10,21 +10,22 @@ import { Sequelize } from "sequelize"
 import { mkdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { tmpdir } from "node:os"
+import { env } from "@/env.mjs"
 
 let sequelize: Sequelize | null = null
 
 function sqlitePath(): string {
-  return process.env.DB_PATH || process.env.LOGS_DB_PATH || join(tmpdir(), "livekit-dashboard", "app.db")
+  return env.DB_PATH || env.LOGS_DB_PATH || join(tmpdir(), "livekit-dashboard", "app.db")
 }
 
 export function getSequelize(): Sequelize {
   if (sequelize) return sequelize
 
-  const url = process.env.DATABASE_URL
+  const url = env.DATABASE_URL
   if (url && /^postgres(ql)?:\/\//.test(url)) {
     // SSL on by default for remote hosts (Supabase/managed PG); off for local.
     const isLocal = /@(localhost|127\.0\.0\.1)/.test(url)
-    const useSsl = process.env.DATABASE_SSL ? process.env.DATABASE_SSL === "true" : !isLocal
+    const useSsl = env.DATABASE_SSL ?? !isLocal
     sequelize = new Sequelize(url, {
       dialect: "postgres",
       dialectModule: pg,
@@ -49,5 +50,5 @@ export function getSequelize(): Sequelize {
 }
 
 export function dbDialect(): "postgres" | "sqlite" {
-  return process.env.DATABASE_URL && /^postgres/.test(process.env.DATABASE_URL) ? "postgres" : "sqlite"
+  return env.DATABASE_URL && /^postgres/.test(env.DATABASE_URL) ? "postgres" : "sqlite"
 }

@@ -3,6 +3,7 @@ import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { prune as pruneMetrics } from "@/lib/metrics-db"
 import { pruneEvents } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
+import { env } from "@/env.mjs"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -12,7 +13,7 @@ function authOk(req: Request): boolean {
   const header = req.headers.get("authorization") || ""
   const m = header.match(/^Bearer\s+(.+)$/i)
   const key = m?.[1] || url.searchParams.get("key") || ""
-  const expected = process.env.CRON_SECRET || ""
+  const expected = env.CRON_SECRET || ""
   return Boolean(expected) && key === expected
 }
 
@@ -24,8 +25,8 @@ async function handlePOST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { action?: string }
   const action = (body.action || "all").toLowerCase()
 
-  const METRICS_RETENTION_MS = Number(process.env.METRICS_RETENTION_MS) || 24 * 60 * 60 * 1000
-  const LOGS_RETENTION_SECONDS = Number(process.env.LOGS_RETENTION_SECONDS) || 14 * 24 * 60 * 60
+  const METRICS_RETENTION_MS = env.METRICS_RETENTION_MS
+  const LOGS_RETENTION_SECONDS = env.LOGS_RETENTION_SECONDS
 
   const did: string[] = []
 

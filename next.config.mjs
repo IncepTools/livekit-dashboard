@@ -1,7 +1,9 @@
+import { env } from "./env.mjs"
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  assetPrefix: process.env.NEXT_PUBLIC_ASSET_PREFIX || "",
+  assetPrefix: env.NEXT_PUBLIC_ASSET_PREFIX || "",
   reactStrictMode: true,
   poweredByHeader: false,
   compress: false,

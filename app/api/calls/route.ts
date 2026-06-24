@@ -3,11 +3,17 @@ import { isLiveKitConfigured, getSipClient } from "@/lib/livekit-server"
 import { listCalls, createCall, upsertCall, callStats, callFacets, type CallFilters } from "@/lib/db/repo"
 import { logServerEvent, withApiLogging } from "@/lib/server-logger"
 import { normalizeDialNumber } from "@/lib/phone-number"
+import { authEnabled } from "@/auth"
+import { currentAgent } from "@/lib/current-agent"
+import { env } from "@/env.mjs"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 async function handleGET(req: Request) {
+  if (authEnabled && !(await currentAgent())) {
+    return NextResponse.json({ error: "Authentication required.", calls: [], total: 0 }, { status: 401 })
+  }
   const url = new URL(req.url)
   const sp = url.searchParams
   const num = (k: string, d: number) => {
@@ -55,6 +61,10 @@ async function handleGET(req: Request) {
  * using LiveKit's CreateSIPParticipant, and records it in the calls table.
  */
 async function handlePOST(req: Request) {
+  const agent = await currentAgent()
+  if (authEnabled && !agent) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 })
+  }
   if (!isLiveKitConfigured()) {
     return NextResponse.json({ error: "LiveKit is not configured." }, { status: 400 })
   }
@@ -92,7 +102,9 @@ async function handlePOST(req: Request) {
     fromNumber: fromNumber ?? null,
     customerName: customerName ?? null,
     customerPhone: toNumber,
-    region: process.env.LIVEKIT_REGION ?? null,
+    agentId: agent?.id ?? null,
+    agentName: agent?.name ?? agent?.email ?? null,
+    region: env.LIVEKIT_REGION ?? null,
   })
   await logServerEvent({
     source: "system",

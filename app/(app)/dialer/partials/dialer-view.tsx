@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react"
 import Link from "next/link"
+import { useSession } from "next-auth/react"
 import {
   Phone,
   PhoneIncoming,
@@ -30,6 +31,7 @@ import { LiveCalls } from "./live-calls"
 
 export function DialerView() {
   const { t } = useI18n()
+  const { data: session } = useSession()
   const [trunks, setTrunks] = useState<Trunk[]>([])
   const [trunkId, setTrunkId] = useState("")
   const [fromNumber, setFromNumber] = useState("")
@@ -58,6 +60,8 @@ export function DialerView() {
   const canKeepRoomOpen = Boolean(call?.room && agentIdentity && roomSessionOpen)
   const dialValidation = normalizeDialNumber(toNumber)
   const canDial = Boolean(trunkId && dialValidation.ok)
+  const mappedAgentIdentity = session?.user?.liveKitIdentity || ""
+  const mappedAgentName = session?.user?.name || session?.user?.email || t("dialer.console.agent")
 
   const loadTrunks = useCallback(async () => {
     try {
@@ -168,7 +172,7 @@ export function DialerView() {
       }
       setToNumber(normalized.value)
       setCall(placed)
-      setAgentIdentity(`agent-${placed.id}-${Date.now()}`)
+      setAgentIdentity(mappedAgentIdentity || `agent-${placed.id}-${Date.now()}`)
       setRoomSessionOpen(data.call.status === "active" && Boolean(placed.room))
       setStatus(data.call.status || "ringing")
       toast.success(`${t("dialer.toast.dialing")} ${placed.toNumber}`)
@@ -197,7 +201,7 @@ export function DialerView() {
     }
     setCall(joined)
     setCustomerName(c.customerName || "")
-    setAgentIdentity(`agent-${c.id}-${Date.now()}`)
+    setAgentIdentity(mappedAgentIdentity || `agent-${c.id}-${Date.now()}`)
     setStatus(c.status)
     setRoomSessionOpen(true)
     toast.success(t("dialer.toast.joining"))
@@ -312,6 +316,7 @@ export function DialerView() {
               roomSessionOpen={canKeepRoomOpen}
               onHangup={hangup}
               agentIdentity={agentIdentity}
+              agentDisplayName={mappedAgentName}
               sessionSnapshot={sessionSnapshot}
               onSessionChange={setSessionSnapshot}
               disposition={disposition}

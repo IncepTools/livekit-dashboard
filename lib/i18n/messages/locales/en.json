@@ -5,16 +5,28 @@
   },
   "auth": {
     "continue": "Continue",
-    "demo": "Use any credentials to enter the demo",
+    "demo": "No OAuth provider is configured; demo access is open.",
     "email": "Email",
     "forgot": "Forgot password?",
     "login": "Sign in",
     "password": "Password",
     "remember": "Remember me",
     "signin": "Sign in",
-    "subtitle": "Sign in to manage your LiveKit cluster",
+    "subtitle": "Use your approved workspace identity to manage LiveKit",
+    "ssoNote": "Access is mapped to an agent record and may require tenant approval.",
     "welcome": "Welcome back",
+    "error": {
+      "config": "Authentication is not configured correctly. Set AUTH_SECRET in production.",
+      "pending": "Your agent account is waiting for approval.",
+      "suspended": "This agent account is suspended.",
+      "tenant": "This account is outside the allowed tenant list."
+    },
+    "provider": {
+      "google": "Continue with Google",
+      "microsoft": "Continue with Microsoft"
+    },
     "toast": {
+      "demo": "Demo mode active",
       "welcome": "Welcome back, Operator"
     },
     "hero": {

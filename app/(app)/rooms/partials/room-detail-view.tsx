@@ -13,12 +13,13 @@ import { useParticipants } from "../rooms.hooks";
 import { ParticipantCard } from "./participant-card";
 import { ROOM_EVENTS, ROOM_LOG_LINE_COUNT } from "../rooms.constants";
 import type { RoomDetailViewProps, RoomStat } from "../rooms.types";
+import { env } from "@/env.mjs";
 
 export function RoomDetailView({ roomId }: RoomDetailViewProps) {
   const { t } = useI18n();
   const { participants } = useParticipants(roomId);
 
-  const region = process.env.NEXT_PUBLIC_LIVEKIT_REGION ?? "auto";
+  const region = env.NEXT_PUBLIC_LIVEKIT_REGION ?? "auto";
   const roomStatus =
     participants.length > 0 ? ("live" as const) : ("idle" as const);
   const totalBitrate = participants.reduce(

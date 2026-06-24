@@ -369,9 +369,15 @@ LIVEKIT_REGION=auto
 
 ### Adding New Variables
 
-1. Add to `.env.example` with a comment
-2. Access via `process.env.VARIABLE_NAME`
-3. Add to `LiveKitConfig` interface if related to LiveKit
+Environment variables are centralized and validated in [`env.mjs`](../env.mjs) (`@t3-oss/env-nextjs` + `zod`). Do **not** read `process.env` directly in application code — import the typed `env` object instead.
+
+1. Add to `.env.example` with a comment.
+2. Add a schema entry in `env.mjs` under `server` (or `client` for `NEXT_PUBLIC_*`), choosing the right helper (`intEnv`, `boolEnv`, `optBoolEnv`, `csvEnv`, or `z.string().optional()`).
+3. Add the matching `KEY: process.env.KEY` line to `runtimeEnv` (required by Next's bundler).
+4. Read it via `import { env } from "@/env.mjs"`.
+5. Add to the `LiveKitConfig` interface if related to LiveKit.
+
+> Exception: `process.env.NEXT_RUNTIME` must stay a direct read in `instrumentation.ts` so the bundler can strip Node-only imports from the Edge bundle. See [docs/authentication-and-env.md](authentication-and-env.md).
 
 ## Testing
 

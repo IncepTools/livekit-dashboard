@@ -1,29 +1,65 @@
 "use client"
 
-import { useState } from "react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { ServerCog, ArrowRight, Loader2 } from "lucide-react"
+import { useEffect, useMemo, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { getProviders, signIn, useSession } from "next-auth/react"
+import { ServerCog, ArrowRight, Loader2, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Checkbox } from "@/components/ui/checkbox"
 import { useI18n } from "@/lib/i18n"
 import { toast } from "sonner"
 
+type ProviderMap = NonNullable<Awaited<ReturnType<typeof getProviders>>>
+type LoginProvider = ProviderMap[keyof ProviderMap]
+
 export default function LoginPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { t } = useI18n()
-  const [loading, setLoading] = useState(false)
+  const { data: session, status } = useSession()
+  const [providers, setProviders] = useState<LoginProvider[]>([])
+  const [loadingProvider, setLoadingProvider] = useState<string | null>(null)
 
-  function onSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setLoading(true)
-    setTimeout(() => {
-      setLoading(false)
-      toast.success(t("auth.toast.welcome"))
-      router.push("/dashboard")
-    }, 800)
+  const error = searchParams.get("error")
+  const errorMessage = useMemo(() => {
+    if (!error) return null
+    const known = ["pending", "tenant", "suspended", "config"]
+    return t(`auth.error.${known.includes(error) ? error : "config"}`)
+  }, [error, t])
+  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard"
+  const sortedProviders = useMemo(() => [...providers].sort((a, b) => a.name.localeCompare(b.name)), [providers])
+
+  useEffect(() => {
+    getProviders()
+      .then((result) => setProviders(Object.values(result || {})))
+      .catch(() => setProviders([]))
+  }, [])
+
+  useEffect(() => {
+    if (status === "authenticated" && session.user?.status === "approved") router.replace(callbackUrl)
+  }, [callbackUrl, router, session, status])
+
+  useEffect(() => {
+    if (error === "pending") toast.warning(t("auth.error.pending"))
+    if (error === "tenant") toast.error(t("auth.error.tenant"))
+    if (error === "suspended") toast.error(t("auth.error.suspended"))
+    if (error === "config") toast.error(t("auth.error.config"))
+  }, [error, t])
+
+  function providerLabel(provider: LoginProvider) {
+    if (provider.id === "google") return t("auth.provider.google")
+    if (provider.id === "microsoft-entra-id") return t("auth.provider.microsoft")
+    return provider.name
+  }
+
+  async function startSignIn(provider: LoginProvider) {
+    setLoadingProvider(provider.id)
+    await signIn(provider.id, { callbackUrl })
+    setLoadingProvider(null)
+  }
+
+  function continueWithoutAuth() {
+    toast.success(t("auth.toast.demo"))
+    router.push("/dashboard")
   }
 
   return (
@@ -90,38 +126,44 @@ export default function LoginPage() {
             <p className="text-sm text-muted-foreground mt-1">{t("auth.subtitle")}</p>
           </div>
 
-          <form onSubmit={onSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">{t("auth.email")}</Label>
-              <Input id="email" type="email" placeholder="admin@livekit.local" required defaultValue="admin@livekit.local" />
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
+            >
+              {errorMessage}
             </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">{t("auth.password")}</Label>
-                <Link href="#" className="text-xs text-primary hover:underline">
-                  {t("auth.forgot")}
-                </Link>
-              </div>
-              <Input id="password" type="password" required defaultValue="demo-password" />
-            </div>
+          )}
 
-            <div className="flex items-center gap-2">
-              <Checkbox id="remember" defaultChecked />
-              <Label htmlFor="remember" className="text-sm font-normal text-muted-foreground cursor-pointer">
-                {t("auth.remember")}
-              </Label>
-            </div>
+          <div className="space-y-3">
+            {sortedProviders.map((provider) => (
+              <Button
+                key={provider.id}
+                type="button"
+                className="w-full justify-between"
+                size="lg"
+                variant="outline"
+                disabled={Boolean(loadingProvider)}
+                onClick={() => startSignIn(provider)}
+              >
+                <span className="inline-flex items-center gap-2">
+                  {loadingProvider === provider.id ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
+                  {providerLabel(provider)}
+                </span>
+                <ArrowRight className="size-4" />
+              </Button>
+            ))}
 
-            <Button type="submit" className="w-full" size="lg" disabled={loading}>
-              {loading ? <Loader2 className="size-4 animate-spin" /> : (
-                <>
-                  {t("auth.signin")} <ArrowRight className="size-4" />
-                </>
-              )}
-            </Button>
+            {providers.length === 0 && (
+              <Button type="button" className="w-full" size="lg" onClick={continueWithoutAuth}>
+                {t("auth.continue")} <ArrowRight className="size-4" />
+              </Button>
+            )}
 
-            <p className="text-xs text-center text-muted-foreground">{t("auth.demo")}</p>
-          </form>
+            <p className="text-xs text-center text-muted-foreground">
+              {providers.length > 0 ? t("auth.ssoNote") : t("auth.demo")}
+            </p>
+          </div>
         </div>
       </div>
     </div>

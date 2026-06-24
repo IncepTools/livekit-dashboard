@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
 import { withApiLogging } from "@/lib/server-logger"
+import { env } from "@/env.mjs"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -32,7 +33,7 @@ async function handleGET(_req: Request, ctx: Ctx) {
       quality: "good" as const,
       device: "unknown",
       browser: "unknown",
-      region: process.env.LIVEKIT_REGION ?? "auto",
+      region: env.LIVEKIT_REGION ?? "auto",
       pingMs: 0,
       packetLoss: 0,
       joinedAt: new Date(Number(p.joinedAt ?? 0) * 1000).toISOString(),

@@ -11,14 +11,17 @@ import { initCall, Call } from "./models/call"
 import { initCustomer, Customer } from "./models/customer"
 import { initCallMessage, CallMessage } from "./models/call-message"
 import { initCallRecording, CallRecording } from "./models/call-recording"
+import { initAgent, Agent } from "./models/agent"
 
 export { WebhookEvent } from "./models/webhook-event"
 export { Call } from "./models/call"
 export { Customer } from "./models/customer"
 export { CallMessage } from "./models/call-message"
 export { CallRecording } from "./models/call-recording"
+export { Agent } from "./models/agent"
 export type { EventSource, EventLevel } from "./models/webhook-event"
 export type { CallDirection, CallStatus } from "./models/call"
+export type { AgentRole, AgentStatus } from "./models/agent"
 
 let ready: Promise<void> | null = null
 
@@ -60,6 +63,7 @@ export function initDb(): Promise<void> {
     initCustomer(sequelize)
     initCallMessage(sequelize)
     initCallRecording(sequelize)
+    initAgent(sequelize)
 
     // Relations (FK columns are plain integers; we keep constraints: false so
     // sync order and SQLite stay simple, and join manually in the repo).
@@ -75,6 +79,7 @@ export function initDb(): Promise<void> {
     // alter:true (unreliable on SQLite) and sequelize.sync() (iterates the
     // model map by name, which production minification mangles).
     await syncModel(WebhookEvent)
+    await syncModel(Agent)
     await syncModel(Customer)
     await syncModel(Call)
     await syncModel(CallMessage)
@@ -90,5 +95,5 @@ export function initDb(): Promise<void> {
 /** Await schema readiness, returning the models. */
 export async function db() {
   await initDb()
-  return { WebhookEvent, Call, Customer, CallMessage, CallRecording }
+  return { WebhookEvent, Call, Customer, CallMessage, CallRecording, Agent }
 }

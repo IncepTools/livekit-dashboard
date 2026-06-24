@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService } from "@/lib/livekit-server"
 import { withApiLogging } from "@/lib/server-logger"
+import { env } from "@/env.mjs"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -33,7 +34,7 @@ async function handleGET(_req: Request) {
         participants: r.numParticipants ?? 0,
         publishers: r.numPublishers ?? 0,
         maxParticipants: r.maxParticipants ?? 0,
-        region: process.env.LIVEKIT_REGION ?? "auto",
+        region: env.LIVEKIT_REGION ?? "auto",
         codec: "VP8" as const,
         bitrate: 0,
         status: (r.numParticipants ?? 0) > 0 ? ("live" as const) : ("idle" as const),

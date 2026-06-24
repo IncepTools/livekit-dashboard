@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
+import { signOut, useSession } from "next-auth/react"
 import { Bell, Command, Search, LogOut, User2, Languages, ServerCog, Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -36,8 +37,16 @@ const items = [
 
 export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) {
   const { t, locale, setLocale } = useI18n()
-  const router = useRouter()
   const pathname = usePathname()
+  const { data: session } = useSession()
+  const name = session?.user?.name || t("account.operator")
+  const email = session?.user?.email || "admin@livekit.local"
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "OP"
 
   return (
     <header className="sticky top-0 z-30 h-14 border-b border-border bg-background/70 backdrop-blur-xl">
@@ -147,11 +156,11 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-9 px-2 gap-2">
                 <Avatar className="size-7">
-                  <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">OP</AvatarFallback>
+                  <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">{initials}</AvatarFallback>
                 </Avatar>
                 <div className="hidden md:flex flex-col items-start leading-tight">
-                  <span className="text-xs font-medium">{t("account.operator")}</span>
-                  <span className="text-[10px] text-muted-foreground">admin@livekit.local</span>
+                  <span className="text-xs font-medium">{name}</span>
+                  <span className="text-[10px] text-muted-foreground">{email}</span>
                 </div>
               </Button>
             </DropdownMenuTrigger>
@@ -165,7 +174,7 @@ export function Topbar({ onCommandPalette }: { onCommandPalette?: () => void }) 
                 <Settings className="size-4 me-2" /> {t("nav.settings")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => router.push("/login")} className="text-destructive focus:text-destructive">
+              <DropdownMenuItem onClick={() => signOut({ callbackUrl: "/login" })} className="text-destructive focus:text-destructive">
                 <LogOut className="size-4 me-2" /> {t("common.logout")}
               </DropdownMenuItem>
             </DropdownMenuContent>

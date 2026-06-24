@@ -98,7 +98,7 @@ The `app/` directory contains all pages and API routes using Next.js 16's App Ro
 |------|---------|
 | `app/layout.tsx` | Root layout with ThemeProvider, I18nProvider, Toaster, and Analytics |
 | `app/page.tsx` | Root page (redirects to login or dashboard) |
-| `app/login/page.tsx` | Demo login page (no real authentication) |
+| `app/login/page.tsx` | Login page — OAuth providers (or demo fallback when auth is off) |
 | `app/(app)/layout.tsx` | App shell layout (sidebar + topbar wrapper) |
 | `app/(app)/dashboard/` | Main overview dashboard |
 | `app/(app)/dialer/` | Agent softphone (dialpad, live/incoming calls, join, wrap-up); UI in `partials/` |
@@ -400,13 +400,9 @@ app/api/* routes
 
 ## Extension Points
 
-### Adding Real Authentication
+### Authentication
 
-Replace the demo login by:
-1. Adding `app/middleware.ts` with session validation
-2. Integrating an auth provider (NextAuth, Clerk, Supabase Auth)
-3. Protecting the `(app)` route group in middleware
-4. Updating `/login` to use the real auth flow
+Real OAuth (Auth.js / NextAuth v5) is **implemented** — Google & Microsoft Entra ID, with tenant restriction and an approval workflow. Auth is off until a provider is configured, in which case `/login` falls back to the demo portal. Key files: `auth.ts`, `proxy.ts` (Edge middleware gate), `lib/auth-policy.ts`, `lib/auth-agent.ts`. See [docs/authentication-and-env.md](authentication-and-env.md) for the full flow and conditions.
 
 ### Extending the Call/Event Schema
 

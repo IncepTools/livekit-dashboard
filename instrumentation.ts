@@ -3,6 +3,8 @@
  * Initializes the relational store (Sequelize), starts the metrics collector,
  * and schedules periodic log retention. Node.js runtime only.
  */
+import { env } from "@/env.mjs"
+
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return
 
@@ -19,8 +21,8 @@ export async function register(): Promise<void> {
       message: `Log database ready (${dbDialect()})`,
       raw: {
         dialect: dbDialect(),
-        databaseUrlConfigured: Boolean(process.env.DATABASE_URL),
-        logsDbPath: process.env.DB_PATH || process.env.LOGS_DB_PATH || null,
+        databaseUrlConfigured: Boolean(env.DATABASE_URL),
+        logsDbPath: env.DB_PATH || env.LOGS_DB_PATH || null,
       },
     })
   } catch (err) {
@@ -34,7 +36,7 @@ export async function register(): Promise<void> {
 
   // Periodic retention for the events store (the collector prunes metrics).
   const { pruneEvents } = await import("@/lib/db/repo")
-  const retainSeconds = Number(process.env.LOGS_RETENTION_SECONDS) || 14 * 24 * 60 * 60
+  const retainSeconds = env.LOGS_RETENTION_SECONDS
   const g = globalThis as unknown as { __lkLogsPrune?: boolean }
   if (!g.__lkLogsPrune) {
     g.__lkLogsPrune = true

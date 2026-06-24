@@ -9,9 +9,10 @@ import { summarizeCallCost, currencyOf } from "@/lib/call-crm"
 import { normalizeDialNumber } from "@/lib/phone-number"
 import type { EventLevel, EventSource } from "./models/webhook-event"
 import type { CallDirection, CallStatus } from "./models/call"
+import { env } from "@/env.mjs"
 
 function logRecordedEvent(input: RecordEventInput): void {
-  if (process.env.LOG_DB_EVENTS === "false") return
+  if (!env.LOG_DB_EVENTS) return
   const ts = new Date(input.ts * 1000).toISOString()
   const label = `${input.source}.${input.event}`
   const message = input.message ? ` - ${input.message}` : ""
