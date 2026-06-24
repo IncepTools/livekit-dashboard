@@ -45,7 +45,8 @@ export function CallConsole({
   const sessionDuration = sessionSnapshot?.duration || 0
   const participantCount = sessionSnapshot?.participants.length || 0
   const audioLabel = t(audioLabelFor(sessionStatus))
-  const callError = call.error || call.disconnectReason || null
+  const showDisconnectAsError = status === "failed" || status === "dropped"
+  const callError = call.error || (showDisconnectAsError ? call.disconnectReason : null)
 
   return (
     <div className="space-y-4">

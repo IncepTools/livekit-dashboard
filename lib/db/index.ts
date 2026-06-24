@@ -4,7 +4,7 @@
  * and the boot instrumentation hook.
  */
 
-import { DataTypes, type Model, type ModelStatic } from "sequelize"
+import { type Model, type ModelStatic } from "sequelize"
 import { getSequelize } from "./sequelize"
 import { initWebhookEvent, WebhookEvent } from "./models/webhook-event"
 import { initCall, Call } from "./models/call"

@@ -34,6 +34,15 @@ function attr(attrs: Record<string, string>, ...keys: string[]): string | null {
   return null
 }
 
+function normalizedSipCallStatus(attrs: Record<string, string>): string | null {
+  const value = attr(attrs, "sip.callStatus", "sip.call_status", "sipCallStatus", "callStatus")
+  return value ? value.trim().toLowerCase().replace(/[\s-]+/g, "_") : null
+}
+
+function isAnsweredSipCallStatus(status: string | null): boolean {
+  return Boolean(status && ["active", "answered", "connected", "in_progress", "bridged"].includes(status))
+}
+
 function joinedMs(p: { joinedAt?: unknown }): number {
   const raw = typeof p.joinedAt === "number" || typeof p.joinedAt === "string" ? Number(p.joinedAt) : NaN
   return Number.isFinite(raw) && raw > 0 ? raw * 1000 : Date.now()
@@ -114,6 +123,7 @@ export async function reconcileCalls(): Promise<void> {
       const trunkId = attr(attrs, "sip.trunkID", "sip.trunkId", "sip.trunk_id", "sipTrunkId", "sipTrunkID")
       const fromNumber = attr(attrs, "sip.phoneNumber", "sip.from", "sip.callFrom", "sip.call.from", "sipPhoneNumber")
       const toNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.to", "sip.callTo", "sip.call.to", "sipTrunkPhoneNumber")
+      const sipCallStatus = normalizedSipCallStatus(attrs)
       const identity = p.identity || null
       liveKeys.add(key(sipCallId, room.name, identity))
       const existing = await findCallByMatch({ sipCallId, room: room.name, participantIdentity: identity })
@@ -134,7 +144,7 @@ export async function reconcileCalls(): Promise<void> {
         && existingAnsweredMs !== null
         && existingAnsweredMs <= startedAt.getTime()
       const answeredMs = direction === "outbound"
-        ? sipJoinedMs
+        ? (existingAnsweredMs ?? (isAnsweredSipCallStatus(sipCallStatus) ? Date.now() : null))
         : firstAgentJoinedMs ?? (staleInboundAnswer ? null : existingAnsweredMs)
       const isAnswered = answeredMs !== null
       const mappedAgent = firstAgent ? await resolveAgentByIdentity(firstAgent.identity, firstAgent.name) : null
@@ -155,12 +165,14 @@ export async function reconcileCalls(): Promise<void> {
           metadata: {
             state: p.state,
             kind: (p as { kind?: number }).kind,
+            sipCallStatus,
             trackCount: tracks.length,
             tracks,
             attributes: attrs,
             ...lifecycleMetadata({
               callerJoinedAt: new Date(sipJoinedMs).toISOString(),
               sipJoinedAt: new Date(sipJoinedMs).toISOString(),
+              outboundDialStartedAt: direction === "outbound" ? new Date(sipJoinedMs).toISOString() : undefined,
               agentJoinedAt: firstAgentJoinedMs ? new Date(firstAgentJoinedMs).toISOString() : undefined,
               answeredAt: answeredMs ? new Date(answeredMs).toISOString() : undefined,
               pickupDelaySec: answeredMs ? Math.max(0, Math.round((answeredMs - sipJoinedMs) / 1000)) : undefined,
