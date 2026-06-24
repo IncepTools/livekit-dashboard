@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.12.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.11.0...v1.12.0) (2026-06-24)
+
+
+### Features
+
+* **auth:** OAuth providers, tenant policy, and centralized env validation ([#47](https://github.com/IncepTools/livekit-dashboard/issues/47)) ([3fdf1a8](https://github.com/IncepTools/livekit-dashboard/commit/3fdf1a8860d26454182f0d5593bca47bc55a42c6))
+
 ## [1.11.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.10.0...v1.11.0) (2026-06-23)
 
 
