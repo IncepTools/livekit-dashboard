@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { Suspense, useEffect, useMemo, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { getProviders, signIn, useSession } from "next-auth/react"
 import { ServerCog, ArrowRight, Loader2, ShieldCheck } from "lucide-react"
@@ -11,7 +11,7 @@ import { toast } from "sonner"
 type ProviderMap = NonNullable<Awaited<ReturnType<typeof getProviders>>>
 type LoginProvider = ProviderMap[keyof ProviderMap]
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { t } = useI18n()
@@ -167,5 +167,13 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   )
 }
