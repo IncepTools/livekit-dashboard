@@ -4,25 +4,18 @@ import { useEffect, useRef, useState, useCallback } from "react"
 import Link from "next/link"
 import { useSession } from "next-auth/react"
 import {
-  Phone,
-  PhoneIncoming,
-  PhoneOutgoing,
   Radio,
-  Clock3,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { PageHeader } from "@/components/ui/page-header"
-import { EmptyState } from "@/components/ui/empty-state"
 import { toast } from "sonner"
-import { cn } from "@/lib/utils"
-import { statusStyles } from "@/lib/call-format"
 import { type CallSessionSnapshot } from "@/components/shared/livekit-call-session"
 import { normalizeDialNumber } from "@/lib/phone-number"
 import { useI18n } from "@/lib/i18n"
-import type { Trunk, ActiveCall, RecentCall, CallPollRow, LiveCall } from "../dialer.types"
+import type { Trunk, ActiveCall, CallPollRow, LiveCall } from "../dialer.types"
 import { TERMINAL } from "../dialer.constants"
 import { AgentStrip } from "./agent-strip"
 import { Dialpad } from "./dialpad"
@@ -48,7 +41,6 @@ export function DialerView() {
   const [priority, setPriority] = useState("normal")
   const [notes, setNotes] = useState("")
   const [savingWrap, setSavingWrap] = useState(false)
-  const [recent, setRecent] = useState<RecentCall[]>([])
   const [live, setLive] = useState<LiveCall[]>([])
   const [joiningId, setJoiningId] = useState<number | null>(null)
 
@@ -72,13 +64,6 @@ export function DialerView() {
     } catch { /* ignore */ }
   }, [])
 
-  const loadRecent = useCallback(async () => {
-    try {
-      const d = await fetch("/api/calls?pageSize=8").then((r) => r.json())
-      setRecent((d.calls || []) as RecentCall[])
-    } catch { /* ignore */ }
-  }, [])
-
   const loadLive = useCallback(async () => {
     try {
       const d = await fetch("/api/calls?live=1&pageSize=20").then((r) => r.json())
@@ -86,7 +71,7 @@ export function DialerView() {
     } catch { /* ignore */ }
   }, [])
 
-  useEffect(() => { loadTrunks(); loadRecent() }, [loadTrunks, loadRecent])
+  useEffect(() => { loadTrunks() }, [loadTrunks])
 
   // Keep the live/incoming list fresh so an agent can pick up calls placed
   // elsewhere (inbound or another agent's outbound) without a manual refresh.
@@ -216,7 +201,7 @@ export function DialerView() {
     setRoomSessionOpen(false)
     setStatus((s) => (TERMINAL.includes(s) ? s : "dropped"))
     toast.warning(t("dialer.toast.callCut"))
-    loadRecent(); loadLive()
+    loadLive()
     if (call) {
       fetch(`/api/calls/${call.id}`)
         .then((r) => r.json())
@@ -254,7 +239,6 @@ export function DialerView() {
       }
       toast.success(t("dialer.toast.callSaved"))
       resetDialer()
-      loadRecent()
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("dialer.toast.saveFailed"))
     } finally {
@@ -335,7 +319,7 @@ export function DialerView() {
           )}
         </div>
 
-        {/* Side: setup + recent */}
+        {/* Side: setup + live calls */}
         <div className="space-y-4">
           <section className="rounded-xl bg-card p-4 ring-1 ring-border">
             <div className="mb-4 flex items-center justify-between gap-2">
@@ -385,36 +369,6 @@ export function DialerView() {
           </section>
 
           {!call && <LiveCalls calls={live} joiningId={joiningId} onJoin={joinCall} />}
-
-          <section className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <div className="inline-flex items-center gap-2">
-                <Clock3 className="size-4 text-primary" />
-                <span className="text-sm font-semibold">{t("dialer.recent.title")}</span>
-              </div>
-              <Link href="/calls" className="text-xs text-primary hover:underline">{t("common.viewAll")}</Link>
-            </div>
-            {recent.length === 0 ? (
-              <div className="p-4"><EmptyState icon={Phone} title={t("dialer.recent.empty")} description={t("dialer.recent.emptyHint")} /></div>
-            ) : (
-              <ul className="divide-y divide-border">
-                {recent.map((c) => (
-                  <li key={c.id}>
-                    <Link href={`/calls/${c.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-accent/40">
-                      <div className={cn("grid size-8 shrink-0 place-items-center rounded-lg ring-1", c.direction === "inbound" ? "bg-chart-2/10 text-chart-2 ring-chart-2/20" : "bg-primary/10 text-primary ring-primary/20")}>
-                        {c.direction === "inbound" ? <PhoneIncoming className="size-4" /> : <PhoneOutgoing className="size-4" />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-medium">{c.customerName || c.customerPhone || c.toNumber || c.fromNumber || t("dialer.recent.unknown")}</div>
-                        <div className="truncate font-mono text-[11px] text-muted-foreground">{c.customerPhone || c.toNumber || c.fromNumber || "-"}</div>
-                      </div>
-                      <span className={cn("text-[10px] font-semibold px-1.5 py-0.5 rounded ring-1", statusStyles[c.status] || statusStyles.created)}>{c.status}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
         </div>
       </div>
     </div>

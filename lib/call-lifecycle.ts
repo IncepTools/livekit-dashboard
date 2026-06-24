@@ -68,6 +68,17 @@ function errorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err)
 }
 
+/**
+ * LiveKit returns "could not find object" (twirp not_found) when the room no
+ * longer exists on a node — including orphaned entries left in the Redis room
+ * store after a node restart. Either way the room is gone, so cleanup is done
+ * and must not keep retrying.
+ */
+function isRoomAlreadyGone(err: unknown): boolean {
+  const message = errorMessage(err).toLowerCase()
+  return message.includes("could not find object") || message.includes("not found") || message.includes("notfound")
+}
+
 function str(value: unknown): string | null {
   if (typeof value === "string" && value.trim()) return value.trim()
   if (typeof value === "number" || typeof value === "boolean") return String(value)
@@ -172,7 +183,10 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
     await svc.deleteRoom(room)
     result.deleted = true
   } catch (err) {
-    result.deleteError = errorMessage(err)
+    // An already-gone / orphaned room is effectively cleaned up — don't fail
+    // and don't keep retrying it on every reconcile pass.
+    if (isRoomAlreadyGone(err)) result.deleted = true
+    else result.deleteError = errorMessage(err)
   }
 
   const deletedAt = new Date()
@@ -185,7 +199,9 @@ export async function drainCallRoom(input: DrainCallRoomInput): Promise<DrainCal
     room,
     callId: input.callId === undefined || input.callId === null ? null : String(input.callId),
     sipCallId: input.sipCallId ?? null,
-    message: result.deleted ? `Deleted room ${room}` : `Room ${room} cleanup attempted`,
+    message: result.deleted
+      ? `Deleted room ${room}`
+      : `Room ${room} cleanup failed${result.deleteError ? `: ${result.deleteError}` : ""}`,
     raw: { reason: input.reason, deleted: result.deleted, deleteError: result.deleteError },
   })
   await persistRoomLifecycle(input, {

@@ -26,6 +26,15 @@ function attr(attrs: Record<string, string>, ...keys: string[]): string | null {
   return null
 }
 
+function normalizedSipCallStatus(attrs: Record<string, string>): string | null {
+  const value = attr(attrs, "sip.callStatus", "sip.call_status", "sipCallStatus", "callStatus")
+  return value ? value.trim().toLowerCase().replace(/[\s-]+/g, "_") : null
+}
+
+function isAnsweredSipCallStatus(status: string | null): boolean {
+  return Boolean(status && ["active", "answered", "connected", "in_progress", "bridged"].includes(status))
+}
+
 function isSipIdentity(value: string | null | undefined): boolean {
   return Boolean(value && /^sip[_-]/i.test(value))
 }
@@ -185,6 +194,8 @@ async function handlePOST(req: Request) {
     // trunk number. Which one is "from" vs "to" depends on direction (resolved below).
     const remoteNumber = attr(attrs, "sip.phoneNumber", "sip.callFrom", "sip.call.from", "sipPhoneNumber")
     const trunkNumber = attr(attrs, "sip.trunkPhoneNumber", "sip.callTo", "sip.call.to", "sipTrunkPhoneNumber")
+    const sipCallStatus = normalizedSipCallStatus(attrs)
+    const sipCallAnswered = isAnsweredSipCallStatus(sipCallStatus)
     // ParticipantInfo_Kind.SIP === 3
     const isSip = Boolean(sipCallId) || (ev.participant as { kind?: number } | undefined)?.kind === 3 || isSipIdentity(participant)
     const ts = Number(ev.createdAt ?? Math.floor(Date.now() / 1000))
@@ -265,8 +276,9 @@ async function handlePOST(req: Request) {
       const resolvedAgent = isSip ? null : await resolveAgentByIdentity(participant, participantName)
 
       if (event === "participant_joined" && isSip) {
-        const answeredAt = direction === "outbound" ? happenedAt : existingAnsweredAt
-        const status: CallStatus = direction === "outbound" || currentStatus === "active" ? "active" : "ringing"
+        const outboundAnswered = direction === "outbound" && sipCallAnswered
+        const answeredAt = outboundAnswered ? (existingAnsweredAt ?? happenedAt) : existingAnsweredAt
+        const status: CallStatus = outboundAnswered || currentStatus === "active" ? "active" : "ringing"
         const updated = (await mergeCallData(match, {
           ...normalized.patch,
           direction,
@@ -286,14 +298,15 @@ async function handlePOST(req: Request) {
               callerJoinedAt: happenedAt.toISOString(),
               sipJoinedAt: happenedAt.toISOString(),
               inboundRingStartedAt: direction === "inbound" ? happenedAt.toISOString() : undefined,
-              answeredAt: direction === "outbound" ? happenedAt.toISOString() : undefined,
-              pickupDelaySec: direction === "outbound" ? secondsBetween(str(existing?.startedAt) ?? str(existing?.createdAt), happenedAt) : undefined,
+              outboundDialStartedAt: direction === "outbound" ? happenedAt.toISOString() : undefined,
+              answeredAt: outboundAnswered ? answeredAt?.toISOString() : undefined,
+              pickupDelaySec: outboundAnswered ? secondsBetween(str(existing?.startedAt) ?? str(existing?.createdAt), answeredAt) : undefined,
             }),
             sipParticipant: { identity: participant, sid: participantSid, joinedAt: happenedAt.toISOString() },
           },
         })) as Record<string, unknown>
-        if (direction === "outbound") {
-          const waitSec = secondsBetween(str(updated.startedAt) ?? str(updated.createdAt), happenedAt)
+        if (outboundAnswered) {
+          const waitSec = secondsBetween(str(updated.startedAt) ?? str(updated.createdAt), answeredAt)
           await recordLifecycle({
             event: "call.lifecycle.answered",
             ts,
@@ -302,7 +315,18 @@ async function handlePOST(req: Request) {
             call: updated,
             sipCallId,
             message: waitSec === null ? "Outbound call answered" : `Outbound call answered after ${waitSec}s`,
-            raw: { direction, waitSec },
+            raw: { direction, sipCallStatus, waitSec },
+          })
+        } else if (direction === "outbound") {
+          await recordLifecycle({
+            event: "call.outbound.dialing",
+            ts,
+            room,
+            participant,
+            call: updated,
+            sipCallId,
+            message: "Outbound SIP leg is dialing",
+            raw: { direction, sipCallStatus },
           })
         } else {
           await recordLifecycle({
@@ -480,15 +504,36 @@ async function handlePOST(req: Request) {
           raw: { direction, terminalStatus, durationSec },
         })
       } else if (isSip) {
-        await mergeCallData(match, {
+        const shouldMarkAnswered = direction === "outbound"
+          && sipCallAnswered
+          && !existingAnsweredAt
+          && !isTerminalCallStatus(currentStatus)
+        const updated = await mergeCallData(match, {
           ...normalized.patch,
+          ...(shouldMarkAnswered ? { status: "active" as CallStatus, answeredAt: happenedAt } : {}),
           metadata: {
             ...(isRecord(normalized.patch.metadata) ? normalized.patch.metadata : {}),
+            attributes: attrs,
             ...lifecycleMetadata({
+              answeredAt: shouldMarkAnswered ? happenedAt.toISOString() : undefined,
+              pickupDelaySec: shouldMarkAnswered ? secondsBetween(str(existing?.startedAt) ?? str(existing?.createdAt), happenedAt) : undefined,
               firstCallerMediaAt: event === "track_published" ? happenedAt.toISOString() : undefined,
             }),
           },
-        })
+        }) as Record<string, unknown> | null
+        if (shouldMarkAnswered) {
+          const waitSec = secondsBetween(str(updated?.startedAt) ?? str(updated?.createdAt), happenedAt)
+          await recordLifecycle({
+            event: "call.lifecycle.answered",
+            ts,
+            room,
+            participant,
+            call: updated,
+            sipCallId: str(updated?.sipCallId) ?? sipCallId,
+            message: waitSec === null ? "Outbound call answered" : `Outbound call answered after ${waitSec}s`,
+            raw: { direction, sipCallStatus, waitSec },
+          })
+        }
       } else if (existing) {
         await mergeCallData(match, {
           metadata: {

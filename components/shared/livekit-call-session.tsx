@@ -59,6 +59,7 @@ interface TokenResponse {
   token?: string
   url?: string
   signalPath?: "v0" | "v1"
+  identity?: string
   error?: string
 }
 
@@ -129,6 +130,7 @@ async function requestToken(roomName: string, identity: string, displayName: str
     token: data.token,
     url: data.url,
     signalPath: data.signalPath,
+    identity: data.identity,
   }
 }
 
