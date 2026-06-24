@@ -20,6 +20,7 @@ import {
   type VideoGrant,
 } from 'livekit-server-sdk'
 import { toHttpLiveKitUrl, toWebsocketLiveKitUrl } from '@/lib/livekit-url'
+import { env } from '@/env.mjs'
 
 // Configuration interface
 export interface LiveKitConfig {
@@ -57,21 +58,21 @@ export interface TokenGrants {
  * Get LiveKit configuration from environment variables
  */
 export function getLiveKitConfig(): LiveKitConfig {
-  const url = toHttpLiveKitUrl(process.env.LIVEKIT_URL)
+  const url = toHttpLiveKitUrl(env.LIVEKIT_URL)
   const clientUrl =
-    toWebsocketLiveKitUrl(process.env.LIVEKIT_CLIENT_URL) ??
-    toWebsocketLiveKitUrl(process.env.NEXT_PUBLIC_LIVEKIT_URL) ??
-    toWebsocketLiveKitUrl(process.env.LIVEKIT_WS_URL) ??
+    toWebsocketLiveKitUrl(env.LIVEKIT_CLIENT_URL) ??
+    toWebsocketLiveKitUrl(env.NEXT_PUBLIC_LIVEKIT_URL) ??
+    toWebsocketLiveKitUrl(env.LIVEKIT_WS_URL) ??
     toWebsocketLiveKitUrl(url)
-  const signalPath = normalizeClientSignalPath(process.env.LIVEKIT_CLIENT_SIGNAL_PATH)
+  const signalPath = normalizeClientSignalPath(env.LIVEKIT_CLIENT_SIGNAL_PATH)
 
   return {
     url,
     clientUrl,
     clientSignalPath: signalPath,
-    apiKey: process.env.LIVEKIT_API_KEY,
-    apiSecret: process.env.LIVEKIT_API_SECRET,
-    region: process.env.LIVEKIT_REGION ?? 'auto',
+    apiKey: env.LIVEKIT_API_KEY,
+    apiSecret: env.LIVEKIT_API_SECRET,
+    region: env.LIVEKIT_REGION ?? 'auto',
   }
 }
 
@@ -137,7 +138,7 @@ export function isLiveKitConfigured(): boolean {
  * enabling `prometheus_port` in the LiveKit server config.
  */
 export function getPrometheusUrl(): string | undefined {
-  return process.env.LIVEKIT_PROMETHEUS_URL || undefined
+  return env.LIVEKIT_PROMETHEUS_URL || undefined
 }
 
 /**

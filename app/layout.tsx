@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import Script from "next/script"
 import { ThemeProvider } from "@/components/theme-provider"
+import { SessionProvider } from "@/components/auth/session-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { I18nProvider } from "@/lib/i18n"
 import "./globals.css"
@@ -34,13 +35,15 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} bg-background dark`}>
-      <body className="font-sans antialiased min-h-screen">
+      <body className="font-sans antialiased min-h-screen" suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <I18nProvider>
-            {children}
-            <Toaster richColors position="top-right" />
-          </I18nProvider>
+          <SessionProvider>
+            <I18nProvider>
+              {children}
+              <Toaster richColors position="top-right" />
+            </I18nProvider>
+          </SessionProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -3,15 +3,19 @@
  * go through here so routes stay thin and the SQL stays in one place.
  */
 
+import { randomUUID } from "node:crypto"
 import { Op } from "sequelize"
 import { db } from "./index"
+import { generateCredentials } from "@/lib/agent-credentials"
 import { summarizeCallCost, currencyOf } from "@/lib/call-crm"
 import { normalizeDialNumber } from "@/lib/phone-number"
 import type { EventLevel, EventSource } from "./models/webhook-event"
 import type { CallDirection, CallStatus } from "./models/call"
+import type { AgentAttrs } from "./models/agent"
+import { env } from "@/env.mjs"
 
 function logRecordedEvent(input: RecordEventInput): void {
-  if (process.env.LOG_DB_EVENTS === "false") return
+  if (!env.LOG_DB_EVENTS) return
   const ts = new Date(input.ts * 1000).toISOString()
   const label = `${input.source}.${input.event}`
   const message = input.message ? ` - ${input.message}` : ""
@@ -318,20 +322,32 @@ function stripCustomerProfileFields<T extends Partial<UpsertCallInput>>(patch: T
   return out
 }
 
-function callWithJoinedCustomer(row: Record<string, unknown>): Record<string, unknown> {
+function callWithRelations(row: Record<string, unknown>): Record<string, unknown> {
+  let out = row
   const customer = rec(row.customer)
-  if (!Object.keys(customer).length) return row
-
-  return {
-    ...row,
-    customerRefId: num(customer.id) ?? row.customerRefId ?? null,
-    customerId: str(customer.externalId),
-    customerName: str(customer.name),
-    customerPhone: str(customer.phone),
-    customerEmail: str(customer.email),
-    customerCompany: str(customer.company),
-    customer,
+  if (Object.keys(customer).length) {
+    out = {
+      ...out,
+      customerRefId: num(customer.id) ?? row.customerRefId ?? null,
+      customerId: str(customer.externalId),
+      customerName: str(customer.name),
+      customerPhone: str(customer.phone),
+      customerEmail: str(customer.email),
+      customerCompany: str(customer.company),
+      customer,
+    }
   }
+  const agent = rec(row.agent)
+  if (Object.keys(agent).length) {
+    out = {
+      ...out,
+      // agentId stays the stable uuid; the name is resolved from the agents
+      // table (join), with the CRM-editable column as a manual override.
+      agentName: str(out.agentName) ?? str(agent.name),
+      agent: { uuid: agent.uuid, name: agent.name, email: agent.email, status: agent.status },
+    }
+  }
+  return out
 }
 
 /** Merge only the call-level JSON aggregates + array tags/flags onto the row. */
@@ -815,15 +831,20 @@ function assembleTranscript(rows: Array<Record<string, unknown>>): unknown[] {
 
 /** Load a call and reassemble its transcript + recordings from the child tables. */
 export async function getCallById(id: number): Promise<Record<string, unknown> | null> {
-  const { Call, Customer, CallMessage, CallRecording } = await db()
-  const row = await Call.findByPk(id, { include: [{ model: Customer, as: "customer", required: false }] })
+  const { Call, Customer, CallMessage, CallRecording, Agent } = await db()
+  const row = await Call.findByPk(id, {
+    include: [
+      { model: Customer, as: "customer", required: false },
+      { model: Agent, as: "agent", required: false, attributes: ["uuid", "name", "email", "status"] },
+    ],
+  })
   if (!row) return null
   const [messages, recordings] = await Promise.all([
     CallMessage.findAll({ where: { callId: id }, order: [["idx", "ASC"], ["id", "ASC"]], raw: true }) as unknown as Promise<Array<Record<string, unknown>>>,
     CallRecording.findAll({ where: { callId: id }, order: [["id", "ASC"]], raw: true }) as unknown as Promise<Array<Record<string, unknown>>>,
   ])
   return {
-    ...callWithJoinedCustomer(row.toJSON() as unknown as Record<string, unknown>),
+    ...callWithRelations(row.toJSON() as unknown as Record<string, unknown>),
     transcript: assembleTranscript(messages),
     recordings: recordings.map((r) => ({
       url: r.url, kind: r.kind, mimeType: r.mimeType, durationSec: r.durationSec, sizeBytes: r.sizeBytes, egressId: r.egressId, startedAt: r.startedAt,
@@ -880,7 +901,7 @@ function buildCallWhere(opts: CallFilters): Record<string, unknown> {
   else if (opts.status && opts.status !== "all") where.status = opts.status
   if (opts.priority && opts.priority !== "all") where.priority = opts.priority
   if (opts.sentiment && opts.sentiment !== "all") where.sentiment = opts.sentiment
-  if (opts.agent && opts.agent !== "all") where.agentName = opts.agent
+  if (opts.agent && opts.agent !== "all") where["$agent.name$"] = opts.agent
   if (opts.campaign && opts.campaign !== "all") where.campaignName = opts.campaign
   if (opts.queue && opts.queue !== "all") where.queueName = opts.queue
   const createdAt: Record<symbol, Date> = {}
@@ -901,6 +922,7 @@ function buildCallWhere(opts: CallFilters): Record<string, unknown> {
       { "$customer.email$": { [Op.like]: like } },
       { "$customer.company$": { [Op.like]: like } },
       { agentName: { [Op.like]: like } },
+      { "$agent.name$": { [Op.like]: like } },
       { queueName: { [Op.like]: like } },
       { campaignName: { [Op.like]: like } },
       { disposition: { [Op.like]: like } },
@@ -918,7 +940,7 @@ export async function listCalls(opts: CallFilters & {
   sort?: string | null
   order?: string | null
 } = {}) {
-  const { Call, Customer } = await db()
+  const { Call, Customer, Agent } = await db()
   const page = Math.max(1, opts.page ?? 1)
   const pageSize = Math.min(200, Math.max(1, opts.pageSize ?? 50))
   const where = buildCallWhere(opts)
@@ -927,14 +949,17 @@ export async function listCalls(opts: CallFilters & {
   const sequelize = Call.sequelize!
   const { rows, count } = await Call.findAndCountAll({
     where,
-    include: [{ model: Customer, as: "customer", required: false }],
+    include: [
+      { model: Customer, as: "customer", required: false },
+      { model: Agent, as: "agent", required: false, attributes: ["uuid", "name", "email", "status"] },
+    ],
     distinct: true,
     order: [[sequelize.literal(`"Call"."${sortCol}"`), sortDir]],
     limit: pageSize,
     offset: (page - 1) * pageSize,
   })
   return {
-    calls: rows.map((r) => callWithJoinedCustomer(r.toJSON() as unknown as Record<string, unknown>)),
+    calls: rows.map((r) => callWithRelations(r.toJSON() as unknown as Record<string, unknown>)),
     total: count,
     page,
     pageSize,
@@ -944,12 +969,15 @@ export async function listCalls(opts: CallFilters & {
 
 /** SQL-side aggregates over the current filter set — scales to 100k+ without loading rows. */
 export async function callStats(opts: CallFilters = {}) {
-  const { Call, Customer } = await db()
+  const { Call, Customer, Agent } = await db()
   const sequelize = Call.sequelize!
   const where = buildCallWhere(opts)
   const fn = sequelize.fn.bind(sequelize)
   const lit = sequelize.literal.bind(sequelize)
-  const include = [{ model: Customer, as: "customer", required: false, attributes: [] }]
+  const include = [
+    { model: Customer, as: "customer", required: false, attributes: [] },
+    { model: Agent, as: "agent", required: false, attributes: [] },
+  ]
   const callStatus = lit('"Call"."status"') as unknown as string
   const callDirection = lit('"Call"."direction"') as unknown as string
   const talkDuration = lit('COALESCE("Call"."talk_duration_sec", "Call"."duration_sec")')
@@ -1001,7 +1029,7 @@ export async function callStats(opts: CallFilters = {}) {
 
 /** Distinct values for the calls filter dropdowns. */
 export async function callFacets() {
-  const { Call } = await db()
+  const { Call, Agent } = await db()
   const distinct = async (col: string) => {
     const rows = await Call.findAll({
       attributes: [col],
@@ -1013,11 +1041,21 @@ export async function callFacets() {
     })
     return rows.map((r) => (r as unknown as Record<string, unknown>)[col]).filter((v): v is string => Boolean(v))
   }
-  const [agents, campaigns, queues] = await Promise.all([
-    distinct("agentName"),
+  // Agents come from the agents table (the source of truth for the mapping),
+  // not from a denormalized call column.
+  const agentRows = (await Agent.findAll({
+    attributes: ["name"],
+    where: { name: { [Op.ne]: null } },
+    group: ["name"],
+    order: [["name", "ASC"]],
+    limit: 200,
+    raw: true,
+  })) as unknown as Array<{ name: string | null }>
+  const [campaigns, queues] = await Promise.all([
     distinct("campaignName"),
     distinct("queueName"),
   ])
+  const agents = agentRows.map((r) => r.name).filter((v): v is string => Boolean(v))
   return { agents, campaigns, queues }
 }
 
@@ -1157,4 +1195,104 @@ export async function callsSummary(windowSeconds: number) {
     .filter((d) => d > 0)
   const avg = durations.length ? Math.round(durations.reduce((a, b) => a + b, 0) / durations.length) : 0
   return { active, finished, avgDurationSec: avg }
+}
+
+// ---------- Agents ----------
+
+export interface AgentRow {
+  uuid: string
+  email: string | null
+  name: string | null
+  image: string | null
+  provider: string
+  status: AgentAttrs["status"]
+  role: AgentAttrs["role"]
+  kind: AgentAttrs["kind"]
+  liveKitIdentity: string
+  apiKeyId: string | null
+  lastLoginAt: string | null
+  createdAt: string | null
+  callCount: number
+}
+
+/** All agents with their resolved call count (calls.agentId === agent.uuid). */
+export async function listAgents(): Promise<AgentRow[]> {
+  const { Agent, Call } = await db()
+  const agents = (await Agent.findAll({ order: [["created_at", "DESC"]], raw: true })) as unknown as Array<
+    AgentAttrs & { createdAt: string | null }
+  >
+  const counts = (await Call.findAll({
+    attributes: ["agentId", [Call.sequelize!.fn("COUNT", "*"), "c"]],
+    where: { agentId: { [Op.ne]: null } } as Record<string, unknown>,
+    group: ["agentId"],
+    raw: true,
+  })) as unknown as Array<{ agentId: string; c: number }>
+  const countMap = new Map(counts.map((r) => [r.agentId, Number(r.c) || 0]))
+
+  return agents.map((a) => ({
+    uuid: a.uuid,
+    email: a.email,
+    name: a.name,
+    image: a.image,
+    provider: a.provider,
+    status: a.status,
+    role: a.role,
+    kind: a.kind,
+    liveKitIdentity: a.liveKitIdentity,
+    apiKeyId: a.apiKeyId,
+    lastLoginAt: a.lastLoginAt ? new Date(a.lastLoginAt).toISOString() : null,
+    createdAt: a.createdAt ? new Date(a.createdAt).toISOString() : null,
+    callCount: countMap.get(a.uuid) ?? 0,
+  }))
+}
+
+/**
+ * Create a programmatic service (AI) agent with a fresh API key/secret. The
+ * plaintext secret is returned once and never stored — only its hash is kept.
+ */
+export async function createServiceAgent(input: { name: string }): Promise<{
+  agent: AgentRow
+  apiKey: { keyId: string; secret: string }
+}> {
+  const { Agent } = await db()
+  const uuid = randomUUID()
+  const { keyId, secret, secretHash } = generateCredentials()
+  const created = await Agent.create({
+    uuid,
+    email: null,
+    name: input.name.trim() || null,
+    provider: "api",
+    status: "approved",
+    role: "agent",
+    kind: "service",
+    liveKitIdentity: `agent-${uuid}`,
+    apiKeyId: keyId,
+    apiSecretHash: secretHash,
+  })
+  const a = created.toJSON() as AgentAttrs & { createdAt: string | null }
+  return {
+    agent: {
+      uuid: a.uuid,
+      email: a.email,
+      name: a.name,
+      image: a.image,
+      provider: a.provider,
+      status: a.status,
+      role: a.role,
+      kind: a.kind,
+      liveKitIdentity: a.liveKitIdentity,
+      apiKeyId: a.apiKeyId,
+      lastLoginAt: null,
+      createdAt: a.createdAt ? new Date(a.createdAt).toISOString() : null,
+      callCount: 0,
+    },
+    apiKey: { keyId, secret },
+  }
+}
+
+/** Look up a service agent by its public API key id (for request auth). */
+export async function findAgentByApiKeyId(keyId: string): Promise<AgentAttrs | null> {
+  const { Agent } = await db()
+  const row = await Agent.findOne({ where: { apiKeyId: keyId } })
+  return row ? (row.toJSON() as AgentAttrs) : null
 }

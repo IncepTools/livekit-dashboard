@@ -12,9 +12,10 @@ import {
 } from "@/lib/livekit-server"
 import { parsePrometheus, firstByName, sumByName, distinctLabelValues } from "@/lib/prometheus"
 import { insertSnapshot, prune, type Snapshot } from "@/lib/metrics-db"
+import { env } from "@/env.mjs"
 
-const SCRAPE_INTERVAL_MS = Number(process.env.METRICS_SCRAPE_INTERVAL_MS) || 15_000
-const RETENTION_MS = Number(process.env.METRICS_RETENTION_MS) || 24 * 60 * 60 * 1000
+const SCRAPE_INTERVAL_MS = env.METRICS_SCRAPE_INTERVAL_MS
+const RETENTION_MS = env.METRICS_RETENTION_MS
 
 // process_cpu_seconds_total is a counter → CPU% is its rate between scrapes.
 let cpuSample: { seconds: number; atMs: number } | null = null

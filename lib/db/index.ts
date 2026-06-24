@@ -4,21 +4,24 @@
  * and the boot instrumentation hook.
  */
 
-import type { Model, ModelStatic } from "sequelize"
+import { DataTypes, type Model, type ModelStatic } from "sequelize"
 import { getSequelize } from "./sequelize"
 import { initWebhookEvent, WebhookEvent } from "./models/webhook-event"
 import { initCall, Call } from "./models/call"
 import { initCustomer, Customer } from "./models/customer"
 import { initCallMessage, CallMessage } from "./models/call-message"
 import { initCallRecording, CallRecording } from "./models/call-recording"
+import { initAgent, Agent } from "./models/agent"
 
 export { WebhookEvent } from "./models/webhook-event"
 export { Call } from "./models/call"
 export { Customer } from "./models/customer"
 export { CallMessage } from "./models/call-message"
 export { CallRecording } from "./models/call-recording"
+export { Agent } from "./models/agent"
 export type { EventSource, EventLevel } from "./models/webhook-event"
 export type { CallDirection, CallStatus } from "./models/call"
+export type { AgentRole, AgentStatus, AgentKind } from "./models/agent"
 
 let ready: Promise<void> | null = null
 
@@ -60,6 +63,7 @@ export function initDb(): Promise<void> {
     initCustomer(sequelize)
     initCallMessage(sequelize)
     initCallRecording(sequelize)
+    initAgent(sequelize)
 
     // Relations (FK columns are plain integers; we keep constraints: false so
     // sync order and SQLite stay simple, and join manually in the repo).
@@ -69,12 +73,28 @@ export function initDb(): Promise<void> {
     CallMessage.belongsTo(Call, { foreignKey: "callId", constraints: false })
     Call.hasMany(CallRecording, { foreignKey: "callId", constraints: false })
     CallRecording.belongsTo(Call, { foreignKey: "callId", constraints: false })
+    // Calls reference agents by the stable uuid; the display name is resolved by
+    // join (never duplicated onto the call).
+    Agent.hasMany(Call, { foreignKey: "agentId", sourceKey: "uuid", constraints: false })
+    Call.belongsTo(Agent, { foreignKey: "agentId", targetKey: "uuid", as: "agent", constraints: false })
 
     await sequelize.authenticate()
     // Sync each model explicitly (CREATE TABLE IF NOT EXISTS). We avoid both
     // alter:true (unreliable on SQLite) and sequelize.sync() (iterates the
     // model map by name, which production minification mangles).
     await syncModel(WebhookEvent)
+    await syncModel(Agent)
+    // agents.email became nullable (auto-created mapping rows have no email).
+    // Relax the constraint on tables created before this change. Best-effort:
+    // a fresh table is already nullable, and SQLite may not support the alter.
+    try {
+      await sequelize.getQueryInterface().changeColumn("agents", "email", {
+        type: DataTypes.STRING,
+        allowNull: true,
+      })
+    } catch {
+      // ignore — column is already nullable or the dialect can't alter it
+    }
     await syncModel(Customer)
     await syncModel(Call)
     await syncModel(CallMessage)
@@ -90,5 +110,5 @@ export function initDb(): Promise<void> {
 /** Await schema readiness, returning the models. */
 export async function db() {
   await initDb()
-  return { WebhookEvent, Call, Customer, CallMessage, CallRecording }
+  return { WebhookEvent, Call, Customer, CallMessage, CallRecording, Agent }
 }

@@ -129,13 +129,13 @@ Need a LiveKit server for local dev? A compose file (with Redis) is included:
 cd livekit-server && docker compose up -d && cd ..
 ```
 
-The `/login` route is a demo portal (no strict auth by default) — see [Customization](docs/development.md) to wire real authentication for production.
+The `/login` route supports real OAuth (Google & Microsoft Entra ID) with optional tenant restriction and an approval workflow. Auth is **off** until you configure a provider; when off, `/login` falls back to a demo portal. **→ [docs/authentication-and-env.md](docs/authentication-and-env.md)** for the full setup.
 
 ---
 
 ## ⚙️ Configuration
 
-All configuration is via environment variables.
+All configuration is via environment variables. They are centrally **validated and type-coerced** at startup by [`env.mjs`](env.mjs) (`@t3-oss/env-nextjs` + `zod`) — a malformed value fails fast instead of silently falling back. Application code reads from the typed `env` object rather than `process.env`. Set `SKIP_ENV_VALIDATION=1` to bypass validation (e.g. during Docker image builds).
 
 | Variable | Required | Default | Description |
 |----------|:--------:|---------|-------------|
@@ -152,6 +152,30 @@ All configuration is via environment variables.
 | `METRICS_RETENTION_MS` | | `86400000` | Metrics retention (24h) |
 | `LOGS_RETENTION_SECONDS` | | `1209600` | Logs retention (14d) |
 | `CRON_SECRET` | | — | Bearer token to authorize `POST /api/cron` |
+| `DATABASE_URL` | | — | Postgres URL for the events/calls store. Empty → local SQLite. |
+| `DATABASE_SSL` | | auto | Force DB SSL on/off. Unset → on for remote hosts, off for localhost. |
+| `LOG_API_GETS` | | `false` | Persist successful `GET` API calls (errors/writes always logged). |
+| `LOG_DB_EVENTS` | | `true` | Emit console lines for DB-backed events. |
+
+### Authentication
+
+Optional OAuth via Auth.js (Google / Microsoft Entra ID), with tenant restriction and an approval workflow.
+
+| Variable | Required | Default | Description |
+|----------|:--------:|---------|-------------|
+| `AUTH_ENABLED` | | auto | Force auth on/off. Unset → on when a provider is configured. |
+| `AUTH_SECRET` | ⚠️ | — | JWT signing secret (`npx auth secret`). Required whenever NextAuth runs. |
+| `AUTH_URL` | | — | Canonical app URL. |
+| `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | | — | Google OAuth credentials (both enable Google). |
+| `AUTH_MICROSOFT_ENTRA_ID_ID` / `_SECRET` | | — | Entra credentials (both enable Entra). |
+| `AUTH_MICROSOFT_ENTRA_ID_ISSUER` | | — | Entra issuer; single-tenant GUID locks login to one tenant. |
+| `AUTH_ALLOWED_TENANTS` | | — | Allowed tenant GUIDs / email domains (comma-separated). |
+| `AUTH_REQUIRE_TENANT` | | `false` | Require a tenant. |
+| `AUTH_TENANT_AUTO_APPROVE` | | `true` | Auto-approve allowed-tenant users (when tenant system active). |
+| `AUTH_AGENT_AUTO_APPROVE` | | `false` | Auto-approve when **no** tenant restriction is configured. |
+| `AUTH_APPROVED_EMAILS` | | — | Always-approved email allow-list (comma-separated). |
+
+**→ Full meanings, conditions, and setup recipes: [docs/authentication-and-env.md](docs/authentication-and-env.md).**
 
 ---
 

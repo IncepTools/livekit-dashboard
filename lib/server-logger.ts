@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto"
 import { recordEvent } from "@/lib/db/repo"
 import type { EventLevel, EventSource } from "@/lib/db/models/webhook-event"
+import { env } from "@/env.mjs"
 
 interface ServerLogInput {
   id?: string
@@ -46,7 +47,7 @@ function shouldPersistApi(req: Request, status: number, opts?: ApiLogOptions): b
   if (status >= 400) return true
   if (req.method !== "GET") return true
   if (opts?.persistGetSuccess) return true
-  return process.env.LOG_API_GETS === "true"
+  return env.LOG_API_GETS
 }
 
 let lastDbLogWarningAt = 0

@@ -10,6 +10,7 @@
 import { getRoomService, isLiveKitConfigured } from "@/lib/livekit-server"
 import { upsertCall, findOpenCalls, findCallByMatch, findLatestCallByRoom, markCallEnded } from "@/lib/db/repo"
 import { drainCallRoom, RING_TIMEOUT_MS, AGENT_ALONE_GRACE_MS, EMPTY_ROOM_GRACE_MS } from "@/lib/call-lifecycle"
+import { resolveAgentByIdentity } from "@/lib/agent-registry"
 import type { CallDirection } from "@/lib/db/models/call"
 
 // ParticipantInfo_Kind.SIP === 3
@@ -136,6 +137,7 @@ export async function reconcileCalls(): Promise<void> {
         ? sipJoinedMs
         : firstAgentJoinedMs ?? (staleInboundAnswer ? null : existingAnsweredMs)
       const isAnswered = answeredMs !== null
+      const mappedAgent = firstAgent ? await resolveAgentByIdentity(firstAgent.identity, firstAgent.name) : null
 
       await upsertCall(
         { sipCallId, room: room.name, participantIdentity: identity },
@@ -149,6 +151,7 @@ export async function reconcileCalls(): Promise<void> {
           trunkId,
           fromNumber,
           toNumber,
+          ...(mappedAgent ? { agentId: mappedAgent.uuid } : {}),
           metadata: {
             state: p.state,
             kind: (p as { kind?: number }).kind,
@@ -165,7 +168,7 @@ export async function reconcileCalls(): Promise<void> {
             ...(firstAgent ? { agentParticipant: {
               identity: firstAgent.identity,
               sid: firstAgent.sid,
-              name: firstAgent.name || firstAgent.identity,
+              name: mappedAgent?.name ?? firstAgent.name ?? null,
               joinedAt: firstAgentJoinedMs ? new Date(firstAgentJoinedMs).toISOString() : undefined,
             } } : {}),
           },

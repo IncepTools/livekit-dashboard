@@ -11,6 +11,7 @@ import { DatabaseSync } from "node:sqlite"
 import { mkdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { tmpdir } from "node:os"
+import { env } from "@/env.mjs"
 
 export interface Snapshot {
   [metric: string]: number
@@ -19,7 +20,7 @@ export interface Snapshot {
 let db: DatabaseSync | null = null
 
 function dbPath(): string {
-  return process.env.METRICS_DB_PATH || join(tmpdir(), "livekit-dashboard", "metrics.db")
+  return env.METRICS_DB_PATH || join(tmpdir(), "livekit-dashboard", "metrics.db")
 }
 
 function getDb(): DatabaseSync {
