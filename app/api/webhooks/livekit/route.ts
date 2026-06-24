@@ -6,6 +6,7 @@ import { findCallByMatch, findLatestCallByRoom, mergeCallData, recordEvent, type
 import type { EventLevel } from "@/lib/db/models/webhook-event"
 import type { CallDirection, CallStatus } from "@/lib/db/models/call"
 import { withApiLogging } from "@/lib/server-logger"
+import { resolveAgentByIdentity, type ResolvedAgent } from "@/lib/agent-registry"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -86,6 +87,7 @@ function agentPatch(
   participant: string | null,
   participantId: string | null,
   participantName: string | null,
+  agent: ResolvedAgent | null,
 ) {
   const rest = { ...patch }
   delete rest.participantIdentity
@@ -93,16 +95,18 @@ function agentPatch(
   delete rest.sipCallId
   delete rest.fromNumber
   delete rest.toNumber
+  // Store the stable agent uuid (mapped via the agents table), not the raw
+  // LiveKit identity. The display name is resolved by join on read, so it is
+  // never duplicated onto the call row.
   return {
     ...rest,
-    agentId: participant ?? patch.agentId,
-    agentName: participantName ?? patch.agentName ?? participant ?? undefined,
+    agentId: agent?.uuid ?? patch.agentId,
     metadata: {
       ...(isRecord(patch.metadata) ? patch.metadata : {}),
       agentParticipant: {
         identity: participant,
         sid: participantId,
-        name: participantName,
+        name: agent?.name ?? participantName,
       },
     },
   }
@@ -255,7 +259,10 @@ async function handlePOST(req: Request) {
       const currentStatus = str(existing?.status)
       const existingAnsweredAt = dateValue(existing?.answeredAt)
       const participantSid = ev.participant?.sid ?? null
-      const participantName = ev.participant?.name || participant
+      // Use the real participant name only; never fall back to the identity.
+      const participantName = ev.participant?.name?.trim() || null
+      // Map agent (non-SIP) participants to a stable agents-table row.
+      const resolvedAgent = isSip ? null : await resolveAgentByIdentity(participant, participantName)
 
       if (event === "participant_joined" && isSip) {
         const answeredAt = direction === "outbound" ? happenedAt : existingAnsweredAt
@@ -321,7 +328,7 @@ async function handlePOST(req: Request) {
         const waitSec = secondsBetween(startedAt, answeredAt)
         const wasAnswered = Boolean(!staleInboundAnswer && existingAnsweredAt && currentStatus === "active")
         const updated = (await mergeCallData(match, {
-          ...agentPatch(normalized.patch, participant, participantSid, participantName),
+          ...agentPatch(normalized.patch, participant, participantSid, participantName, resolvedAgent),
           direction,
           status: "active",
           answeredAt,
@@ -332,7 +339,7 @@ async function handlePOST(req: Request) {
               answeredAt: answeredAt.toISOString(),
               pickupDelaySec: waitSec ?? undefined,
             }),
-            agentParticipant: { identity: participant, sid: participantSid, name: participantName, joinedAt: happenedAt.toISOString() },
+            agentParticipant: { identity: participant, sid: participantSid, name: resolvedAgent?.name ?? participantName, joinedAt: happenedAt.toISOString() },
           },
         })) as Record<string, unknown>
         await recordLifecycle({
@@ -362,7 +369,7 @@ async function handlePOST(req: Request) {
               ? "no_answer"
               : `${isSip ? "sip" : "agent"}_participant_left`
           const durationSec = existingAnsweredAt ? secondsBetween(existingAnsweredAt, happenedAt) ?? 0 : 0
-          const patch = isSip ? normalized.patch : agentPatch(normalized.patch, participant, participantSid, participantName)
+          const patch = isSip ? normalized.patch : agentPatch(normalized.patch, participant, participantSid, participantName, resolvedAgent)
           const updated = (await mergeCallData(match, {
             ...patch,
             direction,
@@ -492,7 +499,7 @@ async function handlePOST(req: Request) {
             livekitParticipant: {
               identity: participant,
               sid: participantSid,
-              name: participantName,
+              name: resolvedAgent?.name ?? participantName,
               lastEvent: event,
               at: happenedAt.toISOString(),
             },

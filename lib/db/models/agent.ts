@@ -6,13 +6,15 @@
 
 import { DataTypes, Model, type Optional, type Sequelize } from "sequelize"
 
-export type AgentStatus = "pending" | "approved" | "suspended"
+export type AgentStatus = "pending" | "approved" | "suspended" | "unmapped"
 export type AgentRole = "agent" | "admin"
+// "human" = OAuth dashboard user; "service" = programmatic AI agent with API key.
+export type AgentKind = "human" | "service"
 
 export interface AgentAttrs {
   id: number
   uuid: string
-  email: string
+  email: string | null
   name: string | null
   image: string | null
   provider: string
@@ -21,7 +23,12 @@ export interface AgentAttrs {
   tenantName: string | null
   status: AgentStatus
   role: AgentRole
+  kind: AgentKind
   liveKitIdentity: string
+  // API credentials for service agents. apiKeyId is public; the secret is only
+  // ever stored as a hash and shown once at creation.
+  apiKeyId: string | null
+  apiSecretHash: string | null
   lastLoginAt: Date | null
   metadata: unknown | null
 }
@@ -29,6 +36,7 @@ export interface AgentAttrs {
 type CreationAttrs = Optional<
   AgentAttrs,
   | "id"
+  | "email"
   | "name"
   | "image"
   | "providerAccountId"
@@ -36,6 +44,9 @@ type CreationAttrs = Optional<
   | "tenantName"
   | "status"
   | "role"
+  | "kind"
+  | "apiKeyId"
+  | "apiSecretHash"
   | "lastLoginAt"
   | "metadata"
 >
@@ -43,7 +54,7 @@ type CreationAttrs = Optional<
 export class Agent extends Model<AgentAttrs, CreationAttrs> implements AgentAttrs {
   declare id: number
   declare uuid: string
-  declare email: string
+  declare email: string | null
   declare name: string | null
   declare image: string | null
   declare provider: string
@@ -52,7 +63,10 @@ export class Agent extends Model<AgentAttrs, CreationAttrs> implements AgentAttr
   declare tenantName: string | null
   declare status: AgentStatus
   declare role: AgentRole
+  declare kind: AgentKind
   declare liveKitIdentity: string
+  declare apiKeyId: string | null
+  declare apiSecretHash: string | null
   declare lastLoginAt: Date | null
   declare metadata: unknown | null
   declare readonly createdAt: Date
@@ -64,7 +78,7 @@ export function initAgent(sequelize: Sequelize): typeof Agent {
     {
       id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
       uuid: { type: DataTypes.STRING, allowNull: false, unique: true },
-      email: { type: DataTypes.STRING, allowNull: false, unique: true },
+      email: { type: DataTypes.STRING, allowNull: true, unique: true },
       name: { type: DataTypes.STRING, allowNull: true },
       image: { type: DataTypes.TEXT, allowNull: true },
       provider: { type: DataTypes.STRING, allowNull: false },
@@ -73,7 +87,10 @@ export function initAgent(sequelize: Sequelize): typeof Agent {
       tenantName: { type: DataTypes.STRING, allowNull: true },
       status: { type: DataTypes.STRING(16), allowNull: false, defaultValue: "pending" },
       role: { type: DataTypes.STRING(16), allowNull: false, defaultValue: "agent" },
+      kind: { type: DataTypes.STRING(16), allowNull: false, defaultValue: "human" },
       liveKitIdentity: { type: DataTypes.STRING, allowNull: false, unique: true },
+      apiKeyId: { type: DataTypes.STRING, allowNull: true, unique: true },
+      apiSecretHash: { type: DataTypes.STRING, allowNull: true },
       lastLoginAt: { type: DataTypes.DATE, allowNull: true },
       metadata: { type: DataTypes.JSON, allowNull: true },
     },
@@ -87,6 +104,8 @@ export function initAgent(sequelize: Sequelize): typeof Agent {
         { fields: ["provider", "provider_account_id"] },
         { fields: ["tenant_id"] },
         { fields: ["status"] },
+        { fields: ["kind"] },
+        { fields: ["api_key_id"], unique: true },
         { fields: ["live_kit_identity"], unique: true },
       ],
     },

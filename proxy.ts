@@ -16,7 +16,8 @@ function publicPath(pathname: string): boolean {
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/webhooks/livekit") ||
     pathname.startsWith("/api/webhooks/livekit-sip") ||
-    pathname.startsWith("/api/cron")
+    pathname.startsWith("/api/cron") ||
+    pathname.startsWith("/api/agent/")
   )
 }
 

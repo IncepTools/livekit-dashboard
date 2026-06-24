@@ -283,6 +283,7 @@
     "created": "Created",
     "degraded": "Degraded",
     "delete": "Delete",
+    "done": "Done",
     "down": "Down",
     "duration": "Duration",
     "empty": "Nothing to show yet",
@@ -757,8 +758,58 @@
     "transports": "Transports",
     "webrtc": "WebRTC stats"
   },
+  "agents": {
+    "title": "Agents",
+    "subtitle": "Dashboard agents mapped to LiveKit identities and their call activity.",
+    "unnamed": "Unnamed agent",
+    "search": {
+      "placeholder": "Search by name, email, identity, or API key"
+    },
+    "status": {
+      "all": "All statuses",
+      "approved": "Approved",
+      "pending": "Pending",
+      "suspended": "Suspended",
+      "unmapped": "Unmapped"
+    },
+    "kind": {
+      "human": "Human",
+      "service": "AI / service"
+    },
+    "table": {
+      "agent": "Agent",
+      "type": "Type",
+      "emailOrKey": "Email / API key",
+      "calls": "Calls",
+      "lastLogin": "Last login"
+    },
+    "empty": {
+      "title": "No agents yet",
+      "description": "Agents appear here after they sign in or join a call."
+    },
+    "create": {
+      "button": "Create AI agent",
+      "title": "Create AI agent",
+      "description": "Generates an API key and secret your AI agent uses to authenticate and push call data.",
+      "nameLabel": "Agent name",
+      "namePlaceholder": "e.g. Support Bot",
+      "submit": "Create",
+      "creating": "Creating…",
+      "failed": "Failed to create agent"
+    },
+    "created": {
+      "title": "API credentials",
+      "warning": "Copy the secret now — it is shown only once and cannot be recovered.",
+      "keyId": "Key ID",
+      "secret": "Secret",
+      "bearer": "Authorization header value (keyId:secret)",
+      "identity": "LiveKit identity",
+      "identityHint": "Have your AI agent join LiveKit rooms with this identity so its calls are mapped automatically."
+    }
+  },
   "nav": {
     "account": "Account",
+    "agents": "Agents",
     "calls": "Calls CRM",
     "customers": "Customers",
     "dashboard": "Dashboard",

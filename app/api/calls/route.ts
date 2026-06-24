@@ -102,8 +102,8 @@ async function handlePOST(req: Request) {
     fromNumber: fromNumber ?? null,
     customerName: customerName ?? null,
     customerPhone: toNumber,
+    // Store only the stable agent mapping; the name is resolved by join on read.
     agentId: agent?.id ?? null,
-    agentName: agent?.name ?? agent?.email ?? null,
     region: env.LIVEKIT_REGION ?? null,
   })
   await logServerEvent({

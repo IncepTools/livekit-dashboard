@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Radio, Users, PhoneCall, Activity, ScrollText, Settings, ServerCog, KeyRound, Headset, Contact, PhoneOutgoing } from "lucide-react"
+import { LayoutDashboard, Radio, Users, PhoneCall, Activity, ScrollText, Settings, ServerCog, KeyRound, Headset, Contact, PhoneOutgoing, UserCog } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
 
@@ -16,6 +16,7 @@ const groups = [
       { href: "/dialer", icon: PhoneOutgoing, key: "nav.dialer" },
       { href: "/calls", icon: Headset, key: "nav.calls" },
       { href: "/customers", icon: Contact, key: "nav.customers" },
+      { href: "/agents", icon: UserCog, key: "nav.agents" },
     ],
   },
   {

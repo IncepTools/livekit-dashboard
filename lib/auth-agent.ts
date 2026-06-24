@@ -25,7 +25,8 @@ function clean(value: unknown): string | null {
 function toSessionAgent(agent: AgentAttrs): AuthAgentSession {
   return {
     id: agent.uuid,
-    email: agent.email,
+    // OAuth agents always have an email; unmapped rows never become sessions.
+    email: agent.email ?? "",
     name: agent.name,
     image: agent.image,
     role: agent.role,
