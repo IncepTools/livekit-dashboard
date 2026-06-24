@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.13.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.12.0...v1.13.0) (2026-06-24)
+
+
+### Features
+
+* **calls:** vendor call-data webhook with normalized schema ([#49](https://github.com/IncepTools/livekit-dashboard/issues/49)) ([7e032c9](https://github.com/IncepTools/livekit-dashboard/commit/7e032c9ffabea61146ac23ca7f8d66d86d17fd7f))
+
 ## [1.12.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.11.0...v1.12.0) (2026-06-24)
 
 
