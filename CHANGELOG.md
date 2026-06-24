@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.14.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.13.0...v1.14.0) (2026-06-24)
+
+
+### Features
+
+* add agent edit and delete functionality via API routes and updated UI components ([c21c1eb](https://github.com/IncepTools/livekit-dashboard/commit/c21c1ebede116cd051aaadf88f9c7a5619c88f51))
+
 ## [1.13.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.12.0...v1.13.0) (2026-06-24)
 
 
