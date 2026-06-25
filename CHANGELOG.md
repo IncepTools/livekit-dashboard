@@ -8,6 +8,23 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.14.1](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.0...v1.14.1) (2026-06-25)
+
+
+### Code Refactoring
+
+* class-based LiveKit webhook handlers, reconciler, and repositories ([#53](https://github.com/IncepTools/livekit-dashboard/issues/53)) ([8c81a1f](https://github.com/IncepTools/livekit-dashboard/commit/8c81a1ff9407397de05c69e125cfc4a9560e3c11))
+
+
+### Continuous Integration
+
+* add manual release_as trigger and richer changelog sections ([e15871d](https://github.com/IncepTools/livekit-dashboard/commit/e15871d0ee7abb8bcd42418fa59189cd53f6f41c))
+
+
+### Miscellaneous
+
+* release 1.14.1 ([4696079](https://github.com/IncepTools/livekit-dashboard/commit/469607935266c4126346c0858ce343484ae9977f))
+
 ## [1.14.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.13.0...v1.14.0) (2026-06-24)
 
 
