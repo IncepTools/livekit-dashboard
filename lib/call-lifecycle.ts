@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto"
 
 import { getRoomService, isLiveKitConfigured } from "@/lib/livekit-server"
-import { findLatestCallByRoom, mergeCallData } from "@/lib/db/repo"
+import { callsRepo } from "@/lib/db/repo"
 import { logServerEvent } from "@/lib/server-logger"
 import type { CallStatus } from "@/lib/db/models/call"
 
@@ -91,11 +91,11 @@ function epochSeconds(): number {
 
 async function persistRoomLifecycle(input: DrainCallRoomInput, lifecycle: Record<string, unknown>): Promise<void> {
   try {
-    const call = await findLatestCallByRoom(input.room)
+    const call = await callsRepo.findLatestCallByRoom(input.room)
     const sipCallId = str(call?.sipCallId) ?? input.sipCallId ?? null
     const participantIdentity = str(call?.participantIdentity)
     if (!sipCallId && !participantIdentity) return
-    await mergeCallData(
+    await callsRepo.mergeCallData(
       { sipCallId, room: input.room, participantIdentity },
       { metadata: { lifecycle } },
     )

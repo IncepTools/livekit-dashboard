@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { listAgents, createServiceAgent } from "@/lib/db/repo"
+import { agentsRepo } from "@/lib/db/repo"
 import { withApiLogging, logServerEvent } from "@/lib/server-logger"
 import { authEnabled } from "@/auth"
 import { currentAgent } from "@/lib/current-agent"
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 async function handleGET() {
-  const agents = await listAgents()
+  const agents = await agentsRepo.listAgents()
   return NextResponse.json({ agents })
 }
 
@@ -27,7 +27,7 @@ async function handlePOST(req: Request) {
     return NextResponse.json({ error: "name is required." }, { status: 400 })
   }
 
-  const { agent, apiKey } = await createServiceAgent({ name })
+  const { agent, apiKey } = await agentsRepo.createServiceAgent({ name })
   await logServerEvent({
     source: "system",
     level: "info",

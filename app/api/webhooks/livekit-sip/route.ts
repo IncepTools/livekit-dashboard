@@ -1,34 +1,22 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured } from "@/lib/livekit-server"
 import { normalizeCallWebhook } from "@/lib/call-crm"
-import { drainCallRoom, isTerminalCallStatus, secondsBetween } from "@/lib/call-lifecycle"
-import { findCallByMatch, findLatestCallByRoom, mergeCallData, recordEvent } from "@/lib/db/repo"
+import { eventsRepo } from "@/lib/db/repo"
+import { applySemanticCallEvent } from "@/lib/livekit/semantic-event"
 import type { EventLevel } from "@/lib/db/models/webhook-event"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
-function str(value: unknown): string | null {
-  if (typeof value === "string" && value.trim()) return value.trim()
-  if (typeof value === "number" || typeof value === "boolean") return String(value)
-  return null
-}
-
-function dateValue(value: unknown): Date | null {
-  if (value instanceof Date && !Number.isNaN(value.getTime())) return value
-  if (typeof value === "string" && value.trim()) {
-    const d = new Date(value)
-    return Number.isNaN(d.getTime()) ? null : d
-  }
-  return null
-}
-
 /**
  * Flexible webhook endpoint for your SIP provider's own call events
  * (Twilio/Telnyx/etc. status callbacks). Accepts JSON and stores it as
  * source = "sip". Send at least { event }, optionally
  * { level, room, participant, ts, callId }.
+ *
+ * The merge/terminal/drain logic is shared via applySemanticCallEvent; this
+ * route only records the raw event and shapes the response.
  */
 async function handlePOST(req: Request) {
   if (!isLiveKitConfigured()) {
@@ -45,7 +33,7 @@ async function handlePOST(req: Request) {
     const lvl = String(body.level ?? "").toLowerCase()
     const level: EventLevel = lvl === "error" ? "error" : lvl === "warn" ? "warn" : "info"
     const normalized = normalizeCallWebhook(body)
-    await recordEvent({
+    await eventsRepo.recordEvent({
       id: (body.id as string) || crypto.randomUUID(),
       ts: typeof body.ts === "number" ? (body.ts as number) : Math.floor(Date.now() / 1000),
       source: "sip",
@@ -57,27 +45,7 @@ async function handlePOST(req: Request) {
       sipCallId: normalized.patch.sipCallId ?? (body.sipCallId as string) ?? (body.callId as string) ?? null,
       raw: body,
     })
-    const existing = await findCallByMatch(normalized.match)
-      ?? (normalized.match.room ? await findLatestCallByRoom(normalized.match.room, { openOnly: true }) : null)
-    if (normalized.match.sipCallId || (normalized.match.room && normalized.match.participantIdentity)) {
-      const endedAt = normalized.patch.endedAt ?? (isTerminalCallStatus(normalized.patch.status) ? new Date() : undefined)
-      const answeredAt = dateValue(normalized.patch.answeredAt) ?? dateValue(existing?.answeredAt)
-      const durationSec = normalized.patch.durationSec
-        ?? (endedAt && answeredAt ? secondsBetween(answeredAt, endedAt) ?? undefined : undefined)
-      const updated = await mergeCallData(normalized.match, {
-        ...normalized.patch,
-        endedAt,
-        durationSec,
-      })
-      if (isTerminalCallStatus(updated.status) && updated.room) {
-        await drainCallRoom({
-          room: str(updated.room)!,
-          callId: str(updated.id),
-          sipCallId: str(updated.sipCallId),
-          reason: str(updated.disconnectReason) ?? "sip_webhook_terminal",
-        })
-      }
-    }
+    await applySemanticCallEvent(normalized, { terminalDrainReason: "sip_webhook_terminal" })
     return NextResponse.json({ ok: true })
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : "Failed to store SIP webhook" }, { status: 500 })

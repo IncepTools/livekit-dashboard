@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { listEvents, eventFacets, clearEvents } from "@/lib/db/repo"
+import { eventsRepo } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -14,7 +14,7 @@ async function handleGET(req: Request) {
 
   try {
     const [result, facets] = await Promise.all([
-      listEvents({
+      eventsRepo.listEvents({
         page: num("page", 1),
         pageSize: num("pageSize", 50),
         level: url.searchParams.get("level"),
@@ -24,7 +24,7 @@ async function handleGET(req: Request) {
         q: url.searchParams.get("q"),
         sinceTs: url.searchParams.get("since") ? Number(url.searchParams.get("since")) : null,
       }),
-      eventFacets(),
+      eventsRepo.eventFacets(),
     ])
 
     // `events`: rich rows (with raw payload); `filters`: facet lists for the UI.
@@ -46,7 +46,7 @@ async function handleGET(req: Request) {
 
 async function handleDELETE(_req: Request) {
   try {
-    await clearEvents()
+    await eventsRepo.clearEvents()
     return NextResponse.json({ ok: true })
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : "Failed" }, { status: 500 })

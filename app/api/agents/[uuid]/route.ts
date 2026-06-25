@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { authEnabled } from "@/auth"
 import { currentAgent } from "@/lib/current-agent"
-import { deleteAgentByUuid, updateAgentByUuid } from "@/lib/db/repo"
+import { agentsRepo } from "@/lib/db/repo"
 import { withApiLogging, logServerEvent } from "@/lib/server-logger"
 import type { AgentRole, AgentStatus } from "@/lib/db/models/agent"
 
@@ -55,7 +55,7 @@ async function handlePATCH(req: Request, ctx: Ctx) {
   if (liveKitIdentity === null) return NextResponse.json({ error: "LiveKit identity is required." }, { status: 400 })
 
   try {
-    const agent = await updateAgentByUuid(uuid, {
+    const agent = await agentsRepo.updateAgentByUuid(uuid, {
       name: text(body.name),
       email: text(body.email),
       status: status(body.status),
@@ -84,7 +84,7 @@ async function handleDELETE(_req: Request, ctx: Ctx) {
   const { uuid } = await ctx.params
   if (!uuid.trim()) return NextResponse.json({ error: "Invalid agent id." }, { status: 400 })
 
-  const result = await deleteAgentByUuid(uuid)
+  const result = await agentsRepo.deleteAgentByUuid(uuid)
   if (result === "not_found") return NextResponse.json({ error: "Agent not found." }, { status: 404 })
   if (result === "has_calls") {
     return NextResponse.json({ error: "Agent has mapped calls. Suspend it instead to preserve call history." }, { status: 409 })

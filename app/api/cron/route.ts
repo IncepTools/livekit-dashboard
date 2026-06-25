@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { prune as pruneMetrics } from "@/lib/metrics-db"
-import { pruneEvents } from "@/lib/db/repo"
+import { eventsRepo } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 import { env } from "@/env.mjs"
 
@@ -40,7 +40,7 @@ async function handlePOST(req: Request) {
   // Prune time-series + event logs for retention
   if (action === "all" || action === "prune" || action === "prune-logs") {
     try { pruneMetrics(METRICS_RETENTION_MS) } catch {}
-    try { await pruneEvents(LOGS_RETENTION_SECONDS) } catch {}
+    try { await eventsRepo.pruneEvents(LOGS_RETENTION_SECONDS) } catch {}
     did.push("prune")
   }
 

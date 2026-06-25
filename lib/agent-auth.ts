@@ -5,7 +5,7 @@
  */
 
 import { parseAgentAuthorization, secretMatchesHash } from "@/lib/agent-credentials"
-import { findAgentByApiKeyId } from "@/lib/db/repo"
+import { agentsRepo } from "@/lib/db/repo"
 
 export interface AuthenticatedAgent {
   uuid: string
@@ -18,7 +18,7 @@ export async function authenticateAgentRequest(req: Request): Promise<Authentica
   const creds = parseAgentAuthorization(req.headers.get("authorization"))
   if (!creds) return null
 
-  const agent = await findAgentByApiKeyId(creds.keyId)
+  const agent = await agentsRepo.findAgentByApiKeyId(creds.keyId)
   if (!agent || agent.kind !== "service" || agent.status !== "approved") return null
   if (!secretMatchesHash(creds.secret, agent.apiSecretHash)) return null
 

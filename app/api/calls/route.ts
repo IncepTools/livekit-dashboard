@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getSipClient } from "@/lib/livekit-server"
-import { listCalls, createCall, upsertCall, callStats, callFacets, type CallFilters } from "@/lib/db/repo"
+import { callsRepo, type CallFilters } from "@/lib/db/repo"
 import { logServerEvent, withApiLogging } from "@/lib/server-logger"
 import { normalizeDialNumber } from "@/lib/phone-number"
 import { authEnabled } from "@/auth"
@@ -43,9 +43,9 @@ async function handleGET(req: Request) {
   }
   try {
     const [result, stats, facets] = await Promise.all([
-      listCalls({ ...filters, page: num("page", 1), pageSize: num("pageSize", 50), sort: sp.get("sort"), order: sp.get("order") }),
-      callStats(filters),
-      callFacets(),
+      callsRepo.listCalls({ ...filters, page: num("page", 1), pageSize: num("pageSize", 50), sort: sp.get("sort"), order: sp.get("order") }),
+      callsRepo.callStats(filters),
+      callsRepo.callFacets(),
     ])
     return NextResponse.json({ ...result, stats, facets })
   } catch (err) {
@@ -92,7 +92,7 @@ async function handlePOST(req: Request) {
   const toNumber = normalizedToNumber.value
 
   // Record the attempt up front so it shows in the calls table immediately.
-  const call = await createCall({
+  const call = await callsRepo.createCall({
     direction: "outbound",
     status: "created",
     room: roomName,
@@ -125,7 +125,7 @@ async function handlePOST(req: Request) {
       fromNumber,
       playDialtone: true,
     })
-    await upsertCall(
+    await callsRepo.upsertCall(
       { sipCallId: info.sipCallId || null, room: roomName, participantIdentity },
       {
         status: "ringing",
@@ -152,7 +152,7 @@ async function handlePOST(req: Request) {
     })
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to place call"
-    await upsertCall(
+    await callsRepo.upsertCall(
       { room: roomName, participantIdentity },
       { status: "failed", error: message, endedAt: new Date() },
     )

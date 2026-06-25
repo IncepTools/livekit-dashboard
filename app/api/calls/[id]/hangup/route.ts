@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { isLiveKitConfigured } from "@/lib/livekit-server"
 import { drainCallRoom } from "@/lib/call-lifecycle"
 import { db } from "@/lib/db"
-import { markCallEnded } from "@/lib/db/repo"
+import { callsRepo } from "@/lib/db/repo"
 import { logServerEvent, withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -48,7 +48,7 @@ async function handlePOST(_req: Request, ctx: Ctx) {
       reason: "agent_hangup",
     })
 
-    await markCallEnded(
+    await callsRepo.markCallEnded(
       callId,
       currentStatus === "active" ? "completed" : "canceled",
       "agent_hangup",

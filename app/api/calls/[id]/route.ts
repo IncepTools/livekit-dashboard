@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { getCallById, updateCallById, type UpsertCallInput } from "@/lib/db/repo"
+import { callsRepo, type UpsertCallInput } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 import type { CallStatus } from "@/lib/db/models/call"
 
@@ -44,7 +44,7 @@ async function handleGET(_req: Request, ctx: Ctx) {
   const callId = parseId(id)
   if (!callId) return NextResponse.json({ error: "Invalid call id." }, { status: 400 })
 
-  const call = await getCallById(callId)
+  const call = await callsRepo.getCallById(callId)
   if (!call) return NextResponse.json({ error: "Call not found." }, { status: 404 })
   return NextResponse.json({ call })
 }
@@ -90,7 +90,7 @@ async function handlePATCH(req: Request, ctx: Ctx) {
     crm: json(body.crm),
   }
 
-  const updated = await updateCallById(callId, patch, { mergeJson: false })
+  const updated = await callsRepo.updateCallById(callId, patch, { mergeJson: false })
   if (!updated) return NextResponse.json({ error: "Call not found." }, { status: 404 })
   return NextResponse.json({ ok: true, call: updated })
 }

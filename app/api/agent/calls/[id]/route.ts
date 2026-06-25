@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { authenticateAgentRequest } from "@/lib/agent-auth"
-import { getCallById, mergeCallData, type UpsertCallInput } from "@/lib/db/repo"
+import { callsRepo, type UpsertCallInput } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -44,7 +44,7 @@ async function handlePATCH(req: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Invalid call id." }, { status: 400 })
   }
 
-  const call = await getCallById(callId)
+  const call = await callsRepo.getCallById(callId)
   if (!call) {
     return NextResponse.json({ error: "Call not found." }, { status: 404 })
   }
@@ -89,7 +89,7 @@ async function handlePATCH(req: Request, ctx: Ctx) {
     room: (call.room as string | null) ?? null,
     participantIdentity: (call.participantIdentity as string | null) ?? null,
   }
-  const updated = await mergeCallData(match, patch)
+  const updated = await callsRepo.mergeCallData(match, patch)
   return NextResponse.json({ call: updated })
 }
 

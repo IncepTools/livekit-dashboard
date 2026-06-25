@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { recordEvent } from "@/lib/db/repo"
+import { eventsRepo } from "@/lib/db/repo"
 import type { EventLevel, EventSource } from "@/lib/db/models/webhook-event"
 import { env } from "@/env.mjs"
 
@@ -54,7 +54,7 @@ let lastDbLogWarningAt = 0
 
 async function persistLog(input: Required<Pick<ServerLogInput, "event">> & ServerLogInput): Promise<void> {
   try {
-    await recordEvent({
+    await eventsRepo.recordEvent({
       id: input.id ?? randomUUID(),
       ts: input.ts ?? Math.floor(Date.now() / 1000),
       source: input.source ?? "system",

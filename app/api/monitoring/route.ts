@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getRoomService, getEgressClient, getSipClient, getPrometheusUrl } from "@/lib/livekit-server"
-import { callFacets, callStats, eventCountsSince, listCalls } from "@/lib/db/repo"
+import { callsRepo, eventsRepo } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -156,7 +156,7 @@ async function handleGET(_req: Request) {
 
     // Logs last hour
     let logCounts = { info: 0, warn: 0, error: 0 }
-    try { logCounts = await eventCountsSince(3600) } catch {}
+    try { logCounts = await eventsRepo.eventCountsSince(3600) } catch {}
 
     // SIP summary
     let sip = { inbound: 0, outbound: 0, rules: 0, trunks: [] as ReturnType<typeof normalizeTrunk>[] }
@@ -189,10 +189,10 @@ async function handleGET(_req: Request) {
     }
     try {
       const [hour, day, recent, facets] = await Promise.all([
-        callStats({ from: since1h }),
-        callStats({ from: since24h }),
-        listCalls({ page: 1, pageSize: 200, from: since24h, sort: "createdAt", order: "DESC" }),
-        callFacets(),
+        callsRepo.callStats({ from: since1h }),
+        callsRepo.callStats({ from: since24h }),
+        callsRepo.listCalls({ page: 1, pageSize: 200, from: since24h, sort: "createdAt", order: "DESC" }),
+        callsRepo.callFacets(),
       ])
       callRollups = {
         hour,
