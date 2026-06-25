@@ -8,6 +8,18 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.14.3](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.2...v1.14.3) (2026-06-25)
+
+
+### Bug Fixes
+
+* **docker:** build on Alpine/musl to match sqlite3 native ABI ([9825443](https://github.com/IncepTools/livekit-dashboard/commit/9825443a0e926fae641cf3f37f367a529687623f))
+
+
+### Code Refactoring
+
+* improve call, session, and speech module architecture and update service configurations ([ba1d0b5](https://github.com/IncepTools/livekit-dashboard/commit/ba1d0b5e39658383989178db02eb2582ff1c36ef))
+
 ## [1.14.2](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.1...v1.14.2) (2026-06-25)
 
 
