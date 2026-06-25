@@ -63,7 +63,7 @@ app/(app)/dialer/
 - Type the public shape of repo functions and component props; internal helpers can infer.
 - Prefer small pure helpers; keep side effects (DB, SDK, fetch) at the edges.
 - Match existing quote style, import ordering, and naming. Don't reformat unrelated lines.
-- `next.config.mjs` sets `ignoreBuildErrors: true` so a stray type error won't block a build — **do not rely on it**. Keep `pnpm typecheck` clean.
+- `next.config.mjs` sets `ignoreBuildErrors: true` so a stray type error won't block a build — **do not rely on it**. Keep `bun run typecheck` clean.
 
 ## Domain conventions (call data)
 
@@ -93,9 +93,9 @@ These encode correctness rules learned from real bugs — follow them when touch
 ## Verifying & committing
 
 ```sh
-pnpm build       # production build must pass
-pnpm typecheck   # keep clean (don't lean on ignoreBuildErrors)
-pnpm lint        # eslint
+bun run build       # production build must pass
+bun run typecheck   # keep clean (don't lean on ignoreBuildErrors)
+bun run lint        # eslint
 ```
 
 - **Conventional Commits** (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, …) — they drive release-please and the changelog. Use `feat!:`/`BREAKING CHANGE:` for breaking changes.

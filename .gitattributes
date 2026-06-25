@@ -16,4 +16,4 @@
 *.pdf  binary
 
 # Lockfile: don't show diffs, mark as generated in language stats.
-pnpm-lock.yaml -diff linguist-generated=true
+bun.lock -diff linguist-generated=true

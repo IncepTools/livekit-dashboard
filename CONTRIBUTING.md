@@ -9,9 +9,9 @@ By contributing, you agree to license your work under this project's [CC BY-NC 4
 ```sh
 git clone https://github.com/IncepTools/livekit-dashboard.git
 cd livekit-dashboard
-pnpm install
+bun install
 cp .env.example .env.local      # add your LiveKit credentials
-pnpm dev                        # http://localhost:3000
+bun run dev                        # http://localhost:3000
 ```
 
 See [README.md](README.md) for Docker usage and [docs/development.md](docs/development.md) for the module layout, conventions, and how to add features.
@@ -27,9 +27,9 @@ Open an issue using the templates (Bug report / Feature request). For bugs, incl
 3. Update documentation when you change behavior or APIs — the README, [`docs/`](docs/) (architecture, api-reference, development, observability), and [`AGENTS.md`](AGENTS.md). New user-facing strings go in `lib/i18n/messages/locales/en.json` (other locales fall back to English).
 4. Verify locally before pushing:
    ```sh
-   pnpm build        # production build must succeed
-   pnpm typecheck    # report-only; avoid introducing new type errors
-   pnpm lint         # eslint
+   bun run build        # production build must succeed
+   bun run typecheck    # report-only; avoid introducing new type errors
+   bun run lint         # eslint
    ```
    CI runs the same build plus a Docker image build on every PR.
 5. Open the PR using the template and link any related issues.
