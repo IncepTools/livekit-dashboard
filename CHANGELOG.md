@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.14.4](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.3...v1.14.4) (2026-06-25)
+
+
+### Bug Fixes
+
+* prevent overwrite of accurate call timestamps by returning null instead of Date.now() for missing join times ([f526ca2](https://github.com/IncepTools/livekit-dashboard/commit/f526ca25eb75b31e164d80a1d178c9ad6e6bd4be))
+
 ## [1.14.3](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.2...v1.14.3) (2026-06-25)
 
 
