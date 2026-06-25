@@ -278,4 +278,4 @@ AUTH_TENANT_AUTO_APPROVE=true
 - Google: `http://localhost:3000/api/auth/callback/google`
 - Azure (Entra): `http://localhost:3000/api/auth/callback/microsoft-entra-id`
 
-> `.env.local` is read only at server boot — **restart `pnpm dev`** after editing it.
+> `.env.local` is read only at server boot — **restart `bun run dev`** after editing it.

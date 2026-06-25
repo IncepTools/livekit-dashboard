@@ -5,14 +5,14 @@
 ### Prerequisites
 
 - **Node.js 18+** — [Download](https://nodejs.org/)
-- **pnpm** — Install with `npm install -g pnpm`
+- **Bun** — Install from <https://bun.sh> (`curl -fsSL https://bun.sh/install | bash`); used for dependency management. Next still runs on Node.
 - **Docker** — For local LiveKit server ([Download](https://docker.com/))
 
 ### Initial Setup
 
 ```sh
 # 1. Clone and install
-pnpm install
+bun install
 
 # 2. Configure environment
 cp .env.example .env.local
@@ -22,7 +22,7 @@ cp .env.example .env.local
 cd livekit-server && docker compose up
 
 # 4. Start the dev server
-pnpm dev
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). Use any credentials to log in.
@@ -32,7 +32,7 @@ Open [http://localhost:3000](http://localhost:3000). Use any credentials to log 
 ### Running the Dev Server
 
 ```sh
-pnpm dev
+bun run dev
 ```
 
 - Starts Next.js on `http://localhost:3000`
@@ -42,14 +42,14 @@ pnpm dev
 ### Building for Production
 
 ```sh
-pnpm build    # Compiles and optimizes
-pnpm start    # Runs the production server
+bun run build    # Compiles and optimizes
+bun run start    # Runs the production server
 ```
 
 ### Linting
 
 ```sh
-pnpm lint     # Runs ESLint with Next.js defaults
+bun run lint     # Runs ESLint with Next.js defaults
 ```
 
 ## Adding a New Page
@@ -207,8 +207,8 @@ export function useYourFeature() {
 Add new UI primitives using the shadcn CLI:
 
 ```sh
-pnpm dlx shadcn@latest add alert-dialog
-pnpm dlx shadcn@latest add dropdown-menu
+bunx shadcn@latest add alert-dialog
+bunx shadcn@latest add dropdown-menu
 ```
 
 Components are added to `components/ui/` and use the `cn()` utility for class merging.
@@ -386,7 +386,7 @@ There are **no tests** in this repository. To add testing:
 ### Unit Tests
 
 ```sh
-pnpm add -D vitest @testing-library/react @testing-library/jest-dom
+bun add -d vitest @testing-library/react @testing-library/jest-dom
 ```
 
 Create `vitest.config.ts`:
@@ -479,7 +479,7 @@ The project has `ignoreBuildErrors: true` in `next.config.mjs`. Editor TypeScrip
 
 1. Check that your file is inside the project directory
 2. Ensure you're not editing files in `.next/` or `node_modules/`
-3. Restart the dev server: `pnpm dev`
+3. Restart the dev server: `bun run dev`
 
 ## Deployment
 
@@ -487,21 +487,24 @@ The project has `ignoreBuildErrors: true` in `next.config.mjs`. Editor TypeScrip
 
 Create a `Dockerfile`:
 
-```dockerfile
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
-COPY . .
-RUN pnpm build
+> The repo ships a production `Dockerfile` already (Bun installs deps, Node
+> builds and runs the standalone server). A minimal illustration:
 
-FROM node:20-alpine AS runner
+```dockerfile
+# deps install on Bun (Debian/glibc base; native modules match the runtime)
+FROM oven/bun:1 AS deps
 WORKDIR /app
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./package.json
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+
+# build + run on Node (next is a Node CLI; metrics DB uses node:sqlite)
+FROM node:22-slim AS runner
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN ./node_modules/.bin/next build
 EXPOSE 3000
-CMD ["pnpm", "start"]
+CMD ["./node_modules/.bin/next", "start"]
 ```
 
 ### Environment-Specific Configuration

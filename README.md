@@ -112,15 +112,15 @@ Open **http://localhost:3000**. The image already creates a writable `/data` vol
 
 ## 🧑‍💻 Run from Source
 
-**Requirements:** Node.js **20+**, [pnpm](https://pnpm.io/), and Docker (only if running a local LiveKit server).
+**Requirements:** [Bun](https://bun.sh/) **1.1+** (dependency management) and Node.js **20+** (runs Next.js), plus Docker (only if running a local LiveKit server).
 
 ```sh
 git clone https://github.com/IncepTools/livekit-dashboard.git
 cd livekit-dashboard
-pnpm install
+bun install
 
 cp .env.example .env.local      # then edit with your LiveKit credentials
-pnpm dev                        # http://localhost:3000
+bun run dev                        # http://localhost:3000
 ```
 
 Need a LiveKit server for local dev? A compose file (with Redis) is included:

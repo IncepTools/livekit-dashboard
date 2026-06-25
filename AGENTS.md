@@ -5,10 +5,10 @@ Single-page Next.js 16 App Router dashboard (`livekit-nextjs-starter`). Not a mo
 ## Quick start
 
 ```sh
-pnpm install          # install deps
-pnpm dev              # next dev (http://localhost:3000)
-pnpm build            # next build
-pnpm lint             # eslint . (no custom config; falls back to Next.js defaults)
+bun install          # install deps
+bun run dev              # next dev (http://localhost:3000)
+bun run build            # next build
+bun run lint             # eslint . (no custom config; falls back to Next.js defaults)
 ```
 
 ## Project structure
@@ -73,9 +73,9 @@ LIVEKIT_REGION=auto
 - **Polling, no WebSockets in the dashboard UI**: hooks poll on fixed intervals (rooms 4s, egress 5s, participants 3s, dialer live-calls 4s). The dialer's live audio uses the LiveKit client (`LiveKitCallSession`).
 - **Persistence is Sequelize**: webhook events + calls live in `app.db` (SQLite via `sqlite3`) or PostgreSQL when `DATABASE_URL` is set. Metrics use the built-in `node:sqlite` (`metrics-db.ts`). There is no in-memory webhook store anymore.
 - **Call lifecycle**: statuses are `created|ringing|active|completed|failed|no_answer|busy|canceled|dropped`. The LiveKit webhook does NOT infer status from the event name (`normalizeCallWebhook(..., {inferStatusFromEvent:false})`); outcome comes from `terminalStatusForDisconnect()`. Identity columns (sipCallId/trunkId/from/to/...) are sticky — empty incoming values never overwrite. `reconcileCalls()` also prunes idle rooms (agent-alone >30s → dropped, empty >60s → deleted).
-- **TypeScript errors ignored at build time**: `next.config.mjs` sets `ignoreBuildErrors: true`. Still run `pnpm typecheck` — keep it clean.
+- **TypeScript errors ignored at build time**: `next.config.mjs` sets `ignoreBuildErrors: true`. Still run `bun run typecheck` — keep it clean.
 - **No tests exist** in this repo.
-- **shadcn/ui**: Uses `new-york` style. Add new primitives via `pnpm dlx shadcn@latest add <component>`. Components use `@/components/ui/`, utils from `@/lib/utils.ts` (`cn` function).
+- **shadcn/ui**: Uses `new-york` style. Add new primitives via `bunx shadcn@latest add <component>`. Components use `@/components/ui/`, utils from `@/lib/utils.ts` (`cn` function).
 - **Tailwind v4**: CSS uses `@import "tailwindcss"` and `@import "tw-animate-css"` (NOT `@tailwind` directives). Theme variables via `@theme inline {}`. PostCSS plugin is `@tailwindcss/postcss`.
 - **i18n**: 10 locales under `lib/i18n/messages/locales/`; `en.json` is the source of truth (`t()` falls back en → key). Locale persisted in `localStorage` key `"locale"`. Use `useI18n()` for `t()`, `locale`, `dir`.
 - **Dark mode by default**: `defaultTheme="dark"` in `ThemeProvider`. Light mode possible via toggle.
