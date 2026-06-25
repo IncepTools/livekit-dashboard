@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { isLiveKitConfigured, getLiveKitConfig, getPrometheusUrl } from "@/lib/livekit-server"
 import { ensureCollector, scrapeOnce } from "@/lib/metrics-collector"
 import { latestAll, series } from "@/lib/metrics-db"
-import { eventCountsSince, callsSummary, listEvents } from "@/lib/db/repo"
+import { callsRepo, eventsRepo } from "@/lib/db/repo"
 import { getSipClient } from "@/lib/livekit-server"
 import { withApiLogging } from "@/lib/server-logger"
 
@@ -41,7 +41,7 @@ async function handleGET(_req: Request) {
   // Logs summary (best-effort; empty when DB not writable yet)
   let logs = { info1h: 0, warn1h: 0, error1h: 0 }
   try {
-    const c = await eventCountsSince(3600)
+    const c = await eventsRepo.eventCountsSince(3600)
     logs = { info1h: c.info, warn1h: c.warn, error1h: c.error }
   } catch {}
 
@@ -70,9 +70,9 @@ async function handleGET(_req: Request) {
   let calls = { active: 0, finished: 0, avgDurationSec: 0, joins1h: 0, leaves1h: 0 }
   try {
     const [summary, joins, leaves] = await Promise.all([
-      callsSummary(3600),
-      listEvents({ event: "participant_joined", sinceTs: sinceSec, pageSize: 1 }),
-      listEvents({ event: "participant_left", sinceTs: sinceSec, pageSize: 1 }),
+      callsRepo.callsSummary(3600),
+      eventsRepo.listEvents({ event: "participant_joined", sinceTs: sinceSec, pageSize: 1 }),
+      eventsRepo.listEvents({ event: "participant_left", sinceTs: sinceSec, pageSize: 1 }),
     ])
     calls = { ...summary, joins1h: joins.total, leaves1h: leaves.total }
   } catch {}

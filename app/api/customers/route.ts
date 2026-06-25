@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { listCustomers } from "@/lib/db/repo"
+import { customersRepo } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -12,7 +12,7 @@ async function handleGET(req: Request) {
     return Number.isFinite(v) && v > 0 ? v : d
   }
   try {
-    const result = await listCustomers({
+    const result = await customersRepo.listCustomers({
       page: num("page", 1),
       pageSize: num("pageSize", 50),
       q: url.searchParams.get("q"),

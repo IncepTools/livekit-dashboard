@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { findCallForVendorPhoneTime, mergeCallData, upsertVendorCallData } from "@/lib/db/repo"
+import { callsRepo, vendorRepo } from "@/lib/db/repo"
 import { normalizeVendorCallWebhook, vendorCallMapping } from "@/lib/vendor-call"
 import { withApiLogging } from "@/lib/server-logger"
 
@@ -24,7 +24,7 @@ async function handlePOST(req: Request) {
       }, { status: 400 })
     }
 
-    const existing = await findCallForVendorPhoneTime({
+    const existing = await callsRepo.findCallForVendorPhoneTime({
       phone,
       fromNumber: normalized.patch.fromNumber,
       toNumber: normalized.patch.toNumber,
@@ -32,9 +32,9 @@ async function handlePOST(req: Request) {
       endedAt: normalized.patch.endedAt,
     })
     const match = existing?.id ? { id: Number(existing.id) } : normalized.match
-    const call = await mergeCallData(match, normalized.patch)
+    const call = await callsRepo.mergeCallData(match, normalized.patch)
     if (typeof call.id === "number") {
-      await upsertVendorCallData(call.id, normalized.vendorData as unknown as Record<string, unknown>)
+      await vendorRepo.upsertVendorCallData(call.id, normalized.vendorData as unknown as Record<string, unknown>)
     }
     return NextResponse.json({ ok: true, callId: call.id ?? null, vendorCallId: normalized.vendorData.vendorCallId ?? null, matchedBy: existing ? "phone_time" : "created" })
   } catch (err) {

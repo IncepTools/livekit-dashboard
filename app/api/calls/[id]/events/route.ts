@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { getCallById, listCallEvents } from "@/lib/db/repo"
+import { callsRepo } from "@/lib/db/repo"
 import { withApiLogging } from "@/lib/server-logger"
 
 export const dynamic = "force-dynamic"
@@ -13,10 +13,10 @@ async function handleGET(_req: Request, ctx: Ctx) {
   if (!Number.isFinite(callId) || callId <= 0) {
     return NextResponse.json({ error: "Invalid call id." }, { status: 400 })
   }
-  const call = await getCallById(callId)
+  const call = await callsRepo.getCallById(callId)
   if (!call) return NextResponse.json({ error: "Call not found." }, { status: 404 })
 
-  const events = await listCallEvents({
+  const events = await callsRepo.listCallEvents({
     id: callId,
     sipCallId: (call.sipCallId as string | null) ?? null,
     room: (call.room as string | null) ?? null,
