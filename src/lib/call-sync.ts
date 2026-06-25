@@ -40,9 +40,16 @@ function key(sipCallId: string | null, room: string | null, identity: string | n
   return sipCallId ? `c:${sipCallId}` : `r:${room}|${identity}`
 }
 
-function joinedMs(p: { joinedAt?: unknown }): number {
-  const raw = typeof p.joinedAt === "number" || typeof p.joinedAt === "string" ? Number(p.joinedAt) : NaN
-  return Number.isFinite(raw) && raw > 0 ? raw * 1000 : Date.now()
+/**
+ * Participant join time in ms from the SDK's `joinedAt` (epoch seconds, sent as
+ * an int64 — i.e. a *bigint* over the wire, which `typeof … === "number"` does
+ * NOT match). Returns null when unavailable so callers never invent a time:
+ * stamping Date.now() here would overwrite the accurate webhook-set timestamps
+ * on every poll and collapse the call durations.
+ */
+function participantJoinedMs(p: { joinedAt?: unknown }): number | null {
+  const sec = Number(p.joinedAt)
+  return Number.isFinite(sec) && sec > 0 ? sec * 1000 : null
 }
 
 // LiveKit Room.creationTime is epoch seconds (bigint over the wire).
@@ -105,10 +112,12 @@ class CallReconciler {
     } catch {
       return
     }
-    const agents = participants.filter((p) => !isSip(p)).sort((a, b) => joinedMs(a) - joinedMs(b))
+    const agents = participants
+      .filter((p) => !isSip(p))
+      .sort((a, b) => (participantJoinedMs(a) ?? Number.MAX_SAFE_INTEGER) - (participantJoinedMs(b) ?? Number.MAX_SAFE_INTEGER))
     const sipParticipants = participants.filter(isSip)
     const firstAgent = agents[0]
-    const firstAgentJoinedMs = firstAgent ? joinedMs(firstAgent) : null
+    const firstAgentJoinedMs = firstAgent ? participantJoinedMs(firstAgent) : null
     const createdMs = roomCreatedMs(room as { creationTime?: unknown })
 
     // Prune wasted rooms before reconciling SIP detail.
@@ -189,16 +198,24 @@ class CallReconciler {
       muted: tr.muted,
       mime: tr.mimeType,
     }))
-    const sipJoinedMs = joinedMs(p)
+    const sipJoinedMs = participantJoinedMs(p)
     const existingStartedMs = dateMs(existing?.startedAt)
-    const startedAt = new Date(existingStartedMs === null ? sipJoinedMs : Math.min(existingStartedMs, sipJoinedMs))
+    // Earliest known start wins; never regress to a later poll time.
+    const startCandidates = [existingStartedMs, sipJoinedMs].filter((v): v is number => v !== null)
+    const startedMs = startCandidates.length ? Math.min(...startCandidates) : Date.now()
+    const startedAt = new Date(startedMs)
     const existingAnsweredMs = dateMs(existing?.answeredAt)
     const staleInboundAnswer = direction === "inbound"
       && existingAnsweredMs !== null
-      && existingAnsweredMs <= startedAt.getTime()
+      && existingAnsweredMs <= startedMs
+    // Keep the existing (webhook-set) answer; only derive a fresh one when there
+    // is none yet or the stored one is stale. Inbound is answered when the agent
+    // joins; outbound when the callee's SIP leg reports active.
     const answeredMs = direction === "outbound"
       ? (existingAnsweredMs ?? (isAnsweredSipCallStatus(sipCallStatus) ? Date.now() : null))
-      : firstAgentJoinedMs ?? (staleInboundAnswer ? null : existingAnsweredMs)
+      : staleInboundAnswer
+        ? firstAgentJoinedMs
+        : (existingAnsweredMs ?? firstAgentJoinedMs)
     const isAnswered = answeredMs !== null
     const mappedAgent = firstAgent ? await resolveAgentByIdentity(firstAgent.identity, firstAgent.name) : null
 
@@ -223,12 +240,12 @@ class CallReconciler {
           tracks,
           attributes: attrs,
           ...lifecycleMetadata({
-            callerJoinedAt: new Date(sipJoinedMs).toISOString(),
-            sipJoinedAt: new Date(sipJoinedMs).toISOString(),
-            outboundDialStartedAt: direction === "outbound" ? new Date(sipJoinedMs).toISOString() : undefined,
-            agentJoinedAt: firstAgentJoinedMs ? new Date(firstAgentJoinedMs).toISOString() : undefined,
-            answeredAt: answeredMs ? new Date(answeredMs).toISOString() : undefined,
-            pickupDelaySec: answeredMs ? Math.max(0, Math.round((answeredMs - sipJoinedMs) / 1000)) : undefined,
+            callerJoinedAt: sipJoinedMs !== null ? new Date(sipJoinedMs).toISOString() : undefined,
+            sipJoinedAt: sipJoinedMs !== null ? new Date(sipJoinedMs).toISOString() : undefined,
+            outboundDialStartedAt: direction === "outbound" && sipJoinedMs !== null ? new Date(sipJoinedMs).toISOString() : undefined,
+            agentJoinedAt: firstAgentJoinedMs !== null ? new Date(firstAgentJoinedMs).toISOString() : undefined,
+            answeredAt: answeredMs !== null ? new Date(answeredMs).toISOString() : undefined,
+            pickupDelaySec: answeredMs !== null ? Math.max(0, Math.round((answeredMs - startedMs) / 1000)) : undefined,
           }),
           ...(firstAgent ? { agentParticipant: {
             identity: firstAgent.identity,
