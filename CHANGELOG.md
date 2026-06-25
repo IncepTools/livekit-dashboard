@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.14.2](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.1...v1.14.2) (2026-06-25)
+
+
+### Code Refactoring
+
+* move application code under src/ ([#55](https://github.com/IncepTools/livekit-dashboard/issues/55)) ([00bb497](https://github.com/IncepTools/livekit-dashboard/commit/00bb497fa6e1fcc25fbb35d12c76a4478c770099))
+
 ## [1.14.1](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.0...v1.14.1) (2026-06-25)
 
 
