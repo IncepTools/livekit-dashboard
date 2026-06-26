@@ -29,10 +29,10 @@ app/                   # Next.js App Router pages
     config/            # GET — LiveKit connection status
     rooms/  rooms/[name]/   # rooms + participants/kick
     tokens/            # POST — mint access token (JWT)
-    calls/  calls/[id]/(hangup|events)/  # list/place, detail/patch, hangup, events
+    calls/  calls/[id]/(hangup|events)/ analytics/ # list/place, detail/patch, hangup, events, volume
     customers/  users/ # CRM rollups, participants
     egress/  trunks/  dispatch-rules/    # recording + SIP
-    metrics/ monitoring/ events/ cron/   # observability + scheduled jobs
+    metrics/ monitoring/[...]/ events/ cron/ # observability + scheduled jobs
     webhooks/livekit/  webhooks/livekit-sip/  # signature-verified + flexible SIP
 components/
   ui/                  # shadcn/ui primitives (new-york style)

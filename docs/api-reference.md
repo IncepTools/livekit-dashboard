@@ -708,6 +708,12 @@ Lifecycle events for a call, matched on call id + sipCallId + room + participant
 
 **Response:** `200 OK` — `{ events }`
 
+### `GET /api/calls/analytics`
+
+Call volume analytics aggregated over time (e.g. 24h/7d/30d), split by direction (inbound vs outbound).
+
+**Response:** `200 OK` — `{ data: [...] }`
+
 ---
 
 ## Customers
@@ -736,9 +742,22 @@ Participants across all live rooms (search/filter by role, room, joined time).
 
 ### `GET /api/monitoring`
 
-Returns system metrics and health information.
+Returns overall system metrics and health information (kept for backward compatibility).
 
-**Response:** `200 OK`
+### `GET /api/monitoring/{livekit,calls,agents,other,system}`
+
+Returns specific snapshot data for focused sub-pages, so each view fetches only what it needs.
+- `/api/monitoring/livekit`: Global LiveKit infra stats (WebRTC connections, codecs).
+- `/api/monitoring/calls`: Real-time call states, active calls, queues.
+- `/api/monitoring/agents`: Agent statuses, active dialing, answering metrics.
+- `/api/monitoring/other`: System health overview.
+- `/api/monitoring/system`: Host metrics (CPU, Memory, uptime, goroutines).
+
+### `GET /api/monitoring/system/logs`
+
+Returns paginated system and application logs specifically tailored for the system monitoring view.
+
+**Response Format Example (varies by endpoint):** `200 OK`
 
 ```json
 {
