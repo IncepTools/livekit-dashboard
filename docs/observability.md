@@ -18,7 +18,7 @@ Prometheus/Grafana/Loki stack is required.
  SIP events        ─────▶  /api/webhooks/livekit-sip (JSON)            ──▶ (events + calls)
  API/server events ─────▶  route logger + boot hook                     ──▶ (system events)
                                                                                 │
- Dashboard  ◀── /api/metrics (KPIs + chart history) ◀───────────────────────────┘
+ Dashboard  ◀── /api/metrics & /api/monitoring/* (KPIs + charts) ◀──────────────┘
  Logs view  ◀── /api/events  (filterable log list)
 ```
 

@@ -39,7 +39,8 @@ The LiveKit Dashboard is a **single-page Next.js application** that acts as an a
 │  │  /api/tokens     — Generate JWT access tokens              │  │
 │  │  /api/egress     — List/start/stop recordings              │  │
 │  │  /api/events     — Webhook event history                   │  │
-│  │  /api/monitoring — System metrics                          │  │
+│  │  /api/monitoring/* — System and call metrics               │  │
+│  │  /api/calls/analytics — Call volume charts                 │  │
 │  │  /api/webhooks/* — Receive LiveKit webhooks                │  │
 │  │                                                             │  │
 │  └──────────────────────┬────────────────────────────────────┘  │
@@ -108,7 +109,7 @@ The `app/` directory contains all pages and API routes using Next.js 16's App Ro
 | `app/(app)/users/` | Participants view |
 | `app/(app)/join/` | Manual room join |
 | `app/(app)/tokens/` | Token generator page |
-| `app/(app)/monitoring/` | System monitoring page |
+| `app/(app)/monitoring/` | System monitoring pages (`livekit`, `calls`, `agents`, `system`, etc.) |
 | `app/(app)/logs/` | Server logs page |
 | `app/(app)/settings/` | Settings page |
 | `app/api/` | All server-side API routes (Node.js runtime) |

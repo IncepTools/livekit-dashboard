@@ -46,6 +46,7 @@ The sidebar is organized into two audiences: **Business** (Dashboard, Dialer, Ca
 
 ### Operations
 - **Real-time room monitoring** — active sessions, participant counts, codecs, recording state, live history charts.
+- **System & Call Monitoring** — per-tab sub-pages for LiveKit infra, call volume analytics, agent answer/failure KPIs, system host metrics, and server logs.
 - **Participant management** — inspect tracks, mute, or remove participants directly from the UI.
 - **Token generator** — mint signed JWTs with granular grants (publish/subscribe/admin/hidden, **SIP admin/call**), with shareable links & QR.
 - **Egress & recording** — start/stop and track room recordings to your configured cloud storage.
@@ -233,13 +234,14 @@ Serverless routes that proxy the LiveKit SDK and serve the dashboard's data:
 | `GET/PATCH` | `/api/calls/:id` | Call detail (transcript, recordings) / update CRM fields |
 | `POST` | `/api/calls/:id/hangup` | End a call and drain its room |
 | `GET` | `/api/calls/:id/events` | Lifecycle events for a call |
+| `GET` | `/api/calls/analytics` | Call volume analytics (inbound vs outbound) |
 | `GET` | `/api/customers` | Rolled-up per-customer call stats |
 | `GET` | `/api/users` | Participants across all rooms |
 | `GET/POST` | `/api/egress` | List / control recordings |
 | `GET/POST/DELETE` | `/api/trunks` | Manage SIP trunks |
 | `GET/POST/DELETE` | `/api/dispatch-rules` | Manage SIP dispatch rules |
 | `GET` | `/api/metrics` | Live + host metrics + chart history |
-| `GET` | `/api/monitoring` | System health snapshot |
+| `GET` | `/api/monitoring/*` | Focused health snapshots (livekit, calls, agents, system, logs) |
 | `GET` | `/api/events` | Filterable webhook/log list |
 | `POST` | `/api/webhooks/livekit` | Signature-verified LiveKit webhook receiver |
 | `POST` | `/api/webhooks/livekit-sip` | Flexible SIP-provider webhook (JSON) |
