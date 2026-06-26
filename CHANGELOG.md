@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.15.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.4...v1.15.0) (2026-06-26)
+
+
+### Features
+
+* **monitoring:** per-tab sub-pages + call volume analytics ([#67](https://github.com/IncepTools/livekit-dashboard/issues/67)) ([11616f7](https://github.com/IncepTools/livekit-dashboard/commit/11616f7aa0faf6bbef07500c249b59571bcb1b9f))
+
 ## [1.14.4](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.3...v1.14.4) (2026-06-25)
 
 
