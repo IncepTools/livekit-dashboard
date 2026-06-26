@@ -6,12 +6,6 @@
   "auth": {
     "continue": "Continue",
     "demo": "No OAuth provider is configured; demo access is open.",
-    "email": "Email",
-    "forgot": "Forgot password?",
-    "login": "Sign in",
-    "password": "Password",
-    "remember": "Remember me",
-    "signin": "Sign in",
     "subtitle": "Use your approved workspace identity to manage LiveKit",
     "ssoNote": "Access is mapped to an agent record and may require tenant approval.",
     "welcome": "Welcome back",
@@ -26,8 +20,7 @@
       "microsoft": "Continue with Microsoft"
     },
     "toast": {
-      "demo": "Demo mode active",
-      "welcome": "Welcome back, Operator"
+      "demo": "Demo mode active"
     },
     "hero": {
       "status": "ALL SYSTEMS OPERATIONAL",
@@ -67,10 +60,8 @@
     },
     "column": {
       "agentQueue": "Agent / Queue",
-      "campaign": "Campaign",
       "contact": "Contact",
       "cost": "Cost",
-      "customer": "Customer",
       "directionLine": "Direction / Line",
       "elapsed": "Elapsed",
       "endReason": "End reason",
@@ -203,18 +194,12 @@
       "roomFinished": "Room finished",
       "roomLifetime": "Room lifetime",
       "sipLeg": "SIP leg",
-      "talkTime": "Talk time",
       "totalElapsed": "Total elapsed",
       "started": "Started"
     },
     "metric": {
-      "answerRate": "Answer rate",
       "avg": "avg",
-      "avgTalk": "avg talk",
-      "avgWait": "Avg wait",
       "completed": "Completed",
-      "failedBusyNoAnswer": "failed, busy, no-answer, dropped",
-      "failureRate": "Failure rate",
       "in": "in",
       "inbound": "Inbound",
       "liveDetail": "ringing or active",
@@ -223,14 +208,7 @@
       "outbound": "Outbound",
       "spendDetail": "STT + LLM + TTS, filtered",
       "totalCalls": "Total calls",
-      "totalSpend": "Total spend",
-      "unresolved": "unresolved"
-    },
-    "ops": {
-      "description": "Filtered call quality, routing, and lifecycle signals",
-      "noMix": "No status mix yet",
-      "statusMix": "Status mix",
-      "title": "Call operations"
+      "totalSpend": "Total spend"
     },
     "overview": {
       "noSummary": "No summary captured."
@@ -274,7 +252,6 @@
     },
     "sort": {
       "highestCost": "Highest cost",
-      "longest": "Longest duration",
       "longestElapsed": "Longest elapsed",
       "longestTalk": "Longest talk",
       "longestWait": "Longest wait",
@@ -283,11 +260,9 @@
       "recentlyStarted": "Recently started"
     },
     "tab": {
-      "analytics": "Analytics",
       "conversation": "Conversation",
       "costs": "Costs & Vendors",
       "crm": "CRM",
-      "operations": "Operations",
       "overview": "Overview",
       "raw": "Raw",
       "recordings": "Recordings",
@@ -308,24 +283,17 @@
   "common": {
     "actions": "Actions",
     "cancel": "Cancel",
-    "confirm": "Confirm",
     "copied": "Copied",
     "copy": "Copy",
     "created": "Created",
-    "degraded": "Degraded",
     "delete": "Delete",
     "done": "Done",
-    "down": "Down",
     "duration": "Duration",
-    "empty": "Nothing to show yet",
-    "filter": "Filter",
     "healthy": "Healthy",
     "language": "Language",
     "live": "LIVE",
-    "loading": "Loading",
     "logout": "Log out",
     "offline": "Offline",
-    "online": "Online",
     "refresh": "Refresh",
     "region": "Region",
     "save": "Save",
@@ -380,16 +348,12 @@
     "title": "Customers"
   },
   "dashboard": {
-    "activeRooms": "Active rooms",
     "activity": {
-      "_": "Room activity",
       "empty": "No active rooms",
       "peers": "peers",
       "subtitle": "Recent room events"
     },
-    "bandwidth": "Bandwidth",
     "chart": {
-      "collecting": "Collecting data…",
       "cpuDesc": "LiveKit process",
       "cpuLabel": "CPU %",
       "memoryDesc": "LiveKit process RSS",
@@ -408,10 +372,8 @@
       "pktDropTitle": "Packet Drops",
       "roomsDesc": "Live calls",
       "roomsLabel": "Rooms",
-      "roomsTitle": "Active Rooms",
-      "setPrometheus": "Set LIVEKIT_PROMETHEUS_URL"
+      "roomsTitle": "Active Rooms"
     },
-    "clients": "Connected clients",
     "config": {
       "apiKey": "API Key",
       "browserSignalingUrl": "Browser signaling URL",
@@ -419,24 +381,14 @@
       "metricsSource": "Metrics source",
       "metricsSourceValue": "LiveKit /metrics",
       "missing": "Missing",
-      "notConfigured": "Not configured",
       "openFds": "Open FDs",
       "serverUrl": "Server URL",
       "title": "LiveKit configuration"
     },
     "cpu": "CPU usage",
-    "cpuRamChart": "CPU & Memory",
     "kpi": {
-      "dispatchRules": "Dispatch Rules",
-      "errors1h": "Errors (1h)",
       "goroutines": "Goroutines",
-      "publishers": "Publishers",
-      "recordings": "Recordings",
-      "residentMemory": "resident memory",
-      "sinceRestart": "since last restart",
-      "sipTrunks": "SIP Trunks",
-      "sipTrunksHint": "inbound/outbound",
-      "warnings1h": "Warnings (1h)"
+      "recordings": "Recordings"
     },
     "nav": {
       "callCrm": "Call CRM",
@@ -444,7 +396,6 @@
       "dialer": "Dialer",
       "monitoring": "Monitoring"
     },
-    "nodeHealth": "Node health",
     "ops": {
       "avgHandleTime": "Avg handle time",
       "avgHandleTimeHint": "completed calls",
@@ -465,41 +416,12 @@
       "liveCallsHint": "connected participants",
       "recordings": "Recordings",
       "recordingsHint": "active egress sessions",
-      "sipReadiness": "SIP readiness",
-      "sipReadinessDetail": "dispatch rules",
-      "sipReadinessIn": "in",
-      "sipReadinessOut": "out",
       "subtitle": "Business view for call-center owners and floor managers",
       "title": "Operations Summary"
     },
-    "participants": "Participants",
-    "participantsChart": "Participants (last 60m)",
-    "ram": "Memory",
-    "streams": "Active streams",
     "subtitle": "Realtime view of your LiveKit cluster",
-    "tech": {
-      "apiCredentials": "API credentials",
-      "browserSignaling": "Browser signaling",
-      "cpu": "CPU",
-      "cpuDetail": "process metric",
-      "dispatchRules": "Dispatch rules",
-      "legacy": "Legacy",
-      "livekitServer": "LiveKit server",
-      "memory": "Memory",
-      "memoryDetail": "resident memory",
-      "missing": "Missing",
-      "optional": "Optional",
-      "prometheus": "Prometheus",
-      "prometheusHint": "set LIVEKIT_PROMETHEUS_URL",
-      "ready": "Ready",
-      "sipTrunks": "SIP trunks",
-      "subtitle": "Setup and infrastructure checks for operators",
-      "title": "Technical Readiness"
-    },
     "title": "Dashboard",
-    "trafficChart": "Network traffic",
     "transports": "Transports",
-    "uptime": "Uptime",
     "trend": {
       "vsLastHour": "vs last hour"
     }
@@ -539,7 +461,6 @@
     }
   },
   "logs": {
-    "autoscroll": "Auto-scroll",
     "clear": {
       "confirm": "Delete all stored events? This cannot be undone.",
       "failed": "Failed to clear events",
@@ -553,7 +474,6 @@
       "source": "Source",
       "time": "Time"
     },
-    "download": "Download",
     "empty": {
       "description": "Point your LiveKit project's webhooks at /api/webhooks/livekit to start streaming events here.",
       "filteredDescription": "Try clearing or widening the filters above.",
@@ -592,11 +512,6 @@
       "page": "Page",
       "prev": "Prev"
     },
-    "pause": "Pause",
-    "raw": "Raw",
-    "resume": "Resume",
-    "subtitle": "Stream and search server logs",
-    "title": "Logs",
     "toolbar": {
       "auto": "Auto",
       "clear": "Clear",
@@ -646,7 +561,6 @@
       "unknownCaller": "Unknown caller"
     },
     "cpu": "CPU",
-    "disk": "Disk",
     "header": {
       "description": "Business, call-center, SIP, agent, and technical dashboards in one place",
       "title": "Monitoring Center"
@@ -656,8 +570,6 @@
       "operational": "Operational",
       "ready": "Ready"
     },
-    "jitter": "Jitter",
-    "network": "Network",
     "other": {
       "activeRoomRecordings": "active room recordings",
       "capacity": "Capacity",
@@ -683,37 +595,19 @@
     "overview": {
       "activeRoomsDetail": "active rooms",
       "activeSuffix": "active",
-      "aggregateTraffic": "aggregate traffic pressure",
       "basicMode": "Basic mode",
-      "callFlow": "Call flow",
-      "connectedParticipants": "connected participants",
-      "customersWaiting": "Customers waiting",
       "dispatchRulesSuffix": "dispatch rules",
       "estimated": "estimated",
       "inboundSuffix": "inbound",
-      "lastHourDetail": "in the last hour",
-      "liveSuffix": "live",
       "memory": "Memory",
-      "network": "Network",
       "outboundSuffix": "outbound",
-      "participantsSuffix": "participants",
       "prometheus": "Prometheus",
       "prometheusConnected": "Prometheus connected",
-      "recording": "Recording",
       "roomCapacity": "Room capacity",
       "routingSetup": "Routing setup",
       "service": "Service",
-      "snapshotDescription": "Current pressure on staff, rooms, and infrastructure",
-      "snapshotTitle": "Operator snapshot",
-      "statusDescription": "Useful for non-technical owners and shift leads",
-      "statusTitle": "Plain-language status",
-      "technicalMetrics": "Technical metrics",
-      "todaySuffix": "today",
-      "unlimited": "unlimited",
       "voiceSetup": "Voice setup"
     },
-    "packetLoss": "Packet loss",
-    "ram": "Memory",
     "rooms": {
       "idle": "Idle",
       "live": "Live",
@@ -723,25 +617,7 @@
       "publishers": "publishers",
       "rec": "REC"
     },
-    "rtt": "RTT",
-    "sip": {
-      "address": "Address",
-      "dispatchRules": "Dispatch rules",
-      "inbound": "inbound",
-      "inboundTrunks": "Inbound trunks",
-      "inventoryDescription": "Provider trunks available to inbound and outbound call flows",
-      "inventoryTitle": "SIP trunk inventory",
-      "missing": "Missing",
-      "noTrunksDetail": "Create trunks before production dialing.",
-      "noTrunksTitle": "No SIP trunks configured",
-      "numbers": "Numbers",
-      "outbound": "outbound",
-      "outboundTrunks": "Outbound trunks",
-      "readiness": "SIP readiness",
-      "ready": "Ready"
-    },
     "state": {
-      "errorDefault": "Failed to fetch monitoring data",
       "errorTitle": "Error loading monitoring data",
       "loading": "Loading monitoring data..."
     },
@@ -752,17 +628,11 @@
       "events": "Events"
     },
     "stats": {
-      "activeAgents": "Active agents",
-      "activeAgentsHint": "live / known",
       "activeRooms": "Active rooms",
       "activeRoomsHint": "live / total",
-      "answerRate": "Answer rate",
-      "callsLiveHint": "live",
-      "callsToday": "Calls today",
       "cpuUsage": "CPU usage",
       "dispatchRules": "Dispatch Rules",
       "errors1h": "Errors (1h)",
-      "failedHint": "failed",
       "goroutines": "Goroutines",
       "infoHint": "info events",
       "openFds": "open FDs",
@@ -782,22 +652,17 @@
       "warnings1h": "Warnings (1h)",
       "warningsHint": "warnings"
     },
-    "subtitle": "Realtime metrics across your fleet",
     "tab": {
       "agents": "Agents",
       "calls": "Calls",
       "livekit": "LiveKit",
       "other": "Other",
-      "overview": "Overview",
-      "sip": "SIP",
-      "technical": "Technical"
+      "system": "System"
     },
     "technical": {
       "activeRoomsDescription": "Realtime rooms and recordings",
       "activeRoomsTitle": "Active rooms",
       "avgPerRoomSuffix": "avg/room",
-      "cpuRamDescription": "Infrastructure pressure",
-      "cpuRamTitle": "CPU and RAM",
       "elevated": "elevated",
       "excellent": "excellent",
       "fair": "fair",
@@ -805,8 +670,6 @@
       "healthy": "healthy",
       "jitter": "Jitter",
       "network": "Network",
-      "networkDescription": "Traffic pressure",
-      "networkTitle": "Network",
       "packetLoss": "Packet loss",
       "publishers": "Publishers",
       "rtt": "RTT",
@@ -827,10 +690,7 @@
       "roomLoad": "Room load",
       "statusDescription": "Live rooms, process pressure, traffic, and routing readiness",
       "statusTitle": "LiveKit management"
-    },
-    "title": "Monitoring",
-    "transports": "Transports",
-    "webrtc": "WebRTC stats"
+    }
   },
   "agents": {
     "title": "Agents",
@@ -845,10 +705,6 @@
       "pending": "Pending",
       "suspended": "Suspended",
       "unmapped": "Unmapped"
-    },
-    "kind": {
-      "human": "Human",
-      "service": "AI / service"
     },
     "table": {
       "agent": "Agent",
@@ -890,11 +746,7 @@
     "dialer": "Dialer",
     "group": {
       "business": "Business",
-      "developer": "Developer",
-      "observability": "Observability",
-      "operations": "Operations",
-      "system": "System",
-      "telephony": "Telephony"
+      "system": "System"
     },
     "logs": "Logs",
     "monitoring": "Monitoring",
@@ -967,7 +819,6 @@
       "allRegions": "All regions"
     },
     "inspect": "Inspect",
-    "invite": "Generate invite",
     "name": "Room",
     "new": "New room",
     "pagination": {
@@ -990,19 +841,7 @@
       "device": "device"
     }
   },
-  "server": {
-    "api": "API",
-    "health": "Health check",
-    "livekit": "LiveKit",
-    "redis": "Redis",
-    "restart": "Restart",
-    "title": "Server Management",
-    "turn": "TURN",
-    "update": "Pull updates",
-    "ws": "WebSocket"
-  },
   "settings": {
-    "api": "API",
     "connection": {
       "activeRooms": "Active rooms",
       "apiKey": "API key",
@@ -1019,8 +858,6 @@
       "title": "Server connection",
       "unhealthy": "Unhealthy"
     },
-    "developer": "Developer",
-    "egress": "Egress",
     "environment": {
       "auto": "auto",
       "changeNotePrefix": "To change these, update your",
@@ -1031,10 +868,6 @@
       "subtitle": "Read-only — set via environment variables and loaded at boot. Secrets are never exposed here.",
       "title": "Environment configuration"
     },
-    "general": "General",
-    "limits": "Limits",
-    "recording": "Recording",
-    "security": "Security",
     "status": {
       "connected": "Connected",
       "error": "Connection error",
@@ -1052,9 +885,7 @@
       "subtitle": "Mint signed LiveKit JWTs for clients, agents, or SIP dialers — including SIP admin/call grants.",
       "title": "Access token generator"
     },
-    "turn": "TURN / STUN",
     "webhooks": {
-      "_": "Webhooks",
       "copyFailed": "Copy failed",
       "livekitDesc": "room & participant lifecycle, SIP attributes",
       "livekitTitle": "LiveKit events",
@@ -1082,14 +913,12 @@
     "permissions": "Permissions",
     "publishSources": "Publish sources",
     "publisher": "Publisher",
-    "qr": "QR code",
     "recorder": "Recorder",
     "room": "Room",
     "roomAdmin": "Room admin",
     "roomCreate": "Create rooms",
     "roomList": "List rooms",
     "roomPermissions": "Room permissions",
-    "share": "Share link",
     "sipAdmin": "SIP admin",
     "sipCall": "SIP call",
     "sipPermissions": "SIP permissions",
@@ -1222,7 +1051,6 @@
       "numbersLabel": "Phone numbers (comma separated)"
     },
     "outbound": {
-      "address": "Address",
       "addressLabel": "SIP address (host:port)",
       "addressPlaceholder": "sip.provider.com",
       "countryPlaceholder": "US",
@@ -1339,9 +1167,6 @@
       "selectedTrunk": "Selected trunk"
     },
     "recent": {
-      "title": "Recent calls",
-      "empty": "No recent calls",
-      "emptyHint": "Placed calls appear here after dialer activity.",
       "unknown": "Unknown caller"
     },
     "live": {
@@ -1349,8 +1174,7 @@
       "empty": "No live calls",
       "emptyHint": "Incoming and in-progress calls appear here.",
       "join": "Join",
-      "answer": "Answer",
-      "incoming": "Incoming"
+      "answer": "Answer"
     },
     "toast": {
       "selectTrunk": "Select an outbound trunk first",
@@ -1360,7 +1184,6 @@
       "callSaved": "Call saved",
       "saveFailed": "Failed to save call",
       "joining": "Joining call",
-      "joinFailed": "Failed to join call",
       "callCut": "Call was cut"
     },
     "console": {
@@ -1408,22 +1231,12 @@
       "saveNotes": "Save notes",
       "saving": "Saving...",
       "roomOpenHint": "The agent audio room is still open while notes are saved."
-    },
-    "disposition": {
-      "resolved": "Resolved",
-      "follow_up": "Follow up",
-      "callback": "Callback",
-      "no_answer": "No answer",
-      "not_interested": "Not interested",
-      "sale": "Sale",
-      "voicemail": "Voicemail"
     }
   },
   "command": {
     "searchPlaceholder": "Type a command or search...",
     "empty": "No results found.",
     "group": {
-      "navigate": "Navigate",
       "actions": "Actions"
     },
     "action": {

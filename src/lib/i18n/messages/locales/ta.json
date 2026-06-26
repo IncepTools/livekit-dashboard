@@ -6,16 +6,21 @@
   "auth": {
     "continue": "தொடரவும்",
     "demo": "டெமோவில் செல்ல எந்த விபரங்களையும் பயன்படுத்தவும்",
-    "email": "மின்னஞ்சல்",
-    "forgot": "கடவுச்சொல் மறந்துவிட்டதா?",
-    "login": "உள்நுழை",
-    "password": "கடவுச்சொல்",
-    "remember": "என்னை நினைவில் கொள்",
-    "signin": "உள்நுழை",
     "subtitle": "உங்கள் LiveKit கிளஸ்டரை நிர்வகிக்க உள்நுழையுங்கள்",
+    "ssoNote": "அணுகல் ஒரு ஏஜென்ட் பதிவிற்கு வரைபடமாக்கப்பட்டுள்ளது, மேலும் குத்தகைதாரரின் ஒப்புதல் தேவைப்படலாம்.",
     "welcome": "மீண்டும் வரவேற்கிறோம்",
+    "error": {
+      "config": "அங்கீகாரம் சரியாக உள்ளமைக்கப்படவில்லை. தயாரிப்பில் AUTH_SECRET அமைக்கவும்.",
+      "pending": "உங்கள் முகவர் கணக்கு ஒப்புதலுக்காகக் காத்திருக்கிறது.",
+      "suspended": "இந்த ஏஜென்ட் கணக்கு இடைநிறுத்தப்பட்டுள்ளது.",
+      "tenant": "இந்தக் கணக்கு அனுமதிக்கப்பட்ட குத்தகைதாரர் பட்டியலுக்கு வெளியே உள்ளது."
+    },
+    "provider": {
+      "google": "Google உடன் தொடரவும்",
+      "microsoft": "Microsoft உடன் தொடரவும்"
+    },
     "toast": {
-      "welcome": "மீண்டும் வரவேற்கிறோம், ஆபரேட்டர்"
+      "demo": "டெமோ பயன்முறை செயலில் உள்ளது"
     },
     "hero": {
       "status": "அனைத்து அமைப்புகளும் செயல்படும்",
@@ -38,14 +43,33 @@
       "newCall": "புதிய அழைப்பு",
       "notLive": "அழைப்பு நேரலையில் இல்லை"
     },
+    "analytics": {
+      "title": "காலப்போக்கில் அழைப்பு ஒலி",
+      "description": "ஒரு வாளிக்கு உள்வரும் மற்றும் வெளிச்செல்லும் அழைப்புகள், உருவாக்கப்பட்ட நேரத்தின்படி",
+      "totalInWindow": "சாளரத்தில் அழைப்புகள்",
+      "peak": "பரபரப்பான வாளி",
+      "perHour": "ஒரு மணி நேரத்தில் அழைப்பு",
+      "perDay": "ஒரு நாளில் அழைப்பு",
+      "loading": "பகுப்பாய்வுகளை ஏற்றுகிறது…",
+      "empty": "இந்த சாளரத்தில் அழைப்புகள் இல்லை",
+      "range": {
+        "24h": "24 மணி",
+        "7d": "7d",
+        "30d": "30டி"
+      }
+    },
     "column": {
       "agentQueue": "முகவர் / வரிசை",
-      "campaign": "பிரச்சாரம்",
+      "contact": "தொடர்பு கொள்ளவும்",
       "cost": "செலவு",
-      "customer": "வாடிக்கையாளர்",
+      "directionLine": "திசை / வரி",
+      "elapsed": "கழிந்தது",
+      "endReason": "முடிவு காரணம்",
       "priority": "முன்னுரிமை",
       "sentiment": "உணர்வு",
-      "time": "நேரம்"
+      "talk": "பேசு",
+      "time": "நேரம்",
+      "wait": "காத்திருங்கள்"
     },
     "confirm": {
       "hangup": "இந்த அழைப்பை நிறுத்தவா?"
@@ -102,6 +126,15 @@
       "outboundCreated": "வெளிச்செல்லும் அழைப்பு உருவாக்கப்பட்டது",
       "outboundFailed": "வெளிச்செல்லும் அழைப்பு தோல்வியடைந்தது",
       "outboundRinging": "வெளிச்செல்லும் அழைப்பு ஒலிக்கிறது",
+      "inboundRinging": "உள்வரும் அழைப்பாளர் காத்திருக்கிறார்",
+      "lifecycleAnswered": "அழைப்பு பதிலளித்தது",
+      "lifecycleEnded": "அழைப்பு முடிந்தது",
+      "agentJoined": "முகவர் சேர்ந்தார்",
+      "roomDrained": "அறையில் பங்கேற்பாளர்கள் அகற்றப்பட்டனர்",
+      "roomDeleted": "அறை நீக்கப்பட்டது",
+      "roomLifecycleUpdateFailed": "அறையின் வாழ்க்கைச் சுழற்சியைப் புதுப்பிக்க முடியவில்லை",
+      "roomParticipantListFailed": "அறையில் பங்கேற்பாளர் பட்டியல் தோல்வியடைந்தது",
+      "hangup": "அழைப்பு hangup கோரப்பட்டது",
       "participantJoined": "பங்கேற்பாளர் சேர்ந்தார்",
       "participantLeft": "பங்கேற்பாளர் வெளியேறினார்",
       "roomFinished": "அறை முடிந்தது",
@@ -149,17 +182,30 @@
       "telephony": "டெலிபோனி"
     },
     "lifecycle": {
+      "agentJoined": "முகவர் சேர்ந்தார்",
+      "agentLeg": "முகவர் கால்",
       "answered": "பதிலளித்தார்",
+      "callerJoined": "அழைப்பாளர் சேர்ந்தார்",
+      "callerWait": "அழைப்பாளர் காத்திருக்கவும்",
+      "cleanup": "சுத்தம்",
+      "connectedTalk": "இணைக்கப்பட்ட பேச்சு",
       "ended": "முடிந்தது",
+      "pickupDelay": "பிக்அப் தாமதம்",
+      "roomFinished": "அறை முடிந்தது",
+      "roomLifetime": "அறை வாழ்நாள்",
+      "sipLeg": "SIP கால்",
+      "totalElapsed": "மொத்தம் கழிந்தது",
       "started": "தொடங்கப்பட்டது"
     },
     "metric": {
       "avg": "சராசரி",
       "completed": "முடிக்கப்பட்டது",
       "in": "உள்ளே",
+      "inbound": "உள்வரும்",
       "liveDetail": "ஒலிக்கும் அல்லது செயலில்",
       "liveNow": "இப்போது வாழுங்கள்",
       "out": "வெளியே",
+      "outbound": "வெளியே செல்லும்",
       "spendDetail": "STT + LLM + TTS, வடிகட்டப்பட்டது",
       "totalCalls": "மொத்த அழைப்புகள்",
       "totalSpend": "மொத்த செலவு"
@@ -188,6 +234,11 @@
     "search": {
       "placeholder": "வாடிக்கையாளர், எண், முகவர், வரிசை, பிரச்சாரம், அறை, SIP ஐடி..."
     },
+    "row": {
+      "awaitingAnswer": "பதிலுக்காக காத்திருக்கிறது",
+      "notAnswered": "பதில் சொல்லவில்லை",
+      "waitingForAgent": "முகவருக்காக காத்திருக்கிறது"
+    },
     "section": {
       "lifecycle": "வாழ்க்கைச் சுழற்சி",
       "notes": "குறிப்புகள்",
@@ -201,7 +252,9 @@
     },
     "sort": {
       "highestCost": "அதிக செலவு",
-      "longest": "மிக நீண்ட காலம்",
+      "longestElapsed": "மிக நீண்ட காலம் கழிந்தது",
+      "longestTalk": "மிக நீண்ட பேச்சு",
+      "longestWait": "மிக நீண்ட காத்திருப்பு",
       "newest": "முதலில் புதியது",
       "oldest": "முதலில் பழமையானது",
       "recentlyStarted": "சமீபத்தில் தொடங்கியது"
@@ -216,8 +269,10 @@
       "timeline": "காலவரிசை"
     },
     "timeline": {
+      "afterPrevious": "முந்தைய நிகழ்வுக்குப் பிறகு",
       "emptyDescription": "இந்த அழைப்பிற்கான LiveKit மற்றும் SIP வெப்ஹூக் நிகழ்வுகள் வரிசையாக இங்கே தோன்றும்.",
-      "emptyTitle": "இதுவரை எந்த நிகழ்வுகளும் இல்லை"
+      "emptyTitle": "இதுவரை எந்த நிகழ்வுகளும் இல்லை",
+      "sinceStart": "முதல் நிகழ்விலிருந்து"
     },
     "title": "கால் CRM",
     "toast": {
@@ -228,23 +283,17 @@
   "common": {
     "actions": "செயல்கள்",
     "cancel": "ரத்து",
-    "confirm": "உறுதி செய்",
     "copied": "நகலெடுக்கப்பட்டது",
     "copy": "நகல்",
     "created": "உருவாக்கப்பட்டது",
-    "degraded": "தரக்குறைவு",
     "delete": "நீக்கு",
-    "down": "செயலிழப்பு",
+    "done": "முடிந்தது",
     "duration": "காலம்",
-    "empty": "இன்னும் காட்ட எதுவும் இல்லை",
-    "filter": "வடிகட்டி",
     "healthy": "ஆரோக்கியம்",
     "language": "மொழி",
     "live": "நேரலை",
-    "loading": "ஏற்றுகிறது",
     "logout": "வெளியேறு",
     "offline": "ஆஃப்லைன்",
-    "online": "ஆன்லைன்",
     "refresh": "புதுப்பி",
     "region": "பகுதி",
     "save": "சேமி",
@@ -299,16 +348,12 @@
     "title": "வாடிக்கையாளர்கள்"
   },
   "dashboard": {
-    "activeRooms": "செயலில் உள்ள அறைகள்",
     "activity": {
-      "_": "அறை செயல்பாடு",
       "empty": "செயலில் அறைகள் இல்லை",
       "peers": "சகாக்கள்",
       "subtitle": "சமீபத்திய அறை நிகழ்வுகள்"
     },
-    "bandwidth": "அலைவரிசை",
     "chart": {
-      "collecting": "தரவு சேகரிக்கிறது…",
       "cpuDesc": "LiveKit செயல்முறை",
       "cpuLabel": "CPU %",
       "memoryDesc": "LiveKit செயல்முறை RSS",
@@ -327,35 +372,23 @@
       "pktDropTitle": "பாக்கெட் சொட்டுகள்",
       "roomsDesc": "நேரடி அழைப்புகள்",
       "roomsLabel": "அறைகள்",
-      "roomsTitle": "செயலில் உள்ள அறைகள்",
-      "setPrometheus": "LIVEKIT_PROMETHEUS_URL ஐ அமைக்கவும்"
+      "roomsTitle": "செயலில் உள்ள அறைகள்"
     },
-    "clients": "இணைக்கப்பட்ட வாடிக்கையாளர்கள்",
     "config": {
       "apiKey": "API விசை",
       "browserSignalingUrl": "உலாவி சமிக்ஞை URL",
       "configured": "கட்டமைக்கப்பட்டது",
       "metricsSource": "அளவீடுகளின் ஆதாரம்",
-      "metricsSourceValue": "LiveKit /metrics",
+      "metricsSourceValue": "லைவ்கிட் / அளவீடுகள்",
       "missing": "காணவில்லை",
-      "notConfigured": "கட்டமைக்கப்படவில்லை",
       "openFds": "FDsஐத் திறக்கவும்",
       "serverUrl": "சேவையக URL",
       "title": "LiveKit உள்ளமைவு"
     },
     "cpu": "CPU பயன்பாடு",
-    "cpuRamChart": "CPU & நினைவகம்",
     "kpi": {
-      "dispatchRules": "அனுப்புதல் விதிகள்",
-      "errors1h": "பிழைகள் (1h)",
       "goroutines": "கோரூட்டின்கள்",
-      "publishers": "பதிப்பாளர்கள்",
-      "recordings": "பதிவுகள்",
-      "residentMemory": "குடியுரிமை நினைவகம்",
-      "sinceRestart": "கடைசி மறுதொடக்கம் முதல்",
-      "sipTrunks": "SIP டிரங்குகள்",
-      "sipTrunksHint": "உள்வரும்/வெளியே செல்லும்",
-      "warnings1h": "எச்சரிக்கைகள் (1h)"
+      "recordings": "பதிவுகள்"
     },
     "nav": {
       "callCrm": "CRM ஐ அழைக்கவும்",
@@ -363,7 +396,6 @@
       "dialer": "டயலர்",
       "monitoring": "கண்காணிப்பு"
     },
-    "nodeHealth": "கணு ஆரோக்கியம்",
     "ops": {
       "avgHandleTime": "சராசரி கைப்பிடி நேரம்",
       "avgHandleTimeHint": "முடிக்கப்பட்ட அழைப்புகள்",
@@ -384,41 +416,12 @@
       "liveCallsHint": "இணைக்கப்பட்ட பங்கேற்பாளர்கள்",
       "recordings": "பதிவுகள்",
       "recordingsHint": "செயலில் வெளியேறும் அமர்வுகள்",
-      "sipReadiness": "SIP தயார்நிலை",
-      "sipReadinessDetail": "அனுப்புதல் விதிகள்",
-      "sipReadinessIn": "உள்ளே",
-      "sipReadinessOut": "வெளியே",
       "subtitle": "கால் சென்டர் உரிமையாளர்கள் மற்றும் தரை மேலாளர்களுக்கான வணிகக் காட்சி",
       "title": "செயல்பாடுகளின் சுருக்கம்"
     },
-    "participants": "பங்கேற்பாளர்கள்",
-    "participantsChart": "பங்கேற்பாளர்கள் (கடந்த 60m)",
-    "ram": "நினைவகம்",
-    "streams": "செயலில் உள்ள ஸ்ட்ரீம்கள்",
     "subtitle": "உங்கள் LiveKit கிளஸ்டரின் நேரடி பார்வை",
-    "tech": {
-      "apiCredentials": "API சான்றுகள்",
-      "browserSignaling": "உலாவி சமிக்ஞை",
-      "cpu": "CPU",
-      "cpuDetail": "செயல்முறை அளவீடு",
-      "dispatchRules": "அனுப்புதல் விதிகள்",
-      "legacy": "மரபு",
-      "livekitServer": "LiveKit சேவையகம்",
-      "memory": "நினைவகம்",
-      "memoryDetail": "குடியுரிமை நினைவகம்",
-      "missing": "காணவில்லை",
-      "optional": "விருப்பமானது",
-      "prometheus": "Prometheus",
-      "prometheusHint": "LIVEKIT_PROMETHEUS_URL அமைக்கவும்",
-      "ready": "தயார்",
-      "sipTrunks": "SIP டிரங்குகள்",
-      "subtitle": "ஆபரேட்டர்களுக்கான அமைவு மற்றும் உள்கட்டமைப்பு சோதனைகள்",
-      "title": "தொழில்நுட்ப தயார்நிலை"
-    },
     "title": "டாஷ்போர்டு",
-    "trafficChart": "நெட்வொர்க் போக்குவரத்து",
     "transports": "போக்குவரத்து",
-    "uptime": "இயக்க நேரம்",
     "trend": {
       "vsLastHour": "கடந்த மணிநேரத்துடன் ஒப்பிடும்போது"
     }
@@ -436,10 +439,10 @@
     "field": {
       "camera": "கேமரா",
       "identity": "அடையாளம்",
-      "identityPlaceholder": "agent_1234",
+      "identityPlaceholder": "முகவர்_1234",
       "mic": "மைக்",
       "room": "அறை",
-      "roomPlaceholder": "support-line"
+      "roomPlaceholder": "ஆதரவு வரி"
     },
     "header": {
       "description": "டயலரில் உள்ள அதே கால் கட்டுப்பாடுகளுடன் ஒரு ஏஜெண்டை LiveKit கால் அறைக்கு இணைக்கவும்.",
@@ -458,7 +461,6 @@
     }
   },
   "logs": {
-    "autoscroll": "தானாக உருட்டு",
     "clear": {
       "confirm": "சேமிக்கப்பட்ட அனைத்து நிகழ்வுகளையும் நீக்கவா? இதை செயல்தவிர்க்க முடியாது.",
       "failed": "நிகழ்வுகளை அழிக்க முடியவில்லை",
@@ -472,7 +474,6 @@
       "source": "ஆதாரம்",
       "time": "நேரம்"
     },
-    "download": "பதிவிறக்கவும்",
     "empty": {
       "description": "இங்கே ஸ்ட்ரீமிங் நிகழ்வுகளைத் தொடங்க, உங்கள் LiveKit திட்டத்தின் வெப்ஹூக்குகளை /api/webhooks/livekit இல் சுட்டிக்காட்டவும்.",
       "filteredDescription": "மேலே உள்ள வடிப்பான்களை அழிக்க அல்லது விரிவுபடுத்த முயற்சிக்கவும்.",
@@ -511,11 +512,6 @@
       "page": "பக்கம்",
       "prev": "முந்தைய"
     },
-    "pause": "இடைநிறுத்தம்",
-    "raw": "மூல",
-    "resume": "ரெஸ்யூம்",
-    "subtitle": "சர்வர் பதிவுகளை ஸ்ட்ரீம் செய்து தேடுங்கள்",
-    "title": "பதிவுகள்",
     "toolbar": {
       "auto": "ஆட்டோ",
       "clear": "தெளிவு",
@@ -541,16 +537,22 @@
     },
     "calls": {
       "agent": "முகவர்",
+      "answerRate": "பதில் விகிதம்",
+      "attempted": "முயற்சித்தார்",
       "avgDuration": "சராசரி கால அளவு",
       "calls24h": "அழைப்புகள் (24h)",
       "cost": "செலவு",
       "cost24h": "விலை (24h)",
       "direction": "திசை",
       "duration": "கால அளவு",
+      "failedBusyNoAnswer": "தோல்வி, பிஸி, பதில் இல்லை",
+      "failureRate": "தோல்வி விகிதம்",
+      "inLastHour": "கடைசி மணி நேரத்தில்",
       "liveNow": "இப்போது வாழுங்கள்",
       "mixDescription": "நிலை மற்றும் திசை விநியோகம்",
       "mixTitle": "அழைப்பு கலவை",
       "noData": "தரவு இல்லை",
+      "ringingActive": "ஒலிக்கும் அல்லது செயலில்",
       "noRecentDetail": "SIP வெப்ஹூக்குகள் அல்லது டயலர் செயல்பாட்டிற்குப் பிறகு அழைப்புகள் தோன்றும்.",
       "noRecentTitle": "சமீபத்திய அழைப்புகள் இல்லை",
       "recentDescription": "webhook அல்லது டயலர் மூலம் சமீபத்திய உரையாடல்கள் பெறப்பட்டன",
@@ -559,7 +561,6 @@
       "unknownCaller": "அறியப்படாத அழைப்பாளர்"
     },
     "cpu": "CPU",
-    "disk": "வட்டு",
     "header": {
       "description": "வணிகம், அழைப்பு மையம், SIP, முகவர் மற்றும் தொழில்நுட்ப டாஷ்போர்டுகள் ஒரே இடத்தில்",
       "title": "கண்காணிப்பு மையம்"
@@ -569,8 +570,6 @@
       "operational": "செயல்பாட்டு",
       "ready": "தயார்"
     },
-    "jitter": "நடுக்கம்",
-    "network": "நெட்வொர்க்",
     "other": {
       "activeRoomRecordings": "செயலில் உள்ள அறை பதிவுகள்",
       "capacity": "திறன்",
@@ -582,7 +581,7 @@
       "eventsSuffix": "நிகழ்வுகள்",
       "info": "தகவல்",
       "noEgressTitle": "செயலில் வெளியேற்றம் இல்லை",
-      "oneHour": "1h",
+      "oneHour": "1ம",
       "participantsSuffix": "பங்கேற்பாளர்கள்",
       "recordingsDescription": "செயலில் வெளியேற்றம் மற்றும் அறை பதிவுகள்",
       "recordingsTitle": "பதிவுகள்",
@@ -596,37 +595,19 @@
     "overview": {
       "activeRoomsDetail": "செயலில் அறைகள்",
       "activeSuffix": "செயலில்",
-      "aggregateTraffic": "மொத்த போக்குவரத்து அழுத்தம்",
       "basicMode": "அடிப்படை முறை",
-      "callFlow": "அழைப்பு ஓட்டம்",
-      "connectedParticipants": "இணைக்கப்பட்ட பங்கேற்பாளர்கள்",
-      "customersWaiting": "வாடிக்கையாளர்கள் காத்திருக்கிறார்கள்",
       "dispatchRulesSuffix": "அனுப்புதல் விதிகள்",
       "estimated": "மதிப்பிடப்பட்டது",
       "inboundSuffix": "உள்வரும்",
-      "lastHourDetail": "கடைசி மணி நேரத்தில்",
-      "liveSuffix": "வாழ்க",
       "memory": "நினைவகம்",
-      "network": "நெட்வொர்க்",
       "outboundSuffix": "வெளிச்செல்லும்",
-      "participantsSuffix": "பங்கேற்பாளர்கள்",
-      "prometheus": "Prometheus",
+      "prometheus": "ப்ரோமிதியஸ்",
       "prometheusConnected": "Prometheus இணைக்கப்பட்டுள்ளது",
-      "recording": "பதிவு செய்தல்",
       "roomCapacity": "அறை திறன்",
       "routingSetup": "ரூட்டிங் அமைப்பு",
       "service": "சேவை",
-      "snapshotDescription": "ஊழியர்கள், அறைகள் மற்றும் உள்கட்டமைப்பு ஆகியவற்றில் தற்போதைய அழுத்தம்",
-      "snapshotTitle": "ஆபரேட்டர் ஸ்னாப்ஷாட்",
-      "statusDescription": "தொழில்நுட்பம் அல்லாத உரிமையாளர்கள் மற்றும் ஷிப்ட் லீட்களுக்கு பயனுள்ளதாக இருக்கும்",
-      "statusTitle": "எளிய மொழி நிலை",
-      "technicalMetrics": "தொழில்நுட்ப அளவீடுகள்",
-      "todaySuffix": "இன்று",
-      "unlimited": "வரம்பற்ற",
       "voiceSetup": "குரல் அமைப்பு"
     },
-    "packetLoss": "பாக்கெட் இழப்பு",
-    "ram": "நினைவகம்",
     "rooms": {
       "idle": "சும்மா",
       "live": "வாழ்க",
@@ -636,57 +617,52 @@
       "publishers": "வெளியீட்டாளர்கள்",
       "rec": "REC"
     },
-    "rtt": "RTT",
-    "sip": {
-      "address": "முகவரி",
-      "dispatchRules": "அனுப்புதல் விதிகள்",
-      "inbound": "உள்வரும்",
-      "inboundTrunks": "உள்வரும் டிரங்குகள்",
-      "inventoryDescription": "உள்வரும் மற்றும் வெளிச்செல்லும் அழைப்பு ஓட்டங்களுக்கு வழங்குநர் டிரங்குகள் கிடைக்கின்றன",
-      "inventoryTitle": "SIP டிரங்க் சரக்கு",
-      "missing": "காணவில்லை",
-      "noTrunksDetail": "உற்பத்தி டயல் செய்வதற்கு முன் டிரங்குகளை உருவாக்கவும்.",
-      "noTrunksTitle": "SIP டிரங்குகள் கட்டமைக்கப்படவில்லை",
-      "numbers": "எண்கள்",
-      "outbound": "வெளிச்செல்லும்",
-      "outboundTrunks": "வெளிச்செல்லும் டிரங்குகள்",
-      "readiness": "SIP தயார்நிலை",
-      "ready": "தயார்"
-    },
     "state": {
-      "errorDefault": "கண்காணிப்புத் தரவைப் பெறுவதில் தோல்வி",
       "errorTitle": "கண்காணிப்புத் தரவை ஏற்றுவதில் பிழை",
       "loading": "கண்காணிப்புத் தரவை ஏற்றுகிறது..."
     },
+    "section": {
+      "realtime": "நிகழ்நேரம்",
+      "host": "புரவலன்",
+      "telephony": "டெலிபோனி",
+      "events": "நிகழ்வுகள்"
+    },
     "stats": {
-      "activeAgents": "செயலில் உள்ள முகவர்கள்",
-      "activeAgentsHint": "வாழ / அறியப்பட்ட",
       "activeRooms": "செயலில் உள்ள அறைகள்",
       "activeRoomsHint": "நேரடி / மொத்த",
-      "answerRate": "பதில் விகிதம்",
-      "callsLiveHint": "வாழ்க",
-      "callsToday": "இன்று அழைப்பு",
+      "cpuUsage": "CPU பயன்பாடு",
+      "dispatchRules": "அனுப்புதல் விதிகள்",
       "errors1h": "பிழைகள் (1h)",
-      "failedHint": "தோல்வியடைந்தது",
+      "goroutines": "Goroutines",
+      "infoHint": "தகவல் நிகழ்வுகள்",
+      "openFds": "திறந்த FDகள்",
+      "participants": "பங்கேற்பாளர்கள்",
+      "participantsHint": "நிகழ்நேர சகாக்கள்",
+      "publishers": "பதிப்பாளர்கள்",
+      "recordings": "பதிவுகள்",
+      "recordingsHint": "செயலில் உள்ள அறை/வெளியேற்றம்",
+      "residentMemory": "குடியுரிமை நினைவகம்",
+      "routingHint": "வழித்தட விதிகள்",
+      "runtime": "இயக்க நேரம்",
       "rulesHint": "விதிகள்",
+      "sinceRestart": "கடைசி மறுதொடக்கம் முதல்",
       "sipTrunks": "SIP டிரங்குகள்",
+      "sipTrunksHint": "உள்வரும்/வெளியே செல்லும்",
+      "uptime": "இயக்க நேரம்",
+      "warnings1h": "எச்சரிக்கைகள் (1மணி)",
       "warningsHint": "எச்சரிக்கைகள்"
     },
-    "subtitle": "உங்கள் சேவையகங்களின் நேரடி அளவீடுகள்",
     "tab": {
       "agents": "முகவர்கள்",
       "calls": "அழைப்புகள்",
+      "livekit": "லைவ்கிட்",
       "other": "மற்றவை",
-      "overview": "கண்ணோட்டம்",
-      "sip": "SIP",
-      "technical": "தொழில்நுட்பம்"
+      "system": "அமைப்பு"
     },
     "technical": {
       "activeRoomsDescription": "நிகழ்நேர அறைகள் மற்றும் பதிவுகள்",
       "activeRoomsTitle": "செயலில் உள்ள அறைகள்",
       "avgPerRoomSuffix": "சராசரி/அறை",
-      "cpuRamDescription": "உள்கட்டமைப்பு அழுத்தம்",
-      "cpuRamTitle": "CPU மற்றும் RAM",
       "elevated": "உயர்த்தப்பட்டது",
       "excellent": "சிறந்த",
       "fair": "நியாயமான",
@@ -694,8 +670,6 @@
       "healthy": "ஆரோக்கியமான",
       "jitter": "நடுக்கம்",
       "network": "நெட்வொர்க்",
-      "networkDescription": "போக்குவரத்து அழுத்தம்",
-      "networkTitle": "நெட்வொர்க்",
       "packetLoss": "பாக்கெட் இழப்பு",
       "publishers": "பதிப்பாளர்கள்",
       "rtt": "RTT",
@@ -704,22 +678,75 @@
       "webrtcDescription": "போக்குவரத்து தர குறிகாட்டிகள்",
       "webrtcTitle": "WebRTC ஆரோக்கியம்"
     },
-    "title": "கண்காணிப்பு",
-    "transports": "போக்குவரத்து",
-    "webrtc": "WebRTC புள்ளிவிவரங்கள்"
+    "livekit": {
+      "configDescription": "இணைப்பு மற்றும் அளவீடுகளின் ஆதாரம்",
+      "eventPressure": "நிகழ்வு அழுத்தம்",
+      "inventoryDescription": "தனி கண்காணிப்புப் பக்கம் இல்லாமல் SIP இன்வென்டரி இங்கே சுருக்கப்பட்டுள்ளது",
+      "inventoryTitle": "ரூட்டிங் சரக்கு",
+      "metricsSource": "அளவீடுகளின் ஆதாரம்",
+      "peers": "சகாக்கள்",
+      "processDescription": "LiveKit இயக்க நேர பயன்பாடு",
+      "processTitle": "செயல்முறை ஆரோக்கியம்",
+      "roomLoad": "அறை சுமை",
+      "statusDescription": "நேரடி அறைகள், செயல்முறை அழுத்தம், போக்குவரத்து மற்றும் ரூட்டிங் தயார்நிலை",
+      "statusTitle": "லைவ்கிட் மேலாண்மை"
+    }
+  },
+  "agents": {
+    "title": "முகவர்கள்",
+    "subtitle": "டாஷ்போர்டு ஏஜெண்டுகள் லைவ்கிட் அடையாளங்கள் மற்றும் அவர்களின் அழைப்புச் செயல்பாடுகளுக்கு வரைபடமாக்கப்பட்டது.",
+    "unnamed": "பெயரிடப்படாத முகவர்",
+    "search": {
+      "placeholder": "பெயர், மின்னஞ்சல், அடையாளம் அல்லது API விசை மூலம் தேடவும்"
+    },
+    "status": {
+      "all": "அனைத்து நிலைகள்",
+      "approved": "அங்கீகரிக்கப்பட்டது",
+      "pending": "நிலுவையில் உள்ளது",
+      "suspended": "இடைநிறுத்தப்பட்டது",
+      "unmapped": "வரைபடமாக்கப்படவில்லை"
+    },
+    "table": {
+      "agent": "முகவர்",
+      "type": "வகை",
+      "emailOrKey": "மின்னஞ்சல் / API விசை",
+      "calls": "அழைப்புகள்",
+      "lastLogin": "கடைசி உள்நுழைவு"
+    },
+    "empty": {
+      "title": "இதுவரை முகவர்கள் இல்லை",
+      "description": "உள்நுழைந்த பிறகு அல்லது அழைப்பில் சேர்ந்த பிறகு முகவர்கள் இங்கே தோன்றுவார்கள்."
+    },
+    "create": {
+      "button": "AI முகவரை உருவாக்கவும்",
+      "title": "AI முகவரை உருவாக்கவும்",
+      "description": "API விசையை உருவாக்குகிறது மற்றும் உங்கள் AI முகவர் அழைப்புத் தரவை அங்கீகரிக்கவும் அழுத்தவும் பயன்படுத்தும் ரகசியம்.",
+      "nameLabel": "முகவர் பெயர்",
+      "namePlaceholder": "எ.கா. ஆதரவு பாட்",
+      "submit": "உருவாக்கு",
+      "creating": "உருவாக்குகிறது…",
+      "failed": "ஏஜென்ட்டை உருவாக்க முடியவில்லை"
+    },
+    "created": {
+      "title": "API நற்சான்றிதழ்கள்",
+      "warning": "இப்போது ரகசியத்தை நகலெடுக்கவும் - இது ஒரு முறை மட்டுமே காட்டப்படும் மற்றும் மீட்டெடுக்க முடியாது.",
+      "keyId": "முக்கிய ஐடி",
+      "secret": "இரகசியம்",
+      "bearer": "அங்கீகார தலைப்பு மதிப்பு (keyId:secret)",
+      "identity": "LiveKit அடையாளம்",
+      "identityHint": "உங்கள் AI முகவரை இந்த அடையாளத்துடன் லைவ்கிட் அறைகளில் சேரச் செய்யுங்கள், அதன் அழைப்புகள் தானாக மேப் செய்யப்படும்."
+    }
   },
   "nav": {
     "account": "கணக்கு",
+    "agents": "முகவர்கள்",
     "calls": "கால் CRM",
     "customers": "வாடிக்கையாளர்கள்",
     "dashboard": "டாஷ்போர்டு",
     "dialer": "டயலர்",
     "group": {
-      "developer": "டெவலப்பர்",
-      "observability": "பார்வையிடல்",
-      "operations": "செயல்பாடுகள்",
-      "system": "அமைப்பு",
-      "telephony": "தொலைபேசி"
+      "business": "வணிகம்",
+      "system": "அமைப்பு"
     },
     "logs": "பதிவுகள்",
     "monitoring": "கண்காணிப்பு",
@@ -792,7 +819,6 @@
       "allRegions": "அனைத்து பிராந்தியங்களும்"
     },
     "inspect": "ஆய்வு செய்",
-    "invite": "அழைப்பை உருவாக்கவும்",
     "name": "அறை",
     "new": "புதிய அறை",
     "pagination": {
@@ -815,19 +841,7 @@
       "device": "சாதனம்"
     }
   },
-  "server": {
-    "api": "API",
-    "health": "ஆரோக்கியச் சோதனை",
-    "livekit": "LiveKit",
-    "redis": "Redis",
-    "restart": "மறுதொடக்கம்",
-    "title": "சர்வர் மேலாண்மை",
-    "turn": "TURN",
-    "update": "புதுப்பிப்புகளைப் பெறவும்",
-    "ws": "WebSocket"
-  },
   "settings": {
-    "api": "API",
     "connection": {
       "activeRooms": "செயலில் உள்ள அறைகள்",
       "apiKey": "API விசை",
@@ -844,8 +858,6 @@
       "title": "சேவையக இணைப்பு",
       "unhealthy": "ஆரோக்கியமற்றது"
     },
-    "developer": "டெவலப்பர்",
-    "egress": "வெளியேறுதல்",
     "environment": {
       "auto": "ஆட்டோ",
       "changeNotePrefix": "இவற்றை மாற்ற, புதுப்பிக்கவும்",
@@ -856,10 +868,6 @@
       "subtitle": "படிக்க மட்டும் — சூழல் மாறிகள் மூலம் அமைக்கப்பட்டு துவக்கத்தில் ஏற்றப்படும். இங்கு இரகசியங்கள் ஒருபோதும் வெளிப்படுவதில்லை.",
       "title": "சுற்றுச்சூழல் அமைப்பு"
     },
-    "general": "பொது",
-    "limits": "வரம்புகள்",
-    "recording": "பதிவு செய்தல்",
-    "security": "பாதுகாப்பு",
     "status": {
       "connected": "இணைக்கப்பட்டது",
       "error": "இணைப்பு பிழை",
@@ -877,9 +885,7 @@
       "subtitle": "கிளையன்ட்கள், முகவர்கள் அல்லது SIP டயலர்களுக்காக கையொப்பமிடப்பட்ட LiveKit JWTகளை உருவாக்கவும் — SIP நிர்வாக/அழைப்பு அனுமதிகளுடன்.",
       "title": "டோக்கன் ஜெனரேட்டரை அணுகவும்"
     },
-    "turn": "TURN / STUN",
     "webhooks": {
-      "_": "வெப்ஹூக்ஸ்",
       "copyFailed": "நகலெடுக்க முடியவில்லை",
       "livekitDesc": "அறை & பங்கேற்பாளர் வாழ்க்கைச் சுழற்சி, SIP பண்புக்கூறுகள்",
       "livekitTitle": "LiveKit நிகழ்வுகள்",
@@ -907,14 +913,12 @@
     "permissions": "அனுமதிகள்",
     "publishSources": "ஆதாரங்களை வெளியிடவும்",
     "publisher": "பதிப்பாளர்",
-    "qr": "QR குறியீடு",
     "recorder": "ரெக்கார்டர்",
     "room": "அறை",
     "roomAdmin": "அறை நிர்வாகி",
     "roomCreate": "அறைகளை உருவாக்குங்கள்",
     "roomList": "பட்டியல் அறைகள்",
     "roomPermissions": "அறை அனுமதிகள்",
-    "share": "இணைப்பைப் பகிரவும்",
     "sipAdmin": "SIP நிர்வாகி",
     "sipCall": "SIP அழைப்பு",
     "sipPermissions": "SIP அனுமதிகள்",
@@ -924,11 +928,11 @@
     "viewer": "பார்வையாளர்",
     "displayName": "காட்சி பெயர்",
     "optional": "விருப்பமானது",
-    "roomPlaceholder": "support-room",
+    "roomPlaceholder": "ஆதரவு அறை",
     "invalidJson": "மெட்டாடேட்டா செல்லுபடியாகும் JSON ஆக இருக்க வேண்டும்",
     "updateOwnMetadata": "சொந்த மெட்டாடேட்டாவைப் புதுப்பிக்கவும்",
     "ingressAdmin": "நுழைவு நிர்வாகி",
-    "sip": "SIP",
+    "sip": "எஸ்ஐபி",
     "custom": "தனிப்பயன்",
     "hint": {
       "viewer": "குழுசேர்-மட்டும் அறை அணுகல்",
@@ -996,12 +1000,12 @@
       "pin": "PIN (விரும்பினால்)",
       "pinPlaceholder": "1234",
       "roomName": "அறையின் பெயர்",
-      "roomNamePlaceholder": "support-line",
+      "roomNamePlaceholder": "ஆதரவு வரி",
       "roomNameRequired": "அறையின் பெயர் தேவை",
       "roomPrefix": "அறை முன்னொட்டு",
-      "roomPrefixPlaceholder": "call-",
+      "roomPrefixPlaceholder": "அழைப்பு-",
       "roomPrefixRequired": "அறை முன்னொட்டு தேவை",
-      "targetPin": "PIN",
+      "targetPin": "பின்",
       "trunk": "தண்டு",
       "trunkAll": "அனைத்து",
       "trunkCountSuffix": " தண்டு(கள்)",
@@ -1038,7 +1042,7 @@
         "description": "LiveKit அறைகளுக்கு உங்கள் SIP வழங்குநரிடமிருந்து அழைப்புகளை ஏற்க உள்வரும் டிரங்கை உருவாக்கவும்.",
         "title": "உள்வரும் டிரங்குகள் இல்லை"
       },
-      "krisp": "Krisp",
+      "krisp": "கிறிஸ்ப்",
       "krispLabel": "Krisp இரைச்சல் ரத்துசெய்தலை இயக்கவும்",
       "krispOff": "ஆஃப்",
       "krispOn": "அன்று",
@@ -1047,10 +1051,9 @@
       "numbersLabel": "தொலைபேசி எண்கள் (கமாவால் பிரிக்கப்பட்டது)"
     },
     "outbound": {
-      "address": "முகவரி",
       "addressLabel": "SIP முகவரி (host:port)",
       "addressPlaceholder": "sip.provider.com",
-      "countryPlaceholder": "US",
+      "countryPlaceholder": "யு.எஸ்",
       "created": "வெளிச்செல்லும் தண்டு உருவாக்கப்பட்டது",
       "destinationCountry": "இலக்கு நாடு",
       "dialog": {
@@ -1164,10 +1167,14 @@
       "selectedTrunk": "தேர்ந்தெடுக்கப்பட்ட தண்டு"
     },
     "recent": {
-      "title": "சமீபத்திய அழைப்புகள்",
-      "empty": "சமீபத்திய அழைப்புகள் இல்லை",
-      "emptyHint": "டயலர் செயல்பாட்டிற்குப் பிறகு செய்யப்பட்ட அழைப்புகள் இங்கே தோன்றும்.",
       "unknown": "அறியப்படாத அழைப்பாளர்"
+    },
+    "live": {
+      "title": "நேரடி அழைப்புகள்",
+      "empty": "நேரடி அழைப்புகள் இல்லை",
+      "emptyHint": "உள்வரும் மற்றும் செயலில் உள்ள அழைப்புகள் இங்கே தோன்றும்.",
+      "join": "சேருங்கள்",
+      "answer": "பதில்"
     },
     "toast": {
       "selectTrunk": "முதலில் வெளிச்செல்லும் உடற்பகுதியைத் தேர்ந்தெடுக்கவும்",
@@ -1175,7 +1182,9 @@
       "placeFailed": "அழைப்பைச் செய்ய முடியவில்லை",
       "callEnded": "அழைப்பு முடிந்தது",
       "callSaved": "அழைப்பு சேமிக்கப்பட்டது",
-      "saveFailed": "அழைப்பைச் சேமிக்க முடியவில்லை"
+      "saveFailed": "அழைப்பைச் சேமிக்க முடியவில்லை",
+      "joining": "அழைப்பில் இணைகிறது",
+      "callCut": "அழைப்பு துண்டிக்கப்பட்டது"
     },
     "console": {
       "outboundCall": "வெளிச்செல்லும் அழைப்பு",
@@ -1189,7 +1198,8 @@
       "agentAudio": "ஏஜென்ட் ஆடியோ",
       "callEnded": "அழைப்பு முடிந்தது",
       "wrapUpHint": "மூடுவதற்கு முன் மடக்கு குறிப்புகளைச் சேர்க்கவும்.",
-      "noRoomYet": "LiveKit அறை கிடைக்கும் வரை காத்திருக்கிறது."
+      "noRoomYet": "LiveKit அறை கிடைக்கும் வரை காத்திருக்கிறது.",
+      "waitingForAnswer": "மறுபக்கம் பதிலுக்காக காத்திருக்கிறேன். பிக்-அப் செய்த பிறகு ஏஜென்ட் ஆடியோ தானாகவே திறக்கும்."
     },
     "dialpad": {
       "console": "டயல் கன்சோல்",
@@ -1221,22 +1231,12 @@
       "saveNotes": "குறிப்புகளைச் சேமிக்கவும்",
       "saving": "சேமிக்கப்படுகிறது...",
       "roomOpenHint": "குறிப்புகள் சேமிக்கப்படும் போது ஏஜென்ட் ஆடியோ அறை திறந்தே இருக்கும்."
-    },
-    "disposition": {
-      "resolved": "தீர்க்கப்பட்டது",
-      "follow_up": "பின்தொடரவும்",
-      "callback": "திரும்ப அழைக்கவும்",
-      "no_answer": "பதில் இல்லை",
-      "not_interested": "ஆர்வம் இல்லை",
-      "sale": "விற்பனை",
-      "voicemail": "குரல் அஞ்சல்"
     }
   },
   "command": {
     "searchPlaceholder": "கட்டளையைத் தட்டச்சு செய்யவும் அல்லது தேடவும்...",
     "empty": "முடிவுகள் எதுவும் கிடைக்கவில்லை.",
     "group": {
-      "navigate": "வழிசெலுத்து",
       "actions": "செயல்கள்"
     },
     "action": {
