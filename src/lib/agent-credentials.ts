@@ -40,6 +40,21 @@ export function parseAgentAuthorization(header: string | null): { keyId: string;
   return { keyId: token.slice(0, sep), secret: token.slice(sep + 1) }
 }
 
+/** Parse service-agent credentials from common machine-to-machine headers. */
+export function parseAgentCredentials(headers: Headers): { keyId: string; secret: string } | null {
+  const bearer = parseAgentAuthorization(headers.get("authorization"))
+  if (bearer) return bearer
+
+  const keyId = headers.get("x-agent-api-key")
+    ?? headers.get("x-api-key")
+    ?? headers.get("x-livekit-agent-api-key")
+  const secret = headers.get("x-agent-api-secret")
+    ?? headers.get("x-api-secret")
+    ?? headers.get("x-livekit-agent-api-secret")
+  if (!keyId?.trim() || !secret?.trim()) return null
+  return { keyId: keyId.trim(), secret: secret.trim() }
+}
+
 /** Constant-time comparison of a presented secret against a stored hash. */
 export function secretMatchesHash(secret: string, storedHash: string | null): boolean {
   if (!storedHash) return false

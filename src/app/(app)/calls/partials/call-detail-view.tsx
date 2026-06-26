@@ -62,8 +62,8 @@ export function CallDetailView({ callId }: { callId: number }) {
     if (spinner) setLoading(true)
     try {
       const [callRes, evRes] = await Promise.all([
-        fetch(`/api/calls/${callId}`),
-        fetch(`/api/calls/${callId}/events`),
+        fetch(`/api/calls/${callId}`, { cache: "no-store" }),
+        fetch(`/api/calls/${callId}/events`, { cache: "no-store" }),
       ])
       const callData = await callRes.json().catch(() => ({}))
       if (!callRes.ok) throw new Error(callData.error || `HTTP ${callRes.status}`)
@@ -83,7 +83,7 @@ export function CallDetailView({ callId }: { callId: number }) {
   useEffect(() => { fetchCall(true) }, [fetchCall])
   useEffect(() => {
     if (!call || !["created", "ringing", "active"].includes(call.status)) return
-    const id = setInterval(() => fetchCall(false), 5000)
+    const id = setInterval(() => fetchCall(false), 1500)
     return () => clearInterval(id)
   }, [call, fetchCall])
 

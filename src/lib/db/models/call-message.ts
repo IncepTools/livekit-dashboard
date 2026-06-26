@@ -21,6 +21,13 @@ export interface CallMessageAttrs {
   language: string | null
   model: string | null
   tokens: number | null
+  inputTokens: number | null
+  outputTokens: number | null
+  cachedTokens: number | null
+  tokenEstimated: boolean | null
+  sttSeconds: number | null
+  ttsChars: number | null
+  systemStats: unknown | null
   currency: string | null
   sttCost: number | null
   sttMs: number | null
@@ -36,7 +43,8 @@ export interface CallMessageAttrs {
 type CreationAttrs = Optional<
   CallMessageAttrs,
   | "id" | "idx" | "externalId" | "at" | "role" | "speaker" | "sentiment" | "intent"
-  | "language" | "model" | "tokens" | "currency"
+  | "language" | "model" | "tokens" | "inputTokens" | "outputTokens" | "cachedTokens" | "tokenEstimated"
+  | "sttSeconds" | "ttsChars" | "systemStats" | "currency"
   | "sttCost" | "sttMs" | "sttVendor" | "llmCost" | "llmMs" | "llmVendor" | "ttsCost" | "ttsMs" | "ttsVendor"
 >
 
@@ -54,6 +62,13 @@ export class CallMessage extends Model<CallMessageAttrs, CreationAttrs> implemen
   declare language: string | null
   declare model: string | null
   declare tokens: number | null
+  declare inputTokens: number | null
+  declare outputTokens: number | null
+  declare cachedTokens: number | null
+  declare tokenEstimated: boolean | null
+  declare sttSeconds: number | null
+  declare ttsChars: number | null
+  declare systemStats: unknown | null
   declare currency: string | null
   declare sttCost: number | null
   declare sttMs: number | null
@@ -84,6 +99,13 @@ export function initCallMessage(sequelize: Sequelize): typeof CallMessage {
       language: { type: DataTypes.STRING, allowNull: true },
       model: { type: DataTypes.STRING, allowNull: true },
       tokens: { type: DataTypes.INTEGER, allowNull: true },
+      inputTokens: { type: DataTypes.INTEGER, allowNull: true },
+      outputTokens: { type: DataTypes.INTEGER, allowNull: true },
+      cachedTokens: { type: DataTypes.INTEGER, allowNull: true },
+      tokenEstimated: { type: DataTypes.BOOLEAN, allowNull: true },
+      sttSeconds: { type: DataTypes.FLOAT, allowNull: true },
+      ttsChars: { type: DataTypes.INTEGER, allowNull: true },
+      systemStats: { type: DataTypes.JSON, allowNull: true },
       currency: { type: DataTypes.STRING(8), allowNull: true },
       sttCost: { type: DataTypes.FLOAT, allowNull: true },
       sttMs: { type: DataTypes.INTEGER, allowNull: true },

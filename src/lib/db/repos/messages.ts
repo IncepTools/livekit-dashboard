@@ -13,6 +13,7 @@ function messageRowFrom(callId: number, idx: number, msg: JsonRecord) {
   const costs = rec(msg.costs)
   const latency = rec(msg.latency)
   const vendor = rec(msg.vendor)
+  const systemStats = rec(msg.systemStats)
   const stt = rec(costs.stt), llm = rec(costs.llm), tts = rec(costs.tts)
   return {
     callId,
@@ -26,7 +27,14 @@ function messageRowFrom(callId: number, idx: number, msg: JsonRecord) {
     intent: str(msg.intent),
     language: str(msg.language),
     model: str(msg.model),
-    tokens: num(msg.tokens),
+    tokens: num(msg.tokens) ?? num(llm.tokens),
+    inputTokens: num(msg.inputTokens) ?? num(llm.inputTokens),
+    outputTokens: num(msg.outputTokens) ?? num(llm.outputTokens),
+    cachedTokens: num(msg.cachedTokens) ?? num(llm.cachedTokens),
+    tokenEstimated: typeof msg.tokenEstimated === "boolean" ? msg.tokenEstimated : typeof llm.estimated === "boolean" ? llm.estimated : null,
+    sttSeconds: num(msg.sttSeconds) ?? num(stt.seconds),
+    ttsChars: num(msg.ttsChars) ?? num(tts.chars),
+    systemStats: Object.keys(systemStats).length ? systemStats : null,
     currency: str(costs.currency),
     sttCost: num(stt.amount) ?? num(stt.cost),
     sttMs: num(stt.durationMs) ?? num(latency.sttMs),
@@ -49,18 +57,29 @@ function msgKey(m: { externalId?: string | null; at?: unknown; role?: string | n
 export function assembleTranscript(rows: Array<Record<string, unknown>>): unknown[] {
   return rows.map((m) => {
     const currency = (m.currency as string) || undefined
-    const channel = (cost: unknown, ms: unknown, vendor: unknown) => {
+    const channel = (cost: unknown, ms: unknown, vendor: unknown, extra?: JsonRecord) => {
       const block: JsonRecord = {}
       if (cost !== null && cost !== undefined) block.amount = cost
       if (ms !== null && ms !== undefined) block.durationMs = ms
       if (vendor) block.vendor = vendor
+      if (extra) {
+        for (const [key, value] of Object.entries(extra)) {
+          if (value !== null && value !== undefined) block[key] = value
+        }
+      }
       return Object.keys(block).length ? block : undefined
     }
     const costs: JsonRecord = {}
     if (currency) costs.currency = currency
-    const stt = channel(m.sttCost, m.sttMs, m.sttVendor)
-    const llm = channel(m.llmCost, m.llmMs, m.llmVendor)
-    const tts = channel(m.ttsCost, m.ttsMs, m.ttsVendor)
+    const stt = channel(m.sttCost, m.sttMs, m.sttVendor, m.sttSeconds !== null && m.sttSeconds !== undefined ? { seconds: m.sttSeconds } : undefined)
+    const llm = channel(m.llmCost, m.llmMs, m.llmVendor, {
+      tokens: m.tokens,
+      inputTokens: m.inputTokens,
+      outputTokens: m.outputTokens,
+      cachedTokens: m.cachedTokens,
+      estimated: m.tokenEstimated,
+    })
+    const tts = channel(m.ttsCost, m.ttsMs, m.ttsVendor, m.ttsChars !== null && m.ttsChars !== undefined ? { chars: m.ttsChars } : undefined)
     if (stt) costs.stt = stt
     if (llm) costs.llm = llm
     if (tts) costs.tts = tts
@@ -75,6 +94,13 @@ export function assembleTranscript(rows: Array<Record<string, unknown>>): unknow
       language: m.language,
       model: m.model,
       tokens: m.tokens,
+      inputTokens: m.inputTokens,
+      outputTokens: m.outputTokens,
+      cachedTokens: m.cachedTokens,
+      tokenEstimated: m.tokenEstimated,
+      sttSeconds: m.sttSeconds,
+      ttsChars: m.ttsChars,
+      systemStats: m.systemStats,
       costs: Object.keys(costs).length ? costs : undefined,
       latency: { sttMs: m.sttMs, llmMs: m.llmMs, ttsMs: m.ttsMs },
       vendor: { stt: m.sttVendor, llm: m.llmVendor, tts: m.ttsVendor },

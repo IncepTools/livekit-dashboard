@@ -21,10 +21,16 @@ function isSipIdentity(value: string): boolean {
   return /^sip[_-]/i.test(value)
 }
 
+function canonicalAgentIdentity(value: string): string {
+  const trimmed = value.trim()
+  const match = trimmed.match(/^(agent-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-.+)?$/i)
+  return match?.[1] ?? trimmed
+}
+
 /** A usable display name, or null when only the identity is available. */
-function cleanName(name: string | null | undefined, identity: string): string | null {
+function cleanName(name: string | null | undefined, ...identities: string[]): string | null {
   const trimmed = name?.trim()
-  return trimmed && trimmed !== identity ? trimmed : null
+  return trimmed && !identities.includes(trimmed) ? trimmed : null
 }
 
 export async function resolveAgentByIdentity(
@@ -33,18 +39,19 @@ export async function resolveAgentByIdentity(
 ): Promise<ResolvedAgent | null> {
   const id = (identity || "").trim()
   if (!id || isSipIdentity(id)) return null
+  const canonicalId = canonicalAgentIdentity(id)
 
   const { Agent } = await db()
-  const display = cleanName(name, id)
+  const display = cleanName(name, id, canonicalId)
 
   const [row] = await Agent.findOrCreate({
-    where: { liveKitIdentity: id },
+    where: { liveKitIdentity: canonicalId },
     defaults: {
       uuid: randomUUID(),
       email: null,
       name: display,
       provider: "livekit",
-      liveKitIdentity: id,
+      liveKitIdentity: canonicalId,
       status: "unmapped",
       role: "agent",
     },

@@ -61,6 +61,7 @@ async function handlePATCH(req: Request, ctx: Ctx) {
       status: status(body.status),
       role: role(body.role),
       liveKitIdentity,
+      agentConfig: body.agentConfig,
     })
     if (!agent) return NextResponse.json({ error: "Agent not found." }, { status: 404 })
     await logServerEvent({
