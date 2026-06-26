@@ -6,16 +6,21 @@
   "auth": {
     "continue": "ಮುಂದುವರಿಸಿ",
     "demo": "ಡೆಮೋಗೆ ಹೋಗಲು ಯಾವುದೇ ಕ್ರೆಡೆನ್ಷಿಯಲ್ ಬಳಸಿ",
-    "email": "ಇಮೇಲ್",
-    "forgot": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?",
-    "login": "ಸೈನ್ ಇನ್",
-    "password": "ಪಾಸ್‌ವರ್ಡ್",
-    "remember": "ನನ್ನನ್ನು ನೆನಪಿಡಿ",
-    "signin": "ಸೈನ್ ಇನ್",
     "subtitle": "ನಿಮ್ಮ LiveKit ಕ್ಲಸ್ಟರ್ ನಿರ್ವಹಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "ssoNote": "ಪ್ರವೇಶವನ್ನು ಏಜೆಂಟ್ ದಾಖಲೆಗೆ ಮ್ಯಾಪ್ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಬಾಡಿಗೆದಾರರ ಅನುಮೋದನೆ ಅಗತ್ಯವಿರಬಹುದು.",
     "welcome": "ಮತ್ತೆ ಸ್ವಾಗತ",
+    "error": {
+      "config": "ದೃಢೀಕರಣವನ್ನು ಸರಿಯಾಗಿ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿಲ್ಲ. ಉತ್ಪಾದನೆಯಲ್ಲಿ AUTH_SECRET ಹೊಂದಿಸಿ.",
+      "pending": "ನಿಮ್ಮ ಏಜೆಂಟ್ ಖಾತೆಯು ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ.",
+      "suspended": "ಈ ಏಜೆಂಟ್ ಖಾತೆಯನ್ನು ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ.",
+      "tenant": "ಈ ಖಾತೆಯು ಅನುಮತಿಸಲಾದ ಹಿಡುವಳಿದಾರರ ಪಟ್ಟಿಯಿಂದ ಹೊರಗಿದೆ."
+    },
+    "provider": {
+      "google": "Google ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ",
+      "microsoft": "ಮೈಕ್ರೋಸಾಫ್ಟ್ನೊಂದಿಗೆ ಮುಂದುವರಿಯಿರಿ"
+    },
     "toast": {
-      "welcome": "ಮತ್ತೆ ಸ್ವಾಗತ, ಆಪರೇಟರ್"
+      "demo": "ಡೆಮೊ ಮೋಡ್ ಸಕ್ರಿಯವಾಗಿದೆ"
     },
     "hero": {
       "status": "ಎಲ್ಲಾ ವ್ಯವಸ್ಥೆಗಳು ಕಾರ್ಯಾಚರಣೆ",
@@ -38,14 +43,33 @@
       "newCall": "ಹೊಸ ಕರೆ",
       "notLive": "ಕರೆ ಲೈವ್ ಆಗಿಲ್ಲ"
     },
+    "analytics": {
+      "title": "ಕಾಲಾನಂತರದಲ್ಲಿ ಕರೆ ವಾಲ್ಯೂಮ್",
+      "description": "ರಚಿಸಿದ ಸಮಯದ ಮೂಲಕ ಪ್ರತಿ ಬಕೆಟ್‌ಗೆ ಒಳಬರುವ ಮತ್ತು ಹೊರಹೋಗುವ ಕರೆಗಳು",
+      "totalInWindow": "ವಿಂಡೋದಲ್ಲಿ ಕರೆಗಳು",
+      "peak": "ಅತ್ಯಂತ ಜನನಿಬಿಡ ಬಕೆಟ್",
+      "perHour": "ಒಂದು ಗಂಟೆಯಲ್ಲಿ ಕರೆಗಳು",
+      "perDay": "ಒಂದು ದಿನದಲ್ಲಿ ಕರೆಗಳು",
+      "loading": "ವಿಶ್ಲೇಷಣೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+      "empty": "ಈ ವಿಂಡೋದಲ್ಲಿ ಯಾವುದೇ ಕರೆಗಳಿಲ್ಲ",
+      "range": {
+        "24h": "24ಗಂ",
+        "7d": "7ಡಿ",
+        "30d": "30ಡಿ"
+      }
+    },
     "column": {
       "agentQueue": "ಏಜೆಂಟ್ / ಸರತಿ",
-      "campaign": "ಪ್ರಚಾರ",
+      "contact": "ಸಂಪರ್ಕಿಸಿ",
       "cost": "ವೆಚ್ಚ",
-      "customer": "ಗ್ರಾಹಕ",
+      "directionLine": "ನಿರ್ದೇಶನ / ಸಾಲು",
+      "elapsed": "ಕಳೆಯಿತು",
+      "endReason": "ಅಂತ್ಯದ ಕಾರಣ",
       "priority": "ಆದ್ಯತೆ",
       "sentiment": "ಸೆಂಟಿಮೆಂಟ್",
-      "time": "ಸಮಯ"
+      "talk": "ಮಾತನಾಡಿ",
+      "time": "ಸಮಯ",
+      "wait": "ನಿರೀಕ್ಷಿಸಿ"
     },
     "confirm": {
       "hangup": "ಈ ಕರೆಯನ್ನು ಸ್ಥಗಿತಗೊಳಿಸುವುದೇ?"
@@ -102,6 +126,15 @@
       "outboundCreated": "ಹೊರಹೋಗುವ ಕರೆಯನ್ನು ರಚಿಸಲಾಗಿದೆ",
       "outboundFailed": "ಹೊರಹೋಗುವ ಕರೆ ವಿಫಲವಾಗಿದೆ",
       "outboundRinging": "ಹೊರಹೋಗುವ ಕರೆ ರಿಂಗ್ ಆಗುತ್ತಿದೆ",
+      "inboundRinging": "ಒಳಬರುವ ಕರೆ ಮಾಡುವವರು ಕಾಯುತ್ತಿದ್ದಾರೆ",
+      "lifecycleAnswered": "ಕರೆ ಉತ್ತರಿಸಿದೆ",
+      "lifecycleEnded": "ಕರೆ ಕೊನೆಗೊಂಡಿದೆ",
+      "agentJoined": "ಏಜೆಂಟ್ ಸೇರಿಕೊಂಡರು",
+      "roomDrained": "ಕೊಠಡಿಯಲ್ಲಿ ಭಾಗವಹಿಸುವವರನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+      "roomDeleted": "ಕೊಠಡಿಯನ್ನು ಅಳಿಸಲಾಗಿದೆ",
+      "roomLifecycleUpdateFailed": "ಕೊಠಡಿಯ ಜೀವನಚಕ್ರ ನವೀಕರಣ ವಿಫಲವಾಗಿದೆ",
+      "roomParticipantListFailed": "ಕೋಣೆಯಲ್ಲಿ ಭಾಗವಹಿಸುವವರ ಪಟ್ಟಿ ವಿಫಲವಾಗಿದೆ",
+      "hangup": "ಕರೆ ಹ್ಯಾಂಗ್ ಅಪ್ ವಿನಂತಿಸಲಾಗಿದೆ",
       "participantJoined": "ಭಾಗವಹಿಸುವವರು ಸೇರಿಕೊಂಡರು",
       "participantLeft": "ಭಾಗವಹಿಸುವವರು ತೊರೆದರು",
       "roomFinished": "ಕೊಠಡಿ ಮುಗಿದಿದೆ",
@@ -149,17 +182,30 @@
       "telephony": "ಟೆಲಿಫೋನಿ"
     },
     "lifecycle": {
+      "agentJoined": "ಏಜೆಂಟ್ ಸೇರಿಕೊಂಡರು",
+      "agentLeg": "ಏಜೆಂಟ್ ಕಾಲು",
       "answered": "ಉತ್ತರಿಸಿದರು",
+      "callerJoined": "ಕರೆ ಮಾಡಿದವರು ಸೇರಿಕೊಂಡರು",
+      "callerWait": "ಕಾಲರ್ ನಿರೀಕ್ಷಿಸಿ",
+      "cleanup": "ಸ್ವಚ್ಛಗೊಳಿಸುವಿಕೆ",
+      "connectedTalk": "ಸಂಪರ್ಕಿತ ಮಾತುಕತೆ",
       "ended": "ಕೊನೆಗೊಂಡಿದೆ",
+      "pickupDelay": "ಪಿಕಪ್ ವಿಳಂಬ",
+      "roomFinished": "ಕೊಠಡಿ ಮುಗಿದಿದೆ",
+      "roomLifetime": "ಕೋಣೆಯ ಜೀವಿತಾವಧಿ",
+      "sipLeg": "SIP ಕಾಲು",
+      "totalElapsed": "ಒಟ್ಟು ಕಳೆದಿದೆ",
       "started": "ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ"
     },
     "metric": {
       "avg": "ಸರಾಸರಿ",
       "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ",
       "in": "ಒಳಗೆ",
+      "inbound": "ಒಳಬರುವ",
       "liveDetail": "ರಿಂಗಿಂಗ್ ಅಥವಾ ಸಕ್ರಿಯ",
       "liveNow": "ಈಗ ಲೈವ್",
       "out": "ಹೊರಗೆ",
+      "outbound": "ಹೊರಹೋಗಿದೆ",
       "spendDetail": "STT + LLM + TTS, ಫಿಲ್ಟರ್ ಮಾಡಲಾಗಿದೆ",
       "totalCalls": "ಒಟ್ಟು ಕರೆಗಳು",
       "totalSpend": "ಒಟ್ಟು ಖರ್ಚು"
@@ -188,6 +234,11 @@
     "search": {
       "placeholder": "ಗ್ರಾಹಕ, ಸಂಖ್ಯೆ, ಏಜೆಂಟ್, ಸರತಿ, ಪ್ರಚಾರ, ಕೊಠಡಿ, SIP ಐಡಿ ಹುಡುಕಿ..."
     },
+    "row": {
+      "awaitingAnswer": "ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+      "notAnswered": "ಉತ್ತರಿಸಿಲ್ಲ",
+      "waitingForAgent": "ಏಜೆಂಟರಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
+    },
     "section": {
       "lifecycle": "ಜೀವನಚಕ್ರ",
       "notes": "ಟಿಪ್ಪಣಿಗಳು",
@@ -201,7 +252,9 @@
     },
     "sort": {
       "highestCost": "ಅತ್ಯಧಿಕ ವೆಚ್ಚ",
-      "longest": "ದೀರ್ಘಾವಧಿ",
+      "longestElapsed": "ಅತಿ ಹೆಚ್ಚು ಕಾಲ ಕಳೆದಿದೆ",
+      "longestTalk": "ದೀರ್ಘವಾದ ಮಾತು",
+      "longestWait": "ಸುದೀರ್ಘ ಕಾಯುವಿಕೆ",
       "newest": "ಮೊದಲು ಹೊಸತು",
       "oldest": "ಮೊದಲನೆಯದು ಹಳೆಯದು",
       "recentlyStarted": "ಇತ್ತೀಚೆಗೆ ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ"
@@ -216,8 +269,10 @@
       "timeline": "ಟೈಮ್‌ಲೈನ್"
     },
     "timeline": {
+      "afterPrevious": "ಹಿಂದಿನ ಘಟನೆಯ ನಂತರ",
       "emptyDescription": "ಈ ಕರೆಗಾಗಿ LiveKit ಮತ್ತು SIP ವೆಬ್‌ಹೂಕ್ ಈವೆಂಟ್‌ಗಳು ಇಲ್ಲಿ ಕ್ರಮವಾಗಿ ಗೋಚರಿಸುತ್ತವೆ.",
-      "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಈವೆಂಟ್‌ಗಳಿಲ್ಲ"
+      "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಈವೆಂಟ್‌ಗಳಿಲ್ಲ",
+      "sinceStart": "ಮೊದಲ ಘಟನೆಯಿಂದ"
     },
     "title": "ಕಾಲ್ CRM",
     "toast": {
@@ -228,23 +283,17 @@
   "common": {
     "actions": "ಕ್ರಿಯೆಗಳು",
     "cancel": "ರದ್ದು",
-    "confirm": "ದೃಢೀಕರಿಸಿ",
     "copied": "ಕಾಪಿಯಾಗಿದೆ",
     "copy": "ಕಾಪಿ",
     "created": "ರಚಿಸಲಾಗಿದೆ",
-    "degraded": "ಕುಂದಿದೆ",
     "delete": "ಅಳಿಸಿ",
-    "down": "ಡೌನ್",
+    "done": "ಮುಗಿದಿದೆ",
     "duration": "ಅವಧಿ",
-    "empty": "ಇನ್ನೂ ತೋರಿಸಲು ಏನೂ ಇಲ್ಲ",
-    "filter": "ಫಿಲ್ಟರ್",
     "healthy": "ಆರೋಗ್ಯಕರ",
     "language": "ಭಾಷೆ",
     "live": "ಲೈವ್",
-    "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ",
     "logout": "ಲಾಗ್ ಔಟ್",
     "offline": "ಆಫ್‌ಲೈನ್",
-    "online": "ಆನ್‌ಲೈನ್",
     "refresh": "ರಿಫ್ರೆಶ್",
     "region": "ಪ್ರದೇಶ",
     "save": "ಉಳಿಸಿ",
@@ -299,16 +348,12 @@
     "title": "ಗ್ರಾಹಕರು"
   },
   "dashboard": {
-    "activeRooms": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು",
     "activity": {
-      "_": "ಕೊಠಡಿ ಚಟುವಟಿಕೆ",
       "empty": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳಿಲ್ಲ",
       "peers": "ಗೆಳೆಯರು",
       "subtitle": "ಇತ್ತೀಚಿನ ಕೊಠಡಿ ಘಟನೆಗಳು"
     },
-    "bandwidth": "ಬ್ಯಾಂಡ್ವಿಡ್ತ್",
     "chart": {
-      "collecting": "ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುತ್ತಿದೆ...",
       "cpuDesc": "LiveKit ಪ್ರಕ್ರಿಯೆ",
       "cpuLabel": "CPU %",
       "memoryDesc": "LiveKit ಪ್ರಕ್ರಿಯೆ RSS",
@@ -327,35 +372,23 @@
       "pktDropTitle": "ಪ್ಯಾಕೆಟ್ ಡ್ರಾಪ್ಸ್",
       "roomsDesc": "ಲೈವ್ ಕರೆಗಳು",
       "roomsLabel": "ಕೊಠಡಿಗಳು",
-      "roomsTitle": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು",
-      "setPrometheus": "LIVEKIT_PROMETHEUS_URL ಹೊಂದಿಸಿ"
+      "roomsTitle": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು"
     },
-    "clients": "ಸಂಪರ್ಕಿತ ಗ್ರಾಹಕರು",
     "config": {
       "apiKey": "API ಕೀ",
       "browserSignalingUrl": "ಬ್ರೌಸರ್ ಸಿಗ್ನಲಿಂಗ್ URL",
       "configured": "ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ",
       "metricsSource": "ಮೆಟ್ರಿಕ್ಸ್ ಮೂಲ",
-      "metricsSourceValue": "LiveKit /metrics",
+      "metricsSourceValue": "ಲೈವ್ಕಿಟ್ / ಮೆಟ್ರಿಕ್ಸ್",
       "missing": "ಕಾಣೆಯಾಗಿದೆ",
-      "notConfigured": "ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿಲ್ಲ",
       "openFds": "FDs ತೆರೆಯಿರಿ",
       "serverUrl": "ಸರ್ವರ್ URL",
       "title": "LiveKit ಕಾನ್ಫಿಗರೇಶನ್"
     },
     "cpu": "CPU ಬಳಕೆ",
-    "cpuRamChart": "CPU & ಮೆಮೊರಿ",
     "kpi": {
-      "dispatchRules": "ರವಾನೆ ನಿಯಮಗಳು",
-      "errors1h": "ದೋಷಗಳು (1h)",
       "goroutines": "ಗೊರೂಟಿನ್ಗಳು",
-      "publishers": "ಪ್ರಕಾಶಕರು",
-      "recordings": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
-      "residentMemory": "ನಿವಾಸಿ ಸ್ಮರಣೆ",
-      "sinceRestart": "ಕೊನೆಯ ಪುನರಾರಂಭದಿಂದ",
-      "sipTrunks": "SIP ಟ್ರಂಕ್‌ಗಳು",
-      "sipTrunksHint": "ಒಳಬರುವ / ಹೊರಹೋಗುವ",
-      "warnings1h": "ಎಚ್ಚರಿಕೆಗಳು (1h)"
+      "recordings": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು"
     },
     "nav": {
       "callCrm": "CRM ಗೆ ಕರೆ ಮಾಡಿ",
@@ -363,7 +396,6 @@
       "dialer": "ಡಯಲರ್",
       "monitoring": "ಮಾನಿಟರಿಂಗ್"
     },
-    "nodeHealth": "ನೋಡ್ ಆರೋಗ್ಯ",
     "ops": {
       "avgHandleTime": "ಸರಾಸರಿ ಹ್ಯಾಂಡಲ್ ಸಮಯ",
       "avgHandleTimeHint": "ಪೂರ್ಣಗೊಂಡ ಕರೆಗಳು",
@@ -384,41 +416,12 @@
       "liveCallsHint": "ಸಂಪರ್ಕಿತ ಭಾಗವಹಿಸುವವರು",
       "recordings": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
       "recordingsHint": "ಸಕ್ರಿಯ ನಿರ್ಗಮನ ಅವಧಿಗಳು",
-      "sipReadiness": "SIP ಸನ್ನದ್ಧತೆ",
-      "sipReadinessDetail": "ರವಾನೆ ನಿಯಮಗಳು",
-      "sipReadinessIn": "ಒಳಗೆ",
-      "sipReadinessOut": "ಹೊರಗೆ",
       "subtitle": "ಕಾಲ್-ಸೆಂಟರ್ ಮಾಲೀಕರು ಮತ್ತು ನೆಲದ ವ್ಯವಸ್ಥಾಪಕರಿಗೆ ವ್ಯಾಪಾರ ವೀಕ್ಷಣೆ",
       "title": "ಕಾರ್ಯಾಚರಣೆಗಳ ಸಾರಾಂಶ"
     },
-    "participants": "ಭಾಗವಹಿಸುವವರು",
-    "participantsChart": "ಭಾಗವಹಿಸುವವರು (ಕಳೆದ 60m)",
-    "ram": "ಸ್ಮರಣೆ",
-    "streams": "ಸಕ್ರಿಯ ಸ್ಟ್ರೀಮ್‌ಗಳು",
     "subtitle": "ನಿಮ್ಮ LiveKit ಕ್ಲಸ್ಟರ್‌ನ ರಿಯಲ್‌ಟೈಮ್ ನೋಟ",
-    "tech": {
-      "apiCredentials": "API ರುಜುವಾತುಗಳು",
-      "browserSignaling": "ಬ್ರೌಸರ್ ಸಿಗ್ನಲಿಂಗ್",
-      "cpu": "CPU",
-      "cpuDetail": "ಪ್ರಕ್ರಿಯೆ ಮೆಟ್ರಿಕ್",
-      "dispatchRules": "ರವಾನೆ ನಿಯಮಗಳು",
-      "legacy": "ಪರಂಪರೆ",
-      "livekitServer": "LiveKit ಸರ್ವರ್",
-      "memory": "ಸ್ಮರಣೆ",
-      "memoryDetail": "ನಿವಾಸಿ ಸ್ಮರಣೆ",
-      "missing": "ಕಾಣೆಯಾಗಿದೆ",
-      "optional": "ಐಚ್ಛಿಕ",
-      "prometheus": "Prometheus",
-      "prometheusHint": "LIVEKIT_PROMETHEUS_URL ಅನ್ನು ಹೊಂದಿಸಿ",
-      "ready": "ಸಿದ್ಧವಾಗಿದೆ",
-      "sipTrunks": "SIP ಟ್ರಂಕ್‌ಗಳು",
-      "subtitle": "ಆಪರೇಟರ್‌ಗಳಿಗಾಗಿ ಸೆಟಪ್ ಮತ್ತು ಮೂಲಸೌಕರ್ಯ ಪರಿಶೀಲನೆಗಳು",
-      "title": "ತಾಂತ್ರಿಕ ಸಿದ್ಧತೆ"
-    },
     "title": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
-    "trafficChart": "ನೆಟ್ವರ್ಕ್ ಸಂಚಾರ",
     "transports": "ಸಾರಿಗೆ",
-    "uptime": "ಅಪ್ಟೈಮ್",
     "trend": {
       "vsLastHour": "ಕಳೆದ ಗಂಟೆಯೊಂದಿಗೆ ಹೋಲಿಕೆ"
     }
@@ -436,10 +439,10 @@
     "field": {
       "camera": "ಕ್ಯಾಮೆರಾ",
       "identity": "ಗುರುತು",
-      "identityPlaceholder": "agent_1234",
+      "identityPlaceholder": "ಏಜೆಂಟ್_1234",
       "mic": "ಮೈಕ್",
       "room": "ಕೊಠಡಿ",
-      "roomPlaceholder": "support-line"
+      "roomPlaceholder": "ಬೆಂಬಲ ಸಾಲು"
     },
     "header": {
       "description": "ಡಯಲರ್‌ನಲ್ಲಿರುವ ಅದೇ ಕಾಲ್ ನಿಯಂತ್ರಣಗಳೊಂದಿಗೆ ಏಜೆಂಟ್ ಅನ್ನು LiveKit ಕಾಲ್ ರೂಮ್‌ಗೆ ಸಂಪರ್ಕಿಸಿ.",
@@ -458,7 +461,6 @@
     }
   },
   "logs": {
-    "autoscroll": "ಸ್ವಯಂ-ಸ್ಕ್ರಾಲ್",
     "clear": {
       "confirm": "ಸಂಗ್ರಹಿಸಲಾದ ಎಲ್ಲಾ ಈವೆಂಟ್‌ಗಳನ್ನು ಅಳಿಸುವುದೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ.",
       "failed": "ಈವೆಂಟ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
@@ -472,7 +474,6 @@
       "source": "ಮೂಲ",
       "time": "ಸಮಯ"
     },
-    "download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "empty": {
       "description": "ಇಲ್ಲಿ ಸ್ಟ್ರೀಮಿಂಗ್ ಈವೆಂಟ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ನಿಮ್ಮ LiveKit ಪ್ರಾಜೆಕ್ಟ್‌ನ ವೆಬ್‌ಹೂಕ್‌ಗಳನ್ನು /api/webhooks/livekit ನಲ್ಲಿ ಪಾಯಿಂಟ್ ಮಾಡಿ.",
       "filteredDescription": "ಮೇಲಿನ ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲು ಅಥವಾ ವಿಸ್ತರಿಸಲು ಪ್ರಯತ್ನಿಸಿ.",
@@ -511,11 +512,6 @@
       "page": "ಪುಟ",
       "prev": "ಹಿಂದಿನ"
     },
-    "pause": "ವಿರಾಮ",
-    "raw": "ಕಚ್ಚಾ",
-    "resume": "ಪುನರಾರಂಭಿಸಿ",
-    "subtitle": "ಸರ್ವರ್ ಲಾಗ್‌ಗಳನ್ನು ಸ್ಟ್ರೀಮ್ ಮಾಡಿ ಮತ್ತು ಹುಡುಕಿ",
-    "title": "ಲಾಗ್‌ಗಳು",
     "toolbar": {
       "auto": "ಆಟೋ",
       "clear": "ತೆರವುಗೊಳಿಸಿ",
@@ -541,16 +537,22 @@
     },
     "calls": {
       "agent": "ಏಜೆಂಟ್",
+      "answerRate": "ಉತ್ತರ ದರ",
+      "attempted": "ಪ್ರಯತ್ನಿಸಿದರು",
       "avgDuration": "ಸರಾಸರಿ ಅವಧಿ",
       "calls24h": "ಕರೆಗಳು (24h)",
       "cost": "ವೆಚ್ಚ",
       "cost24h": "ವೆಚ್ಚ (24h)",
       "direction": "ನಿರ್ದೇಶನ",
       "duration": "ಅವಧಿ",
+      "failedBusyNoAnswer": "ವಿಫಲವಾಗಿದೆ, ಕಾರ್ಯನಿರತವಾಗಿದೆ, ಉತ್ತರವಿಲ್ಲ",
+      "failureRate": "ವೈಫಲ್ಯ ದರ",
+      "inLastHour": "ಕೊನೆಯ ಗಂಟೆಯಲ್ಲಿ",
       "liveNow": "ಈಗ ಲೈವ್",
       "mixDescription": "ಸ್ಥಿತಿ ಮತ್ತು ನಿರ್ದೇಶನ ವಿತರಣೆ",
       "mixTitle": "ಕರೆ ಮಿಶ್ರಣ",
       "noData": "ಡೇಟಾ ಇಲ್ಲ",
+      "ringingActive": "ರಿಂಗಿಂಗ್ ಅಥವಾ ಸಕ್ರಿಯ",
       "noRecentDetail": "SIP ವೆಬ್‌ಹೂಕ್ಸ್ ಅಥವಾ ಡಯಲರ್ ಚಟುವಟಿಕೆಯ ನಂತರ ಕರೆಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.",
       "noRecentTitle": "ಇತ್ತೀಚಿನ ಕರೆಗಳಿಲ್ಲ",
       "recentDescription": "ವೆಬ್‌ಹೂಕ್ ಅಥವಾ ಡಯಲರ್ ಮೂಲಕ ಇತ್ತೀಚಿನ ಸಂಭಾಷಣೆಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗಿದೆ",
@@ -559,7 +561,6 @@
       "unknownCaller": "ಅಪರಿಚಿತ ಕಾಲರ್"
     },
     "cpu": "CPU",
-    "disk": "ಡಿಸ್ಕ್",
     "header": {
       "description": "ವ್ಯಾಪಾರ, ಕರೆ-ಕೇಂದ್ರ, SIP, ಏಜೆಂಟ್ ಮತ್ತು ತಾಂತ್ರಿಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ",
       "title": "ಮಾನಿಟರಿಂಗ್ ಸೆಂಟರ್"
@@ -569,8 +570,6 @@
       "operational": "ಕಾರ್ಯಾಚರಣೆಯ",
       "ready": "ಸಿದ್ಧವಾಗಿದೆ"
     },
-    "jitter": "ಜಿಟರ್",
-    "network": "ನೆಟ್ವರ್ಕ್",
     "other": {
       "activeRoomRecordings": "ಸಕ್ರಿಯ ಕೊಠಡಿ ರೆಕಾರ್ಡಿಂಗ್",
       "capacity": "ಸಾಮರ್ಥ್ಯ",
@@ -582,7 +581,7 @@
       "eventsSuffix": "ಘಟನೆಗಳು",
       "info": "ಮಾಹಿತಿ",
       "noEgressTitle": "ಸಕ್ರಿಯ ಹೊರಸೂಸುವಿಕೆ ಇಲ್ಲ",
-      "oneHour": "1h",
+      "oneHour": "1ಗಂ",
       "participantsSuffix": "ಭಾಗವಹಿಸುವವರು",
       "recordingsDescription": "ಸಕ್ರಿಯ ಹೊರಹೋಗುವಿಕೆ ಮತ್ತು ಕೊಠಡಿ ರೆಕಾರ್ಡಿಂಗ್",
       "recordingsTitle": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
@@ -596,37 +595,19 @@
     "overview": {
       "activeRoomsDetail": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು",
       "activeSuffix": "ಸಕ್ರಿಯ",
-      "aggregateTraffic": "ಒಟ್ಟು ಸಂಚಾರ ಒತ್ತಡ",
       "basicMode": "ಮೂಲ ಮೋಡ್",
-      "callFlow": "ಕರೆ ಹರಿವು",
-      "connectedParticipants": "ಸಂಪರ್ಕಿತ ಭಾಗವಹಿಸುವವರು",
-      "customersWaiting": "ಗ್ರಾಹಕರು ಕಾಯುತ್ತಿದ್ದಾರೆ",
       "dispatchRulesSuffix": "ರವಾನೆ ನಿಯಮಗಳು",
       "estimated": "ಅಂದಾಜಿಸಲಾಗಿದೆ",
       "inboundSuffix": "ಒಳಬರುವ",
-      "lastHourDetail": "ಕೊನೆಯ ಗಂಟೆಯಲ್ಲಿ",
-      "liveSuffix": "ಬದುಕುತ್ತಾರೆ",
       "memory": "ಸ್ಮರಣೆ",
-      "network": "ನೆಟ್ವರ್ಕ್",
       "outboundSuffix": "ಹೊರಹೋಗುವ",
-      "participantsSuffix": "ಭಾಗವಹಿಸುವವರು",
-      "prometheus": "Prometheus",
+      "prometheus": "ಪ್ರಮೀತಿಯಸ್",
       "prometheusConnected": "Prometheus ಸಂಪರ್ಕಗೊಂಡಿದೆ",
-      "recording": "ರೆಕಾರ್ಡಿಂಗ್",
       "roomCapacity": "ಕೊಠಡಿ ಸಾಮರ್ಥ್ಯ",
       "routingSetup": "ರೂಟಿಂಗ್ ಸೆಟಪ್",
       "service": "ಸೇವೆ",
-      "snapshotDescription": "ಸಿಬ್ಬಂದಿ, ಕೊಠಡಿಗಳು ಮತ್ತು ಮೂಲಸೌಕರ್ಯಗಳ ಮೇಲೆ ಪ್ರಸ್ತುತ ಒತ್ತಡ",
-      "snapshotTitle": "ಆಪರೇಟರ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್",
-      "statusDescription": "ತಾಂತ್ರಿಕವಲ್ಲದ ಮಾಲೀಕರು ಮತ್ತು ಶಿಫ್ಟ್ ಲೀಡ್‌ಗಳಿಗೆ ಉಪಯುಕ್ತವಾಗಿದೆ",
-      "statusTitle": "ಸರಳ ಭಾಷೆಯ ಸ್ಥಿತಿ",
-      "technicalMetrics": "ತಾಂತ್ರಿಕ ಮೆಟ್ರಿಕ್ಸ್",
-      "todaySuffix": "ಇಂದು",
-      "unlimited": "ಅನಿಯಮಿತ",
       "voiceSetup": "ಧ್ವನಿ ಸೆಟಪ್"
     },
-    "packetLoss": "ಪ್ಯಾಕೆಟ್ ನಷ್ಟ",
-    "ram": "ಸ್ಮರಣೆ",
     "rooms": {
       "idle": "ಐಡಲ್",
       "live": "ಲೈವ್",
@@ -636,57 +617,52 @@
       "publishers": "ಪ್ರಕಾಶಕರು",
       "rec": "REC"
     },
-    "rtt": "RTT",
-    "sip": {
-      "address": "ವಿಳಾಸ",
-      "dispatchRules": "ರವಾನೆ ನಿಯಮಗಳು",
-      "inbound": "ಒಳಬರುವ",
-      "inboundTrunks": "ಒಳಬರುವ ಕಾಂಡಗಳು",
-      "inventoryDescription": "ಒಳಬರುವ ಮತ್ತು ಹೊರಹೋಗುವ ಕರೆ ಹರಿವುಗಳಿಗೆ ಒದಗಿಸುವವರ ಟ್ರಂಕ್‌ಗಳು ಲಭ್ಯವಿವೆ",
-      "inventoryTitle": "SIP ಟ್ರಂಕ್ ದಾಸ್ತಾನು",
-      "missing": "ಕಾಣೆಯಾಗಿದೆ",
-      "noTrunksDetail": "ಉತ್ಪಾದನಾ ಡಯಲಿಂಗ್ ಮಾಡುವ ಮೊದಲು ಕಾಂಡಗಳನ್ನು ರಚಿಸಿ.",
-      "noTrunksTitle": "ಯಾವುದೇ SIP ಟ್ರಂಕ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿಲ್ಲ",
-      "numbers": "ಸಂಖ್ಯೆಗಳು",
-      "outbound": "ಹೊರಹೋಗುವ",
-      "outboundTrunks": "ಹೊರಹೋಗುವ ಕಾಂಡಗಳು",
-      "readiness": "SIP ಸನ್ನದ್ಧತೆ",
-      "ready": "ಸಿದ್ಧವಾಗಿದೆ"
-    },
     "state": {
-      "errorDefault": "ಮಾನಿಟರಿಂಗ್ ಡೇಟಾವನ್ನು ಪಡೆಯುವಲ್ಲಿ ವಿಫಲವಾಗಿದೆ",
       "errorTitle": "ಮಾನಿಟರಿಂಗ್ ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡುವಲ್ಲಿ ದೋಷ",
       "loading": "ಮಾನಿಟರಿಂಗ್ ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
     },
+    "section": {
+      "realtime": "ನೈಜ ಸಮಯ",
+      "host": "ಹೋಸ್ಟ್",
+      "telephony": "ಟೆಲಿಫೋನಿ",
+      "events": "ಘಟನೆಗಳು"
+    },
     "stats": {
-      "activeAgents": "ಸಕ್ರಿಯ ಏಜೆಂಟ್",
-      "activeAgentsHint": "ಲೈವ್ / ತಿಳಿದಿರುವ",
       "activeRooms": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು",
       "activeRoomsHint": "ಲೈವ್ / ಒಟ್ಟು",
-      "answerRate": "ಉತ್ತರ ದರ",
-      "callsLiveHint": "ಬದುಕುತ್ತಾರೆ",
-      "callsToday": "ಇಂದು ಕರೆಗಳು",
+      "cpuUsage": "CPU ಬಳಕೆ",
+      "dispatchRules": "ರವಾನೆ ನಿಯಮಗಳು",
       "errors1h": "ದೋಷಗಳು (1h)",
-      "failedHint": "ವಿಫಲವಾಯಿತು",
+      "goroutines": "ಗೊರೂಟಿನ್ಗಳು",
+      "infoHint": "ಮಾಹಿತಿ ಘಟನೆಗಳು",
+      "openFds": "ಎಫ್ಡಿಗಳನ್ನು ತೆರೆಯಿರಿ",
+      "participants": "ಭಾಗವಹಿಸುವವರು",
+      "participantsHint": "ನೈಜ ಸಮಯದ ಗೆಳೆಯರು",
+      "publishers": "ಪ್ರಕಾಶಕರು",
+      "recordings": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
+      "recordingsHint": "ಸಕ್ರಿಯ ಕೊಠಡಿ / ಹೊರಹೋಗುವಿಕೆ",
+      "residentMemory": "ನಿವಾಸಿ ಸ್ಮರಣೆ",
+      "routingHint": "ರೂಟಿಂಗ್ ನಿಯಮಗಳು",
+      "runtime": "ರನ್ಟೈಮ್",
       "rulesHint": "ನಿಯಮಗಳು",
+      "sinceRestart": "ಕೊನೆಯ ಪುನರಾರಂಭದಿಂದ",
       "sipTrunks": "SIP ಟ್ರಂಕ್‌ಗಳು",
+      "sipTrunksHint": "ಒಳಬರುವ / ಹೊರಹೋಗುವ",
+      "uptime": "ಅಪ್ಟೈಮ್",
+      "warnings1h": "ಎಚ್ಚರಿಕೆಗಳು (1ಗಂ)",
       "warningsHint": "ಎಚ್ಚರಿಕೆಗಳು"
     },
-    "subtitle": "ನಿಮ್ಮ ಸರ್ವರ್‌ಗಳ ರಿಯಲ್‌ಟೈಮ್ ಮೆಟ್ರಿಕ್ಸ್",
     "tab": {
       "agents": "ಏಜೆಂಟ್ಗಳು",
       "calls": "ಕರೆಗಳು",
+      "livekit": "ಲೈವ್ಕಿಟ್",
       "other": "ಇತರೆ",
-      "overview": "ಅವಲೋಕನ",
-      "sip": "SIP",
-      "technical": "ತಾಂತ್ರಿಕ"
+      "system": "ವ್ಯವಸ್ಥೆ"
     },
     "technical": {
       "activeRoomsDescription": "ನೈಜ ಸಮಯದ ಕೊಠಡಿಗಳು ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",
       "activeRoomsTitle": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು",
       "avgPerRoomSuffix": "ಸರಾಸರಿ/ಕೋಣೆ",
-      "cpuRamDescription": "ಮೂಲಸೌಕರ್ಯ ಒತ್ತಡ",
-      "cpuRamTitle": "CPU ಮತ್ತು RAM",
       "elevated": "ಎತ್ತರಿಸಿದ",
       "excellent": "ಅತ್ಯುತ್ತಮ",
       "fair": "ನ್ಯಾಯೋಚಿತ",
@@ -694,8 +670,6 @@
       "healthy": "ಆರೋಗ್ಯಕರ",
       "jitter": "ಜಿಟರ್",
       "network": "ನೆಟ್ವರ್ಕ್",
-      "networkDescription": "ಸಂಚಾರ ಒತ್ತಡ",
-      "networkTitle": "ನೆಟ್ವರ್ಕ್",
       "packetLoss": "ಪ್ಯಾಕೆಟ್ ನಷ್ಟ",
       "publishers": "ಪ್ರಕಾಶಕರು",
       "rtt": "RTT",
@@ -704,22 +678,75 @@
       "webrtcDescription": "ಸಾರಿಗೆ ಗುಣಮಟ್ಟದ ಸೂಚಕಗಳು",
       "webrtcTitle": "WebRTC ಆರೋಗ್ಯ"
     },
-    "title": "ಮಾನದರ್ಶನ",
-    "transports": "ಸಾರಿಗೆ",
-    "webrtc": "WebRTC ಅಂಕಿಅಂಶಗಳು"
+    "livekit": {
+      "configDescription": "ಸಂಪರ್ಕ ಮತ್ತು ಮೆಟ್ರಿಕ್ಸ್ ಮೂಲ",
+      "eventPressure": "ಈವೆಂಟ್ ಒತ್ತಡ",
+      "inventoryDescription": "ಪ್ರತ್ಯೇಕ ಮಾನಿಟರಿಂಗ್ ಪುಟವಿಲ್ಲದೆ SIP ದಾಸ್ತಾನು ಇಲ್ಲಿ ಸಾರಾಂಶವಾಗಿದೆ",
+      "inventoryTitle": "ರೂಟಿಂಗ್ ದಾಸ್ತಾನು",
+      "metricsSource": "ಮೆಟ್ರಿಕ್ಸ್ ಮೂಲ",
+      "peers": "ಗೆಳೆಯರು",
+      "processDescription": "ಲೈವ್‌ಕಿಟ್ ರನ್‌ಟೈಮ್ ಬಳಕೆ",
+      "processTitle": "ಪ್ರಕ್ರಿಯೆ ಆರೋಗ್ಯ",
+      "roomLoad": "ಕೊಠಡಿ ಲೋಡ್",
+      "statusDescription": "ಲೈವ್ ಕೊಠಡಿಗಳು, ಪ್ರಕ್ರಿಯೆಯ ಒತ್ತಡ, ಸಂಚಾರ ಮತ್ತು ರೂಟಿಂಗ್ ಸಿದ್ಧತೆ",
+      "statusTitle": "ಲೈವ್ಕಿಟ್ ನಿರ್ವಹಣೆ"
+    }
+  },
+  "agents": {
+    "title": "ಏಜೆಂಟ್ಗಳು",
+    "subtitle": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಏಜೆಂಟ್‌ಗಳು ಲೈವ್‌ಕಿಟ್ ಗುರುತುಗಳು ಮತ್ತು ಅವರ ಕರೆ ಚಟುವಟಿಕೆಗೆ ಮ್ಯಾಪ್ ಮಾಡಲಾಗಿದೆ.",
+    "unnamed": "ಹೆಸರಿಸದ ಏಜೆಂಟ್",
+    "search": {
+      "placeholder": "ಹೆಸರು, ಇಮೇಲ್, ಗುರುತು ಅಥವಾ API ಕೀ ಮೂಲಕ ಹುಡುಕಿ"
+    },
+    "status": {
+      "all": "ಎಲ್ಲಾ ಸ್ಥಿತಿಗಳು",
+      "approved": "ಅನುಮೋದಿಸಲಾಗಿದೆ",
+      "pending": "ಬಾಕಿಯಿದೆ",
+      "suspended": "ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ",
+      "unmapped": "ಮ್ಯಾಪ್ ಮಾಡಲಾಗಿಲ್ಲ"
+    },
+    "table": {
+      "agent": "ಏಜೆಂಟ್",
+      "type": "ಟೈಪ್ ಮಾಡಿ",
+      "emailOrKey": "ಇಮೇಲ್ / API ಕೀ",
+      "calls": "ಕರೆಗಳು",
+      "lastLogin": "ಕೊನೆಯ ಲಾಗಿನ್"
+    },
+    "empty": {
+      "title": "ಇನ್ನೂ ಏಜೆಂಟ್‌ಗಳಿಲ್ಲ",
+      "description": "ಸೈನ್ ಇನ್ ಮಾಡಿದ ನಂತರ ಅಥವಾ ಕರೆಗೆ ಸೇರಿದ ನಂತರ ಏಜೆಂಟ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತಾರೆ."
+    },
+    "create": {
+      "button": "AI ಏಜೆಂಟ್ ಅನ್ನು ರಚಿಸಿ",
+      "title": "AI ಏಜೆಂಟ್ ಅನ್ನು ರಚಿಸಿ",
+      "description": "API ಕೀಯನ್ನು ರಚಿಸುತ್ತದೆ ಮತ್ತು ಕರೆ ಡೇಟಾವನ್ನು ದೃಢೀಕರಿಸಲು ಮತ್ತು ತಳ್ಳಲು ನಿಮ್ಮ AI ಏಜೆಂಟ್ ಬಳಸುವ ರಹಸ್ಯ.",
+      "nameLabel": "ಏಜೆಂಟ್ ಹೆಸರು",
+      "namePlaceholder": "ಉದಾ. ಬೆಂಬಲ ಬಾಟ್",
+      "submit": "ರಚಿಸಿ",
+      "creating": "ರಚಿಸಲಾಗುತ್ತಿದೆ...",
+      "failed": "ಏಜೆಂಟ್ ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ"
+    },
+    "created": {
+      "title": "API ರುಜುವಾತುಗಳು",
+      "warning": "ಈಗ ರಹಸ್ಯವನ್ನು ನಕಲಿಸಿ - ಅದನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಮರುಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "keyId": "ಪ್ರಮುಖ ID",
+      "secret": "ರಹಸ್ಯ",
+      "bearer": "ದೃಢೀಕರಣ ಹೆಡರ್ ಮೌಲ್ಯ (ಕೀಐಡಿ:ರಹಸ್ಯ)",
+      "identity": "ಲೈವ್ಕಿಟ್ ಗುರುತು",
+      "identityHint": "ನಿಮ್ಮ AI ಏಜೆಂಟ್ ಅನ್ನು ಈ ಗುರುತಿನೊಂದಿಗೆ ಲೈವ್‌ಕಿಟ್ ರೂಮ್‌ಗಳಿಗೆ ಸೇರುವಂತೆ ಮಾಡಿ ಇದರಿಂದ ಅದರ ಕರೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡಲಾಗುತ್ತದೆ."
+    }
   },
   "nav": {
     "account": "ಖಾತೆ",
+    "agents": "ಏಜೆಂಟ್ಗಳು",
     "calls": "ಕಾಲ್ CRM",
     "customers": "ಗ್ರಾಹಕರು",
     "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
     "dialer": "ಡಯಲರ್",
     "group": {
-      "developer": "ಡೆವಲಪರ್",
-      "observability": "ನಿರೀಕ್ಷಣೆ",
-      "operations": "ಆಪರೇಷನ್‌ಗಳು",
-      "system": "ಸಿಸ್ಟಮ್",
-      "telephony": "ಟೆಲಿಫೋನಿ"
+      "business": "ವ್ಯಾಪಾರ",
+      "system": "ಸಿಸ್ಟಮ್"
     },
     "logs": "ಲಾಗ್‌ಗಳು",
     "monitoring": "ಮಾನದರ್ಶನ",
@@ -792,7 +819,6 @@
       "allRegions": "ಎಲ್ಲಾ ಪ್ರದೇಶಗಳು"
     },
     "inspect": "ಪರೀಕ್ಷಿಸು",
-    "invite": "ಆಹ್ವಾನವನ್ನು ರಚಿಸಿ",
     "name": "ಕೊಠಡಿ",
     "new": "ಹೊಸ ರೂಮ್",
     "pagination": {
@@ -815,19 +841,7 @@
       "device": "ಸಾಧನ"
     }
   },
-  "server": {
-    "api": "API",
-    "health": "ಆರೋಗ್ಯ ಪರಿಶೀಲನೆ",
-    "livekit": "LiveKit",
-    "redis": "Redis",
-    "restart": "ರೀಸ್ಟಾರ್ಟ್",
-    "title": "ಸರ್ವರ್ ನಿರ್ವಹಣೆ",
-    "turn": "TURN",
-    "update": "ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ",
-    "ws": "WebSocket"
-  },
   "settings": {
-    "api": "API",
     "connection": {
       "activeRooms": "ಸಕ್ರಿಯ ಕೊಠಡಿಗಳು",
       "apiKey": "API ಕೀ",
@@ -844,8 +858,6 @@
       "title": "ಸರ್ವರ್ ಸಂಪರ್ಕ",
       "unhealthy": "ಅನಾರೋಗ್ಯಕರ"
     },
-    "developer": "ಡೆವಲಪರ್",
-    "egress": "ಹೊರಹೋಗು",
     "environment": {
       "auto": "ಸ್ವಯಂ",
       "changeNotePrefix": "ಇವುಗಳನ್ನು ಬದಲಾಯಿಸಲು, ನಿಮ್ಮದನ್ನು ನವೀಕರಿಸಿ",
@@ -856,10 +868,6 @@
       "subtitle": "ಓದಲು-ಮಾತ್ರ - ಪರಿಸರ ವೇರಿಯಬಲ್‌ಗಳ ಮೂಲಕ ಹೊಂದಿಸಲಾಗಿದೆ ಮತ್ತು ಬೂಟ್‌ನಲ್ಲಿ ಲೋಡ್ ಮಾಡಲಾಗಿದೆ. ಇಲ್ಲಿ ರಹಸ್ಯಗಳು ಎಂದಿಗೂ ಬಹಿರಂಗಗೊಳ್ಳುವುದಿಲ್ಲ.",
       "title": "ಪರಿಸರ ಸಂರಚನೆ"
     },
-    "general": "ಸಾಮಾನ್ಯ",
-    "limits": "ಮಿತಿಗಳು",
-    "recording": "ರೆಕಾರ್ಡಿಂಗ್",
-    "security": "ಭದ್ರತೆ",
     "status": {
       "connected": "ಸಂಪರ್ಕಗೊಂಡಿದೆ",
       "error": "ಸಂಪರ್ಕ ದೋಷ",
@@ -877,9 +885,7 @@
       "subtitle": "ಕ್ಲೈಂಟ್‌ಗಳು, ಏಜೆಂಟ್‌ಗಳು ಅಥವಾ SIP ಡಯಲರ್‌ಗಳಿಗಾಗಿ ಸಹಿ ಮಾಡಿದ LiveKit JWTಗಳನ್ನು ರಚಿಸಿ — SIP ನಿರ್ವಾಹಕ/ಕರೆ ಅನುಮತಿಗಳೊಂದಿಗೆ.",
       "title": "ಟೋಕನ್ ಜನರೇಟರ್ ಅನ್ನು ಪ್ರವೇಶಿಸಿ"
     },
-    "turn": "TURN / STUN",
     "webhooks": {
-      "_": "ವೆಬ್‌ಹೂಕ್ಸ್",
       "copyFailed": "ನಕಲು ವಿಫಲವಾಗಿದೆ",
       "livekitDesc": "ಕೊಠಡಿ ಮತ್ತು ಭಾಗವಹಿಸುವವರ ಜೀವನಚಕ್ರ, SIP ಗುಣಲಕ್ಷಣಗಳು",
       "livekitTitle": "LiveKit ಘಟನೆಗಳು",
@@ -907,14 +913,12 @@
     "permissions": "ಅನುಮತಿಗಳು",
     "publishSources": "ಮೂಲಗಳನ್ನು ಪ್ರಕಟಿಸಿ",
     "publisher": "ಪ್ರಕಾಶಕರು",
-    "qr": "QR ಕೋಡ್",
     "recorder": "ರೆಕಾರ್ಡರ್",
     "room": "ಕೊಠಡಿ",
     "roomAdmin": "ಕೊಠಡಿ ನಿರ್ವಾಹಕ",
     "roomCreate": "ಕೊಠಡಿಗಳನ್ನು ರಚಿಸಿ",
     "roomList": "ಪಟ್ಟಿ ಕೊಠಡಿಗಳು",
     "roomPermissions": "ಕೊಠಡಿ ಅನುಮತಿಗಳು",
-    "share": "ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
     "sipAdmin": "SIP ನಿರ್ವಾಹಕ",
     "sipCall": "SIP ಕರೆ",
     "sipPermissions": "SIP ಅನುಮತಿಗಳು",
@@ -924,7 +928,7 @@
     "viewer": "ವೀಕ್ಷಕ",
     "displayName": "ಪ್ರದರ್ಶನ ಹೆಸರು",
     "optional": "ಐಚ್ಛಿಕ",
-    "roomPlaceholder": "support-room",
+    "roomPlaceholder": "ಬೆಂಬಲ ಕೊಠಡಿ",
     "invalidJson": "ಮೆಟಾಡೇಟಾ ಮಾನ್ಯವಾದ JSON ಆಗಿರಬೇಕು",
     "updateOwnMetadata": "ಸ್ವಂತ ಮೆಟಾಡೇಟಾವನ್ನು ನವೀಕರಿಸಿ",
     "ingressAdmin": "ಪ್ರವೇಶ ನಿರ್ವಾಹಕ",
@@ -996,12 +1000,12 @@
       "pin": "PIN (ಐಚ್ಛಿಕ)",
       "pinPlaceholder": "1234",
       "roomName": "ಕೋಣೆಯ ಹೆಸರು",
-      "roomNamePlaceholder": "support-line",
+      "roomNamePlaceholder": "ಬೆಂಬಲ ಸಾಲು",
       "roomNameRequired": "ಕೋಣೆಯ ಹೆಸರು ಅಗತ್ಯವಿದೆ",
       "roomPrefix": "ಕೊಠಡಿ ಪೂರ್ವಪ್ರತ್ಯಯ",
-      "roomPrefixPlaceholder": "call-",
+      "roomPrefixPlaceholder": "ಕರೆ-",
       "roomPrefixRequired": "ರೂಮ್ ಪೂರ್ವಪ್ರತ್ಯಯ ಅಗತ್ಯವಿದೆ",
-      "targetPin": "PIN",
+      "targetPin": "ಪಿನ್",
       "trunk": "ಟ್ರಂಕ್",
       "trunkAll": "ಎಲ್ಲಾ",
       "trunkCountSuffix": " ಕಾಂಡ(ಗಳು)",
@@ -1038,7 +1042,7 @@
         "description": "LiveKit ಕೊಠಡಿಗಳಿಗೆ ನಿಮ್ಮ SIP ಪೂರೈಕೆದಾರರಿಂದ ಕರೆಗಳನ್ನು ಸ್ವೀಕರಿಸಲು ಒಳಬರುವ ಟ್ರಂಕ್ ಅನ್ನು ರಚಿಸಿ.",
         "title": "ಒಳಬರುವ ಟ್ರಂಕ್‌ಗಳಿಲ್ಲ"
       },
-      "krisp": "Krisp",
+      "krisp": "ಕ್ರಿಸ್ಪ್",
       "krispLabel": "Krisp ಶಬ್ದ ರದ್ದತಿಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ",
       "krispOff": "ಆಫ್",
       "krispOn": "ಮೇಲೆ",
@@ -1047,7 +1051,6 @@
       "numbersLabel": "ಫೋನ್ ಸಂಖ್ಯೆಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಲಾಗಿದೆ)"
     },
     "outbound": {
-      "address": "ವಿಳಾಸ",
       "addressLabel": "SIP ವಿಳಾಸ (host:port)",
       "addressPlaceholder": "sip.provider.com",
       "countryPlaceholder": "US",
@@ -1079,9 +1082,9 @@
     },
     "transport": {
       "auto": "ಆಟೋ",
-      "tcp": "TCP",
+      "tcp": "ಟಿಸಿಪಿ",
       "tls": "TLS",
-      "udp": "UDP"
+      "udp": "ಯುಡಿಪಿ"
     }
   },
   "users": {
@@ -1164,10 +1167,14 @@
       "selectedTrunk": "ಆಯ್ದ ಕಾಂಡ"
     },
     "recent": {
-      "title": "ಇತ್ತೀಚಿನ ಕರೆಗಳು",
-      "empty": "ಇತ್ತೀಚಿನ ಕರೆಗಳಿಲ್ಲ",
-      "emptyHint": "ಡಯಲರ್ ಚಟುವಟಿಕೆಯ ನಂತರ ಮಾಡಿದ ಕರೆಗಳು ಇಲ್ಲಿ ಗೋಚರಿಸುತ್ತವೆ.",
       "unknown": "ಅಪರಿಚಿತ ಕಾಲರ್"
+    },
+    "live": {
+      "title": "ಲೈವ್ ಕರೆಗಳು",
+      "empty": "ಲೈವ್ ಕರೆಗಳಿಲ್ಲ",
+      "emptyHint": "ಒಳಬರುವ ಮತ್ತು ಪ್ರಗತಿಯಲ್ಲಿರುವ ಕರೆಗಳು ಇಲ್ಲಿ ಗೋಚರಿಸುತ್ತವೆ.",
+      "join": "ಸೇರಿಕೊಳ್ಳಿ",
+      "answer": "ಉತ್ತರ"
     },
     "toast": {
       "selectTrunk": "ಮೊದಲು ಹೊರಹೋಗುವ ಕಾಂಡವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
@@ -1175,7 +1182,9 @@
       "placeFailed": "ಕರೆ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
       "callEnded": "ಕರೆ ಕೊನೆಗೊಂಡಿದೆ",
       "callSaved": "ಕರೆಯನ್ನು ಉಳಿಸಲಾಗಿದೆ",
-      "saveFailed": "ಕರೆಯನ್ನು ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ"
+      "saveFailed": "ಕರೆಯನ್ನು ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+      "joining": "ಕರೆಗೆ ಸೇರುತ್ತಿದೆ",
+      "callCut": "ಕರೆ ಕಟ್ ಆಗಿತ್ತು"
     },
     "console": {
       "outboundCall": "ಹೊರಹೋಗುವ ಕರೆ",
@@ -1189,7 +1198,8 @@
       "agentAudio": "ಏಜೆಂಟ್ ಆಡಿಯೋ",
       "callEnded": "ಕರೆ ಕೊನೆಗೊಂಡಿದೆ",
       "wrapUpHint": "ಮುಚ್ಚುವ ಮೊದಲು ಸುತ್ತುವ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ.",
-      "noRoomYet": "LiveKit ಕೊಠಡಿ ಲಭ್ಯವಾಗಲು ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ."
+      "noRoomYet": "LiveKit ಕೊಠಡಿ ಲಭ್ಯವಾಗಲು ನಿರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ.",
+      "waitingForAnswer": "ಇನ್ನೊಂದು ಕಡೆ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇನೆ. ಪಿಕಪ್ ಮಾಡಿದ ನಂತರ ಏಜೆಂಟ್ ಆಡಿಯೋ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆರೆಯುತ್ತದೆ."
     },
     "dialpad": {
       "console": "ಡಯಲ್ ಕನ್ಸೋಲ್",
@@ -1221,22 +1231,12 @@
       "saveNotes": "ಟಿಪ್ಪಣಿಗಳನ್ನು ಉಳಿಸಿ",
       "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
       "roomOpenHint": "ಟಿಪ್ಪಣಿಗಳನ್ನು ಉಳಿಸಿದಾಗ ಏಜೆಂಟ್ ಆಡಿಯೊ ಕೊಠಡಿ ಇನ್ನೂ ತೆರೆದಿರುತ್ತದೆ."
-    },
-    "disposition": {
-      "resolved": "ಪರಿಹರಿಸಲಾಗಿದೆ",
-      "follow_up": "ಅನುಸರಿಸಿ",
-      "callback": "ಕಾಲ್ಬ್ಯಾಕ್",
-      "no_answer": "ಉತ್ತರವಿಲ್ಲ",
-      "not_interested": "ಆಸಕ್ತಿ ಇಲ್ಲ",
-      "sale": "ಮಾರಾಟ",
-      "voicemail": "ಧ್ವನಿಮೇಲ್"
     }
   },
   "command": {
     "searchPlaceholder": "ಆಜ್ಞೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಹುಡುಕಿ...",
     "empty": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
     "group": {
-      "navigate": "ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ",
       "actions": "ಕ್ರಿಯೆಗಳು"
     },
     "action": {

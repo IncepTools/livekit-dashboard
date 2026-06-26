@@ -6,16 +6,21 @@
   "auth": {
     "continue": "ચાલુ રાખો",
     "demo": "ડેમોમાં પ્રવેશવા કોઈપણ ક્રેડેન્શિયલ વાપરો",
-    "email": "ઇમેઇલ",
-    "forgot": "પાસવર્ડ ભૂલી ગયા?",
-    "login": "સાઇન ઇન",
-    "password": "પાસવર્ડ",
-    "remember": "મને યાદ રાખો",
-    "signin": "સાઇન ઇન",
     "subtitle": "તમારા LiveKit ક્લસ્ટરને મેનેજ કરવા સાઇન ઇન કરો",
+    "ssoNote": "એક્સેસને એજન્ટ રેકોર્ડમાં મેપ કરવામાં આવે છે અને તેને ભાડૂતની મંજૂરીની જરૂર પડી શકે છે.",
     "welcome": "ફરી સ્વાગત છે",
+    "error": {
+      "config": "પ્રમાણીકરણ યોગ્ય રીતે ગોઠવેલ નથી. ઉત્પાદનમાં AUTH_SECRET સેટ કરો.",
+      "pending": "તમારું એજન્ટ એકાઉન્ટ મંજૂરીની રાહ જોઈ રહ્યું છે.",
+      "suspended": "આ એજન્ટ એકાઉન્ટ સસ્પેન્ડ કરવામાં આવ્યું છે.",
+      "tenant": "આ ખાતું માન્ય ભાડૂત સૂચિની બહાર છે."
+    },
+    "provider": {
+      "google": "Google સાથે ચાલુ રાખો",
+      "microsoft": "Microsoft સાથે ચાલુ રાખો"
+    },
     "toast": {
-      "welcome": "ફરી સ્વાગત છે, ઓપરેટર"
+      "demo": "ડેમો મોડ સક્રિય"
     },
     "hero": {
       "status": "બધી સિસ્ટમ્સ ઓપરેશનલ",
@@ -38,14 +43,33 @@
       "newCall": "નવો કૉલ",
       "notLive": "કૉલ લાઇવ નથી"
     },
+    "analytics": {
+      "title": "સમય જતાં કૉલ વોલ્યુમ",
+      "description": "બકેટ દીઠ ઇનબાઉન્ડ વિ આઉટબાઉન્ડ કૉલ, બનાવેલા સમય પ્રમાણે",
+      "totalInWindow": "વિન્ડોમાં કૉલ્સ",
+      "peak": "સૌથી વ્યસ્ત ડોલ",
+      "perHour": "એક કલાકમાં કોલ કરે છે",
+      "perDay": "એક દિવસમાં ફોન કરે છે",
+      "loading": "વિશ્લેષણ લોડ કરી રહ્યું છે...",
+      "empty": "આ વિંડોમાં કોઈ કૉલ નથી",
+      "range": {
+        "24h": "24 કલાક",
+        "7d": "7 દિ",
+        "30d": "30 ડી"
+      }
+    },
     "column": {
       "agentQueue": "એજન્ટ / કતાર",
-      "campaign": "ઝુંબેશ",
+      "contact": "સંપર્ક કરો",
       "cost": "ખર્ચ",
-      "customer": "ગ્રાહક",
+      "directionLine": "દિશા / રેખા",
+      "elapsed": "વીતી ગયેલ",
+      "endReason": "અંત કારણ",
       "priority": "પ્રાથમિકતા",
       "sentiment": "લાગણી",
-      "time": "સમય"
+      "talk": "વાત",
+      "time": "સમય",
+      "wait": "રાહ જુઓ"
     },
     "confirm": {
       "hangup": "આ કૉલ બંધ કરીએ?"
@@ -102,6 +126,15 @@
       "outboundCreated": "આઉટબાઉન્ડ કૉલ બનાવ્યો",
       "outboundFailed": "આઉટબાઉન્ડ કૉલ નિષ્ફળ ગયો",
       "outboundRinging": "આઉટબાઉન્ડ કૉલ રિંગિંગ",
+      "inboundRinging": "ઇનબાઉન્ડ કૉલર રાહ જોઈ રહ્યું છે",
+      "lifecycleAnswered": "કૉલનો જવાબ આપ્યો",
+      "lifecycleEnded": "કૉલ સમાપ્ત થયો",
+      "agentJoined": "એજન્ટ જોડાયા હતા",
+      "roomDrained": "રૂમના સહભાગીઓને દૂર કર્યા",
+      "roomDeleted": "રૂમ કાઢી નાખ્યો",
+      "roomLifecycleUpdateFailed": "રૂમ લાઇફસાઇકલ અપડેટ નિષ્ફળ થયું",
+      "roomParticipantListFailed": "રૂમ સહભાગીઓની સૂચિ નિષ્ફળ થઈ",
+      "hangup": "કૉલ હેંગઅપની વિનંતી કરી",
       "participantJoined": "સહભાગી જોડાયા",
       "participantLeft": "સહભાગી ચાલ્યા ગયા",
       "roomFinished": "રૂમ સમાપ્ત",
@@ -149,17 +182,30 @@
       "telephony": "ટેલિફોની"
     },
     "lifecycle": {
+      "agentJoined": "એજન્ટ જોડાયા હતા",
+      "agentLeg": "એજન્ટ લેગ",
       "answered": "જવાબ આપ્યો",
+      "callerJoined": "કૉલર જોડાયા",
+      "callerWait": "કૉલર રાહ જુઓ",
+      "cleanup": "સફાઈ",
+      "connectedTalk": "કનેક્ટેડ ટોક",
       "ended": "સમાપ્ત",
+      "pickupDelay": "પિકઅપ વિલંબ",
+      "roomFinished": "રૂમ સમાપ્ત",
+      "roomLifetime": "રૂમ આજીવન",
+      "sipLeg": "SIP લેગ",
+      "totalElapsed": "કુલ વીત્યું",
       "started": "શરૂ કર્યું"
     },
     "metric": {
       "avg": "સરેરાશ",
       "completed": "પૂર્ણ થયું",
       "in": "માં",
+      "inbound": "ઇનબાઉન્ડ",
       "liveDetail": "રિંગિંગ અથવા સક્રિય",
       "liveNow": "હવે જીવો",
       "out": "બહાર",
+      "outbound": "આઉટબાઉન્ડ",
       "spendDetail": "STT + LLM + TTS, ફિલ્ટર કરેલ",
       "totalCalls": "કુલ કોલ્સ",
       "totalSpend": "કુલ ખર્ચ"
@@ -188,6 +234,11 @@
     "search": {
       "placeholder": "ગ્રાહક, નંબર, એજન્ટ, કતાર, ઝુંબેશ, રૂમ, SIP id શોધો..."
     },
+    "row": {
+      "awaitingAnswer": "જવાબની રાહ જોઈ રહ્યા છીએ",
+      "notAnswered": "જવાબ આપ્યો નથી",
+      "waitingForAgent": "એજન્ટની રાહ જુએ છે"
+    },
     "section": {
       "lifecycle": "જીવનચક્ર",
       "notes": "નોંધો",
@@ -201,7 +252,9 @@
     },
     "sort": {
       "highestCost": "સૌથી વધુ ખર્ચ",
-      "longest": "સૌથી લાંબી અવધિ",
+      "longestElapsed": "સૌથી લાંબો સમય વીતી ગયો",
+      "longestTalk": "સૌથી લાંબી વાત",
+      "longestWait": "સૌથી લાંબી રાહ",
       "newest": "સૌથી નવું પ્રથમ",
       "oldest": "સૌથી જૂનું પ્રથમ",
       "recentlyStarted": "તાજેતરમાં શરૂ"
@@ -216,8 +269,10 @@
       "timeline": "સમયરેખા"
     },
     "timeline": {
+      "afterPrevious": "અગાઉની ઘટના પછી",
       "emptyDescription": "આ કૉલ માટે LiveKit અને SIP વેબહૂક ઇવેન્ટ્સ અહીં ક્રમમાં દેખાય છે.",
-      "emptyTitle": "હજી સુધી કોઈ ઇવેન્ટ નથી"
+      "emptyTitle": "હજી સુધી કોઈ ઇવેન્ટ નથી",
+      "sinceStart": "પ્રથમ ઘટના થી"
     },
     "title": "કૉલ CRM",
     "toast": {
@@ -228,23 +283,17 @@
   "common": {
     "actions": "ક્રિયાઓ",
     "cancel": "રદ",
-    "confirm": "પુષ્ટિ કરો",
     "copied": "કૉપિ થયું",
     "copy": "કૉપિ",
     "created": "બનાવ્યું",
-    "degraded": "અવનત",
     "delete": "કાઢી નાખો",
-    "down": "બંધ",
+    "done": "થઈ ગયું",
     "duration": "અવધિ",
-    "empty": "હજુ બતાવવા માટે કશું નથી",
-    "filter": "ફિલ્ટર",
     "healthy": "સ્વસ્થ",
     "language": "ભાષા",
     "live": "લાઇવ",
-    "loading": "લોડ થઈ રહ્યું છે",
     "logout": "લોગ આઉટ",
     "offline": "ઓફલાઇન",
-    "online": "ઓનલાઇન",
     "refresh": "રિફ્રેશ",
     "region": "પ્રદેશ",
     "save": "સાચવો",
@@ -299,16 +348,12 @@
     "title": "ગ્રાહકો"
   },
   "dashboard": {
-    "activeRooms": "સક્રિય રૂમ",
     "activity": {
-      "_": "રૂમ પ્રવૃત્તિ",
       "empty": "કોઈ સક્રિય રૂમ નથી",
       "peers": "સાથીદારો",
       "subtitle": "તાજેતરની રૂમ ઇવેન્ટ્સ"
     },
-    "bandwidth": "બેન્ડવિડ્થ",
     "chart": {
-      "collecting": "ડેટા એકત્ર કરી રહ્યાં છીએ...",
       "cpuDesc": "LiveKit પ્રક્રિયા",
       "cpuLabel": "CPU %",
       "memoryDesc": "LiveKit પ્રક્રિયા RSS",
@@ -327,35 +372,23 @@
       "pktDropTitle": "પેકેટ ટીપાં",
       "roomsDesc": "લાઇવ કૉલ્સ",
       "roomsLabel": "રૂમ",
-      "roomsTitle": "સક્રિય રૂમ",
-      "setPrometheus": "LIVEKIT_PROMETHEUS_URL સેટ કરો"
+      "roomsTitle": "સક્રિય રૂમ"
     },
-    "clients": "કનેક્ટેડ ગ્રાહકો",
     "config": {
       "apiKey": "API કી",
       "browserSignalingUrl": "બ્રાઉઝર સિગ્નલિંગ URL",
       "configured": "રૂપરેખાંકિત",
       "metricsSource": "મેટ્રિક્સ સ્ત્રોત",
-      "metricsSourceValue": "LiveKit /metrics",
+      "metricsSourceValue": "LiveKit/મેટ્રિક્સ",
       "missing": "ખૂટે છે",
-      "notConfigured": "ગોઠવેલ નથી",
       "openFds": "FDs ખોલો",
       "serverUrl": "સર્વર URL",
       "title": "LiveKit ગોઠવણી"
     },
     "cpu": "CPU વપરાશ",
-    "cpuRamChart": "CPU અને મેમરી",
     "kpi": {
-      "dispatchRules": "ડિસ્પેચ નિયમો",
-      "errors1h": "ભૂલો (1h)",
       "goroutines": "ગોરોટીન્સ",
-      "publishers": "પ્રકાશકો",
-      "recordings": "રેકોર્ડિંગ્સ",
-      "residentMemory": "નિવાસી મેમરી",
-      "sinceRestart": "છેલ્લા પુનઃપ્રારંભથી",
-      "sipTrunks": "SIP થડ",
-      "sipTrunksHint": "ઇનબાઉન્ડ/આઉટબાઉન્ડ",
-      "warnings1h": "ચેતવણીઓ (1h)"
+      "recordings": "રેકોર્ડિંગ્સ"
     },
     "nav": {
       "callCrm": "CRM ને કૉલ કરો",
@@ -363,7 +396,6 @@
       "dialer": "ડાયલર",
       "monitoring": "મોનીટરીંગ"
     },
-    "nodeHealth": "નોડ આરોગ્ય",
     "ops": {
       "avgHandleTime": "સરેરાશ હેન્ડલ સમય",
       "avgHandleTimeHint": "કોલ્સ પૂર્ણ કર્યા",
@@ -384,41 +416,12 @@
       "liveCallsHint": "જોડાયેલા સહભાગીઓ",
       "recordings": "રેકોર્ડિંગ્સ",
       "recordingsHint": "સક્રિય બહાર નીકળવાના સત્રો",
-      "sipReadiness": "SIP તત્પરતા",
-      "sipReadinessDetail": "મોકલવાના નિયમો",
-      "sipReadinessIn": "માં",
-      "sipReadinessOut": "બહાર",
       "subtitle": "કૉલ-સેન્ટર માલિકો અને ફ્લોર મેનેજરો માટે વ્યવસાય દૃશ્ય",
       "title": "ઓપરેશન્સ સારાંશ"
     },
-    "participants": "સહભાગીઓ",
-    "participantsChart": "સહભાગીઓ (છેલ્લું 60m)",
-    "ram": "સ્મૃતિ",
-    "streams": "સક્રિય સ્ટ્રીમ્સ",
     "subtitle": "તમારા LiveKit ક્લસ્ટરનું રિયલટાઇમ દૃશ્ય",
-    "tech": {
-      "apiCredentials": "API ઓળખપત્રો",
-      "browserSignaling": "બ્રાઉઝર સિગ્નલિંગ",
-      "cpu": "CPU",
-      "cpuDetail": "પ્રક્રિયા મેટ્રિક",
-      "dispatchRules": "ડિસ્પેચ નિયમો",
-      "legacy": "વારસો",
-      "livekitServer": "LiveKit સર્વર",
-      "memory": "સ્મૃતિ",
-      "memoryDetail": "નિવાસી મેમરી",
-      "missing": "ખૂટે છે",
-      "optional": "વૈકલ્પિક",
-      "prometheus": "Prometheus",
-      "prometheusHint": "LIVEKIT_PROMETHEUS_URL સેટ કરો",
-      "ready": "તૈયાર છે",
-      "sipTrunks": "SIP થડ",
-      "subtitle": "ઓપરેટરો માટે સેટઅપ અને ઇન્ફ્રાસ્ટ્રક્ચર તપાસો",
-      "title": "તકનીકી તૈયારી"
-    },
     "title": "ડેશબોર્ડ",
-    "trafficChart": "નેટવર્ક ટ્રાફિક",
     "transports": "પરિવહન",
-    "uptime": "અપટાઇમ",
     "trend": {
       "vsLastHour": "છેલ્લા કલાકની સરખામણીમાં"
     }
@@ -439,7 +442,7 @@
       "identityPlaceholder": "agent_1234",
       "mic": "માઈક",
       "room": "રૂમ",
-      "roomPlaceholder": "support-line"
+      "roomPlaceholder": "સપોર્ટ-લાઇન"
     },
     "header": {
       "description": "ડાયલરમાં વપરાતા એ જ કૉલ કંટ્રોલ્સ સાથે એજન્ટને LiveKit કૉલ રૂમમાં કનેક્ટ કરો.",
@@ -458,7 +461,6 @@
     }
   },
   "logs": {
-    "autoscroll": "સ્વતઃ સ્ક્રોલ",
     "clear": {
       "confirm": "બધી સંગ્રહિત ઇવેન્ટ્સ કાઢી નાખીએ? આ પૂર્વવત્ કરી શકાતું નથી.",
       "failed": "ઇવેન્ટ્સ સાફ કરવામાં નિષ્ફળ",
@@ -472,7 +474,6 @@
       "source": "સ્ત્રોત",
       "time": "સમય"
     },
-    "download": "ડાઉનલોડ કરો",
     "empty": {
       "description": "સ્ટ્રીમિંગ ઇવેન્ટ્સ અહીં શરૂ કરવા માટે તમારા LiveKit પ્રોજેક્ટના વેબહુક્સને /api/webhooks/livekit પર પોઇન્ટ કરો.",
       "filteredDescription": "ઉપરના ફિલ્ટર્સને સાફ અથવા પહોળા કરવાનો પ્રયાસ કરો.",
@@ -511,11 +512,6 @@
       "page": "પૃષ્ઠ",
       "prev": "ગત"
     },
-    "pause": "વિરામ",
-    "raw": "કાચો",
-    "resume": "ફરી શરૂ કરો",
-    "subtitle": "સર્વર લોગ સ્ટ્રીમ અને શોધો",
-    "title": "લોગ",
     "toolbar": {
       "auto": "ઓટો",
       "clear": "સાફ કરો",
@@ -541,16 +537,22 @@
     },
     "calls": {
       "agent": "એજન્ટ",
+      "answerRate": "જવાબ દર",
+      "attempted": "પ્રયાસ કર્યો",
       "avgDuration": "સરેરાશ અવધિ",
       "calls24h": "કૉલ્સ (24h)",
       "cost": "ખર્ચ",
       "cost24h": "કિંમત (24h)",
       "direction": "દિશા",
       "duration": "અવધિ",
+      "failedBusyNoAnswer": "નિષ્ફળ, વ્યસ્ત, નો-જવાબ",
+      "failureRate": "નિષ્ફળતા દર",
+      "inLastHour": "છેલ્લા કલાકમાં",
       "liveNow": "હવે જીવો",
       "mixDescription": "સ્થિતિ અને દિશા વિતરણ",
       "mixTitle": "કૉલ મિક્સ",
       "noData": "કોઈ ડેટા નથી",
+      "ringingActive": "રિંગિંગ અથવા સક્રિય",
       "noRecentDetail": "SIP વેબહુક્સ અથવા ડાયલર પ્રવૃત્તિ પછી કૉલ્સ દેખાય છે.",
       "noRecentTitle": "કોઈ તાજેતરના કૉલ્સ નથી",
       "recentDescription": "વેબહૂક અથવા ડાયલર દ્વારા પ્રાપ્ત થયેલ નવીનતમ વાર્તાલાપ",
@@ -559,7 +561,6 @@
       "unknownCaller": "અજાણ્યો કૉલર"
     },
     "cpu": "CPU",
-    "disk": "ડિસ્ક",
     "header": {
       "description": "વ્યવસાય, કૉલ-સેન્ટર, SIP, એજન્ટ અને તકનીકી ડેશબોર્ડ્સ એક જ જગ્યાએ",
       "title": "મોનીટરીંગ સેન્ટર"
@@ -569,8 +570,6 @@
       "operational": "ઓપરેશનલ",
       "ready": "તૈયાર છે"
     },
-    "jitter": "જીટર",
-    "network": "નેટવર્ક",
     "other": {
       "activeRoomRecordings": "સક્રિય રૂમ રેકોર્ડિંગ્સ",
       "capacity": "ક્ષમતા",
@@ -582,7 +581,7 @@
       "eventsSuffix": "ઘટનાઓ",
       "info": "માહિતી",
       "noEgressTitle": "કોઈ સક્રિય બહાર નીકળવું નથી",
-      "oneHour": "1h",
+      "oneHour": "1 ક",
       "participantsSuffix": "સહભાગીઓ",
       "recordingsDescription": "સક્રિય બહાર નીકળવું અને રૂમ રેકોર્ડિંગ્સ",
       "recordingsTitle": "રેકોર્ડિંગ્સ",
@@ -596,37 +595,19 @@
     "overview": {
       "activeRoomsDetail": "સક્રિય રૂમ",
       "activeSuffix": "સક્રિય",
-      "aggregateTraffic": "એકંદર ટ્રાફિક દબાણ",
       "basicMode": "મૂળભૂત મોડ",
-      "callFlow": "કૉલ ફ્લો",
-      "connectedParticipants": "જોડાયેલા સહભાગીઓ",
-      "customersWaiting": "ગ્રાહકો રાહ જોઈ રહ્યા છે",
       "dispatchRulesSuffix": "મોકલવાના નિયમો",
       "estimated": "અંદાજિત",
       "inboundSuffix": "ઇનબાઉન્ડ",
-      "lastHourDetail": "છેલ્લા કલાકમાં",
-      "liveSuffix": "જીવંત",
       "memory": "સ્મૃતિ",
-      "network": "નેટવર્ક",
       "outboundSuffix": "આઉટબાઉન્ડ",
-      "participantsSuffix": "સહભાગીઓ",
-      "prometheus": "Prometheus",
+      "prometheus": "પ્રોમિથિયસ",
       "prometheusConnected": "Prometheus કનેક્ટેડ",
-      "recording": "રેકોર્ડિંગ",
       "roomCapacity": "રૂમ ક્ષમતા",
       "routingSetup": "રૂટીંગ સેટઅપ",
       "service": "સેવા",
-      "snapshotDescription": "સ્ટાફ, રૂમ અને ઈન્ફ્રાસ્ટ્રક્ચર પર વર્તમાન દબાણ",
-      "snapshotTitle": "ઓપરેટર સ્નેપશોટ",
-      "statusDescription": "બિન-તકનીકી માલિકો અને શિફ્ટ લીડ્સ માટે ઉપયોગી",
-      "statusTitle": "સાદી ભાષાની સ્થિતિ",
-      "technicalMetrics": "ટેકનિકલ મેટ્રિક્સ",
-      "todaySuffix": "આજે",
-      "unlimited": "અમર્યાદિત",
       "voiceSetup": "વૉઇસ સેટઅપ"
     },
-    "packetLoss": "પેકેટ નુકશાન",
-    "ram": "સ્મૃતિ",
     "rooms": {
       "idle": "નિષ્ક્રિય",
       "live": "જીવંત",
@@ -634,59 +615,54 @@
       "noActiveTitle": "કોઈ સક્રિય રૂમ નથી",
       "participants": "સહભાગીઓ",
       "publishers": "પ્રકાશકો",
-      "rec": "REC"
-    },
-    "rtt": "RTT",
-    "sip": {
-      "address": "સરનામું",
-      "dispatchRules": "ડિસ્પેચ નિયમો",
-      "inbound": "ઇનબાઉન્ડ",
-      "inboundTrunks": "ઇનબાઉન્ડ થડ",
-      "inventoryDescription": "ઇનબાઉન્ડ અને આઉટબાઉન્ડ કોલ ફ્લો માટે ઉપલબ્ધ પ્રદાતા ટ્રંક",
-      "inventoryTitle": "SIP ટ્રંક ઇન્વેન્ટરી",
-      "missing": "ખૂટે છે",
-      "noTrunksDetail": "ઉત્પાદન ડાયલિંગ પહેલાં થડ બનાવો.",
-      "noTrunksTitle": "કોઈ SIP ટ્રંક ગોઠવેલ નથી",
-      "numbers": "સંખ્યાઓ",
-      "outbound": "આઉટબાઉન્ડ",
-      "outboundTrunks": "આઉટબાઉન્ડ થડ",
-      "readiness": "SIP તત્પરતા",
-      "ready": "તૈયાર છે"
+      "rec": "આરઈસી"
     },
     "state": {
-      "errorDefault": "મોનિટરિંગ ડેટા લાવવામાં નિષ્ફળ",
       "errorTitle": "મોનિટરિંગ ડેટા લોડ કરવામાં ભૂલ",
       "loading": "મોનિટરિંગ ડેટા લોડ કરી રહ્યું છે..."
     },
+    "section": {
+      "realtime": "રીયલટાઇમ",
+      "host": "યજમાન",
+      "telephony": "ટેલિફોની",
+      "events": "ઘટનાઓ"
+    },
     "stats": {
-      "activeAgents": "સક્રિય એજન્ટો",
-      "activeAgentsHint": "જીવંત / જાણીતા",
       "activeRooms": "સક્રિય રૂમ",
       "activeRoomsHint": "જીવંત / કુલ",
-      "answerRate": "જવાબ દર",
-      "callsLiveHint": "જીવંત",
-      "callsToday": "આજે કૉલ કરો",
+      "cpuUsage": "CPU વપરાશ",
+      "dispatchRules": "ડિસ્પેચ નિયમો",
       "errors1h": "ભૂલો (1h)",
-      "failedHint": "નિષ્ફળ",
+      "goroutines": "ગોરોટીન્સ",
+      "infoHint": "માહિતી ઘટનાઓ",
+      "openFds": "FD ખોલો",
+      "participants": "સહભાગીઓ",
+      "participantsHint": "વાસ્તવિક સમયના સાથીદારો",
+      "publishers": "પ્રકાશકો",
+      "recordings": "રેકોર્ડિંગ્સ",
+      "recordingsHint": "સક્રિય રૂમ / બહાર નીકળવું",
+      "residentMemory": "નિવાસી મેમરી",
+      "routingHint": "રૂટીંગ નિયમો",
+      "runtime": "રનટાઇમ",
       "rulesHint": "નિયમો",
+      "sinceRestart": "છેલ્લા પુનઃપ્રારંભથી",
       "sipTrunks": "SIP થડ",
+      "sipTrunksHint": "ઇનબાઉન્ડ/આઉટબાઉન્ડ",
+      "uptime": "અપટાઇમ",
+      "warnings1h": "ચેતવણીઓ (1 કલાક)",
       "warningsHint": "ચેતવણીઓ"
     },
-    "subtitle": "તમારા સર્વરોના રિયલટાઇમ મેટ્રિક્સ",
     "tab": {
       "agents": "એજન્ટો",
       "calls": "કૉલ્સ",
+      "livekit": "LiveKit",
       "other": "અન્ય",
-      "overview": "વિહંગાવલોકન",
-      "sip": "SIP",
-      "technical": "ટેકનિકલ"
+      "system": "સિસ્ટમ"
     },
     "technical": {
       "activeRoomsDescription": "રીયલટાઇમ રૂમ અને રેકોર્ડિંગ્સ",
       "activeRoomsTitle": "સક્રિય રૂમ",
       "avgPerRoomSuffix": "સરેરાશ/રૂમ",
-      "cpuRamDescription": "ઈન્ફ્રાસ્ટ્રક્ચર દબાણ",
-      "cpuRamTitle": "CPU અને RAM",
       "elevated": "એલિવેટેડ",
       "excellent": "ઉત્તમ",
       "fair": "વાજબી",
@@ -694,8 +670,6 @@
       "healthy": "સ્વસ્થ",
       "jitter": "જીટર",
       "network": "નેટવર્ક",
-      "networkDescription": "ટ્રાફિક દબાણ",
-      "networkTitle": "નેટવર્ક",
       "packetLoss": "પેકેટ નુકશાન",
       "publishers": "પ્રકાશકો",
       "rtt": "RTT",
@@ -704,22 +678,75 @@
       "webrtcDescription": "પરિવહન ગુણવત્તા સૂચકાંકો",
       "webrtcTitle": "WebRTC આરોગ્ય"
     },
-    "title": "મોનિટરિંગ",
-    "transports": "પરિવહન",
-    "webrtc": "WebRTC આંકડા"
+    "livekit": {
+      "configDescription": "કનેક્શન અને મેટ્રિક્સ સ્ત્રોત",
+      "eventPressure": "ઘટના દબાણ",
+      "inventoryDescription": "SIP ઇન્વેન્ટરીનો સારાંશ અહીં અલગ મોનિટરિંગ પેજ વિના આપવામાં આવ્યો છે",
+      "inventoryTitle": "રૂટીંગ ઈન્વેન્ટરી",
+      "metricsSource": "મેટ્રિક્સ સ્ત્રોત",
+      "peers": "સાથીદારો",
+      "processDescription": "LiveKit રનટાઇમ ઉપયોગ",
+      "processTitle": "પ્રક્રિયા આરોગ્ય",
+      "roomLoad": "રૂમ લોડ",
+      "statusDescription": "લાઇવ રૂમ, પ્રક્રિયા દબાણ, ટ્રાફિક અને રૂટીંગની તૈયારી",
+      "statusTitle": "LiveKit મેનેજમેન્ટ"
+    }
+  },
+  "agents": {
+    "title": "એજન્ટો",
+    "subtitle": "ડેશબોર્ડ એજન્ટ્સ LiveKit ઓળખ અને તેમની કૉલ પ્રવૃત્તિ સાથે મેપ કરે છે.",
+    "unnamed": "અનામી એજન્ટ",
+    "search": {
+      "placeholder": "નામ, ઇમેઇલ, ઓળખ અથવા API કી દ્વારા શોધો"
+    },
+    "status": {
+      "all": "બધી સ્થિતિઓ",
+      "approved": "મંજૂર",
+      "pending": "બાકી છે",
+      "suspended": "સસ્પેન્ડ",
+      "unmapped": "અનમેપ કરેલ"
+    },
+    "table": {
+      "agent": "એજન્ટ",
+      "type": "પ્રકાર",
+      "emailOrKey": "ઇમેઇલ / API કી",
+      "calls": "કૉલ્સ",
+      "lastLogin": "છેલ્લું લૉગિન"
+    },
+    "empty": {
+      "title": "હજુ સુધી કોઈ એજન્ટ નથી",
+      "description": "એજન્ટ સાઇન ઇન કર્યા પછી અથવા કૉલમાં જોડાયા પછી અહીં દેખાય છે."
+    },
+    "create": {
+      "button": "AI એજન્ટ બનાવો",
+      "title": "AI એજન્ટ બનાવો",
+      "description": "એક API કી જનરેટ કરે છે અને તમારો AI એજન્ટ કૉલ ડેટાને પ્રમાણિત કરવા અને પુશ કરવા માટે ઉપયોગ કરે છે.",
+      "nameLabel": "એજન્ટનું નામ",
+      "namePlaceholder": "દા.ત. આધાર બોટ",
+      "submit": "બનાવો",
+      "creating": "બનાવી રહ્યું છે...",
+      "failed": "એજન્ટ બનાવવામાં નિષ્ફળ"
+    },
+    "created": {
+      "title": "API ઓળખપત્રો",
+      "warning": "હવે રહસ્યની નકલ કરો - તે ફક્ત એક જ વાર બતાવવામાં આવે છે અને પુનઃપ્રાપ્ત કરી શકાતી નથી.",
+      "keyId": "કી ID",
+      "secret": "ગુપ્ત",
+      "bearer": "અધિકૃતતા હેડર મૂલ્ય (keyId:secret)",
+      "identity": "LiveKit ઓળખ",
+      "identityHint": "તમારા AI એજન્ટને આ ઓળખ સાથે LiveKit રૂમમાં જોડાવા દો જેથી તેના કૉલ્સ આપમેળે મેપ થઈ જાય."
+    }
   },
   "nav": {
     "account": "એકાઉન્ટ",
+    "agents": "એજન્ટો",
     "calls": "કૉલ CRM",
     "customers": "ગ્રાહકો",
     "dashboard": "ડેશબોર્ડ",
     "dialer": "ડાયલર",
     "group": {
-      "developer": "ડેવલપર",
-      "observability": "નિરીક્ષણ",
-      "operations": "ઓપરેશન્સ",
-      "system": "સિસ્ટમ",
-      "telephony": "ટેલિફોની"
+      "business": "વ્યાપાર",
+      "system": "સિસ્ટમ"
     },
     "logs": "લોગ",
     "monitoring": "મોનિટરિંગ",
@@ -744,7 +771,7 @@
     "remove": "દૂર કરો",
     "stats": {
       "bitrate": "બિટરેટ (kbps)",
-      "cpuRam": "CPU / RAM",
+      "cpuRam": "સીપીયુ / રેમ",
       "packetLoss": "પેકેટ નુકશાન",
       "participants": "સહભાગીઓ"
     },
@@ -792,7 +819,6 @@
       "allRegions": "બધા પ્રદેશો"
     },
     "inspect": "તપાસ કરો",
-    "invite": "આમંત્રણ જનરેટ કરો",
     "name": "રૂમ",
     "new": "નવો રૂમ",
     "pagination": {
@@ -815,19 +841,7 @@
       "device": "ઉપકરણ"
     }
   },
-  "server": {
-    "api": "API",
-    "health": "હેલ્થ ચેક",
-    "livekit": "LiveKit",
-    "redis": "Redis",
-    "restart": "રીસ્ટાર્ટ",
-    "title": "સર્વર મેનેજમેન્ટ",
-    "turn": "TURN",
-    "update": "અપડેટ્સ ખેંચો",
-    "ws": "WebSocket"
-  },
   "settings": {
-    "api": "API",
     "connection": {
       "activeRooms": "સક્રિય રૂમ",
       "apiKey": "API કી",
@@ -844,8 +858,6 @@
       "title": "સર્વર કનેક્શન",
       "unhealthy": "બિનઆરોગ્યપ્રદ"
     },
-    "developer": "વિકાસકર્તા",
-    "egress": "બહાર નીકળવું",
     "environment": {
       "auto": "ઓટો",
       "changeNotePrefix": "આને બદલવા માટે, તમારું અપડેટ કરો",
@@ -856,10 +868,6 @@
       "subtitle": "માત્ર વાંચવા માટે — પર્યાવરણ ચલો દ્વારા સેટ અને બુટ પર લોડ. રહસ્યો અહીં ક્યારેય ખુલ્લા નથી.",
       "title": "પર્યાવરણ રૂપરેખાંકન"
     },
-    "general": "જનરલ",
-    "limits": "મર્યાદા",
-    "recording": "રેકોર્ડિંગ",
-    "security": "સુરક્ષા",
     "status": {
       "connected": "કનેક્ટેડ",
       "error": "કનેક્શન ભૂલ",
@@ -877,9 +885,7 @@
       "subtitle": "ક્લાયન્ટ, એજન્ટ અથવા SIP ડાયલર્સ માટે હસ્તાક્ષરિત LiveKit JWT બનાવો — SIP એડમિન/કૉલ ગ્રાન્ટ્સ સહિત.",
       "title": "ઍક્સેસ ટોકન જનરેટર"
     },
-    "turn": "TURN / STUN",
     "webhooks": {
-      "_": "વેબહુક્સ",
       "copyFailed": "નકલ નિષ્ફળ",
       "livekitDesc": "રૂમ અને સહભાગી જીવનચક્ર, SIP વિશેષતાઓ",
       "livekitTitle": "LiveKit ઇવેન્ટ્સ",
@@ -907,14 +913,12 @@
     "permissions": "પરવાનગીઓ",
     "publishSources": "સ્ત્રોતો પ્રકાશિત કરો",
     "publisher": "પ્રકાશક",
-    "qr": "QR કોડ",
     "recorder": "રેકોર્ડર",
     "room": "રૂમ",
     "roomAdmin": "રૂમ એડમિન",
     "roomCreate": "રૂમ બનાવો",
     "roomList": "રૂમની સૂચિ બનાવો",
     "roomPermissions": "રૂમ પરવાનગીઓ",
-    "share": "લિંક શેર કરો",
     "sipAdmin": "SIP એડમિન",
     "sipCall": "SIP કૉલ",
     "sipPermissions": "SIP પરવાનગીઓ",
@@ -924,7 +928,7 @@
     "viewer": "દર્શક",
     "displayName": "ડિસ્પ્લે નામ",
     "optional": "વૈકલ્પિક",
-    "roomPlaceholder": "support-room",
+    "roomPlaceholder": "સપોર્ટ રૂમ",
     "invalidJson": "મેટાડેટા માન્ય JSON હોવો આવશ્યક છે",
     "updateOwnMetadata": "પોતાના મેટાડેટાને અપડેટ કરો",
     "ingressAdmin": "પ્રવેશ એડમિન",
@@ -996,12 +1000,12 @@
       "pin": "PIN (વૈકલ્પિક)",
       "pinPlaceholder": "1234",
       "roomName": "રૂમનું નામ",
-      "roomNamePlaceholder": "support-line",
+      "roomNamePlaceholder": "સપોર્ટ-લાઇન",
       "roomNameRequired": "રૂમનું નામ જરૂરી છે",
       "roomPrefix": "રૂમ ઉપસર્ગ",
-      "roomPrefixPlaceholder": "call-",
+      "roomPrefixPlaceholder": "કૉલ-",
       "roomPrefixRequired": "રૂમ ઉપસર્ગ જરૂરી છે",
-      "targetPin": "PIN",
+      "targetPin": "પિન",
       "trunk": "ટ્રંક",
       "trunkAll": "બધા",
       "trunkCountSuffix": " થડ(ઓ)",
@@ -1038,7 +1042,7 @@
         "description": "તમારા SIP પ્રદાતા તરફથી LiveKit રૂમમાં કૉલ સ્વીકારવા માટે ઇનબાઉન્ડ ટ્રંક બનાવો.",
         "title": "કોઈ ઈનબાઉન્ડ થડ નથી"
       },
-      "krisp": "Krisp",
+      "krisp": "ક્રિસ્પ",
       "krispLabel": "Krisp અવાજ રદ કરવાનું સક્ષમ કરો",
       "krispOff": "બંધ",
       "krispOn": "ચાલુ",
@@ -1047,10 +1051,9 @@
       "numbersLabel": "ફોન નંબર્સ (અલ્પવિરામથી અલગ)"
     },
     "outbound": {
-      "address": "સરનામું",
       "addressLabel": "SIP સરનામું (host:port)",
       "addressPlaceholder": "sip.provider.com",
-      "countryPlaceholder": "US",
+      "countryPlaceholder": "યુ.એસ",
       "created": "આઉટબાઉન્ડ ટ્રંક બનાવ્યું",
       "destinationCountry": "ગંતવ્ય દેશ",
       "dialog": {
@@ -1081,7 +1084,7 @@
       "auto": "ઓટો",
       "tcp": "TCP",
       "tls": "TLS",
-      "udp": "UDP"
+      "udp": "યુડીપી"
     }
   },
   "users": {
@@ -1164,10 +1167,14 @@
       "selectedTrunk": "પસંદ કરેલ ટ્રંક"
     },
     "recent": {
-      "title": "તાજેતરના કૉલ્સ",
-      "empty": "કોઈ તાજેતરના કૉલ્સ નથી",
-      "emptyHint": "ડાયલર પ્રવૃત્તિ પછી કરેલા કૉલ્સ અહીં દેખાય છે.",
       "unknown": "અજાણ્યો કૉલર"
+    },
+    "live": {
+      "title": "લાઈવ કોલ્સ",
+      "empty": "કોઈ લાઇવ કૉલ્સ નથી",
+      "emptyHint": "ઇનકમિંગ અને ઇન-પ્રોગ્રેસ કોલ્સ અહીં દેખાય છે.",
+      "join": "જોડાઓ",
+      "answer": "જવાબ આપો"
     },
     "toast": {
       "selectTrunk": "પ્રથમ આઉટબાઉન્ડ ટ્રંક પસંદ કરો",
@@ -1175,7 +1182,9 @@
       "placeFailed": "કૉલ કરવામાં નિષ્ફળ",
       "callEnded": "કૉલ સમાપ્ત થયો",
       "callSaved": "કૉલ સાચવ્યો",
-      "saveFailed": "કૉલ સાચવવામાં નિષ્ફળ"
+      "saveFailed": "કૉલ સાચવવામાં નિષ્ફળ",
+      "joining": "કૉલમાં જોડાઈ રહ્યાં છીએ",
+      "callCut": "કોલ કટ થઈ ગયો"
     },
     "console": {
       "outboundCall": "આઉટબાઉન્ડ કૉલ",
@@ -1189,7 +1198,8 @@
       "agentAudio": "એજન્ટ ઑડિયો",
       "callEnded": "કૉલ સમાપ્ત થયો",
       "wrapUpHint": "બંધ કરતા પહેલા રેપ-અપ નોંધો ઉમેરો.",
-      "noRoomYet": "LiveKit રૂમ ઉપલબ્ધ થવાની રાહ જોઈ રહ્યાં છીએ."
+      "noRoomYet": "LiveKit રૂમ ઉપલબ્ધ થવાની રાહ જોઈ રહ્યાં છીએ.",
+      "waitingForAnswer": "બીજી બાજુ જવાબની રાહ જોવી. પિકઅપ પછી એજન્ટ ઑડિયો ઑટોમૅટિક રીતે ખુલે છે."
     },
     "dialpad": {
       "console": "કન્સોલ ડાયલ કરો",
@@ -1221,22 +1231,12 @@
       "saveNotes": "નોંધો સાચવો",
       "saving": "સાચવી રહ્યું છે...",
       "roomOpenHint": "નોંધો સાચવવામાં આવે ત્યારે એજન્ટ ઑડિયો રૂમ હજી પણ ખુલ્લો છે."
-    },
-    "disposition": {
-      "resolved": "ઉકેલાઈ",
-      "follow_up": "ફોલો અપ કરો",
-      "callback": "કૉલબેક",
-      "no_answer": "કોઈ જવાબ નથી",
-      "not_interested": "રસ નથી",
-      "sale": "વેચાણ",
-      "voicemail": "વૉઇસમેઇલ"
     }
   },
   "command": {
     "searchPlaceholder": "આદેશ લખો અથવા શોધો...",
     "empty": "કોઈ પરિણામો મળ્યા નથી.",
     "group": {
-      "navigate": "નેવિગેટ કરો",
       "actions": "ક્રિયાઓ"
     },
     "action": {
