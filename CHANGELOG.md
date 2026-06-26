@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.16.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.15.0...v1.16.0) (2026-06-26)
+
+
+### Features
+
+* document new monitoring endpoints and call volume analytics API ([#70](https://github.com/IncepTools/livekit-dashboard/issues/70)) ([eabca6d](https://github.com/IncepTools/livekit-dashboard/commit/eabca6d2b3abb8f766eaa147396ad402fd82f9b6))
+
 ## [1.15.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.14.4...v1.15.0) (2026-06-26)
 
 
