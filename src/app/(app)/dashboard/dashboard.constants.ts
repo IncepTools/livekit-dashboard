@@ -1,3 +1,0 @@
-export const METRICS_POLLING_INTERVAL = 5000
-
-export const LIVE_THRESHOLD_MS = 60_000

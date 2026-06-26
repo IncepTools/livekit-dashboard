@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState, useCallback, useRef } from "react"
-import type { MetricsData } from "./dashboard.types"
-import { METRICS_POLLING_INTERVAL } from "./dashboard.constants"
+import type { MetricsData } from "@/lib/metrics"
+import { METRICS_POLLING_INTERVAL } from "@/lib/metrics"
 
 export function useMetrics() {
   const [metrics, setMetrics] = useState<MetricsData | null>(null)

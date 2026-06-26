@@ -454,6 +454,58 @@ class CallsRepository {
     }
   }
 
+  /**
+   * Call volume bucketed over time, split by direction. SQL-side aggregate over
+   * the current filter set — `bucketSec` is the bucket width in seconds (e.g.
+   * 3600 hourly, 86400 daily). Each point's `t` is the bucket start in epoch ms.
+   */
+  async callVolumeSeries(opts: CallFilters = {}, bucketSec = 3600) {
+    const { Call, Customer, Agent } = await db()
+    const sequelize = Call.sequelize!
+    const where = buildCallWhere(opts)
+    const fn = sequelize.fn.bind(sequelize)
+    const lit = sequelize.literal.bind(sequelize)
+    const include = [
+      { model: Customer, as: "customer", required: false, attributes: [] },
+      { model: Agent, as: "agent", required: false, attributes: [] },
+    ]
+    const width = Math.max(60, Math.floor(bucketSec))
+    const epoch = sequelize.getDialect() === "postgres"
+      ? `EXTRACT(EPOCH FROM "Call"."created_at")`
+      : `CAST(strftime('%s', "Call"."created_at") AS INTEGER)`
+    const bucketExpr = `(CAST(FLOOR(${epoch} / ${width}) AS INTEGER) * ${width})`
+    const bucketGroup = lit(bucketExpr) as unknown as string
+    const directionGroup = lit('"Call"."direction"') as unknown as string
+
+    const rows = (await Call.findAll({
+      where,
+      include,
+      attributes: [
+        [lit(bucketExpr), "bucket"],
+        [lit('"Call"."direction"'), "direction"],
+        [fn("COUNT", lit('"Call"."id"')), "c"],
+      ],
+      group: [bucketGroup, directionGroup],
+      raw: true,
+    })) as unknown as Array<{ bucket: number; direction: string; c: number }>
+
+    const byBucket = new Map<number, { t: number; inbound: number; outbound: number; total: number }>()
+    for (const r of rows) {
+      const bucket = Number(r.bucket)
+      if (!Number.isFinite(bucket)) continue
+      const t = bucket * 1000
+      const entry = byBucket.get(bucket) ?? { t, inbound: 0, outbound: 0, total: 0 }
+      const count = Number(r.c) || 0
+      if (r.direction === "inbound") entry.inbound += count
+      else if (r.direction === "outbound") entry.outbound += count
+      entry.total += count
+      byBucket.set(bucket, entry)
+    }
+
+    const points = [...byBucket.values()].sort((a, b) => a.t - b.t)
+    return { bucketSec: width, points }
+  }
+
   /** Distinct values for the calls filter dropdowns. */
   async callFacets() {
     const { Call, Agent } = await db()

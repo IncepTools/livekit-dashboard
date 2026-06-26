@@ -67,4 +67,13 @@ export interface MonitoringData {
   system: { prometheusConfigured: boolean; cpu: number; ram: number; network: number }
 }
 
+/** Per-sub-page response slices — each monitoring tab fetches only what it renders. */
+export type LivekitSnapshot = Pick<
+  MonitoringData,
+  "rooms" | "participants" | "capacity" | "recordings" | "roomDetails" | "logs" | "sip" | "reliability" | "system"
+>
+export type CallsSnapshot = Omit<MonitoringData["calls"], "facets">
+export type AgentsSnapshot = { agents: MonitoringData["agents"]; facets: MonitoringData["calls"]["facets"] }
+export type OtherSnapshot = Pick<MonitoringData, "reliability" | "recordings" | "logs" | "participants" | "capacity">
+
 export type SignalTone = "good" | "warn" | "bad" | "neutral"
