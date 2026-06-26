@@ -1,5 +1,5 @@
-import { MonitoringView } from "./partials/monitoring-view"
+import { redirect } from "next/navigation"
 
 export default function MonitoringPage() {
-  return <MonitoringView />
+  redirect("/monitoring/livekit")
 }

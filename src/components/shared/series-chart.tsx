@@ -4,7 +4,19 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { cn } from "@/lib/utils"
 import { useI18n } from "@/lib/i18n"
-import type { SeriesChartProps } from "../dashboard.types"
+import type { SeriesPoint } from "@/lib/metrics"
+
+export interface SeriesChartProps {
+  title?: string
+  description?: string
+  data: SeriesPoint[]
+  label: string
+  unit?: string
+  color?: string
+  height?: number
+  emptyHint?: string
+  className?: string
+}
 
 /**
  * Renders a single real metric time-series from the local store. Shows an

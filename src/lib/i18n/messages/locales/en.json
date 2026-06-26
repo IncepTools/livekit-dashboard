@@ -50,6 +50,21 @@
       "newCall": "New call",
       "notLive": "Call is not live"
     },
+    "analytics": {
+      "title": "Call volume over time",
+      "description": "Inbound vs outbound calls per bucket, by created time",
+      "totalInWindow": "Calls in window",
+      "peak": "Busiest bucket",
+      "perHour": "calls in one hour",
+      "perDay": "calls in one day",
+      "loading": "Loading analytics…",
+      "empty": "No calls in this window",
+      "range": {
+        "24h": "24h",
+        "7d": "7d",
+        "30d": "30d"
+      }
+    },
     "column": {
       "agentQueue": "Agent / Queue",
       "campaign": "Campaign",
@@ -193,15 +208,29 @@
       "started": "Started"
     },
     "metric": {
+      "answerRate": "Answer rate",
       "avg": "avg",
+      "avgTalk": "avg talk",
+      "avgWait": "Avg wait",
       "completed": "Completed",
+      "failedBusyNoAnswer": "failed, busy, no-answer, dropped",
+      "failureRate": "Failure rate",
       "in": "in",
+      "inbound": "Inbound",
       "liveDetail": "ringing or active",
       "liveNow": "Live now",
       "out": "out",
+      "outbound": "Outbound",
       "spendDetail": "STT + LLM + TTS, filtered",
       "totalCalls": "Total calls",
-      "totalSpend": "Total spend"
+      "totalSpend": "Total spend",
+      "unresolved": "unresolved"
+    },
+    "ops": {
+      "description": "Filtered call quality, routing, and lifecycle signals",
+      "noMix": "No status mix yet",
+      "statusMix": "Status mix",
+      "title": "Call operations"
     },
     "overview": {
       "noSummary": "No summary captured."
@@ -254,9 +283,11 @@
       "recentlyStarted": "Recently started"
     },
     "tab": {
+      "analytics": "Analytics",
       "conversation": "Conversation",
       "costs": "Costs & Vendors",
       "crm": "CRM",
+      "operations": "Operations",
       "overview": "Overview",
       "raw": "Raw",
       "recordings": "Recordings",
@@ -591,16 +622,22 @@
     },
     "calls": {
       "agent": "Agent",
+      "answerRate": "Answer rate",
+      "attempted": "attempted",
       "avgDuration": "Avg duration",
       "calls24h": "Calls (24h)",
       "cost": "Cost",
       "cost24h": "Cost (24h)",
       "direction": "Direction",
       "duration": "Duration",
+      "failedBusyNoAnswer": "failed, busy, no-answer",
+      "failureRate": "Failure rate",
+      "inLastHour": "in last hour",
       "liveNow": "Live now",
       "mixDescription": "Status and direction distribution",
       "mixTitle": "Call mix",
       "noData": "No data",
+      "ringingActive": "ringing or active",
       "noRecentDetail": "Calls appear after SIP webhooks or dialer activity.",
       "noRecentTitle": "No recent calls",
       "recentDescription": "Latest conversations received by webhook or dialer",
@@ -708,6 +745,12 @@
       "errorTitle": "Error loading monitoring data",
       "loading": "Loading monitoring data..."
     },
+    "section": {
+      "realtime": "Realtime",
+      "host": "Host",
+      "telephony": "Telephony",
+      "events": "Events"
+    },
     "stats": {
       "activeAgents": "Active agents",
       "activeAgentsHint": "live / known",
@@ -716,16 +759,34 @@
       "answerRate": "Answer rate",
       "callsLiveHint": "live",
       "callsToday": "Calls today",
+      "cpuUsage": "CPU usage",
+      "dispatchRules": "Dispatch Rules",
       "errors1h": "Errors (1h)",
       "failedHint": "failed",
+      "goroutines": "Goroutines",
+      "infoHint": "info events",
+      "openFds": "open FDs",
+      "participants": "Participants",
+      "participantsHint": "realtime peers",
+      "publishers": "Publishers",
+      "recordings": "Recordings",
+      "recordingsHint": "active room/egress",
+      "residentMemory": "resident memory",
+      "routingHint": "routing rules",
+      "runtime": "runtime",
       "rulesHint": "rules",
+      "sinceRestart": "since last restart",
       "sipTrunks": "SIP trunks",
+      "sipTrunksHint": "inbound/outbound",
+      "uptime": "Uptime",
+      "warnings1h": "Warnings (1h)",
       "warningsHint": "warnings"
     },
     "subtitle": "Realtime metrics across your fleet",
     "tab": {
       "agents": "Agents",
       "calls": "Calls",
+      "livekit": "LiveKit",
       "other": "Other",
       "overview": "Overview",
       "sip": "SIP",
@@ -753,6 +814,19 @@
       "watch": "watch",
       "webrtcDescription": "Transport quality indicators",
       "webrtcTitle": "WebRTC health"
+    },
+    "livekit": {
+      "configDescription": "Connection and metrics source",
+      "eventPressure": "Event pressure",
+      "inventoryDescription": "SIP inventory summarized here without a separate monitoring page",
+      "inventoryTitle": "Routing inventory",
+      "metricsSource": "Metrics source",
+      "peers": "peers",
+      "processDescription": "LiveKit runtime utilization",
+      "processTitle": "Process health",
+      "roomLoad": "Room load",
+      "statusDescription": "Live rooms, process pressure, traffic, and routing readiness",
+      "statusTitle": "LiveKit management"
     },
     "title": "Monitoring",
     "transports": "Transports",

@@ -4,11 +4,11 @@ import Link from "next/link"
 import { Disc, ScrollText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
-import type { MonitoringData } from "../monitoring.types"
+import type { OtherSnapshot } from "../monitoring.types"
 import { fmtRelative } from "../monitoring.utils"
 import { EmptyLine, Panel, ProgressMetric, SignalCard } from "./monitoring-primitives"
 
-export function OtherDashboard({ data }: { data: MonitoringData }) {
+export function OtherDashboard({ data }: { data: OtherSnapshot }) {
   const { t } = useI18n()
   return (
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">

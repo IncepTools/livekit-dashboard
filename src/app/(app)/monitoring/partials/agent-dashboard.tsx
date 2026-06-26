@@ -3,19 +3,19 @@
 import { BarChart3, Headphones, Router, Users } from "lucide-react"
 import { StatsCard } from "@/components/shared/stats-card"
 import { useI18n } from "@/lib/i18n"
-import type { MonitoringData } from "../monitoring.types"
+import type { AgentsSnapshot } from "../monitoring.types"
 import { fmtDuration, fmtMoney, fmtRelative } from "../monitoring.utils"
 import { EmptyLine, Metric, Panel } from "./monitoring-primitives"
 
-export function AgentDashboard({ data }: { data: MonitoringData }) {
+export function AgentDashboard({ data }: { data: AgentsSnapshot }) {
   const { t } = useI18n()
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <StatsCard label={t("monitoring.agents.known")} value={data.agents.total} icon={Users} accent="primary" />
         <StatsCard label={t("monitoring.agents.live")} value={data.agents.active} icon={Headphones} accent="blue" />
-        <StatsCard label={t("monitoring.agents.queues")} value={data.calls.facets.queues.length} icon={Router} accent="default" />
-        <StatsCard label={t("monitoring.agents.campaigns")} value={data.calls.facets.campaigns.length} icon={BarChart3} accent="default" />
+        <StatsCard label={t("monitoring.agents.queues")} value={data.facets.queues.length} icon={Router} accent="default" />
+        <StatsCard label={t("monitoring.agents.campaigns")} value={data.facets.campaigns.length} icon={BarChart3} accent="default" />
       </div>
       <Panel title={t("monitoring.agents.performanceTitle")} description={t("monitoring.agents.performanceDescription")}>
         {data.agents.rows.length === 0 ? (
