@@ -8,6 +8,13 @@ The changelog is maintained automatically by
 [Conventional Commit](https://www.conventionalcommits.org/) messages — do not
 edit it by hand.
 
+## [1.17.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.16.0...v1.17.0) (2026-06-26)
+
+
+### Features
+
+* add dashboard-managed service agent runtime and call ingest ([f2a6acb](https://github.com/IncepTools/livekit-dashboard/commit/f2a6acb8e798f74f59cd1d59e6ef80548bb78929))
+
 ## [1.16.0](https://github.com/IncepTools/livekit-dashboard/compare/v1.15.0...v1.16.0) (2026-06-26)
 
 
