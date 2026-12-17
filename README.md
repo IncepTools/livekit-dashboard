@@ -1,5 +1,8 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/IncepTools/brand/main/logo/mark-1024.png#gh-light-mode-only" alt="" width="76">
+<img src="https://raw.githubusercontent.com/IncepTools/brand/main/logo/mark-dark-1024.png#gh-dark-mode-only" alt="" width="76">
+
 # 🎙️ LiveKit Dashboard
 
 **A production-grade admin & operator console for self-hosted [LiveKit](https://livekit.io/).**
@@ -290,3 +293,20 @@ Use Conventional Commit messages (`feat:`, `fix:`, `docs:`, …) so releases and
 Maintained by **[IncepTools](https://github.com/IncepTools)** under the **[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE)**.
 
 > You may copy, distribute, and modify the software for **non-commercial** purposes with attribution. Commercial use (e.g. selling access or bundling into a paid product) requires explicit permission from IncepTools.
+
+
+---
+
+<div align="center">
+
+<a href="https://github.com/DataDack">
+<img src="https://raw.githubusercontent.com/IncepTools/brand/main/sponsor/sponsored-by-datadack-900.png#gh-light-mode-only" alt="Sponsored by DataDack" height="56">
+<img src="https://raw.githubusercontent.com/IncepTools/brand/main/sponsor/sponsored-by-datadack-dark-900.png#gh-dark-mode-only" alt="Sponsored by DataDack" height="56">
+</a>
+
+<sub>
+
+An <a href="https://github.com/IncepTools">IncepTools</a> project &middot; <a href="https://www.datadack.com">datadack.com</a> &middot; <a href="https://github.com/DataDack">github.com/DataDack</a>
+
+</sub>
+</div>
